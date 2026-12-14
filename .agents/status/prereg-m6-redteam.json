@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m6-redteam",
+  "claimed_at": 1797272946.541533,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-m6-redteam",
+  "updated_at": 1797272946.541548
+}
