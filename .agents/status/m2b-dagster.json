@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m2b-dagster",
   "claimed_at": 1797275733.4087732,
   "claims": 1,
+  "done_at": 1797276768.835406,
   "gate_attempts": 0,
+  "gate_sha": "9381b161310b0ea91d3bdfac7f198973ec3111bd",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2b-dagster",
-  "updated_at": 1797275733.408793
+  "updated_at": 1797276768.8354461
 }
