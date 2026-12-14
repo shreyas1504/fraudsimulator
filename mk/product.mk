@@ -4,9 +4,10 @@
 
 PRODUCT_TEST_PATHS := tests/agentguard
 # Each entry is a command that regenerates results/agentguard/*.json from a fixed seed.
-PRODUCT_REPRODUCE := experiments/x2_latency.py
+PRODUCT_REPRODUCE := experiments/x2_latency.py \
+	experiments/x2b_intent_v2.py
 
-.PHONY: product-test product-lint product-reproduce product-sim product-x2
+.PHONY: product-test product-lint product-reproduce product-sim product-x2 product-x2b
 
 product-test:
 	$(PY) -m pytest -q $(PRODUCT_TEST_PATHS)
@@ -25,3 +26,7 @@ product-sim:
 # X2: firewall exactness and latency (docs/preregistration/x2-firewall.md).
 product-x2:
 	$(PY) experiments/x2_latency.py --seed 42
+
+# X2b: intent verifier v2 on a fresh benign fixture (docs/preregistration/x2b-intent-v2.md).
+product-x2b:
+	$(PY) experiments/x2b_intent_v2.py --seed 42
