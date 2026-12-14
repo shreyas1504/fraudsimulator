@@ -1,22 +1,102 @@
 {
   "schema": 1,
   "task": "m0-foundation",
-  "passed": false,
-  "sha": "beefddd9cb654032c84d5ab73a9a8d2bf2d3f1aa",
+  "passed": true,
+  "sha": "9f3eb276d3914a73a07a1de2bdbe179c65f02d9b",
   "branch": "main",
-  "finished_at": 1797240177.2637131,
-  "duration_seconds": 0.0,
-  "attempt": 0,
+  "finished_at": 1797240183.039419,
+  "duration_seconds": 1.7,
+  "attempt": 1,
   "python": "3.13.1",
   "steps": [
     {
-      "name": "clean-tree",
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "origin/main",
+        "--branch",
+        "main"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
       "argv": [],
-      "returncode": 1,
+      "returncode": 0,
       "seconds": 0,
       "tail": [
-        "commit your work first; uncommitted: ['Makefile', 'tests/root/test_m0_foundation.py']"
+        "collected 32, need >= 30"
       ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root/test_m0_foundation.py"
+      ],
+      "returncode": 0,
+      "seconds": 1.25,
+      "tail": [
+        "................................                                         [100%]",
+        "32 passed in 1.12s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "23 files already formatted"
+      ]
+    },
+    {
+      "name": "{python} scripts/build_board.py --check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/build_board.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": []
     }
   ]
 }
