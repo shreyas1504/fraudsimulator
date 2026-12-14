@@ -67,6 +67,23 @@ def simulated_events(seed: int, overrides_json: str) -> tuple[dict[str, Any], ..
     return tuple(simulate(load_config(overrides=json.loads(overrides_json)), seed).events)
 
 
+@functools.lru_cache(maxsize=4)
+def simulated_agent_events(
+    seed: int, n_sessions: int, overrides_json: str = "{}"
+) -> tuple[dict[str, Any], ...]:
+    """X1 agent sessions (source=agent) spread over the card simulator's period, generated once per
+    (seed, n, period) and shared by all days."""
+    from fraudlab.data.simulator import load_config
+    from pipeline.agents import agent_events
+
+    if not n_sessions:
+        return ()
+    cfg = load_config(overrides=json.loads(overrides_json))
+    start = float(cfg["start_ts"])
+    end = start + int(cfg["days"]) * DAY_SECONDS
+    return tuple(agent_events(seed=seed, n_sessions=n_sessions, start_ts=start, end_ts=end))
+
+
 def _replace_dir(src: Path, dst: Path) -> None:
     if dst.exists():
         shutil.rmtree(dst)
@@ -84,11 +101,21 @@ def day_offset_base(day: str) -> int:
     return dt.date.fromisoformat(day).toordinal() * OFFSETS_PER_DAY
 
 
-def ingest_day(lake: Path, day: str, seed: int, overrides_json: str = "{}") -> dict[str, Any]:
-    """Stream ``day``'s simulated events (with faults) through the bronze sink into the lake."""
+def ingest_day(
+    lake: Path, day: str, seed: int, overrides_json: str = "{}", agent_sessions: int = 0
+) -> dict[str, Any]:
+    """Stream ``day``'s simulated card events and agent sessions (with faults) through the bronze
+    sink into the lake: one topic, one schema, one pipeline."""
     from pipeline.lakehouse import write_bronze
 
-    events = [e for e in simulated_events(seed, overrides_json) if event_date(e["event_ts"]) == day]
+    mixed = [
+        *simulated_events(seed, overrides_json),
+        *simulated_agent_events(seed, agent_sessions, overrides_json),
+    ]
+    events = sorted(
+        (e for e in mixed if event_date(e["event_ts"]) == day),
+        key=lambda e: (e["event_ts"], e["event_id"]),
+    )
     staging = lake / "_staging" / day
     if staging.exists():
         shutil.rmtree(staging)
@@ -111,6 +138,7 @@ def ingest_day(lake: Path, day: str, seed: int, overrides_json: str = "{}") -> d
         rows = pd.DataFrame(columns=["event_id", "event_ts", "kafka_partition", "kafka_offset"])
     return {
         "events": len(events),
+        "agent_events": sum(e["source"] == "agent" for e in events),
         "bronze_rows": len(rows),
         "duplicates": produced.duplicates,
         "output_hash": frame_hash(rows, ["kafka_partition", "kafka_offset", "event_id"]),
@@ -205,6 +233,7 @@ def score_day(lake: Path, day: str) -> dict[str, Any]:
             "event_id": df["event_id"].to_numpy(),
             "event_ts": df["event_ts"].to_numpy(),
             "event_date": day,
+            "source": df["source"].to_numpy(),
             "amount_cents": df["amount_cents"].to_numpy(),
             "score": np.round(score, 12),
             "is_fraud": df["is_fraud"].to_numpy(),  # ground truth, for the queue simulation only

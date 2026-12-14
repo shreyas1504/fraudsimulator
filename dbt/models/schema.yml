@@ -31,17 +31,31 @@ models:
       - name: event_date
         data_tests: [not_null]
       - name: card_id
+        data_tests:
+          - not_null:
+              config: {where: "source = 'card'"}
+      - name: entity_id
         data_tests: [not_null]
       - name: device_id
         data_tests: [not_null]
       - name: source
         data_tests:
           - accepted_values:
-              arguments: {values: ["card"]}
+              arguments: {values: ["card", "agent"]}
+      - name: session_id
+        data_tests:
+          - not_null:
+              config: {where: "source = 'agent'"}
+      - name: agent_action
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["browse", "add_to_cart", "pay", "retry"]}
       - name: amount_cents
         data_tests:
           - not_null
-          - in_range: {min_value: 1}
+          - in_range:
+              min_value: 1
+              config: {where: "agent_action is distinct from 'browse'"}
       - name: arrival_class
         data_tests:
           - accepted_values:
@@ -54,7 +68,17 @@ models:
           - accepted_values:
               arguments:
                 values: ["benign", "card_testing", "account_takeover", "device_ring",
-                         "merchant_collusion", "unknown"]
+                         "merchant_collusion", "agent_attack", "agent_attack_setup", "unknown"]
+      - name: attack_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["prompt_injection", "mandate_tampering", "replay",
+                         "hijacked_credentials", "scope_creep_split", "typosquat_merchant",
+                         "runaway_retry"]
+      - name: variant
+        data_tests:
+          - in_range: {min_value: 1, max_value: 5}
 
   - name: silver_late_quarantine
     description: Events more than the allowed lateness behind their partition watermark.

@@ -28,6 +28,11 @@ select
     cast(to_timestamp(event_ts) at time zone 'UTC' as date) as event_date,
     cast(json_extract_string(payload, '$.customer_id') as varchar) as customer_id,
     cast(card_id as varchar) as card_id,
+    -- the entity card features are computed over: the card, or the user for agent payments
+    coalesce(
+        cast(card_id as varchar),
+        'user:' || json_extract_string(payload, '$.customer_id')
+    ) as entity_id,
     cast(json_extract_string(payload, '$.merchant_id') as varchar) as merchant_id,
     cast(json_extract_string(payload, '$.merchant_category') as varchar) as merchant_category,
     cast(json_extract(payload, '$.amount_cents') as bigint) as amount_cents,
@@ -38,6 +43,15 @@ select
     cast(json_extract_string(payload, '$.geo.country') as varchar) as country,
     coalesce(cast(json_extract(payload, '$.ground_truth.is_fraud') as boolean), false) as is_fraud,
     coalesce(json_extract_string(payload, '$.ground_truth.scenario'), 'unknown') as scenario,
+    json_extract_string(payload, '$.ground_truth.attack_type') as attack_type,
+    cast(json_extract(payload, '$.ground_truth.variant') as integer) as variant,
+    json_extract_string(payload, '$.agent_context.agent_id') as agent_id,
+    json_extract_string(payload, '$.agent_context.session_id') as session_id,
+    cast(json_extract(payload, '$.agent_context.step_index') as integer) as step_index,
+    json_extract_string(payload, '$.agent_context.action') as agent_action,
+    json_extract_string(payload, '$.agent_context.intent_mandate_id') as intent_mandate_id,
+    json_extract_string(payload, '$.agent_context.cart_mandate_id') as cart_mandate_id,
+    json_extract_string(payload, '$.agent_context.cart_mandate_hash') as cart_mandate_hash,
     kafka_partition,
     kafka_offset,
     partition_watermark,

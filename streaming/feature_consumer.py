@@ -34,7 +34,14 @@ class FeatureConsumer:
         self.processed: list[str] = []
         self.features: dict[str, Features] = {}
         self.journal: list[tuple[Any, ...]] = []
-        self.stats = {"records": 0, "processed": 0, "duplicates": 0, "malformed": 0, "too_late": 0}
+        self.stats = {
+            "records": 0,
+            "processed": 0,
+            "duplicates": 0,
+            "malformed": 0,
+            "too_late": 0,
+            "not_card": 0,  # agent events: the online store is keyed by card (offline gold covers them)
+        }
 
     def _seen_key(self, event_id: str) -> str:
         return f"{self.store.ns}:seen:{event_id}"
@@ -50,6 +57,9 @@ class FeatureConsumer:
             except MalformedEvent as m:
                 bad.append((r, m.reason))
                 self.stats["malformed"] += 1
+                continue
+            if not e.get("card_id"):
+                self.stats["not_card"] += 1
                 continue
             if not self.store.r.set(
                 self._seen_key(e["event_id"]), 1, nx=True, ex=int(RETENTION_SECONDS)

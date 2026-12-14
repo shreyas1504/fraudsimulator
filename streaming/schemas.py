@@ -36,6 +36,7 @@ FRAME_COLUMNS = [
     "currency",
     "channel",
     "ip",
+    "action",
     "country",
     "lat",
     "lon",
@@ -62,6 +63,15 @@ def parse_event(value: bytes) -> dict[str, Any]:
     return event
 
 
+def message_key(event: dict[str, Any]) -> bytes:
+    """Kafka key: the card for card events, the agent session for agent events (a session's steps
+    stay in one partition, in order), else the customer."""
+    if event.get("card_id"):
+        return str(event["card_id"]).encode()
+    ctx = event.get("agent_context") or {}
+    return str(ctx.get("session_id") or event.get("customer_id") or "").encode()
+
+
 def serialize(event: dict[str, Any]) -> bytes:
     return json.dumps(event, sort_keys=True, separators=(",", ":")).encode()
 
@@ -74,6 +84,7 @@ def event_frame(events: list[dict[str, Any]]) -> pd.DataFrame:
         rows.append(
             {
                 **{c: e.get(c) for c in FRAME_COLUMNS[:9]},
+                "action": (e.get("agent_context") or {}).get("action"),
                 "country": geo.get("country"),
                 "lat": geo.get("lat"),
                 "lon": geo.get("lon"),
@@ -110,12 +121,16 @@ def _matches(s: pd.Series, pattern: str) -> pd.Series:
 _RULES: dict[str, Any] = {
     "event_id_present": lambda df: _nonempty(df["event_id"]),
     "event_ts_plausible": lambda df: _num(df["event_ts"]).between(MIN_EVENT_TS, MAX_EVENT_TS),
-    "amount_positive": lambda df: _num(df["amount_cents"]) > 0,
+    # an agent browsing a merchant is an event with no money in it; every other event has some
+    "amount_positive": lambda df: (
+        (_num(df["amount_cents"]) > 0) | ((df["source"] == "agent") & (df["action"] == "browse"))
+    ),
     "amount_plausible": lambda df: ~(_num(df["amount_cents"]) > MAX_AMOUNT_CENTS),
     "card_id_for_card_events": lambda df: (df["source"] != "card") | _nonempty(df["card_id"]),
     "currency_supported": lambda df: df["currency"].isin(CURRENCIES),
     "channel_known": lambda df: df["channel"].isin(CHANNELS),
-    "mcc_format": lambda df: _matches(df["merchant_category"], r"\d{4}"),
+    # card events carry a 4-digit MCC; agent merchants carry a category name (X1 world)
+    "mcc_format": lambda df: (df["source"] != "card") | _matches(df["merchant_category"], r"\d{4}"),
     "country_iso2": lambda df: _matches(df["country"], r"[A-Z]{2}"),
     "lat_range": lambda df: _in_range_or_missing(df["lat"], -90, 90),
     "lon_range": lambda df: _in_range_or_missing(df["lon"], -180, 180),
