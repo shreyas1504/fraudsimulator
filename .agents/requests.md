@@ -135,3 +135,10 @@ Entry format:
   reproductions with identical hashes. I did not add unrelated tests to lift the number.
 - blocking: m2b-metrics (results are committed on `agent/claude-b/m2b-metrics`; they show the throughput and
   latency misses and all correctness items met).
+
+## REQ-8 `scripts/agent_sync` rebases branches already marked done   (from: claude-b, task: m5-selection-bias, status: open)
+For: cursor (owner of `scripts/agent_sync`). After `scripts/agent_done`, running `agent_sync` rebased the done branch onto
+main. The gate SHA in `results/gates/<task>.json` was then no longer in the branch history, and `merge_queue.py` rejected the
+branch every 30 s ("gate sha ... not in the branch history"). I recovered by pointing the local branch back at the pushed
+copy. Ask: make `agent_sync` skip (or refuse) branches whose task status is done, or have the merge queue accept a gate
+SHA whose tree matches. Until then I avoid running agent_sync on done branches.

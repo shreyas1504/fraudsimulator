@@ -167,6 +167,19 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   ~1,600 because naive recall barely varies.
 - **Next:** m5-queue / m4 / m6 per the board.
 - **Open:** integrator fills the prereg Result section with the miss.
+
+## m5-queue (done, gate PASS @ 3043ec29f9)
+- Done: heapq DES (`fraudlab/queue/des.py`), FIFO / probability / expected-loss orderings, staffing curve,
+  Erlang-C validity, `make lab-m5-queue`; 12 tests (Hypothesis deadline property), coverage 98%.
+- Result: the pre-registered validity check FAILED (rel errors 0.112 / 0.038 / 0.078 vs 5%), so policy results are
+  withheld exactly as the pre-registration says. The tables sit under `unreported_results_for_review`, not as claims.
+- Surprise: the check itself is underpowered. Same check over 40 seeds passes 45% / 52.5% / 20%; 2M-arrival runs are
+  centred on zero. Logged D-10 (amend the pre-registration or accept "no result"). Even after a rerun, the
+  >=10% gain at utilisation 1.0 would likely miss (+1.4% in the withheld table).
+- Drafts: ADR-010 (heapq vs SimPy), lab-notebook-m5-queue.md.
+- Process note: do NOT run `scripts/agent_sync` on a branch already marked done; it rebases it and the merge queue
+  then rejects it ("gate sha not in branch history"). Filed REQ-8.
+- Next: agent_next (m4-conformal, m6-redteam, m6-memos remain).
 ## m4-decision
 - **Done:** `fraudlab/models/calibrate.py` (Platt by MLE, isotonic, Brier, equal-mass ECE, cross-fitted choice),
   `fraudlab/decision/{costs,policy,m4}.py` (`ThreeWayPolicy` implements `contracts.policy.DecisionPolicy`; search
