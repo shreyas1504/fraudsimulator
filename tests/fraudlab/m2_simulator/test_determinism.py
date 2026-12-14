@@ -32,3 +32,12 @@ def test_events_are_time_ordered_with_unique_ids(sim):
     ts = [e["event_ts"] for e in sim.events]
     assert ts == sorted(ts)
     assert len({e["event_id"] for e in sim.events}) == len(sim.events)
+
+
+def test_short_periods_work_and_stay_inside_the_period():
+    from fraudlab.data.simulator import load_config
+
+    cfg = load_config(overrides={"days": 1, "entities": {"n_customers": 150}})
+    events = simulate(cfg, seed=3).events
+    end = cfg["start_ts"] + cfg["days"] * 86400
+    assert events and all(cfg["start_ts"] <= e["event_ts"] < end for e in events)

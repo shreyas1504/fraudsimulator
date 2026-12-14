@@ -6,6 +6,7 @@ import contextlib
 import json
 
 import fakeredis
+
 from fraudlab.features.offline_duckdb import offline_features
 from fraudlab.features.online_redis import OnlineFeatureStore
 from streaming.feature_consumer import FeatureConsumer

@@ -54,12 +54,15 @@ def test_messages_are_keyed_by_card_and_keep_per_card_order(events, broker):
         seen_card_partition.setdefault(rec.key, set()).add(rec.partition)
     assert all(len(p) == 1 for p in seen_card_partition.values())
     for p in range(3):
-        last = {}
+        last, seen = {}, set()
         for rec in broker.messages("transactions", partition=p):
             try:
                 eid = parse_event(rec.value)["event_id"]
             except MalformedEvent:
                 continue
+            if eid in seen:  # a duplicate is re-sent later, after newer events of its card
+                continue
+            seen.add(eid)
             if eid in sent_order:
                 assert sent_order[eid] >= last.get(rec.key, -1)
                 last[rec.key] = sent_order[eid]

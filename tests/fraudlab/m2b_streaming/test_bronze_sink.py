@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 import pytest
+
 from streaming.bronze_sink import BronzeSink, read_bronze
 from streaming.producer import FaultConfig, publish
 
@@ -43,9 +46,7 @@ def test_bronze_is_partitioned_by_event_date(broker, produced, tmp_path):
     df = read_bronze(tmp_path)
     days = {d.name for d in tmp_path.iterdir() if d.is_dir()}
     assert days == {f"event_date={d}" for d in df["event_date"].astype(str).unique()}
-    derived = df["event_ts"].apply(
-        lambda t: __import__("datetime").datetime.utcfromtimestamp(t).date()
-    )
+    derived = df["event_ts"].apply(lambda t: datetime.fromtimestamp(t, tz=UTC).date())
     assert (derived.astype(str) == df["event_date"].astype(str)).all()
 
 
