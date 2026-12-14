@@ -76,3 +76,5 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 
 ## prereg-m4-decision
 - wrote `docs/preregistration/m4-decision.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
+## prereg-m4-conformal
+- wrote `docs/preregistration/m4-conformal.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
