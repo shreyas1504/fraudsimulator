@@ -207,6 +207,10 @@ def main(argv: list[str] | None = None) -> int:
         t: (v["seen_variants"] or 0.0) - (v["held_out_variants"] or 0.0)
         for t, v in full["per_attack"].items()
     }
+    held_rates = [v["held_out_variants"] for v in full["per_attack"].values()]
+    seen_rates = [v["seen_variants"] for v in full["per_attack"].values()]
+    heldout_macro = float(np.mean([x for x in held_rates if x is not None]))
+    seen_macro = float(np.mean([x for x in seen_rates if x is not None]))
     sens = score(
         labels, decisions["full"], human_miss_rate=cfg["human_miss_rate_sensitivity"], **kw
     )
@@ -224,6 +228,14 @@ def main(argv: list[str] | None = None) -> int:
             "split": "eval",
         },
         "per_attack_catch_rate": {"value": full["per_attack"], "split": "eval"},
+        # README headline names (docs/readme_headlines.yaml): same values as above
+        "macro_catch_rate": {**ns, "split": "eval", "same_as": "north_star_macro_catch_rate"},
+        "macro_catch_rate_heldout_variants": {
+            "value": heldout_macro,
+            "seen_variants": seen_macro,
+            "definition": "mean over attack types of the catch rate on variants 4-5 (eval only)",
+        },
+        "confirmations_per_1000_benign": {**conf, "same_as": "confirmations_per_1000"},
         "confirmations_per_1000": conf,
         "false_block_rate": full["false_block_rate"],
         "p99_latency_ms": {"value": round(p99, 4), "unit": "ms", "volatile": True, "n": len(lat)},

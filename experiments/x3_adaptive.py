@@ -187,7 +187,23 @@ def main(argv: list[str] | None = None) -> int:
     )
     applicable = [v for v in gain.values() if v is not None]
     n_eps = a["episodes_per_type"]
+
+    def macro_at_top(curves):
+        return sum(curves[t][top] for t in ATTACK_TYPES) / len(ATTACK_TYPES)
+
     metrics = {
+        "evasion_rate_unhardened_max_budget": {
+            "value": macro_at_top(before),
+            "budget": int(top),
+            "definition": "mean over the 7 attack types of the evasion rate at the largest budget",
+            "n": n_eps * len(ATTACK_TYPES),
+        },
+        "evasion_rate_hardened_max_budget": {
+            "value": macro_at_top(after),
+            "budget": int(top),
+            "definition": "mean over the 7 attack types of the evasion rate at the largest budget",
+            "n": n_eps * len(ATTACK_TYPES),
+        },
         "budgets": {"value": budgets},
         "evasion_before": {"value": before, "n": n_eps, "world": "adaptive-eval"},
         "evasion_after": {"value": after, "n": n_eps, "world": "adaptive-eval"},
@@ -232,7 +248,9 @@ def main(argv: list[str] | None = None) -> int:
             "policy_before": doc,
             "policy_after": hardened,
         },
-        data_paths=[ROOT / cfg["sim_config"], args.config, ROOT / cfg["policy"], eval_path],
+        # the source x3_eval run is identified by its determinism hash (metric source_eval),
+        # not by its bytes, which carry wall-clock latency and so differ between runs
+        data_paths=[ROOT / cfg["sim_config"], args.config, ROOT / cfg["policy"]],
         metrics=metrics,
         preregistration=PREREG,
         limitations=[

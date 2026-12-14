@@ -138,3 +138,19 @@ def test_scoring_script_reproduces_the_published_numbers_on_a_regenerated_bench(
     assert out["per_attack"] == full["per_attack"]
     assert out["confirmations_per_1000"] == full["confirmations_per_1000"]
     assert out["false_block_rate"] == full["false_block_rate"]
+
+
+def test_results_carry_the_readme_headline_metric_names(ev, ad):
+    import yaml
+
+    spec = yaml.safe_load((ROOT / "docs" / "readme_headlines.yaml").read_text())
+    for h in spec["headlines"]:
+        if h["file"].endswith(("x3_eval.json", "x3_adaptive.json")):
+            env = ev if h["file"].endswith("x3_eval.json") else ad
+            assert set(h["required"]) <= set(env["metrics"]), h["id"]
+    m = ev["metrics"]
+    assert m["macro_catch_rate"]["value"] == m["north_star_macro_catch_rate"]["value"]
+    assert m["confirmations_per_1000_benign"]["value"] == m["confirmations_per_1000"]["value"]
+    top = ad["metrics"]["evasion_before"]["value"]
+    want = sum(c["1000"] for c in top.values()) / len(top)
+    assert ad["metrics"]["evasion_rate_unhardened_max_budget"]["value"] == want
