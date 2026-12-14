@@ -1,0 +1,73 @@
+{
+  "created_at": 1797250637.866295,
+  "data_kind": "simulated",
+  "experiment": "m2_parity",
+  "limitations": [
+    "Online store is fakeredis in CI; a real Redis 7.2 / valkey run is part of M2b (docker-compose.lab.yml).",
+    "Parity is checked on the simulator stream only (data_kind=simulated); late and too-late arrivals are injected by fraudlab/features/replay.py, not observed.",
+    "Duplicates are assumed removed upstream (silver layer); duplicate event ids are rejected."
+  ],
+  "metrics": {
+    "allowed_lateness_seconds": {
+      "unit": "s",
+      "value": 21600
+    },
+    "compared": {
+      "value": 139945
+    },
+    "events": {
+      "value": 140094
+    },
+    "features": {
+      "value": {
+        "amount_vs_card_median_30d": "amount divided by the median amount of the card's earlier payments in the last 30 days (null without history)",
+        "card_distinct_devices_24h": "distinct devices used with the card in the last 24 hours, this payment's device included",
+        "card_tx_count_1h": "payments on the card in the last hour, this one included",
+        "card_tx_count_24h": "payments on the card in the last 24 hours, this one included"
+      }
+    },
+    "fraud_events": {
+      "value": 1616
+    },
+    "mismatches": {
+      "n": 140094,
+      "value": 0
+    },
+    "mismatches_by_feature": {
+      "value": {
+        "amount_vs_card_median_30d": 0,
+        "card_distinct_devices_24h": 0,
+        "card_tx_count_1h": 0,
+        "card_tx_count_24h": 0
+      }
+    },
+    "online_backend": {
+      "value": "fakeredis (same code path as redis-py)"
+    },
+    "out_of_order_arrivals": {
+      "value": 2914
+    },
+    "retention_seconds": {
+      "unit": "s",
+      "value": 2613600.0
+    },
+    "too_late_dropped": {
+      "value": 149
+    },
+    "too_late_dropped_online": {
+      "value": 149
+    }
+  },
+  "preregistration": null,
+  "provenance": {
+    "config_hash": "f6c9df73fa98916882a8bad174a20829cea3fcb0d9e640d7be0d616f4a0a7a73",
+    "data_hash": "f162b4f42c89325d134409cd3ec58883836d580fa30bd5dfcd6ccb1a42f5ed62",
+    "git_dirty": false,
+    "git_sha": "c692a2d4b1208727ed4288d1f43b32d341f4e53f",
+    "python": "3.13.1",
+    "runtime_seconds": 25.095,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m2-features-parity"
+}
