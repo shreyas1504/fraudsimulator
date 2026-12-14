@@ -3,9 +3,11 @@
   "branch": "agent/claude-a/x2b-intent-v2",
   "claimed_at": 1797253210.285512,
   "claims": 1,
+  "done_at": 1797253782.0589921,
   "gate_attempts": 0,
+  "gate_sha": "a753e15cde67d1c63b3a995aaf4def87905377db",
   "owner": "claude-a",
-  "status": "claimed",
+  "status": "done",
   "task": "x2b-intent-v2",
-  "updated_at": 1797253210.2855282
+  "updated_at": 1797253782.0591319
 }
