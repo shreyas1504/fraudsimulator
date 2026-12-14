@@ -3,9 +3,9 @@
   "branch": "agent/claude-b/m2b-quality",
   "claimed_at": 1797275206.070787,
   "claims": 1,
-  "gate_attempts": 0,
+  "gate_attempts": 1,
   "owner": "claude-b",
   "status": "claimed",
   "task": "m2b-quality",
-  "updated_at": 1797275206.070806
+  "updated_at": 1797275550.048484
 }
