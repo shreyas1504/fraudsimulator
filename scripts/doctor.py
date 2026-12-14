@@ -287,7 +287,9 @@ def check_required_env(root: Path) -> list[str]:
 
 def check_workflows(root: Path) -> list[str]:
     problems: list[str] = []
-    for path in sorted((root / ".github" / "workflows").glob("*.y*ml")):
+    # ci/ holds the pending workflow until scripts/install_ci.sh moves it to .github/workflows/
+    wf_dirs = [root / ".github" / "workflows", root / "ci"]
+    for path in sorted(p for d in wf_dirs for p in d.glob("*.y*ml")):
         text = path.read_text()
         for m in re.finditer(r"secrets\.([A-Za-z0-9_]+)", text):
             if m.group(1) != "GITHUB_TOKEN":
