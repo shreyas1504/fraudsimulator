@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m2b-agent-routing",
   "claimed_at": 1797276931.6469262,
   "claims": 1,
+  "done_at": 1797278813.222343,
   "gate_attempts": 1,
+  "gate_sha": "a7676bcf4b89a2f0c58f051ed0c982ccfff1d79c",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2b-agent-routing",
-  "updated_at": 1797278659.263911
+  "updated_at": 1797278813.2223759
 }
