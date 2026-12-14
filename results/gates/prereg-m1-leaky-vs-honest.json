@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "task": "prereg-m1-leaky-vs-honest",
+  "passed": true,
+  "sha": "16c10835f72366104d54796225fb624f4e63c00c",
+  "branch": "agent/cursor/prereg-m1-leaky-vs-honest",
+  "finished_at": 1797240768.723456,
+  "duration_seconds": 0.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/usr/local/bin/python3",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/prereg-m1-leaky-vs-honest"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "{python} scripts/check_prereg.py docs/preregistration/m1-leaky-vs-honest.md",
+      "argv": [
+        "/usr/local/bin/python3",
+        "scripts/check_prereg.py",
+        "docs/preregistration/m1-leaky-vs-honest.md"
+      ],
+      "returncode": 0,
+      "seconds": 0.02,
+      "tail": []
+    }
+  ]
+}

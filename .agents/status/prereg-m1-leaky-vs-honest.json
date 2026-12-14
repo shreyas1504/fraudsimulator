@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-m1-leaky-vs-honest",
   "claimed_at": 1797240740.89287,
   "claims": 1,
+  "done_at": 1797240771.020923,
   "gate_attempts": 0,
+  "gate_sha": "16c10835f72366104d54796225fb624f4e63c00c",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-m1-leaky-vs-honest",
-  "updated_at": 1797240740.892891
+  "updated_at": 1797240771.020959
 }
