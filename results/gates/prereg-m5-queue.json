@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "task": "prereg-m5-queue",
+  "passed": true,
+  "sha": "8b1ba4a585433424c3499d124799600c3b577fd8",
+  "branch": "agent/cursor/prereg-m5-queue",
+  "finished_at": 1797272869.371125,
+  "duration_seconds": 0.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/prereg-m5-queue"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "{python} scripts/check_prereg.py docs/preregistration/m5-queue.md",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_prereg.py",
+        "docs/preregistration/m5-queue.md"
+      ],
+      "returncode": 0,
+      "seconds": 0.02,
+      "tail": []
+    }
+  ]
+}

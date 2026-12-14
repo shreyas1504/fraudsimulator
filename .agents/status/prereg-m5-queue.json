@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-m5-queue",
   "claimed_at": 1797272867.865375,
   "claims": 1,
+  "done_at": 1797272869.4273899,
   "gate_attempts": 0,
+  "gate_sha": "8b1ba4a585433424c3499d124799600c3b577fd8",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-m5-queue",
-  "updated_at": 1797272867.865391
+  "updated_at": 1797272869.427425
 }
