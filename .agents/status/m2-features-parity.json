@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m2-features-parity",
+  "claimed_at": 1797250224.6295512,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m2-features-parity",
+  "updated_at": 1797250224.629567
+}
