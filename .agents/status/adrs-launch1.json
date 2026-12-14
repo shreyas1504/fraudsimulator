@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/adrs-launch1",
+  "claimed_at": 1797274889.473175,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "adrs-launch1",
+  "updated_at": 1797274889.4731898
+}
