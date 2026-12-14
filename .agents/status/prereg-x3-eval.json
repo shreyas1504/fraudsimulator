@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-x3-eval",
+  "claimed_at": 1797240912.4861891,
+  "claims": 2,
+  "done_at": 1797240943.375514,
+  "gate_attempts": 0,
+  "gate_sha": "140682f5265ff609e9af5d9c13af58935ebf9e33",
+  "owner": "cursor",
+  "status": "done",
+  "task": "prereg-x3-eval",
+  "updated_at": 1797240943.3756511
+}

@@ -28,3 +28,6 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 ## prereg-x2-firewall
 - wrote `docs/preregistration/x2-firewall.md`: exactness targets (L1, log: 1.000), intent verifier (catch 1.000 on 500 planted, false-mismatch <= 0.01 on 5,000 benign), p99 < 50 ms and p50 < 5 ms, reason-trace coverage 1.000
 - claude-a: freeze the planted-mismatch and benign-cart fixtures BEFORE writing the verifier; do not retune against them
+## prereg-x3-eval
+- wrote `docs/preregistration/x3-eval.md`: north star >= 0.90 (CI lower bound >= 0.85) at <= 2 confirmations per 1,000, false block <= 0.001, p99 < 50 ms, full beats every single layer (paired CI > 0), hardening cuts evasion >= 0.10
+- design asks for claude-a: dev/calibration/evaluation splits 50/25/25 from disjoint seeds, attack variants 4 and 5 appear only in evaluation, generator frozen with git tag `x1-frozen` before tuning (X1 owner must tag), 5 variants per attack type, 1,000 sessions per type per split, 20,000 benign
