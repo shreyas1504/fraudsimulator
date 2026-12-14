@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-m6-redteam",
   "claimed_at": 1797272946.541533,
   "claims": 1,
+  "done_at": 1797272948.509803,
   "gate_attempts": 0,
+  "gate_sha": "9ea600a86cf10d51fe48221adc437fbac2034115",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-m6-redteam",
-  "updated_at": 1797272946.541548
+  "updated_at": 1797272948.5098372
 }

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "task": "prereg-m6-redteam",
+  "passed": true,
+  "sha": "9ea600a86cf10d51fe48221adc437fbac2034115",
+  "branch": "agent/cursor/prereg-m6-redteam",
+  "finished_at": 1797272948.461646,
+  "duration_seconds": 0.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/prereg-m6-redteam"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "{python} scripts/check_prereg.py docs/preregistration/m6-redteam.md",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_prereg.py",
+        "docs/preregistration/m6-redteam.md"
+      ],
+      "returncode": 0,
+      "seconds": 0.02,
+      "tail": []
+    }
+  ]
+}
