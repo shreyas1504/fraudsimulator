@@ -62,8 +62,17 @@ BOARD = {
 }
 
 
+SCRUB_ENV = (
+    "AGENT_ROLE",
+    "AGENT_MAIN_REF",
+    "AGENT_ROOT",
+    "AGENT_GATE_BASE",
+    "GITHUB_HEAD_REF",
+)
+
+
 def sh(*cmd: str, cwd: Path, env: dict | None = None, check: bool = True):
-    full_env = {k: v for k, v in os.environ.items() if k not in ("AGENT_ROLE", "AGENT_MAIN_REF")}
+    full_env = {k: v for k, v in os.environ.items() if k not in SCRUB_ENV}
     full_env.update(env or {})
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=full_env)
     if check and r.returncode != 0:
