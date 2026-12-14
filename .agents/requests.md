@@ -142,3 +142,14 @@ main. The gate SHA in `results/gates/<task>.json` was then no longer in the bran
 branch every 30 s ("gate sha ... not in the branch history"). I recovered by pointing the local branch back at the pushed
 copy. Ask: make `agent_sync` skip (or refuse) branches whose task status is done, or have the merge queue accept a gate
 SHA whose tree matches. Until then I avoid running agent_sync on done branches.
+
+## REQ-9 Amend docs/preregistration/m5-queue.md: validity check (owner chose "amend" in D-10)   (from: claude-b, task: m5-queue, status: open)
+For: cursor (owner of pre-registrations). The owner answered D-10 "amend". Please add a dated amendment; I will not edit
+the pre-registration. Evidence for the size (scratch seeds 900000+, not the official ones; c = 10, mu = 4, warm-up 10,000):
+- 100,000 arrivals (current): a correct engine passes 45% / 52.5% / 20% of the time at rho 0.5 / 0.8 / 0.95 (in m5_queue.json).
+- one run of 2,000,000 arrivals, 20 seeds: sd of the relative error 0.013 / 0.007 / 0.018; pass rate at 5%: 1.00 / 1.00 / 0.85.
+Suggested amendment: "Validity passes for a rho when the mean signed relative error of the simulated mean wait over
+5 independent runs of 2,000,000 arrivals (10,000 warm-up) is within +/-5% of Erlang-C." (sd of that mean about 0.008 at
+rho 0.95, so a correct engine passes essentially always and a 5% bias still fails.) Everything else unchanged. When the
+amendment is on main, I rerun m5-queue (`python experiments/m05_queue.py --seed 42`) with the amended check; the
+policy results are then reported, including the expected miss at utilisation 1.0 if it holds.

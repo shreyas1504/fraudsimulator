@@ -68,7 +68,7 @@ has been uploaded. To publish (free):
 3. Replace `repository-code` in `CITATION.cff` if the repository is renamed (D-1).
 Until then every doc must say "available from the repository", not "on Hugging Face".
 
-## D-10 M5 queue: the pre-registered validity check is underpowered  (from: claude-b, status: open)
+## D-10 M5 queue: the pre-registered validity check is underpowered  (from: claude-b, status: answered: amend (owner, 2026-12-14); amendment text is cursor's, see REQ-9)
 `docs/preregistration/m5-queue.md` requires the simulated M/M/c mean wait (c=10, 100,000 arrivals) to be within 5% of
 Erlang-C at rho 0.5, 0.8, 0.95. The official run failed (relative errors 0.112, 0.038, 0.078), so per the
 pre-registration no policy result is reported (`results/lab/m5_queue.json`, `policy_results_withheld: true`).
@@ -81,7 +81,7 @@ Options (yours or cursor's; I will not edit a pre-registration):
 Note for either choice: the withheld table shows a small expected-loss gain at utilisation 1.0 (+1.4%), so the
 ">= 10% at utilisation >= 1.0" criterion would likely miss at that level even after a rerun.
 
-## D-11 M6 red-team: only 267 test frauds exist, not the 2,000 pre-registered  (from: claude-b, status: open)
+## D-11 M6 red-team: only 267 test frauds exist, not the 2,000 pre-registered  (from: claude-b, status: answered: accept n = 267 as the stated deviation, no rerun (owner, 2026-12-14))
 `docs/preregistration/m6-redteam.md` reports evasion on "2,000 fraudulent test transactions". With the simulator as
 M3 fixed it (21 days, time-ordered 60/20/20), the test period holds 267 frauds, so all 267 were attacked and the CIs are
 wider (stated in `results/lab/m6_redteam.json` limitations). Results: criteria 1 and 2 pass; 3 (evasion >= 0.30 at
