@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+
 from fraudlab.data.simulator import SCENARIOS, expected_scenario_events, to_frame
 
 
@@ -45,9 +46,21 @@ def test_benign_amount_distribution_matches_config_per_category(cfg, sim):
 
 
 def test_customers_transact_mostly_in_their_active_hours(cfg, sim):
-    df = to_frame(sim.events)
+    df = sim.frame()  # adds entity columns such as the customer's peak hour
     benign = df[df["scenario"] == "benign"]
     within = (
         benign["hour_offset_from_peak"].abs() <= 2 * cfg["behavior"]["active_hours_sd"]
     ).mean()
     assert within >= 0.9
+
+
+def test_shipped_default_config_meets_its_own_tolerances():
+    from fraudlab.data.simulator import load_config, simulate
+
+    cfg = load_config()
+    df = to_frame(simulate(cfg, seed=cfg["seed"]).events)
+    lo, hi = cfg["tolerances"]["fraud_rate"]
+    assert lo <= df["is_fraud"].mean() <= hi
+    rel = cfg["tolerances"]["scenario_count_rel"]
+    for scenario, expected in expected_scenario_events(cfg).items():
+        assert abs((df["scenario"] == scenario).sum() - expected) <= rel * expected, scenario

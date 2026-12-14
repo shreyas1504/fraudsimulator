@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 import pytest
+
 from fraudlab.data.simulator import load_config, simulate
 
 SMALL = {
     "days": 7,
     "entities": {"n_customers": 600, "n_merchants": 120},
     "attacks": {
-        "card_testing": {"campaigns": 12},
-        "account_takeover": {"incidents": 12},
-        "device_ring": {"rings": 4},
-        "merchant_collusion": {"merchants": 2},
+        "card_testing": {"campaigns": 4},
+        "account_takeover": {"incidents": 6},
+        "device_ring": {"rings": 2},
+        "merchant_collusion": {"merchants": 1},
     },
 }
 

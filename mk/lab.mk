@@ -17,3 +17,9 @@ lab-lint:
 lab-reproduce:
 	@for c in $(LAB_REPRODUCE); do echo "reproduce[lab]: $$c"; $(PY) $$c || exit 1; done
 	@echo "lab-reproduce: $(words $(LAB_REPRODUCE)) experiment(s)"
+
+# M2 card simulator: SEED=42 by default; writes data/cache/sim/events_seed<SEED>.jsonl (+ .summary.json)
+SEED ?= 42
+.PHONY: lab-simulate
+lab-simulate:
+	$(PY) -m fraudlab.data.simulator --seed $(SEED)

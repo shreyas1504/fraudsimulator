@@ -1,0 +1,88 @@
+# M2 card transaction simulator. Every value is a modelling assumption, documented in the
+# simulator datasheet draft (.agents/handoff/drafts/claude-b/simulator-datasheet.md).
+# Times are UTC; customers' active hours are modelled on the same clock (no time zones).
+seed: 42
+start_ts: 1767225600        # 2026-01-01T00:00:00Z
+days: 14
+currency: USD
+
+countries:                  # customer and merchant home countries
+  US: {weight: 0.55, lat: 39.8, lon: -98.6}
+  GB: {weight: 0.12, lat: 54.0, lon: -2.0}
+  DE: {weight: 0.10, lat: 51.2, lon: 10.4}
+  FR: {weight: 0.08, lat: 46.6, lon: 2.2}
+  CA: {weight: 0.08, lat: 56.1, lon: -106.3}
+  IN: {weight: 0.07, lat: 21.0, lon: 78.0}
+attacker_countries:         # never a customer home country in this simulator
+  RU: {lat: 55.8, lon: 37.6}
+  NG: {lat: 6.5, lon: 3.4}
+  BR: {lat: -23.5, lon: -46.6}
+  VN: {lat: 10.8, lon: 106.7}
+  RO: {lat: 44.4, lon: 26.1}
+
+merchant_categories:        # keyed by MCC; amount is lognormal in dollars: exp(N(mu, sigma))
+  "5411": {name: grocery, weight: 0.28, amount_mu: 3.4, amount_sigma: 0.6, p_ecom: 0.05, risk: 0.1}
+  "5812": {name: restaurants, weight: 0.20, amount_mu: 3.3, amount_sigma: 0.5, p_ecom: 0.10, risk: 0.1}
+  "5541": {name: fuel, weight: 0.12, amount_mu: 3.7, amount_sigma: 0.4, p_ecom: 0.0, risk: 0.2}
+  "5999": {name: online_retail, weight: 0.18, amount_mu: 3.9, amount_sigma: 0.9, p_ecom: 0.9, risk: 0.4}
+  "5732": {name: electronics, weight: 0.08, amount_mu: 5.3, amount_sigma: 0.8, p_ecom: 0.6, risk: 0.6}
+  "4121": {name: rideshare, weight: 0.10, amount_mu: 2.9, amount_sigma: 0.5, p_ecom: 1.0, risk: 0.2}
+  "6051": {name: gift_cards_crypto, weight: 0.04, amount_mu: 4.6, amount_sigma: 0.7, p_ecom: 1.0, risk: 0.9}
+
+entities:
+  n_customers: 5000
+  n_merchants: 600
+  regions_per_country: 5
+  favorites_per_customer: 8
+  favorite_share: 0.85      # share of a customer's payments at their favourite merchants
+  devices_per_customer: [1, 3]
+  cards_per_customer: [1, 2]
+
+behavior:
+  rate_shape: 2.0           # daily payments per customer ~ Gamma(shape, scale): mean 2/day
+  rate_scale: 1.0
+  customer_spend_sigma: 0.4 # per-customer log spend multiplier ~ N(0, sigma)
+  peak_hour_range: [9, 20]
+  active_hours_sd: 2.5      # hour of day ~ N(peak, sd), wrapped
+
+attacks:
+  card_testing:             # stolen card probed with tiny amounts in a burst, then maybe cashed out
+    campaigns: 40
+    probes_min: 5
+    probes_mean: 15         # extra probes ~ Poisson
+    probe_min_cents: 50
+    probe_max_cents: 300
+    burst_minutes: 30
+    cashout_prob: 0.5
+    cashout_mu: 6.0
+    cashout_sigma: 0.5
+  account_takeover:         # new device, new (foreign) geo, high-value cash-out within hours
+    incidents: 30
+    events_min: 3
+    events_mean: 3
+    window_hours: 6
+    amount_mu: 6.0
+    amount_sigma: 0.6
+  device_ring:              # a ring cycles many compromised cards through a few shared devices/IPs
+    rings: 6
+    devices_per_ring: 3
+    cards_min: 8
+    cards_extra_mean: 4
+    txns_per_card_mean: 3
+    active_days: 5
+    amount_mu: 4.5
+    amount_sigma: 0.8
+  merchant_collusion:       # mule cards bust out at colluding merchants, with refund abuse
+    merchants: 3
+    mule_cards_per_merchant: 20
+    txns_per_card_mean: 4
+    ramp: 1.6               # amount multiplier per successive payment (bust-out)
+    base_mu: 4.0
+    base_sigma: 0.3
+    refund_prob: 0.3
+
+tolerances:                 # used by the acceptance tests
+  fraud_rate: [0.005, 0.04]
+  scenario_count_rel: 0.35
+  arrival_rate_rel: 0.10
+  log_amount_abs: 0.12
