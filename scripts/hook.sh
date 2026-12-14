@@ -10,8 +10,8 @@ for cand in "$ROOT/.venv/bin/python" "$COMMON/.venv/bin/python"; do
 done
 cd "$ROOT"
 case "${1:-}" in
-  ruff-check)  shift; exec "$PY" -m ruff check "$@" ;;
-  ruff-format) shift; exec "$PY" -m ruff format --check "$@" ;;
+  ruff-check)  shift; exec "$PY" -m ruff check --force-exclude "$@" ;;
+  ruff-format) shift; exec "$PY" -m ruff format --check --force-exclude "$@" ;;
   ownership)   exec "$PY" scripts/check_ownership.py --staged ;;
   doctor)      exec "$PY" scripts/doctor.py ;;
   *) echo "unknown hook '$1'" >&2; exit 2 ;;

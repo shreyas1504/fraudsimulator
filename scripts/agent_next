@@ -4,12 +4,13 @@
 Claimable = right owner, every dependency (including its pre-registration) done on main, not
 done/blocked. Resumes a task already claimed in this working tree first. With --wait, polls for
 the worker's own pending merges (never for other workers' tasks)."""
+
 import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import agentcli  # noqa: E402
+import agentcli
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("worker")

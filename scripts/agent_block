@@ -2,12 +2,13 @@
 """agent_block <task> "<reason>" [--no-push]: mark a task blocked (3 failed gates, the 90-minute
 limit, or a missing dependency you cannot get). Preserves WIP on its branch and records the block
 on a clean branch off main, then you take the next task."""
+
 import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import agentcli  # noqa: E402
+import agentcli
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("task")

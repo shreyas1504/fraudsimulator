@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """agent_claim <task> [--retry]: set the task to `claimed` and switch to branch agent/<worker>/<task>
 (created from main) in this worktree."""
+
 import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import agentcli  # noqa: E402
+import agentcli
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("task")

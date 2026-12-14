@@ -2,12 +2,13 @@
 """agent_done <task> [--no-push]: mark done. Refuses unless results/gates/<task>.json says pass for
 the current commit (only bookkeeping files may have changed since), and the handoff note has a
 '## <task>' section. Then pushes, opens the PR and enables auto-merge (if gh is available)."""
+
 import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import agentcli  # noqa: E402
+import agentcli
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("task")

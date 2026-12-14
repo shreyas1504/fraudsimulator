@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """agent_board: print every task with its status on main (and locally if different)."""
+
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import agentcli  # noqa: E402
+import agentcli
 
 print(agentcli.cmd_board())
