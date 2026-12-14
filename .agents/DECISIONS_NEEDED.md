@@ -67,3 +67,16 @@ has been uploaded. To publish (free):
    then rebuild.
 3. Replace `repository-code` in `CITATION.cff` if the repository is renamed (D-1).
 Until then every doc must say "available from the repository", not "on Hugging Face".
+
+## D-10 M5 queue: the pre-registered validity check is underpowered  (from: claude-b, status: open)
+`docs/preregistration/m5-queue.md` requires the simulated M/M/c mean wait (c=10, 100,000 arrivals) to be within 5% of
+Erlang-C at rho 0.5, 0.8, 0.95. The official run failed (relative errors 0.112, 0.038, 0.078), so per the
+pre-registration no policy result is reported (`results/lab/m5_queue.json`, `policy_results_withheld: true`).
+Evidence that the check, not the engine, is the problem (both in the same JSON): the same check on 40 seeds passes only
+45%, 52.5% and 20% of the time; 2,000,000-arrival runs give signed errors within about +-5% and centred on zero.
+Options (yours or cursor's; I will not edit a pre-registration):
+1. Amend the pre-registration (dated amendment): e.g. 2,000,000 arrivals, or pass when |error| < 5% or within
+   3 standard errors; then I rerun m5-queue unchanged otherwise.
+2. Keep it as is: M5-queue is reported as "validity failed, no policy result".
+Note for either choice: the withheld table shows a small expected-loss gain at utilisation 1.0 (+1.4%), so the
+">= 10% at utilisation >= 1.0" criterion would likely miss at that level even after a rerun.

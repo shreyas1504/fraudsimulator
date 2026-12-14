@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m5-queue",
+  "claimed_at": 1797286422.8737159,
+  "claims": 1,
+  "done_at": 1797287422.54463,
+  "gate_attempts": 0,
+  "gate_sha": "3043ec29f9c234fadb2261e2e4df1d6f575bafa8",
+  "owner": "claude-b",
+  "status": "done",
+  "task": "m5-queue",
+  "updated_at": 1797287422.544705
+}

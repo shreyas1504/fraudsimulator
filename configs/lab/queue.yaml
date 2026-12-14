@@ -1,0 +1,32 @@
+# M5 analyst queue simulator. Pre-registration: docs/preregistration/m5-queue.md
+# Every value here is fixed before the run and not tuned toward the pre-registered thresholds.
+task: m5-queue
+experiment: m5_queue
+seeds: {first: 2000, count: 100}      # simulation seeds 2000 .. 2099
+simulator:                            # alert pool: scored events of the default lab simulator (seed 42)
+  overrides: {}
+alert_share: 0.02                     # alerts = top 2% of scored (validation + test) events by LR probability
+days: 30
+deadline_hours: 24
+analysts: 10
+mu: 4.0                               # reviews per analyst-hour (mean 15 minutes)
+utilisation: [0.5, 0.7, 1.0, 1.2, 1.5]  # mean arrival rate / (analysts * mu)
+staffing:
+  utilisation_at_10: 1.2              # arrival rate of the staffing curve = 1.2 * 10 * mu = 48 alerts/hour
+  analysts: [4, 6, 8, 10, 12, 14, 16, 20]
+validity:                             # criterion 1: M/M/c in random order vs Erlang C
+  rho: [0.5, 0.8, 0.95]
+  c: 10
+  mu: 4.0
+  n_arrivals: 100000
+  warmup: 10000                       # discarded first so the queue does not start empty
+  tolerance: 0.05
+supplementary_validity:               # not a criterion: the same settings with 2,000,000 arrivals
+  n_arrivals: 2000000
+  seeds: 3
+  power_seeds: 40                     # pass rate of the 100,000-arrival check over 40 seeds
+bootstrap: {n_resamples: 1000, alpha: 0.05}   # over the 100 seeds, paired
+workers: 4
+thresholds:
+  overload_min_gain: 0.10
+  ample_max_abs_diff: 0.02
