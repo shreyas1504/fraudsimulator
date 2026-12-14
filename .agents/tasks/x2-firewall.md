@@ -82,7 +82,15 @@ REQUIRED: `docs/preregistration/x2-firewall.md` (written by cursor in task `prer
   "results": [
     "results/agentguard/x2_latency.json"
   ],
-  "reproduce": "{python} experiments/x2_latency.py --seed 42"
+  "reproduce": "{python} experiments/x2_latency.py --seed 42",
+  "commands": [
+    [
+      "{python}",
+      "scripts/gen_readme.py",
+      "--require",
+      "results/agentguard/x2_latency.json"
+    ]
+  ]
 }
 ```
 

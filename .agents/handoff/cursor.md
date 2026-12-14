@@ -44,3 +44,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - every page must call `shell.start(st, title)`; the smoke test renders `Home.py` and every file in `app/pages/` and fails without the banner. See `docs/runbooks/app-pages.md` for the snippet
 - numbers: AST test rejects numeric literals in `Home.py` and `app/shell/*.py`; values come only from results files
 - `streamlit` comes from the `app` extra (`pip install -e ".[app]"`, done in the main checkout's venv)
+
+## readme-numbers
+- `scripts/gen_readme.py` (`make readme`, `make readme-check`): README headline table generated from `results/**/*.json`; `pending` when a file or metric is missing; `--check` also fails on any result-like number (decimal with two or more places, or a percentage) in README.md or docs/**/*.md that is not a value in a results file (exempt: code fences, `<!-- target -->` lines, PLAN, PRD, RENAME, preregistration, runbooks, version numbers)
+- metric-name contract between workers and integrator: `docs/readme_headlines.yaml`. Task gates for results files named there now run `scripts/gen_readme.py --require <file>`, so claude-a and claude-b MUST use those metric keys (m1: leaky_pr_auc, honest_pr_auc, inflation_pr_auc; x2_latency: p99_latency_ms and the exactness rates; x3_eval: macro_catch_rate and friends; x3_adaptive: evasion_rate_unhardened_max_budget, evasion_rate_hardened_max_budget)
+- after merging any new results file, the integrator runs `make readme` and commits (root test `test_real_repository_readme_is_current_and_traceable` fails on a stale table)
+- README is now layered: headline table, 5-minute quick start, deep dive links

@@ -79,7 +79,16 @@ REQUIRED: `docs/preregistration/x3-eval.md` (written by cursor in task `prereg-x
     "results/agentguard/x3_eval.json",
     "results/agentguard/x3_adaptive.json"
   ],
-  "reproduce": "{python} experiments/x3_eval.py --seed 42 && {python} experiments/x3_adaptive.py --seed 42"
+  "reproduce": "{python} experiments/x3_eval.py --seed 42 && {python} experiments/x3_adaptive.py --seed 42",
+  "commands": [
+    [
+      "{python}",
+      "scripts/gen_readme.py",
+      "--require",
+      "results/agentguard/x3_eval.json",
+      "results/agentguard/x3_adaptive.json"
+    ]
+  ]
 }
 ```
 

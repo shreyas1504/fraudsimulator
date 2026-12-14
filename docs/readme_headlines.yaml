@@ -1,0 +1,58 @@
+# The README headline table and the metric-name contract between workers and the integrator.
+# `required` lists metric keys the results file MUST contain (checked by the task gates through
+# `scripts/gen_readme.py --require <file>`); `metric` is the one shown in the README.
+# Values are never typed here; they are read from the results files.
+headlines:
+  - id: m1_inflation
+    label: "Leaky minus honest PR-AUC (M1)"
+    file: results/lab/m1_leaky_vs_honest.json
+    metric: inflation_pr_auc
+    required: [leaky_pr_auc, honest_pr_auc, inflation_pr_auc]
+  - id: m1_honest
+    label: "Honest PR-AUC on the time-ordered test split (M1)"
+    file: results/lab/m1_leaky_vs_honest.json
+    metric: honest_pr_auc
+    required: [honest_pr_auc]
+  - id: x3_catch
+    label: "AgentGuard macro catch rate at the friction budget (X3)"
+    file: results/agentguard/x3_eval.json
+    metric: macro_catch_rate
+    required:
+      - macro_catch_rate
+      - macro_catch_rate_heldout_variants
+      - confirmations_per_1000_benign
+      - false_block_rate
+      - p99_latency_ms
+  - id: x3_confirmations
+    label: "Human confirmations per 1,000 benign payments (X3)"
+    file: results/agentguard/x3_eval.json
+    metric: confirmations_per_1000_benign
+    required: [confirmations_per_1000_benign]
+  - id: x3_false_block
+    label: "False-block rate on benign sessions (X3)"
+    file: results/agentguard/x3_eval.json
+    metric: false_block_rate
+    required: [false_block_rate]
+  - id: x2_p99
+    label: "p99 decision latency in milliseconds (X2)"
+    file: results/agentguard/x2_latency.json
+    metric: p99_latency_ms
+    required:
+      - p99_latency_ms
+      - p50_latency_ms
+      - l1_reject_rate_mutated
+      - l1_accept_rate_valid
+      - log_tamper_detection_rate
+      - intent_catch_rate_planted
+      - intent_false_mismatch_rate
+      - reason_trace_coverage
+  - id: x3_evasion_before
+    label: "Adaptive attacker evasion rate at the largest budget, before hardening (X3)"
+    file: results/agentguard/x3_adaptive.json
+    metric: evasion_rate_unhardened_max_budget
+    required: [evasion_rate_unhardened_max_budget, evasion_rate_hardened_max_budget]
+  - id: x3_evasion_after
+    label: "Adaptive attacker evasion rate at the largest budget, after hardening (X3)"
+    file: results/agentguard/x3_adaptive.json
+    metric: evasion_rate_hardened_max_budget
+    required: [evasion_rate_hardened_max_budget]

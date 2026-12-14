@@ -318,7 +318,15 @@
         "results": [
           "results/agentguard/x2_latency.json"
         ],
-        "reproduce": "{python} experiments/x2_latency.py --seed 42"
+        "reproduce": "{python} experiments/x2_latency.py --seed 42",
+        "commands": [
+          [
+            "{python}",
+            "scripts/gen_readme.py",
+            "--require",
+            "results/agentguard/x2_latency.json"
+          ]
+        ]
       }
     },
     {
@@ -385,7 +393,16 @@
           "results/agentguard/x3_eval.json",
           "results/agentguard/x3_adaptive.json"
         ],
-        "reproduce": "{python} experiments/x3_eval.py --seed 42 && {python} experiments/x3_adaptive.py --seed 42"
+        "reproduce": "{python} experiments/x3_eval.py --seed 42 && {python} experiments/x3_adaptive.py --seed 42",
+        "commands": [
+          [
+            "{python}",
+            "scripts/gen_readme.py",
+            "--require",
+            "results/agentguard/x3_eval.json",
+            "results/agentguard/x3_adaptive.json"
+          ]
+        ]
       }
     },
     {
@@ -555,7 +572,15 @@
         "results": [
           "results/lab/m1_leaky_vs_honest.json"
         ],
-        "reproduce": "{python} experiments/m01_leaky_vs_honest.py --seed 42"
+        "reproduce": "{python} experiments/m01_leaky_vs_honest.py --seed 42",
+        "commands": [
+          [
+            "{python}",
+            "scripts/gen_readme.py",
+            "--require",
+            "results/lab/m1_leaky_vs_honest.json"
+          ]
+        ]
       }
     },
     {
