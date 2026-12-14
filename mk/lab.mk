@@ -8,6 +8,7 @@ LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py \
 	experiments/m03_leaderboard.py experiments/m04_decision.py experiments/m04_conformal.py \
 	experiments/m05_selection_bias.py
 LAB_REPRODUCE += experiments/m05_queue.py
+LAB_REPRODUCE += experiments/m06_redteam.py
 
 .PHONY: lab-test lab-lint lab-reproduce
 
@@ -65,3 +66,7 @@ lab-m5: ## M5: selection bias from the review feedback loop (naive vs IPW), 200 
 .PHONY: lab-m5-queue
 lab-m5-queue: ## M5: analyst queue simulator (FIFO vs probability vs expected loss), Erlang-C validity
 	$(PY) experiments/m05_queue.py --seed $(SEED)
+
+.PHONY: lab-m6-redteam
+lab-m6-redteam: ## M6: constrained black-box red-team vs the M3 winner, adversarial retraining
+	$(PY) experiments/m06_redteam.py --seed $(SEED)

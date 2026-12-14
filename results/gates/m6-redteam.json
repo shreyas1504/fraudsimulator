@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "task": "m6-redteam",
+  "passed": true,
+  "sha": "d43e44479ee22f01f933dbb08c66024da8fe0e72",
+  "branch": "agent/claude-b/m6-redteam",
+  "finished_at": 1797289091.138742,
+  "duration_seconds": 403.4,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m6-redteam"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 25, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m6_redteam",
+        "--cov=fraudlab/redteam",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 5.71,
+      "tail": [
+        ".........................                                                [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                              Stmts   Miss Branch BrPart  Cover   Missing",
+        "-----------------------------------------------------------------------------",
+        "fraudlab/redteam/attack.py           95      2     14      2    96%   61, 119",
+        "fraudlab/redteam/constraints.py      68      1      8      1    97%   61",
+        "fraudlab/redteam/experiment.py      155      0     24      2    99%   263->269, 287->291",
+        "-----------------------------------------------------------------------------",
+        "TOTAL                               318      3     46      5    98%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 97.80%",
+        "25 passed in 5.29s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 372.19,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "278 passed, 117 warnings in 369.22s (0:06:09)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.09,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "128 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m06_redteam.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 10.09,
+      "tail": [
+        "m6: xgboost, threshold 0.02509, attacking 267 test frauds",
+        "m6: evasion at Q=1000 undefended 0.240, retrained 0.206, PR-AUC change -0.0272",
+        "criterion constraints_hold: pass=True",
+        "criterion non_decreasing: pass=True",
+        "criterion undefended_evasion_at_max: pass=False",
+        "criterion retraining: pass=False",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m6_redteam.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m06_redteam.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 12.79,
+      "tail": [
+        "m6: xgboost, threshold 0.02509, attacking 267 test frauds",
+        "m6: evasion at Q=1000 undefended 0.240, retrained 0.206, PR-AUC change -0.0272",
+        "criterion constraints_hold: pass=True",
+        "criterion non_decreasing: pass=True",
+        "criterion undefended_evasion_at_max: pass=False",
+        "criterion retraining: pass=False",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m6_redteam.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['a260fb79aa4d39cf31678ac6c3850826a6fd58710cbdc8354faeab422c556d0f']",
+        "run2=['a260fb79aa4d39cf31678ac6c3850826a6fd58710cbdc8354faeab422c556d0f']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m6_redteam.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.09,
+      "tail": []
+    }
+  ]
+}

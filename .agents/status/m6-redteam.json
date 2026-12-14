@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m6-redteam",
+  "claimed_at": 1797288282.400308,
+  "claims": 1,
+  "done_at": 1797289112.41168,
+  "gate_attempts": 0,
+  "gate_sha": "d43e44479ee22f01f933dbb08c66024da8fe0e72",
+  "owner": "claude-b",
+  "status": "done",
+  "task": "m6-redteam",
+  "updated_at": 1797289112.411744
+}
