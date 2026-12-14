@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m2-features-parity",
   "claimed_at": 1797250224.6295512,
   "claims": 1,
+  "done_at": 1797250836.455311,
   "gate_attempts": 0,
+  "gate_sha": "17731f7e5539843daf2a3d84ad9b07f158091e3f",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2-features-parity",
-  "updated_at": 1797250224.629567
+  "updated_at": 1797250836.455366
 }
