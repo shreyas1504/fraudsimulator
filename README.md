@@ -20,14 +20,14 @@ and `pending` means the experiment has not run yet. Targets were fixed before an
 |---|---|---|---|
 | Leaky minus honest PR-AUC (M1) | 0.7084 [0.5917, 0.7800] | simulated | `results/lab/m1_leaky_vs_honest.json` |
 | Honest PR-AUC on the time-ordered test split (M1) | 0.2916 [0.2131, 0.4077] | simulated | `results/lab/m1_leaky_vs_honest.json` |
-| AgentGuard macro catch rate at the friction budget (X3) | pending | pending | `results/agentguard/x3_eval.json` |
-| Human confirmations per 1,000 benign payments (X3) | pending | pending | `results/agentguard/x3_eval.json` |
-| False-block rate on benign sessions (X3) | pending | pending | `results/agentguard/x3_eval.json` |
-| p99 decision latency in milliseconds (X2) | pending | pending | `results/agentguard/x2_latency.json` |
-| Intent verifier false-mismatch rate on the v1 benign fixture (X2, pre-registered bound in docs/preregistration/x2-firewall.md) | pending | pending | `results/agentguard/x2_latency.json` |
-| Intent verifier false-mismatch rate on the pre-registered v2 benign fixture (X2b) | pending | pending | `results/agentguard/x2b_intent_v2.json` |
-| Adaptive attacker evasion rate at the largest budget, before hardening (X3) | pending | pending | `results/agentguard/x3_adaptive.json` |
-| Adaptive attacker evasion rate at the largest budget, after hardening (X3) | pending | pending | `results/agentguard/x3_adaptive.json` |
+| AgentGuard macro catch rate at the friction budget (X3) | 0.8583 [0.8576, 0.8591] | simulated | `results/agentguard/x3_eval.json` |
+| Human confirmations per 1,000 benign payments (X3) | 2.0083 [0.9294, 3.2570] | simulated | `results/agentguard/x3_eval.json` |
+| False-block rate on benign sessions (X3) | 0.0040 [0.0024, 0.0058] | simulated | `results/agentguard/x3_eval.json` |
+| p99 decision latency in milliseconds (X2) | 1.5465 | simulated | `results/agentguard/x2_latency.json` |
+| Intent verifier false-mismatch rate on the v1 benign fixture (X2, pre-registered bound in docs/preregistration/x2-firewall.md) | 0.0922 [0.0845, 0.1005] | simulated | `results/agentguard/x2_latency.json` |
+| Intent verifier false-mismatch rate on the pre-registered v2 benign fixture (X2b) | 0.0280 [0.0238, 0.0329] | simulated | `results/agentguard/x2b_intent_v2.json` |
+| Adaptive attacker evasion rate at the largest budget, before hardening (X3) | 0.3810 | simulated | `results/agentguard/x3_adaptive.json` |
+| Adaptive attacker evasion rate at the largest budget, after hardening (X3) | 0.2857 | simulated | `results/agentguard/x3_adaptive.json` |
 <!-- headline-numbers:end -->
 
 - Product brief and pre-registered north star: [`docs/PRD.md`](docs/PRD.md)

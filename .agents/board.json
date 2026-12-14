@@ -280,46 +280,6 @@
       }
     },
     {
-      "id": "resolve-reqs-2",
-      "title": "Resolve REQ-5: gate coverage measures single-file paths",
-      "owner": "cursor",
-      "launch": 1,
-      "depends_on": [
-        "agent-ops"
-      ],
-      "prereg_required": false,
-      "prereg_file": null,
-      "goal": "scripts/run_gate.py turns a coverage path that is a file into its module name before passing it to pytest-cov (directories unchanged), so file-only coverage is really measured.",
-      "files": [
-        "scripts/run_gate.py",
-        "tests/root/test_run_gate_cov.py"
-      ],
-      "acceptance": [
-        "cov_target maps pkg/mod.py to pkg.mod, a file in a non-package dir to its bare module, and leaves directories and module names alone.",
-        "An end-to-end pytest-cov run on the mapped target measures the file (no 'never imported' warning) and enforces the floor."
-      ],
-      "adr": [],
-      "extra_done": [],
-      "results": [],
-      "priority": 3,
-      "gate": {
-        "tests": [
-          "tests/root/test_run_gate_cov.py"
-        ],
-        "min_tests": 5,
-        "lint": [
-          "scripts",
-          "contracts",
-          "app",
-          "api",
-          "tests/root"
-        ],
-        "regression": [
-          "tests/root"
-        ]
-      }
-    },
-    {
       "id": "x1-agent-sim",
       "title": "X1 agent commerce simulator",
       "owner": "claude-a",

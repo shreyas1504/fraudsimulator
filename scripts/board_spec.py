@@ -171,22 +171,6 @@ task(
     min_tests=5,
 )
 
-task(
-    id="resolve-reqs-2",
-    title="Resolve REQ-5: gate coverage measures single-file paths",
-    owner="cursor",
-    launch=1,
-    depends_on=["agent-ops"],
-    goal="scripts/run_gate.py turns a coverage path that is a file into its module name before passing it to pytest-cov (directories unchanged), so file-only coverage is really measured.",
-    files=["scripts/run_gate.py", "tests/root/test_run_gate_cov.py"],
-    acceptance=[
-        "cov_target maps pkg/mod.py to pkg.mod, a file in a non-package dir to its bare module, and leaves directories and module names alone.",
-        "An end-to-end pytest-cov run on the mapped target measures the file (no 'never imported' warning) and enforces the floor.",
-    ],
-    gate_tests=["tests/root/test_run_gate_cov.py"],
-    min_tests=5,
-)
-
 # ------------------------------------------------------------------ integrator: pre-registrations first
 # (prereg tasks are generated from `prereg=True` on the task they unlock; order below sets priority)
 
