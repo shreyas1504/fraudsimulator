@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m1-leaky-vs-honest",
+  "claimed_at": 1797249075.503034,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m1-leaky-vs-honest",
+  "updated_at": 1797249075.5030558
+}
