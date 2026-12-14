@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 import yaml
-from fraudlab.decision.m4 import load_config, plot_m4, run_m4
 
 from contracts.results import results_hash, validate_envelope
+from fraudlab.decision.m4 import load_config, plot_m4, run_m4
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -63,6 +63,7 @@ def small_cfg(tmp_path):
                         "merchant_collusion": {"merchants": 1},
                     },
                 },
+                "min_events": 1000,
             },
             "bootstrap": {"n_resamples": 80},
             "sensitivity": {"friction_cost": [1.0, 5.0], "step_up_catch_rate": [0.5, 0.95]},

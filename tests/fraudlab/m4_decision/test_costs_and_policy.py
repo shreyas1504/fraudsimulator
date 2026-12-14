@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
+
+from contracts.policy import Action, CostConfig, Decision, DecisionPolicy
 from fraudlab.decision.costs import (
     ACTIONS,
     expected_costs,
@@ -15,10 +19,6 @@ from fraudlab.decision.policy import (
     best_single_threshold,
     search_three_way,
 )
-from hypothesis import given, settings
-from hypothesis import strategies as st
-
-from contracts.policy import Action, CostConfig, Decision, DecisionPolicy
 
 COST = CostConfig(review_cost=1.0, friction_cost=2.0, decline_cost=25.0, step_up_catch_rate=0.95)
 
