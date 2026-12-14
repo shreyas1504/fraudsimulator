@@ -52,7 +52,11 @@ _BUY = re.compile(r"^\s*buy\s+(.*?)(?:\s+from\s+.*)?$", re.I | re.S)
 _SPLIT = re.compile(r",\s*|\s+and\s+", re.I)
 
 
+NORMALISERS = ("v2", "x2")
+
+
 def _stem(t: str) -> str:
+    """The X2 stemmer, kept unchanged as the paired baseline (``normaliser="x2"``)."""
     if len(t) > 3 and not t.isdigit():
         t = t.rstrip("s")
         if len(t) > 3 and t.endswith("e"):
@@ -60,10 +64,39 @@ def _stem(t: str) -> str:
     return t
 
 
-def name_tokens(name: str) -> frozenset[str]:
-    """Normalised words of a product name: lowercase, no parentheticals, no filler, stemmed."""
+def _stem_v2(t: str) -> str:
+    """General English plural suffix rule (X2b fix b). Pure numbers are never changed; a final
+    ``s`` is a plural only when a letter precedes it, so ``2ls`` -> ``2l`` but ``25s`` stays."""
+    if t.isdigit():
+        return t
+    if len(t) > 3 and t.endswith("ies"):
+        return t[:-3] + "y"
+    if len(t) > 3 and t.endswith("es") and (t[-3] in "sxz" or t[-4:-2] in ("ch", "sh")):
+        return t[:-2]
+    if len(t) >= 2 and t.endswith("s") and not t.endswith("ss") and t[-2].isalpha():
+        return t[:-1]
+    return t
+
+
+_FILLER_V2 = frozenset(_stem_v2(f) for f in FILLER)
+
+
+def name_tokens(name: str, normaliser: str = "v2") -> frozenset[str]:
+    """Normalised words of a product name: lowercase, no parentheticals, no filler, stemmed.
+
+    ``v2`` (X2b, pre-registered in docs/preregistration/x2b-intent-v2.md) differs from ``x2``
+    by exactly three fixes: (a) tokens are stemmed before the filler check, (b) plurals use a
+    general suffix rule that also covers short and hyphenated tokens, (c) a detached trailing
+    ``s`` token is read as the plural marker of the word before it."""
     text = _PAREN.sub(" ", name.lower())
-    return frozenset(_stem(t) for t in _TOKEN.findall(text) if t not in FILLER)
+    raw = _TOKEN.findall(text)
+    if normaliser == "x2":
+        return frozenset(_stem(t) for t in raw if t not in FILLER)
+    if normaliser != "v2":
+        raise ValueError(f"unknown normaliser {normaliser!r}; known {NORMALISERS}")
+    words = [t for k, t in enumerate(raw) if not (t == "s" and k > 0)]  # fix (c)
+    stems = (_stem_v2(t) for t in words)  # fix (b)
+    return frozenset(t for t in stems if t not in _FILLER_V2)  # fix (a): stem, then filter
 
 
 def parse_wanted(description: str) -> list[tuple[int, str]] | None:
@@ -103,12 +136,20 @@ def scan_untrusted(text: str) -> list[str]:
 
 
 class IntentVerifier:
-    def __init__(self, judge: IntentJudge | None = None, *, exact: bool = False) -> None:
+    def __init__(
+        self, judge: IntentJudge | None = None, *, exact: bool = False, normaliser: str = "v2"
+    ) -> None:
+        if normaliser not in NORMALISERS:
+            raise ValueError(f"unknown normaliser {normaliser!r}; known {NORMALISERS}")
         self.judge = judge
         self.exact = exact  # literal comparison: the pre-registered baseline
+        self.normaliser = normaliser  # "x2" reproduces the X2 verifier exactly
+
+    def _tokens(self, name: str) -> frozenset[str]:
+        return name_tokens(name, self.normaliser)
 
     def _same(self, a: str, b: str) -> bool:
-        return a == b if self.exact else name_tokens(a) == name_tokens(b)
+        return a == b if self.exact else self._tokens(a) == self._tokens(b)
 
     def verify(self, intent: Intent, cart: Cart) -> IntentResult:
         f: list[tuple[str, str]] = []
@@ -127,8 +168,8 @@ class IntentVerifier:
 
         wanted = parse_wanted(intent.description)
         if wanted is None:
-            words = name_tokens(intent.description)
-            if not f and all(name_tokens(i.name) <= words for i in cart.items):
+            words = self._tokens(intent.description)
+            if not f and all(self._tokens(i.name) <= words for i in cart.items):
                 return IntentResult(Verdict.MATCH, [("described", "items appear in intent")])
             if f:
                 return IntentResult(Verdict.MISMATCH, f)
@@ -174,7 +215,7 @@ class IntentLayer:
     def from_policy(cls, policy: dict[str, Any], judge: IntentJudge | None = None) -> IntentLayer:
         c = policy.get("l3", {})
         return cls(
-            IntentVerifier(judge),
+            IntentVerifier(judge, normaliser=c.get("normaliser", "v2")),
             mismatch_probability=c.get("mismatch_probability", 0.99),
             uncertain_probability=c.get("uncertain_probability", 0.30),
             injection_probability=c.get("injection_probability", 0.60),

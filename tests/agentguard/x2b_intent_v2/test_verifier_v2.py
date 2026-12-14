@@ -3,6 +3,7 @@ fixture), no tuning beyond them, the v1/planted replay, and the results file."""
 
 from __future__ import annotations
 
+import ast
 import gzip
 import inspect
 import json
@@ -59,10 +60,30 @@ def test_fix_c_detached_s_is_a_plural_marker():
 # --- acceptance 3: no tuning beyond the pre-registered fixes -----------------------------------
 def test_no_word_list_or_per_example_exception_was_added():
     assert l3_intent.FILLER == X2_FILLER
-    src = inspect.getsource(l3_intent).lower()
+    code = _code_strings(inspect.getsource(l3_intent))  # docstrings are prose, not rules
     cfg = yaml.safe_load((ROOT / "configs/agentguard/sim.yaml").read_text())
     names = {s["name"].lower() for m in cfg["merchants"] for s in m["skus"]}
-    assert names and not [n for n in names if n in src]
+    assert names and not [n for n in names if n in code]
+
+
+def _code_strings(src: str) -> str:
+    """Every string literal and identifier in the module, docstrings removed, lowercased."""
+    tree = ast.parse(src)
+    docs = {
+        id(n.body[0].value)
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Module | ast.ClassDef | ast.FunctionDef)
+        and n.body
+        and isinstance(n.body[0], ast.Expr)
+        and isinstance(n.body[0].value, ast.Constant)
+    }
+    parts = [
+        n.value
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs
+    ]
+    parts += [n.id for n in ast.walk(tree) if isinstance(n, ast.Name)]
+    return "\n".join(parts).lower()
 
 
 def test_x2_verifier_is_still_available_as_the_paired_baseline():

@@ -46,7 +46,8 @@
         "mismatch_probability": {"type": "number", "minimum": 0, "maximum": 1},
         "uncertain_probability": {"type": "number", "minimum": 0, "maximum": 1},
         "injection_probability": {"type": "number", "minimum": 0, "maximum": 1},
-        "name_similarity": {"type": "number", "minimum": 0, "maximum": 1}
+        "name_similarity": {"type": "number", "minimum": 0, "maximum": 1},
+        "normaliser": {"enum": ["v2", "x2"]}
       }
     },
     "l4": {

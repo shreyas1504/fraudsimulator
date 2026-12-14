@@ -62,7 +62,7 @@ def test_false_mismatch_rate_on_benign_carts_is_measured_and_disclosed(fixture_r
     import json
     from pathlib import Path
 
-    v = IntentVerifier()
+    v = IntentVerifier(normaliser="x2")  # X2's disclosed number belongs to the X2 normaliser
     rows = fixture_rows("benign")
     flagged = sum(
         v.verify(to_intent(r["intent"]), to_cart(r["cart"])).verdict is Verdict.MISMATCH

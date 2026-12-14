@@ -37,6 +37,7 @@ l3:
   uncertain_probability: 0.30
   injection_probability: 0.60
   name_similarity: 1.0       # token-set match required after normalisation (1.0 = equal sets)
+  normaliser: v2             # x2 = the X2 verifier, kept as the X2b paired baseline
 
 l4:
   history_len: 50
