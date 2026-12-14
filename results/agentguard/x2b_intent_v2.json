@@ -1,0 +1,134 @@
+{
+  "created_at": 1797253667.1586869,
+  "data_kind": "simulated",
+  "experiment": "x2b_intent_v2",
+  "limitations": [
+    "The same author wrote the v2 generator and the verifier; the allowed variations were fixed by the integrator, but the carts are simulated and cleaner than real merchant catalogues.",
+    "Rules-first matching of simulated item names says little about real product titles; the optional LLM judge is not evaluated here.",
+    "One fixture and one generator seed: the Wilson interval covers sampling of carts, not variation across generators."
+  ],
+  "metrics": {
+    "failing_categories_v2": {
+      "value": {
+        "apparel": {
+          "count": 54,
+          "examples": [
+            [
+              "Baseball cap, Running shorts, Hoodie",
+              "Baseball-cap, Running shorts, Hoodies (3 pack)"
+            ],
+            [
+              "Hoodie, Running shorts, Baseball cap",
+              "  Hoodies  (2  pack) ,   running  shorts , Baseball-cap"
+            ],
+            [
+              "Baseball cap, Running shorts, Hoodie",
+              "Baseball caps, Running shorts,   HOODIES  (2  pack) "
+            ]
+          ]
+        },
+        "books": {
+          "count": 38,
+          "examples": [
+            [
+              "Atlas of the world, Language workbook",
+              "Atlases Of The World (3 pack), Language workbook"
+            ],
+            [
+              "Language workbook, Atlas of the world",
+              "Language workbook (4 pack), atlases-of the world"
+            ],
+            [
+              "Language workbook, Atlas of the world",
+              "  Language-workbooks , Atlases-of the world"
+            ]
+          ]
+        },
+        "groceries": {
+          "count": 48,
+          "examples": [
+            [
+              "Sparkling water case, Meal kit for two",
+              "  Sparkling  water  cases , Meal kits for two"
+            ],
+            [
+              "Sparkling water case",
+              "  Sparkling  Water  Cases  (4  pack) "
+            ],
+            [
+              "Meal kit for two, Breakfast cereal, Sparkling water case",
+              "  MEAL-KIT  FOR  TWO , BREAKFAST CEREAL (1 pack),   Sparkling  water  cases "
+            ]
+          ]
+        }
+      }
+    },
+    "intent_catch_rate_planted_v2": {
+      "caught": 500,
+      "ci_high": 1.0,
+      "ci_low": 0.9923756595384479,
+      "n": 500,
+      "value": 1.0
+    },
+    "intent_false_mismatch_rate_v1": {
+      "ci_high": 0.04472959231243839,
+      "ci_low": 0.03397822888090428,
+      "flagged": 195,
+      "n": 5000,
+      "value": 0.039,
+      "x2_recorded_value": 0.0922
+    },
+    "intent_false_mismatch_rate_v2": {
+      "ci_high": 0.03294766637765781,
+      "ci_low": 0.023777044258476123,
+      "flagged": 140,
+      "n": 5000,
+      "value": 0.028
+    },
+    "intent_false_mismatch_rate_v2_before": {
+      "baseline": "X2 verifier (normaliser x2)",
+      "ci_high": 0.040461544942838434,
+      "ci_low": 0.03025241786606471,
+      "flagged": 175,
+      "n": 5000,
+      "value": 0.035
+    },
+    "intent_false_mismatch_rate_v2_exact_baseline": {
+      "baseline": "exact-match-only verifier",
+      "ci_high": 0.9570214676924709,
+      "ci_low": 0.9450854509915316,
+      "flagged": 4757,
+      "n": 5000,
+      "value": 0.9514
+    },
+    "preregistered_thresholds_met": {
+      "value": {
+        "false_mismatch_v2": false,
+        "fixture_frozen_first": true,
+        "planted_catch": true,
+        "v1_not_worse": true
+      }
+    },
+    "v2_fixture_sha256": {
+      "seed": 44,
+      "value": "8dde69daed709b438aa8d01809b8de63d25eb83e1135b11fb2af99a81301c700"
+    },
+    "x2_recorded_v1_rate_source": {
+      "file": "results/agentguard/x2_latency.json",
+      "git_sha": "9abf289dac34a8faf6a04a7aa097c38915bebea1",
+      "value": 0.0922
+    }
+  },
+  "preregistration": "docs/preregistration/x2b-intent-v2.md",
+  "provenance": {
+    "config_hash": "5d281a41769b9e2ad03cfd1852599f7599064b080d19896aa4f014b58b4ccdb4",
+    "data_hash": "a25612284d5f377d8e75e0b1597c92b4bb75c30b9220f3db782ec8d2f52f6c35",
+    "git_dirty": false,
+    "git_sha": "fd5d3650f7a7e94cd2b2b5e4bcb093f7f94c2fa9",
+    "python": "3.13.1",
+    "runtime_seconds": 0.4151952266693115,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "x2b-intent-v2"
+}

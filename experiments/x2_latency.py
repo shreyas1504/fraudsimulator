@@ -50,6 +50,16 @@ from contracts.validate import validate  # noqa: E402
 
 PREREG = "docs/preregistration/x2-firewall.md"
 POLICY_PATH = ROOT / "configs" / "agentguard" / "policy.yaml"
+
+
+def x2_policy() -> dict:
+    """The shipped policy with L3 pinned to the X2 normaliser, so X2's recorded numbers stay
+    reproducible after X2b changed the default (see docs/preregistration/x2b-intent-v2.md)."""
+    doc = load_policy(POLICY_PATH)
+    doc["l3"]["normaliser"] = "x2"
+    return doc
+
+
 FIXTURES = ROOT / "tests" / "agentguard" / "x2_firewall" / "fixtures"
 DEFAULT_OUT = ROOT / "results" / "agentguard" / "x2_latency.json"
 LAYERS = {"L1", "L2", "L3", "L4"}
@@ -175,7 +185,7 @@ def pct(xs: list[float], q: float) -> float:
 # --- experiments -----------------------------------------------------------------------------
 def l1_exactness(sim: Simulator, n: int, seed: int) -> dict:
     pool = sim.generate(max(200, n // 5), benign_only=True)
-    fw = Firewall.from_policy(POLICY_PATH, keys=sim.key_registry, layers=("L1",))
+    fw = Firewall.from_policy(x2_policy(), keys=sim.key_registry, layers=("L1",))
     outcomes: list[tuple[str, tuple, bool]] = []
 
     @hseed(seed)
@@ -209,7 +219,7 @@ def l1_exactness(sim: Simulator, n: int, seed: int) -> dict:
     missed = sorted({f"{w}:{'.'.join(p)}" for w, p, r in outcomes if not r})
 
     valid = Simulator(sim.config, seed=seed + 1000)
-    fw_valid = Firewall.from_policy(POLICY_PATH, keys=valid.key_registry, layers=("L1",))
+    fw_valid = Firewall.from_policy(x2_policy(), keys=valid.key_registry, layers=("L1",))
     accepted = total = 0
     for s in valid.iter_sessions(n, benign_only=True):
         sub = s.submissions[0]
@@ -262,7 +272,7 @@ def log_tamper(n: int, seed: int) -> dict:
 
 def intent_verifier() -> dict:
     planted, benign = rows("planted"), rows("benign")
-    v, exact = IntentVerifier(), IntentVerifier(exact=True)
+    v, exact = IntentVerifier(normaliser="x2"), IntentVerifier(exact=True)
 
     def mism(verifier, r):
         return verifier.verify(to_intent(r["intent"]), to_cart(r["cart"])).verdict is (
@@ -330,9 +340,9 @@ def latency(sim: Simulator, n: int, warmup: int, seed: int) -> dict:
             decisions.append(d)
         return out, decisions
 
-    full_ms, decisions = measure(lambda: Firewall.from_policy(POLICY_PATH, keys=sim.key_registry))
+    full_ms, decisions = measure(lambda: Firewall.from_policy(x2_policy(), keys=sim.key_registry))
     sig_ms, _ = measure(
-        lambda: Firewall.from_policy(POLICY_PATH, keys=sim.key_registry, layers=("L1",))
+        lambda: Firewall.from_policy(x2_policy(), keys=sim.key_registry, layers=("L1",))
     )
     noop_ms, _ = measure(lambda: None, use_check=False)
 
@@ -399,7 +409,7 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     config = {
-        "policy": load_policy(POLICY_PATH),
+        "policy": x2_policy(),
         "sim_config_hash": sim_cfg.hash(),
         "n": {"l1": n_l1, "log": n_log, "latency": n_lat, "warmup": warm},
         "quick": args.quick,

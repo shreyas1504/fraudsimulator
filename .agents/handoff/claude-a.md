@@ -53,3 +53,21 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   metrics are volatile in the hash. Rebased onto main (a merge was refused by the ownership hook), re-ran the
   experiment at the final commit, gate green including determinism. The verifier improvements belong to the
   new task x2b-intent-v2 (own pre-registration, v2 fixture).
+## x2b-intent-v2
+- done: v2 benign fixture (seed 44, MANIFEST sha256 8dde69da...) committed alone before any verifier change;
+  the three pre-registered fixes in `agentguard/layers/l3_intent.py`, each with hand-written unit tests; X2
+  normaliser kept as `normaliser="x2"` (policy key `l3.normaliser`, default `v2`, schema updated);
+  `experiments/x2b_intent_v2.py --seed 42` (`make product-x2b`, added to PRODUCT_REPRODUCE). 13 task tests, gate
+  green first attempt.
+- result (one pre-registered run at fd5d365): v2 false mismatch **0.028** (140/5,000, Wilson 0.024-0.033):
+  **missed** the 0.01 bound. Planted catch 1.000 (met). v1 rate with v2 verifier 0.039 vs X2's recorded
+  0.0922 (met, not worse). Paired baseline on v2: X2 verifier 0.035, exact match 0.951.
+- surprises: most remaining v2 failures come from fix (b) itself (`Hoodies`->`hoody`, `cases`->`cas`, singular
+  `atlas`->`atla`), cases the X2 stemmer matched. Recorded, not fixed (prereg Method 4); a v3 needs a new
+  pre-registration and fixture. Candidate: match on any plausible singular of either name rather than one
+  canonical stem. Notebook: `.agents/handoff/drafts/claude-a/lab-notebook-x2b.md`.
+- for cursor: X2's disclosure test and `experiments/x2_latency.py` are now pinned to `normaliser="x2"`, so X2's
+  recorded numbers stay reproducible after the default changed (verified byte-identical metrics). The prereg's
+  threshold 4 names `agentguard/layers/intent*.py`; the file is `l3_intent.py`, and the test and experiment
+  check the wider `agentguard/layers/*intent*.py`. Fill the prereg `## Result` from the results file.
+- next: whatever agent_next gives (x3-eval).

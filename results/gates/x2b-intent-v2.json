@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "task": "x2b-intent-v2",
+  "passed": true,
+  "sha": "a753e15cde67d1c63b3a995aaf4def87905377db",
+  "branch": "agent/claude-a/x2b-intent-v2",
+  "finished_at": 1797253748.0398889,
+  "duration_seconds": 33.4,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x2b-intent-v2"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 13, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x2b_intent_v2"
+      ],
+      "returncode": 0,
+      "seconds": 3.16,
+      "tail": [
+        ".............                                                            [100%]",
+        "13 passed in 3.02s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 27.83,
+      "tail": [
+        "........................................................................ [ 72%]",
+        "...........................                                              [100%]",
+        "99 passed in 27.60s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "57 files already formatted"
+      ]
+    },
+    {
+      "name": "{python} scripts/gen_readme.py --require",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/gen_readme.py",
+        "--require",
+        "results/agentguard/x2b_intent_v2.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x2b_intent_v2.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 0.62,
+      "tail": [
+        "x2b_intent_v2: v2 false mismatch=0.028 (before=0.035) planted=1.0 v1=0.039 (x2 recorded 0.0922) met={'false_mismatch_v2': False, 'planted_catch': True, 'v1_not_worse': True, 'fixture_frozen_first': True} -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x2b_intent_v2.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x2b_intent_v2.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 0.97,
+      "tail": [
+        "x2b_intent_v2: v2 false mismatch=0.028 (before=0.035) planted=1.0 v1=0.039 (x2 recorded 0.0922) met={'false_mismatch_v2': False, 'planted_catch': True, 'v1_not_worse': True, 'fixture_frozen_first': True} -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x2b_intent_v2.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['b9b1a8ee5daf0784bc25870d07b978fba9bdc2dd622f9aa7fb7356bf99be205b']",
+        "run2=['b9b1a8ee5daf0784bc25870d07b978fba9bdc2dd622f9aa7fb7356bf99be205b']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/agentguard/x2b_intent_v2.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.1,
+      "tail": []
+    }
+  ]
+}
