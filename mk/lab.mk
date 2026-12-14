@@ -5,7 +5,7 @@
 LAB_TEST_PATHS := tests/fraudlab
 # Each entry is a command that regenerates results/lab/*.json from a fixed seed.
 LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py \
-	experiments/m03_leaderboard.py
+	experiments/m03_leaderboard.py experiments/m05_selection_bias.py
 
 .PHONY: lab-test lab-lint lab-reproduce
 
@@ -47,3 +47,7 @@ lab-dagster: ## M2b: the same assets in the Dagster UI (local, http://localhost:
 .PHONY: lab-m3
 lab-m3: ## M3: cross-dataset leaderboard (simulator always; ULB, PaySim when present)
 	$(PY) experiments/m03_leaderboard.py --seed $(SEED)
+
+.PHONY: lab-m5
+lab-m5: ## M5: selection bias from the review feedback loop (naive vs IPW), 200 repetitions
+	$(PY) experiments/m05_selection_bias.py --seed $(SEED)

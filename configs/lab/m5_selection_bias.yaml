@@ -1,0 +1,32 @@
+# M5 selection bias from the feedback loop. Pre-registration: docs/preregistration/m5-selection-bias.md
+# Every value here is fixed before the run and not tuned toward the pre-registered thresholds.
+task: m5-selection-bias
+experiment: m5_selection_bias
+repetitions:
+  first_seed: 1000          # simulator seeds 1000 .. 1199
+  count: 200
+simulator:
+  overrides: {}             # the default lab simulator (configs/lab/simulator.yaml)
+loop:
+  rounds: 10
+  warmup_blocks: 1          # legacy model trained on the first of 11 time blocks, fully labelled
+  flag_rate: 0.01           # top 1% of each round's events reviewed
+  explore_rate: 0.01        # each unflagged event reviewed with probability 1%
+  chargeback_q: 0.30
+settings:                   # default plus the pre-registered sensitivity over q and exploration
+  default: {}
+  q_0.1: {chargeback_q: 0.10}
+  q_0.6: {chargeback_q: 0.60}
+  explore_0.005: {explore_rate: 0.005}
+  explore_0.02: {explore_rate: 0.02}
+clip_percentile: 99
+bootstrap:
+  n_resamples: 500
+  alpha: 0.05
+summary_bootstrap:
+  n_resamples: 1000         # CIs of bias and variance ratio across the 200 repetitions
+workers: 4
+thresholds:
+  naive_bias_max: -0.20
+  ipw_abs_bias: 0.05
+  ipw_coverage: 0.90
