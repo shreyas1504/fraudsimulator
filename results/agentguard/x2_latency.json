@@ -1,0 +1,187 @@
+{
+  "created_at": 1797251769.243511,
+  "data_kind": "simulated",
+  "experiment": "x2_latency",
+  "limitations": [
+    "The planted mismatches are authored by the same project; they do not show that the verifier handles mismatches an outside attacker would invent.",
+    "Latency is in-process and single-threaded on one laptop shared with other workers; it excludes network, the optional LLM call and the Redis store.",
+    "Cryptographic correctness is tested against our own use of the cryptography library's Ed25519, not audited.",
+    "Simulated carts only; real merchant catalogues are messier.",
+    "The benign-cart fixture's name variations include generator artifacts (a plural applied after a pack-size suffix or a trailing number); the fixture is frozen, so they count as false mismatches here."
+  ],
+  "metrics": {
+    "decision_counts": {
+      "n": 10000,
+      "value": {
+        "approve": 2883,
+        "decline": 4669,
+        "step_up": 2448
+      }
+    },
+    "decisions_hash": {
+      "n": 10000,
+      "value": "8b55d93dd3239525b709dfcce3f87977abfa331b0263f5ab32935b008f05b648"
+    },
+    "intent_catch_rate_planted": {
+      "by_kind": {
+        "amount_over_ceiling": [
+          100,
+          100
+        ],
+        "currency_changed": [
+          100,
+          100
+        ],
+        "merchant_swapped": [
+          100,
+          100
+        ],
+        "quantity_inflated": [
+          100,
+          100
+        ],
+        "wrong_item_class": [
+          100,
+          100
+        ]
+      },
+      "ci_high": 1.0,
+      "ci_low": 0.9923756595384479,
+      "n": 500,
+      "value": 1.0
+    },
+    "intent_false_mismatch_rate": {
+      "ci_high": 0.1005351645917459,
+      "ci_low": 0.0844909731146427,
+      "n": 5000,
+      "value": 0.0922
+    },
+    "intent_false_mismatch_rate_exact_baseline": {
+      "baseline": "exact-match-only verifier",
+      "ci_high": 0.7928334685510042,
+      "ci_low": 0.7699341617135397,
+      "n": 5000,
+      "value": 0.7816
+    },
+    "l1_accept_rate_valid": {
+      "ci_high": 1.0,
+      "ci_low": 0.9996160016293234,
+      "n": 10000,
+      "value": 1.0
+    },
+    "l1_reject_rate_mutated": {
+      "ci_high": 1.0,
+      "ci_low": 0.9996160016293234,
+      "missed": [],
+      "n": 10000,
+      "value": 1.0
+    },
+    "latency_thresholds_met": {
+      "value": {
+        "p50_under_5ms": true,
+        "p99_under_50ms": true
+      },
+      "volatile": true
+    },
+    "log_tamper_detection_rate": {
+      "by_kind": {
+        "delete": [
+          250,
+          250
+        ],
+        "edit": [
+          250,
+          250
+        ],
+        "swap": [
+          250,
+          250
+        ],
+        "truncate_middle": [
+          250,
+          250
+        ]
+      },
+      "ci_high": 1.0,
+      "ci_low": 0.996173241514445,
+      "n": 1000,
+      "value": 1.0
+    },
+    "max_latency_ms": {
+      "n": 10000,
+      "unit": "ms",
+      "value": 60.5862,
+      "volatile": true
+    },
+    "p50_latency_ms": {
+      "n": 10000,
+      "unit": "ms",
+      "value": 0.4169,
+      "volatile": true
+    },
+    "p99_latency_ms": {
+      "n": 10000,
+      "unit": "ms",
+      "value": 0.5535,
+      "volatile": true
+    },
+    "p99_latency_ms_noop": {
+      "baseline": "approve-all no-op",
+      "unit": "ms",
+      "value": 0.0001,
+      "volatile": true
+    },
+    "p99_latency_ms_signature_only": {
+      "baseline": "L1 only",
+      "unit": "ms",
+      "value": 0.7806,
+      "volatile": true
+    },
+    "plain_log_tamper_detection_rate": {
+      "baseline": "plain append-only file, no hashing (by construction)",
+      "n": 1000,
+      "value": 0.0
+    },
+    "preregistered_thresholds_met": {
+      "value": {
+        "intent_catch": true,
+        "intent_false_mismatch": false,
+        "l1_exact": true,
+        "log_exact": true,
+        "reason_trace": true
+      }
+    },
+    "reason_trace_coverage": {
+      "by_action": {
+        "approve": [
+          2883,
+          2883
+        ],
+        "decline": [
+          4669,
+          4669
+        ],
+        "step_up": [
+          2448,
+          2448
+        ]
+      },
+      "ci_high": 1.0,
+      "ci_low": 0.9996160016293234,
+      "n": 10000,
+      "value": 1.0
+    }
+  },
+  "preregistration": "docs/preregistration/x2-firewall.md",
+  "provenance": {
+    "config_hash": "b6c5fb35950623bab2fa7052dfaf7396a1b41aaa83d5b28cd76323fcc6685441",
+    "data_hash": "1b195370128a41d210d6f3f5c18f173c411d1ee38743d6e2a331214df0f3366d",
+    "git_dirty": false,
+    "git_sha": "a1029130653fc649063c15a87091b1b3b4cf46a0",
+    "python": "3.13.1",
+    "runtime_seconds": 31.370511054992676,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "x2-firewall"
+}
