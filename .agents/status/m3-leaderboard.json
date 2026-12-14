@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m3-leaderboard",
+  "claimed_at": 1797280979.7489479,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m3-leaderboard",
+  "updated_at": 1797280979.7489972
+}
