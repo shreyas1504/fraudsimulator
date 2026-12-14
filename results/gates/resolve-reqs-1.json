@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "task": "resolve-reqs-1",
-  "passed": false,
-  "sha": "9027f0b7dfdf976dbe50039f2bee16ad118ae432",
+  "passed": true,
+  "sha": "ff7eca2f2e0fd88e05a27f6b79345a5c37c104fc",
   "branch": "agent/cursor/resolve-reqs-1",
-  "finished_at": 1797252337.231074,
-  "duration_seconds": 90.4,
-  "attempt": 1,
+  "finished_at": 1797252436.903827,
+  "duration_seconds": 79.3,
+  "attempt": 2,
   "python": "3.13.1",
   "steps": [
     {
@@ -20,7 +20,7 @@
         "agent/cursor/resolve-reqs-1"
       ],
       "returncode": 0,
-      "seconds": 0.06,
+      "seconds": 0.05,
       "tail": []
     },
     {
@@ -43,10 +43,10 @@
         "tests/root/test_agent_ops.py"
       ],
       "returncode": 0,
-      "seconds": 32.51,
+      "seconds": 35.32,
       "tail": [
         ".......................................................................  [100%]",
-        "71 passed in 32.18s"
+        "71 passed in 35.15s"
       ]
     },
     {
@@ -58,24 +58,13 @@
         "-q",
         "tests/root"
       ],
-      "returncode": 1,
-      "seconds": 56.97,
+      "returncode": 0,
+      "seconds": 43.53,
       "tail": [
+        "........................................................................ [ 35%]",
+        "........................................................................ [ 70%]",
         ".............................................................            [100%]",
-        "=================================== FAILURES ===================================",
-        "_____________ test_real_repository_readme_is_current_and_traceable _____________",
-        "",
-        "    def test_real_repository_readme_is_current_and_traceable():",
-        ">       assert gr.check(ROOT) == []",
-        "E       AssertionError: assert ['README.md: ...n_readme.py)'] == []",
-        "E         ",
-        "E         Left contains one more item: 'README.md: headline block is out of date (run scripts/gen_readme.py)'",
-        "E         Use -v to get more diff",
-        "",
-        "tests/root/readme_numbers/test_readme_numbers.py:202: AssertionError",
-        "=========================== short test summary info ============================",
-        "FAILED tests/root/readme_numbers/test_readme_numbers.py::test_real_repository_readme_is_current_and_traceable",
-        "1 failed, 204 passed in 56.56s"
+        "205 passed in 43.21s"
       ]
     },
     {
