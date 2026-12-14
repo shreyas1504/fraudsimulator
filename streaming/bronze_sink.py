@@ -5,6 +5,11 @@ offset ranges so a re-delivered identical batch overwrites its own file), send m
 to the dead-letter topic, and only then commit the offsets. A crash anywhere before the commit
 re-delivers the batch: nothing is lost, and any duplicates are removed in silver by event_id.
 
+Files are written atomically (a temporary file, then a rename), so a process killed mid-write
+never leaves a partial Parquet file where readers look; a restarted sink deletes leftover
+temporary files. ``fail_hook`` stages (chaos tests): before_write, file_written_not_published,
+after_file, before_commit, after_commit.
+
 Parsed events that break the ingestion contract (streaming.schemas.contract_violations) go to the
 quarantine table (same layout as bronze plus a ``reasons`` column) instead of bronze; the rest of
 the batch is written and the offsets are committed, so one bad batch never stops the run.
@@ -13,6 +18,7 @@ the batch is written and the offsets are committed, so one bad batch never stops
 from __future__ import annotations
 
 import hashlib
+import os
 from collections import defaultdict
 from collections.abc import Callable
 from datetime import UTC, datetime
@@ -93,6 +99,11 @@ class BronzeSink:
         self.consumer, self.producer = consumer, producer
         self.root = Path(root)
         self.quarantine_root = Path(quarantine_root or self.root.parent / "quarantine")
+        for leftover in [
+            *self.root.rglob("*.parquet.tmp"),
+            *self.quarantine_root.rglob("*.parquet.tmp"),
+        ]:
+            leftover.unlink()  # from a sink killed mid-write
         self.batch_size, self.dlq_topic = batch_size, dlq_topic
         self.fail_hook, self.poll_timeout = fail_hook, poll_timeout
         self.journal: list[tuple[Any, ...]] = []
@@ -131,10 +142,14 @@ class BronzeSink:
             d = root / f"event_date={day}"
             d.mkdir(parents=True, exist_ok=True)
             path = d / f"part-{sig.hexdigest()[:16]}.parquet"
+            tmp = path.with_name(path.name + ".tmp")
             table = pa.Table.from_pylist(by_date[day]).select(columns)
-            pq.write_table(table, path)
+            pq.write_table(table, tmp)
+            self._hook("file_written_not_published")
+            os.replace(tmp, path)  # atomic on POSIX: readers see the old file or the whole new one
             self.journal.append((kind, str(path.relative_to(root)), len(by_date[day])))
             self.stats["files"] += 1
+            self._hook("after_file")
 
     def run_once(self) -> int:
         records = self.consumer.poll_batch(self.batch_size, self.poll_timeout)
@@ -175,6 +190,7 @@ class BronzeSink:
         self._hook("before_commit")
         offsets = next_offsets(records)
         self.consumer.commit(offsets)
+        self._hook("after_commit")
         self.journal.append(("commit", {f"{t}:{p}": o for (t, p), o in sorted(offsets.items())}))
         self.stats["records"] += len(records)
         self.stats["written"] += len(rows)
