@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "task": "x2-firewall",
+  "passed": true,
+  "sha": "74ad1e54e3902219f865c78a3183c83eda47eee4",
+  "branch": "agent/claude-a/x2-firewall",
+  "finished_at": 1797253067.789782,
+  "duration_seconds": 99.8,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x2-firewall"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 53, need >= 25"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x2_firewall",
+        "--cov=agentguard/firewall.py",
+        "--cov=agentguard/layers",
+        "--cov=agentguard/decision.py",
+        "--cov=agentguard/decision_log.py",
+        "--cov=agentguard/state",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 8.75,
+      "tail": [
+        "agentguard/layers/l2_policy.py       110      4     26      2    94%   66-68, 105",
+        "agentguard/layers/l3_intent.py       131      7     54      5    92%   78, 122, 132, 134, 192-194",
+        "agentguard/layers/l4_behavior.py      97      1      8      0    99%   95",
+        "------------------------------------------------------------------------------",
+        "TOTAL                                537     15    118      7    96%",
+        "",
+        "6 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 95.73%",
+        "53 passed in 8.29s",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module agentguard/firewall.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
+        "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module agentguard/decision.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
+        "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module agentguard/decision_log.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
+        "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 23.62,
+      "tail": [
+        "........................................................................ [ 83%]",
+        "..............                                                           [100%]",
+        "86 passed in 23.35s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "51 files already formatted"
+      ]
+    },
+    {
+      "name": "{python} scripts/gen_readme.py --require",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/gen_readme.py",
+        "--require",
+        "results/agentguard/x2_latency.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x2_latency.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 32.26,
+      "tail": [
+        "x2_latency: p50=0.4368ms p99=2.2168ms l1_reject=1.0 l1_accept=1.0 log=1.0 intent_catch=1.0 false_mismatch=0.0922 trace=1.0 -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x2_latency.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x2_latency.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 34.1,
+      "tail": [
+        "x2_latency: p50=0.418ms p99=0.5565ms l1_reject=1.0 l1_accept=1.0 log=1.0 intent_catch=1.0 false_mismatch=0.0922 trace=1.0 -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x2_latency.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['def6b0149581912e214024a3217535f4071ac68f17c2e1b027f4bf11fad4cb4d']",
+        "run2=['def6b0149581912e214024a3217535f4071ac68f17c2e1b027f4bf11fad4cb4d']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/agentguard/x2_latency.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": []
+    }
+  ]
+}

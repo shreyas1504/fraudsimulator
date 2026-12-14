@@ -1,9 +1,14 @@
 {
-  "blocked_reason": "needs integrator: REQ-2 (determinism hash must ignore volatile latency metrics; verified two runs are hash-identical once volatile values are dropped) and REQ-3 (card test 3 asserts the false-mismatch bound the pre-registration says to record as a miss; measured miss is in results/agentguard/x2_latency.json; not retuned, fixtures not regenerated). Everything else green: ownership, 52/53 task tests, lint, readme --require, reproduce x2, results envelope.",
-  "gate_attempts": 1,
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x2-firewall",
+  "claimed_at": 1797252757.135187,
+  "claims": 1,
+  "done_at": 1797253067.846643,
+  "gate_attempts": 0,
+  "gate_sha": "74ad1e54e3902219f865c78a3183c83eda47eee4",
   "owner": "claude-a",
-  "status": "blocked",
+  "status": "done",
   "task": "x2-firewall",
-  "updated_at": 1797251948.799042,
+  "updated_at": 1797253067.846785,
   "wip_branch": "agent/claude-a/x2-firewall"
 }

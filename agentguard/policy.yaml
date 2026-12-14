@@ -1,0 +1,43 @@
+# AgentGuard default policy (policy-as-code). Validated against agentguard/policy.schema.json.
+# configs/agentguard/policy.yaml is the copy experiments run with; keep them in step.
+version: 1
+policy_version: agentguard-default-1
+layers: [L1, L2, L3, L4]
+
+# Expected-cost decision policy (contracts.policy.CostConfig), in currency units.
+cost:
+  review_cost: 1.0          # c_r: asking the human to confirm
+  friction_cost: 2.0        # c_f: bothering a good customer
+  decline_cost: 25.0        # c_d: wrongly declining a good customer
+  step_up_catch_rate: 0.95  # s: share of fraud a human confirmation stops
+  currency: USD
+decision:
+  min_step_up_probability: 0.0   # X3 calibrates this to the friction budget
+
+l1:
+  clock_skew_s: 0            # strict by default; raise for real clocks that drift
+  nonce_ttl_s: 2592000
+
+l2:
+  rules:
+    - {id: merchant_allowlist, kind: merchant_allowlist, action: decline}
+    - {id: category_scope, kind: category_scope, action: decline}
+    - {id: currency_match, kind: currency_match, action: decline}
+    - {id: per_payment_limit, kind: per_payment_limit, action: decline}
+    - {id: total_consistency, kind: total_consistency, action: decline}
+    - {id: cumulative_cap, kind: cumulative_cap, action: decline}
+    - {id: max_payments, kind: max_payments, action: decline}
+    - {id: agent_velocity, kind: velocity, scope: agent, window_s: 60, max_count: 5, action: step_up}
+    - {id: amount_ceiling, kind: amount_ceiling, max_cents: 500000, action: step_up}
+    - {id: merchant_denylist, kind: merchant_denylist, merchants: [], action: decline, enabled: false}
+    - {id: risky_categories, kind: category_risk, categories: [gift_cards], action: step_up, enabled: false}
+
+l3:
+  mismatch_probability: 0.99
+  uncertain_probability: 0.30
+  injection_probability: 0.60
+  name_similarity: 1.0       # token-set match required after normalisation (1.0 = equal sets)
+
+l4:
+  history_len: 50
+  velocity_window_s: 60
