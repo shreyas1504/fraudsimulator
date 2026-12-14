@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "task": "m2-simulator",
+  "passed": true,
+  "sha": "5c8ff411401ababb197960d8b8739bb41b49f660",
+  "branch": "agent/claude-b/m2-simulator",
+  "finished_at": 1797250046.764318,
+  "duration_seconds": 7.0,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m2-simulator"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 18, need >= 10"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m2_simulator",
+        "--cov=fraudlab/data/simulator",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 3.64,
+      "tail": [
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                                  Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------------------------------------",
+        "fraudlab/data/simulator/__init__.py      69      1     18      1    98%   65",
+        "fraudlab/data/simulator/__main__.py      44      2     10      2    93%   27, 67",
+        "fraudlab/data/simulator/attacks.py      120      1     26      1    99%   69",
+        "fraudlab/data/simulator/entities.py      76      2     10      1    97%   30, 121",
+        "---------------------------------------------------------------------------------",
+        "TOTAL                                   347      6     66      5    97%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 97.34%",
+        "18 passed in 3.05s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 2.47,
+      "tail": [
+        "...................                                                      [100%]",
+        "19 passed in 2.24s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "9 files already formatted"
+      ]
+    }
+  ]
+}
