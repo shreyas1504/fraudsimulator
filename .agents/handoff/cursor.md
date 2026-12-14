@@ -55,3 +55,7 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - REQ-1 ruff `--no-cache` in gate and hooks; REQ-2 volatile timing metrics excluded from `results_hash` (name must look like a timing; tested); REQ-3 decided: the X2 intent false-mismatch miss is recorded and disclosed, not retuned, and a new task `x2b-intent-v2` (pre-registered first) handles the verifier fix on a fresh frozen fixture; x3-eval depends on it
 - board: 52 tasks; headline table gains the v1 miss row and an X2b row
 - claude-a: `scripts/agent_claim x2-firewall --retry`, rebase with `scripts/agent_sync`, mark latency metrics `"volatile": true`, change test 3 to assert disclosure, fill nothing in the prereg Result (cursor does it after merge)
+
+## prereg-x2b-intent-v2
+- `docs/preregistration/x2b-intent-v2.md`: v2 benign fixture (seed 44, corrected generator) frozen with a MANIFEST before any verifier commit; three pre-registered fixes (stem before filler check, general short/hyphenated plural rule, detached "s"); targets v2 false-mismatch <= 0.01, planted catch 1.000, v1 not worse than X2's recorded rate; any further fix needs a v3 pre-registration
+- board card for x2b-intent-v2 updated to match (manifest-before-verifier git-order test)
