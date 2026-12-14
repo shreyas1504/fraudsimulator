@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m2b-streaming",
   "claimed_at": 1797250844.978893,
   "claims": 1,
+  "done_at": 1797251638.394523,
   "gate_attempts": 0,
+  "gate_sha": "1a45b5cde48ea92f6a617e842194a7af8bb66aff",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2b-streaming",
-  "updated_at": 1797250844.978912
+  "updated_at": 1797251638.39456
 }
