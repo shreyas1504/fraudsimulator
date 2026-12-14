@@ -215,7 +215,34 @@ def _validity(cfg: dict[str, Any], seed: int) -> dict[str, Any]:
                 ],
             }
         )
-    return {"checks": rows, "all_pass": all(r["pass"] for r in rows), "supplementary": supp}
+    # Power of the pre-registered check itself: how often a 100,000-arrival run lands within the
+    # tolerance across independent seeds (a correct engine should pass most of the time).
+    power = []
+    for i, rho in enumerate(v["rho"]):
+        errs = [
+            mmc_check(
+                rho,
+                v["mu"],
+                v["c"],
+                v["n_arrivals"],
+                v["warmup"],
+                derived_seed(seed, 6000 + 100 * i + s),
+            )["rel_error"]
+            for s in range(int(sv["power_seeds"]))
+        ]
+        power.append(
+            {
+                "rho": rho,
+                "seeds": len(errs),
+                "pass_rate": float(np.mean(np.array(errs) <= v["tolerance"])),
+            }
+        )
+    return {
+        "checks": rows,
+        "all_pass": all(r["pass"] for r in rows),
+        "supplementary": supp,
+        "power_of_preregistered_check": power,
+    }
 
 
 def run_queue(

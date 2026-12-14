@@ -24,6 +24,7 @@ validity:                             # criterion 1: M/M/c in random order vs Er
 supplementary_validity:               # not a criterion: the same settings with 2,000,000 arrivals
   n_arrivals: 2000000
   seeds: 3
+  power_seeds: 40                     # pass rate of the 100,000-arrival check over 40 seeds
 bootstrap: {n_resamples: 1000, alpha: 0.05}   # over the 100 seeds, paired
 workers: 4
 thresholds:
