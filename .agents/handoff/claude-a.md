@@ -28,3 +28,23 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: needs integrator: REQ-2 (determinism hash must ignore volatile latency metrics; verified two runs are hash-identical once volatile values are dropped) and REQ-3 (card test 3 asserts the false-mismatch bound the pre-registration says to record as a miss; measured miss is in results/agentguard/x2_latency.json; not retuned, fixtures not regenerated). Everything else green: ownership, 52/53 task tests, lint, readme --require, reproduce x2, results envelope.
 - work in progress is on branch `agent/claude-a/x2-firewall` (gate attempts: 1)
 - next: take the next unblocked task
+## x2-firewall
+- done: `agentguard/firewall.py` (`Firewall.default(keys=...)`, `Firewall.from_policy(policy, keys, layers,
+  state, log, judge)`, `check(intent, cart, context)`, `context_from_event(event, observations)`),
+  `layers/` L1 crypto, L2 policy-as-code (`agentguard/policy.yaml` + `policy.schema.json`, copy in
+  `configs/agentguard/policy.yaml`), L3 rules-first intent verifier + untrusted-content scan (optional judge
+  plug-in), L4 logistic behaviour model (Detector contract), `decision.py` cost policy with rule floors,
+  `decision_log.py` hash chain with anchored head, `state/` memory + Redis stores. 53 task tests (fixtures frozen
+  and committed before the verifier). `make product-x2` / `experiments/x2_latency.py --seed 42` ->
+  `results/agentguard/x2_latency.json`.
+- result: every pre-registered target met except the benign false-mismatch rate (recorded miss; see REQ-3).
+- BLOCKED on the integrator: REQ-2 (determinism hash must ignore volatile latency metrics) and REQ-3 (the card's
+  test 3 asserts the bound the pre-registration says to record as a miss). I did not retune or regenerate.
+- surprises: velocity counted future events on out-of-order input (fixed, regression test); four tests were
+  vacuous (wrong key registry; fixed); base64url padding-bit twins of a signature verified (fixed in
+  `mandate_keys.verify_mandate`, sign side unchanged so X1 output is unaffected).
+- for X3: L4 defaults are stated priors and give heavy benign friction under cold start; X3 must fit L4 on its
+  dev split, warm the firewall up on history, and calibrate `decision.min_step_up_probability`. Feed
+  submissions in global event-time order (sessions span days). L4 learns only from approved payments.
+- note for packaging (integrator): `agentguard/policy.yaml` and `policy.schema.json` must ship as package data.
+- ADR-024/026/027 drafts and notebook in `.agents/handoff/drafts/claude-a/`.
