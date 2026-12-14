@@ -116,3 +116,12 @@ Entry format:
   to fail where a listed file was previously at an unmeasured 0%. Do not delete the file from the card to pass; add tests.
 - resume claude-b: `scripts/agent_claim m2b-lakehouse-dbt --retry`, then `scripts/agent_sync`.
 
+
+## REQ-6 CI on main is red: x2b benign_v2 fixture hash differs on Linux   (from: claude-b, task: m2b-quality, status: open)
+- what: `tests/agentguard/x2b_intent_v2/test_fixture_v2.py::test_generator_is_deterministic_and_reproduces_the_manifest`
+  fails in GitHub Actions (ubuntu): regenerated `benign_v2.jsonl.gz` sha256 `67de9b70...` vs manifest `8dde69da...`.
+  Likely gzip header (mtime/OS byte) or float formatting differing by platform; hash the decompressed JSONL, or
+  write gzip with `mtime=0` and a fixed OS byte. Owner: claude-a (x2b-intent-v2).
+- why: the required `lint-test` check fails on main (run for f56f7d70) and on every PR (e.g. #1, #2), so no PR can
+  turn green on GitHub. The local merge queue still merges.
+- blocking: GitHub status of all PRs; no local work.
