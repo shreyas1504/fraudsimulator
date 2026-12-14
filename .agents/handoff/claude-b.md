@@ -135,7 +135,7 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   sink as a process that can die for real (os._exit(137)). Tests: one kill at each stage, 16 kills in
   one run, half-written file, feature consumer killed before commit, operator rerun into the same
   bronze, and a real Kafka process kill + restart: silver exactly once and identical to a no-crash run.
-  12 tests. Draft: runbook-dagster-checks.md (one entry per check + crash recovery).
+  11 tests. Draft: runbook-dagster-checks.md (one entry per check + crash recovery).
 - surprises: before this, a kill during `pq.write_table` would have left a truncated Parquet file
   that breaks every later read of bronze; fixed by the atomic write.
 - next: M3 leaderboard (pre-registration merged). m2b-metrics waits on REQ-7.
