@@ -80,3 +80,11 @@ Options (yours or cursor's; I will not edit a pre-registration):
 2. Keep it as is: M5-queue is reported as "validity failed, no policy result".
 Note for either choice: the withheld table shows a small expected-loss gain at utilisation 1.0 (+1.4%), so the
 ">= 10% at utilisation >= 1.0" criterion would likely miss at that level even after a rerun.
+
+## D-11 M6 red-team: only 267 test frauds exist, not the 2,000 pre-registered  (from: claude-b, status: open)
+`docs/preregistration/m6-redteam.md` reports evasion on "2,000 fraudulent test transactions". With the simulator as
+M3 fixed it (21 days, time-ordered 60/20/20), the test period holds 267 frauds, so all 267 were attacked and the CIs are
+wider (stated in `results/lab/m6_redteam.json` limitations). Results: criteria 1 and 2 pass; 3 (evasion >= 0.30 at
+Q=1000) misses at 0.240; 4 (retraining) misses (reduction 0.034, PR-AUC loss 0.027).
+Options: 1. accept n = 267 as the reported deviation (no rerun); 2. amend the pre-registration to a longer simulation
+for M6 only (the model would no longer be the exact M3 winner fit), then I rerun.
