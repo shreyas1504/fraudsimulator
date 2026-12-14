@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+
+from contracts import CONTRACT_VERSION
+from contracts.detector import Detector, check_detector_contract
 from fraudlab.models.zoo import (
     MODEL_NAMES,
     SEARCH_SPACES,
@@ -11,9 +14,6 @@ from fraudlab.models.zoo import (
     make_detector,
     sample_configs,
 )
-
-from contracts import CONTRACT_VERSION
-from contracts.detector import Detector, check_detector_contract
 
 
 def test_zoo_has_the_five_preregistered_models():

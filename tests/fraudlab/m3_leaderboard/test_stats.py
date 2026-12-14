@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+
 from fraudlab.eval.leaderboard import (
     bootstrap_p_value,
     choose_cost_threshold,
@@ -11,20 +12,23 @@ from fraudlab.eval.leaderboard import (
     decline_costs,
     holm,
     kendall_stability,
+    load_config,
     recall_at_fpr,
 )
 
 
 def test_bootstrap_ci_covers_a_known_answer_in_at_least_93_of_100_trials():
-    # Stratified design (fixed class counts) matching the stratified bootstrap; the population
-    # AP is computed once on 2M rows drawn from the same distribution.
+    # Exactly the pre-registered check (configs/lab/m3_leaderboard.yaml, criterion 5): a
+    # stratified design (fixed class counts) matching the stratified bootstrap; the population
+    # PR-AUC is computed once on a large sample from the same distribution.
+    cc = load_config()["coverage_check"]
     out = ci_coverage_check(
-        trials=100,
-        n=4000,
-        prevalence=0.2,
-        shift=1.5,
-        n_resamples=400,
-        population=2_000_000,
+        trials=cc["trials"],
+        n=cc["n"],
+        prevalence=cc["prevalence"],
+        shift=cc["shift"],
+        n_resamples=cc["n_resamples"],
+        population=cc["population"],
         seed=42,
     )
     assert out["trials"] == 100

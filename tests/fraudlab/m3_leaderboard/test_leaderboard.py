@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 import yaml
+
+from contracts.results import results_hash, validate_envelope
 from fraudlab.eval.leaderboard import (
     DATASETS,
     load_dataset,
@@ -19,8 +21,6 @@ from fraudlab.eval.leaderboard import (
     time_split,
 )
 from fraudlab.models.zoo import MODEL_NAMES
-
-from contracts.results import results_hash, validate_envelope
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -112,8 +112,9 @@ def test_rank_table_for_all_three_datasets_with_skips(small_run):
 
 
 def test_same_seed_gives_identical_results_hash(small_cfg, small_run, tmp_path):
-    env, _, _ = small_run
-    again = run_m3(small_cfg, seed=42, out_json=tmp_path / "again.json", out_figure=None)
+    env, _, fig = small_run
+    # same figure path: the artifact list is part of the hashed envelope
+    again = run_m3(small_cfg, seed=42, out_json=tmp_path / "again.json", out_figure=fig)
     assert results_hash(again) == results_hash(env)
 
 

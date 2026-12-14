@@ -27,7 +27,16 @@ def small_cfg(tmp_path):
     return load_config(
         overrides={
             "simulator": {
-                "overrides": {"days": 4, "entities": {"n_customers": 600, "n_merchants": 120}},
+                "overrides": {
+                    "days": 4,
+                    "entities": {"n_customers": 1500, "n_merchants": 200},
+                    "attacks": {
+                        "card_testing": {"campaigns": 8},
+                        "account_takeover": {"incidents": 8},
+                        "device_ring": {"rings": 2},
+                        "merchant_collusion": {"merchants": 1},
+                    },
+                },
                 "min_events": 1000,
             },
             "ulb_path": str(tmp_path / "absent_ulb.csv"),
