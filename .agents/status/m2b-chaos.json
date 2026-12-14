@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m2b-chaos",
+  "claimed_at": 1797280106.328622,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m2b-chaos",
+  "updated_at": 1797280106.3286378
+}
