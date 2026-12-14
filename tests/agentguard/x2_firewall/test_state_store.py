@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import fakeredis
 import pytest
+
 from agentguard.state import MemoryStateStore, RedisStateStore, StateStore
 
 
@@ -70,10 +71,11 @@ def test_firewall_decisions_are_identical_on_both_stores(sim, context_for):
     from agentguard import Firewall
     from agentguard.sim import Simulator
 
-    stream = Simulator(sim.config, seed=9).generate(150)
+    other = Simulator(sim.config, seed=9)
+    stream = other.generate(150)
     out = []
     for store in stores():
-        fw = Firewall.default(keys=sim.key_registry, state=store)
+        fw = Firewall.default(keys=other.key_registry, state=store)
         out.append(
             [
                 fw.check(s.intent, sub.cart, context_for(s, sub)).action
@@ -82,3 +84,4 @@ def test_firewall_decisions_are_identical_on_both_stores(sim, context_for):
             ]
         )
     assert out[0] == out[1]
+    assert len(set(out[0])) == 3  # not vacuous: approvals, step-ups and declines all occur

@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 import yaml
-from agentguard.layers.l2_policy import PolicyError, load_policy
 
 from agentguard import Firewall
+from agentguard.layers.l2_policy import PolicyError, load_policy
 from contracts.policy import Action
 
 ROOT = Path(__file__).resolve().parents[3]

@@ -5,9 +5,10 @@ from __future__ import annotations
 import copy
 import json
 
-from agentguard.decision_log import DecisionLog, verify_chain
 from hypothesis import given, settings
 from hypothesis import strategies as st
+
+from agentguard.decision_log import DecisionLog, verify_chain
 
 
 def chain(n: int = 50) -> DecisionLog:

@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 
 from agentguard.layers.l3_intent import IntentVerifier, Verdict, scan_untrusted
-
 from contracts.mandate import Cart, CartItem, Intent
 
 FALSE_MISMATCH_MAX = 0.01  # docs/preregistration/x2-firewall.md, threshold 3

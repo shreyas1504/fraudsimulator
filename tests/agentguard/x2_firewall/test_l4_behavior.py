@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import numpy as np
-from agentguard.layers.l4_behavior import FEATURES, BehaviorModel
 
+from agentguard.layers.l4_behavior import FEATURES, BehaviorModel
 from contracts.detector import check_detector_contract
 from contracts.policy import Action
 

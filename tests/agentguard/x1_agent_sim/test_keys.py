@@ -92,3 +92,21 @@ def test_simulated_mandates_verify_and_carts_bind_to_their_intent(mixed_sessions
             assert verify_mandate(sub.cart, pk)
             assert sub.cart.cart.intent_mandate_hash == s.intent.hash()
             assert sub.cart.user_id == s.intent.user_id
+
+
+def test_non_canonical_signature_encoding_is_rejected():
+    """The last base64url character carries padding bits; a different string that decodes to
+    the same bytes must not verify (one signature, one encoding)."""
+    kp = generate_keypair()
+    signed = sign_mandate(_unsigned_intent(), kp)
+    value = signed.signature.value
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+    twins = [
+        value[:-1] + c
+        for c in alphabet
+        if c != value[-1] and b64url_decode(value[:-1] + c) == b64url_decode(value)
+    ]
+    assert twins, "expected padding-bit twins for a 64-byte signature"
+    for t in twins:
+        bad = dataclasses.replace(signed, signature=Signature("Ed25519", kp.key_id, t))
+        assert verify_mandate(bad, kp.public_bytes) is False

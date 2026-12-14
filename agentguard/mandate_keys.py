@@ -89,8 +89,11 @@ def verify_mandate(mandate: Mandate, public_bytes: bytes) -> bool:
     if mandate.signature.alg != ALG:
         return False
     try:
+        sig = b64url_decode(mandate.signature.value)
+        if b64url_encode(sig) != mandate.signature.value:
+            return False  # non-canonical encoding (e.g. stray padding bits): not the signature
         pub = Ed25519PublicKey.from_public_bytes(public_bytes)
-        pub.verify(b64url_decode(mandate.signature.value), mandate.signing_bytes())
+        pub.verify(sig, mandate.signing_bytes())
     except (InvalidSignature, ValueError):
         return False
     return True

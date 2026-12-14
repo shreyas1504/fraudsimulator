@@ -4,8 +4,8 @@ expected-cost policy picks the cheapest action."""
 from __future__ import annotations
 
 import pytest
-from agentguard.decision import CostPolicy
 
+from agentguard.decision import CostPolicy
 from contracts.policy import Action, CostConfig
 from contracts.validate import validate
 
@@ -42,11 +42,14 @@ def test_policy_is_pure_and_deterministic():
     assert a == b
 
 
-def test_every_action_has_a_valid_non_empty_trace_naming_a_layer(firewall, sim, context_for):
+def test_every_action_has_a_valid_non_empty_trace_naming_a_layer(sim, context_for):
+    from agentguard import Firewall
     from agentguard.sim import Simulator
 
     seen = {}
-    stream = Simulator(sim.config, seed=8).generate(400)
+    other = Simulator(sim.config, seed=8)
+    stream = other.generate(400)
+    firewall = Firewall.default(keys=other.key_registry)  # the stream's own users
     for s in stream:
         for sub in s.submissions:
             d = firewall.check(s.intent, sub.cart, context_for(s, sub))

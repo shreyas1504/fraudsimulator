@@ -5,11 +5,11 @@ from __future__ import annotations
 import copy
 import dataclasses
 
-from agentguard.layers.l1_crypto import CryptoLayer
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from agentguard import Firewall
+from agentguard.layers.l1_crypto import CryptoLayer
 from agentguard.sim import Simulator
 from contracts.policy import Action
 
@@ -169,8 +169,9 @@ def test_key_registered_to_another_user_is_declined(sim, benign_sessions, contex
 
 
 def test_tampering_attacks_from_the_simulator_never_pass_l1(sim, context_for):
-    fw = l1_firewall(sim)
-    for s in Simulator(sim.config, seed=77).generate(60, attack_type="mandate_tampering"):
+    other = Simulator(sim.config, seed=77)
+    fw = l1_firewall(other)
+    for s in other.generate(60, attack_type="mandate_tampering"):
         sub = next(x for x in s.submissions if x.event.ground_truth["is_fraud"])
         assert fw.check(s.intent, sub.cart, context_for(s, sub)).action is Action.DECLINE
 

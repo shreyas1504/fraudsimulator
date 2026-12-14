@@ -44,13 +44,15 @@ def test_p99_latency_on_mixed_stream_is_under_budget(sim, context_for):
     from agentguard import Firewall
     from agentguard.sim import Simulator
 
-    fw = Firewall.default(keys=sim.key_registry)
-    stream = Simulator(sim.config, seed=12).generate(1200)
-    lat = sorted(
-        fw.check(s.intent, sub.cart, context_for(s, sub)).latency_ms
-        for s in stream
-        for sub in s.submissions
-    )
+    other = Simulator(sim.config, seed=12)
+    fw = Firewall.default(keys=other.key_registry)  # the stream's own users
+    stream = other.generate(1200)
+    decisions = [
+        fw.check(s.intent, sub.cart, context_for(s, sub)) for s in stream for sub in s.submissions
+    ]
+    # not vacuous: the full path runs (approvals pass all four layers), and every action occurs
+    assert {d.action.value for d in decisions} == {"approve", "step_up", "decline"}
+    lat = sorted(d.latency_ms for d in decisions)
     p99 = lat[int(0.99 * (len(lat) - 1))]
     assert p99 < 50.0, p99
 
