@@ -28,8 +28,12 @@ setup:
 	.venv/bin/python -m pip install --quiet -e ".[dev,product]"
 	$(MAKE) hooks
 
+# python.org builds of Python on macOS often lack CA certs; dbt-core fetches a wheel from GitHub at
+# install time, so point pip at certifi's bundle (harmless elsewhere).
 setup-lab:
-	.venv/bin/python -m pip install --quiet -e ".[lab]"
+	.venv/bin/python -m pip install --quiet certifi
+	SSL_CERT_FILE="$$(.venv/bin/python -c 'import certifi; print(certifi.where())')" \
+	  .venv/bin/python -m pip install --quiet -e ".[lab]"
 
 setup-app:
 	.venv/bin/python -m pip install --quiet -e ".[app]"
