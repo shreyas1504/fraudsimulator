@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+
 from fraudlab.eval.leaky import has_label_copy, run_leaky, score_transactions
 
 

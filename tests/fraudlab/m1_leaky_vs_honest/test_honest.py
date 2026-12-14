@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+
 from fraudlab.eval.honest import best_f1_threshold, time_split
 
 

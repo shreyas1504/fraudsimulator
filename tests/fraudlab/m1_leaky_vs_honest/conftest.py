@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+
 from fraudlab.data.ulb import make_ulb_standin
 
 

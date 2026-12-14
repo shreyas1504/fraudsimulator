@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from sklearn.metrics import average_precision_score
+
 from fraudlab.eval.bootstrap import (
     average_precision,
     bootstrap_ap,
@@ -12,7 +14,6 @@ from fraudlab.eval.bootstrap import (
     percentile_ci,
     stratified_resample,
 )
-from sklearn.metrics import average_precision_score
 
 
 def test_fast_average_precision_matches_sklearn_with_weights_and_ties():
