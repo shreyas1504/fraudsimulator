@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x5-adapters",
+  "claimed_at": 1797259934.616493,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-a",
+  "status": "claimed",
+  "task": "x5-adapters",
+  "updated_at": 1797259934.616508
+}
