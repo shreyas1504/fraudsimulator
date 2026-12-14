@@ -1,0 +1,25 @@
+# M6 grounded memos. Pre-registration: docs/preregistration/m6-memos.md
+# Every value here is fixed before the sets are generated and before the verifier exists.
+task: m6-memos
+experiment: m6_memos
+m3_results: results/lab/m3_leaderboard.json   # the leaderboard winner and its configuration
+simulator:                  # identical to M3/M4 so the winner is refitted on the same data and split
+  overrides: {days: 21}
+  min_events: 200000
+split: [0.6, 0.2, 0.2]
+alert_share: 0.02           # memos are written for the top 2% of test-period scores (the alerts)
+top_k: 5                    # SHAP factors in each facts packet
+sets_dir: results/lab/m6_memos
+sets:
+  n_planted: 300
+  planted_seed: 42          # pre-registered
+  n_grounded: 1000
+  grounded_seed: 43         # pre-registered
+  n_embellished: 1000
+  embellished_seed: 44      # stated here before generation
+  p_embellish: 0.30         # pre-registered: the embellishing writer adds a claim to 30% of memos
+ci_alpha: 0.05              # Wilson intervals
+thresholds:
+  catch_rate: 1.0
+  max_false_flag: 0.02
+  max_after: 0.01
