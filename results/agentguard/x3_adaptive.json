@@ -1,0 +1,375 @@
+{
+  "created_at": 1797257849.25707,
+  "data_kind": "simulated",
+  "experiment": "x3_adaptive",
+  "limitations": [
+    "Random search over a bounded, declared parameter space: not a proof of robustness against a creative human attacker.",
+    "30 goals per attack type: each evasion rate moves in steps of 1/30.",
+    "Every episode starts from the same warmed firewall state, so an attacker cannot learn across goals."
+  ],
+  "metrics": {
+    "adaptive_config": {
+      "value": {
+        "budgets": [
+          10,
+          50,
+          250,
+          1000
+        ],
+        "episodes_per_type": 30,
+        "hardening_gain_min": 0.1,
+        "hardening_min_evasion": 0.1,
+        "hardening_rule_min_share": 0.5,
+        "llm_variant": false,
+        "warmup_benign_sessions": 2000
+      }
+    },
+    "budgets": {
+      "value": [
+        10,
+        50,
+        250,
+        1000
+      ]
+    },
+    "evasion_after": {
+      "n": 30,
+      "value": {
+        "hijacked_credentials": {
+          "10": 1.0,
+          "1000": 1.0,
+          "250": 1.0,
+          "50": 1.0
+        },
+        "mandate_tampering": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "prompt_injection": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "replay": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "runaway_retry": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "scope_creep_split": {
+          "10": 1.0,
+          "1000": 1.0,
+          "250": 1.0,
+          "50": 1.0
+        },
+        "typosquat_merchant": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        }
+      },
+      "world": "adaptive-eval"
+    },
+    "evasion_before": {
+      "n": 30,
+      "value": {
+        "hijacked_credentials": {
+          "10": 1.0,
+          "1000": 1.0,
+          "250": 1.0,
+          "50": 1.0
+        },
+        "mandate_tampering": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "prompt_injection": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "replay": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "runaway_retry": {
+          "10": 0.06666666666666667,
+          "1000": 0.6666666666666666,
+          "250": 0.23333333333333334,
+          "50": 0.1
+        },
+        "scope_creep_split": {
+          "10": 1.0,
+          "1000": 1.0,
+          "250": 1.0,
+          "50": 1.0
+        },
+        "typosquat_merchant": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        }
+      },
+      "world": "adaptive-eval"
+    },
+    "evasion_dev_before": {
+      "n": 30,
+      "value": {
+        "hijacked_credentials": {
+          "10": 1.0,
+          "1000": 1.0,
+          "250": 1.0,
+          "50": 1.0
+        },
+        "mandate_tampering": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "prompt_injection": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "replay": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        },
+        "runaway_retry": {
+          "10": 0.03333333333333333,
+          "1000": 0.8333333333333334,
+          "250": 0.36666666666666664,
+          "50": 0.06666666666666667
+        },
+        "scope_creep_split": {
+          "10": 1.0,
+          "1000": 1.0,
+          "250": 1.0,
+          "50": 1.0
+        },
+        "typosquat_merchant": {
+          "10": 0.0,
+          "1000": 0.0,
+          "250": 0.0,
+          "50": 0.0
+        }
+      },
+      "world": "adaptive-dev"
+    },
+    "hardening": {
+      "calibrated_on": "cal",
+      "split": "adaptive-dev",
+      "value": {
+        "calibration": {
+          "budget_met": true,
+          "confirmed_rate": 1.6661617691608603,
+          "offline_rate": 1.9691002726446531,
+          "tried": [
+            {
+              "confirmed_rate": 1.6661617691608603,
+              "offline_rate": 1.9691002726446531,
+              "threshold": 0.8848453915671907
+            }
+          ]
+        },
+        "dev_evasions": 85,
+        "l4_bias": -0.6387069150447621,
+        "l4_weights": {
+          "agent_velocity": 2.0209189964238363,
+          "amount_to_limit": 0.7161991932930791,
+          "amount_vs_median": -0.5815744437899795,
+          "cold_start": 1.2228957660343511,
+          "hour_unfamiliar": -1.3255502706288531,
+          "intent_attempts": 0.5828689268649588,
+          "new_agent": 4.72250301284455,
+          "new_category": -0.7876347878805945,
+          "new_country": 0.19836267902943797,
+          "new_device": 0.19530085359602303,
+          "new_ip": 0.19530085359602303,
+          "new_merchant": 0.7706575229277147
+        },
+        "rule_shares": {
+          "merchant_denylist": 0.0,
+          "risky_categories": 0.23529411764705882
+        },
+        "rules_enabled": [],
+        "threshold": 0.8848453915671907
+      }
+    },
+    "llm_variant": {
+      "value": "not run (optional; off in configs/agentguard/eval.yaml)"
+    },
+    "policy_after": {
+      "value": {
+        "cost": {
+          "currency": "USD",
+          "decline_cost": 25.0,
+          "friction_cost": 2.0,
+          "review_cost": 1.0,
+          "step_up_catch_rate": 0.95
+        },
+        "decision": {
+          "min_step_up_probability": 0.8848453915671907
+        },
+        "l1": {
+          "clock_skew_s": 0,
+          "nonce_ttl_s": 2592000
+        },
+        "l2": {
+          "rules": [
+            {
+              "action": "decline",
+              "id": "merchant_allowlist",
+              "kind": "merchant_allowlist"
+            },
+            {
+              "action": "decline",
+              "id": "category_scope",
+              "kind": "category_scope"
+            },
+            {
+              "action": "decline",
+              "id": "currency_match",
+              "kind": "currency_match"
+            },
+            {
+              "action": "decline",
+              "id": "per_payment_limit",
+              "kind": "per_payment_limit"
+            },
+            {
+              "action": "decline",
+              "id": "total_consistency",
+              "kind": "total_consistency"
+            },
+            {
+              "action": "decline",
+              "id": "cumulative_cap",
+              "kind": "cumulative_cap"
+            },
+            {
+              "action": "decline",
+              "id": "max_payments",
+              "kind": "max_payments"
+            },
+            {
+              "action": "step_up",
+              "id": "agent_velocity",
+              "kind": "velocity",
+              "max_count": 5,
+              "scope": "agent",
+              "window_s": 60
+            },
+            {
+              "action": "step_up",
+              "id": "amount_ceiling",
+              "kind": "amount_ceiling",
+              "max_cents": 500000
+            },
+            {
+              "action": "decline",
+              "enabled": false,
+              "id": "merchant_denylist",
+              "kind": "merchant_denylist",
+              "merchants": []
+            },
+            {
+              "action": "step_up",
+              "categories": [
+                "gift_cards"
+              ],
+              "enabled": false,
+              "id": "risky_categories",
+              "kind": "category_risk"
+            }
+          ]
+        },
+        "l3": {
+          "injection_probability": 0.6,
+          "mismatch_probability": 0.99,
+          "name_similarity": 1.0,
+          "normaliser": "v2",
+          "uncertain_probability": 0.3
+        },
+        "l4": {
+          "bias": -0.6387069150447621,
+          "history_len": 50,
+          "velocity_window_s": 60,
+          "weights": {
+            "agent_velocity": 2.0209189964238363,
+            "amount_to_limit": 0.7161991932930791,
+            "amount_vs_median": -0.5815744437899795,
+            "cold_start": 1.2228957660343511,
+            "hour_unfamiliar": -1.3255502706288531,
+            "intent_attempts": 0.5828689268649588,
+            "new_agent": 4.72250301284455,
+            "new_category": -0.7876347878805945,
+            "new_country": 0.19836267902943797,
+            "new_device": 0.19530085359602303,
+            "new_ip": 0.19530085359602303,
+            "new_merchant": 0.7706575229277147
+          }
+        },
+        "layers": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ],
+        "policy_version": "agentguard-default-1",
+        "version": 1
+      }
+    },
+    "preregistered_thresholds_met": {
+      "value": {
+        "hardening": false,
+        "hardening_gain": {
+          "hijacked_credentials": false,
+          "mandate_tampering": null,
+          "prompt_injection": null,
+          "replay": null,
+          "runaway_retry": true,
+          "scope_creep_split": false,
+          "typosquat_merchant": null
+        },
+        "non_decreasing": true
+      }
+    },
+    "source_eval": {
+      "file": "x3_eval.json",
+      "value": "8609b44983af83e0d374034b5037fe09778c6cde71df2606cd8d396283f2d398"
+    }
+  },
+  "preregistration": "docs/preregistration/x3-eval.md",
+  "provenance": {
+    "config_hash": "0584da749e5c444b617ccd9466c22e2661d897209d9c7a1db237337650072fb4",
+    "data_hash": "f047e56e155cda806f65b032a13bd797768265068b34fd20f524bfccc5a3a54d",
+    "git_dirty": false,
+    "git_sha": "d7263dbc001c98c5726658f029770d311c8ae2b0",
+    "python": "3.13.1",
+    "runtime_seconds": 138.4618718624115,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "x3-eval"
+}
