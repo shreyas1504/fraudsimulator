@@ -1,5 +1,5 @@
 {
-  "created_at": 1797251769.243511,
+  "created_at": 1797252848.070636,
   "data_kind": "simulated",
   "experiment": "x2_latency",
   "limitations": [
@@ -110,31 +110,31 @@
     "max_latency_ms": {
       "n": 10000,
       "unit": "ms",
-      "value": 60.5862,
+      "value": 66.164,
       "volatile": true
     },
     "p50_latency_ms": {
       "n": 10000,
       "unit": "ms",
-      "value": 0.4169,
+      "value": 0.4265,
       "volatile": true
     },
     "p99_latency_ms": {
       "n": 10000,
       "unit": "ms",
-      "value": 0.5535,
+      "value": 1.5465,
       "volatile": true
     },
     "p99_latency_ms_noop": {
       "baseline": "approve-all no-op",
       "unit": "ms",
-      "value": 0.0001,
+      "value": 0.0002,
       "volatile": true
     },
     "p99_latency_ms_signature_only": {
       "baseline": "L1 only",
       "unit": "ms",
-      "value": 0.7806,
+      "value": 1.325,
       "volatile": true
     },
     "plain_log_tamper_detection_rate": {
@@ -177,9 +177,9 @@
     "config_hash": "b6c5fb35950623bab2fa7052dfaf7396a1b41aaa83d5b28cd76323fcc6685441",
     "data_hash": "1b195370128a41d210d6f3f5c18f173c411d1ee38743d6e2a331214df0f3366d",
     "git_dirty": false,
-    "git_sha": "a1029130653fc649063c15a87091b1b3b4cf46a0",
+    "git_sha": "9abf289dac34a8faf6a04a7aa097c38915bebea1",
     "python": "3.13.1",
-    "runtime_seconds": 31.370511054992676,
+    "runtime_seconds": 42.61368203163147,
     "seed": 42
   },
   "schema_version": "1.0",
