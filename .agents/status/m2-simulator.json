@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m2-simulator",
   "claimed_at": 1797249723.00956,
   "claims": 1,
+  "done_at": 1797250065.5350459,
   "gate_attempts": 0,
+  "gate_sha": "5c8ff411401ababb197960d8b8739bb41b49f660",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2-simulator",
-  "updated_at": 1797249723.0095758
+  "updated_at": 1797250065.535082
 }
