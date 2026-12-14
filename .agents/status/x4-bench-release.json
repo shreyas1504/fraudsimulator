@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/x4-bench-release",
+  "claimed_at": 1797273940.1781461,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "x4-bench-release",
+  "updated_at": 1797273940.1781619
+}
