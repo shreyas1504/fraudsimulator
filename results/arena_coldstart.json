@@ -1,0 +1,34 @@
+{
+  "created_at": 1797273378.886432,
+  "data_kind": "simulated",
+  "experiment": "arena_coldstart",
+  "limitations": [
+    "Wall-clock on one machine; free hosts are slower and a sleeping host adds its own wake-up time, which this does not measure.",
+    "Simulated shopper and attack; no real payment or merchant is involved."
+  ],
+  "metrics": {
+    "cold_start_seconds": {
+      "budget": 15.0,
+      "n": 3,
+      "note": "median over fresh processes: import of the arena logic, the real firewall and simulator, then the first decision; excludes the web server start",
+      "unit": "seconds",
+      "value": 0.13409091695211828,
+      "volatile": true
+    },
+    "first_decision_action": {
+      "value": "decline"
+    }
+  },
+  "preregistration": null,
+  "provenance": {
+    "config_hash": "ef62b4584420a635627d3a54ec5d8e98450a5431cdda242befb9f0c00c70cd76",
+    "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_dirty": true,
+    "git_sha": "ff9d5ead6bcc648e491c026e0aeb5ad9413156b3",
+    "python": "3.13.1",
+    "runtime_seconds": 0.5876729488372803,
+    "seed": 1
+  },
+  "schema_version": "1.0",
+  "task": "x4-arena"
+}

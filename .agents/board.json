@@ -1726,7 +1726,11 @@
             "shell.arena"
           ],
           "min": 80
-        }
+        },
+        "results": [
+          "results/arena_coldstart.json"
+        ],
+        "reproduce": "{python} scripts/arena_coldstart.py"
       }
     },
     {

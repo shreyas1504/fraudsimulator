@@ -40,7 +40,7 @@ Not required.
 - none for this task
 
 ## Results files
-- `results/arena_coldstart.json` (contracts results envelope, with provenance; produced by `the experiment's reproduce command`)
+- `results/arena_coldstart.json` (contracts results envelope, with provenance; produced by `python scripts/arena_coldstart.py`)
 
 ## Gate (`make gate TASK=x4-arena`)
 ```json
@@ -64,7 +64,11 @@ Not required.
       "shell.arena"
     ],
     "min": 80
-  }
+  },
+  "results": [
+    "results/arena_coldstart.json"
+  ],
+  "reproduce": "{python} scripts/arena_coldstart.py"
 }
 ```
 
