@@ -1,2 +1,43 @@
-creditcard.csv
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+
+# Data (downloaded by scripts/download_data.py, never redistributed)
+data/raw/
+data/cache/
+lake/
 *.csv
+*.parquet
+*.duckdb
+!tests/**/fixtures/*.csv
+
+# Secrets and local environment (nothing here is ever required)
+.env
+.env.*
+*.pem
+*.key
+
+# Tooling
+.DS_Store
+.idea/
+.vscode/
+site/_build/
+site/.cache/
+.dagster/
+dbt/target/
+dbt/logs/
+
+# Multi-agent local state
+.agents/STOP
+.agents/workers/
+.agents/logs/
