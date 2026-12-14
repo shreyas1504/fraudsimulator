@@ -1,0 +1,1337 @@
+{
+  "created_at": 1797284121.492954,
+  "data_kind": "simulated",
+  "experiment": "m5_selection_bias",
+  "limitations": [
+    "Propensities are known exactly here (uniform exploration); real propensities are estimated, which adds error this simulation does not measure.",
+    "One flagging model (logistic regression on the M3 simulator features) and one chargeback model (each unreviewed fraud surfaces with probability q by the next round) are used.",
+    "The legacy model is trained on a fully labelled warm-up block (the first of 11 time blocks); a model that never saw full labels would start from a worse ranking.",
+    "Under uniform exploration the review weights take two values (1 and 1/e), so clipping at the 99th percentile of the weights leaves them unchanged: ipw_clipped equals ipw here.",
+    "Exploration at 1% costs reviewer time that is not priced here.",
+    "Bootstrap intervals resample events independently; frauds in the simulator come in campaigns (bursts on one card or device), so events are not independent."
+  ],
+  "metrics": {
+    "default_fraud_rate_ipw_clipped_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.885
+    },
+    "default_fraud_rate_ipw_clipped_rel_bias": {
+      "ci_high": 0.009953210926355623,
+      "ci_low": -0.03714340852427013,
+      "n": 200,
+      "unit": "relative error",
+      "value": -0.01268188408877418
+    },
+    "default_fraud_rate_ipw_clipped_variance_ratio": {
+      "ci_high": 49.04805018206845,
+      "ci_low": 29.386604745921414,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 37.806044763684596
+    },
+    "default_fraud_rate_ipw_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.885
+    },
+    "default_fraud_rate_ipw_rel_bias": {
+      "ci_high": 0.010970460115057772,
+      "ci_low": -0.03552851555865935,
+      "n": 200,
+      "unit": "relative error",
+      "value": -0.01268188408877418
+    },
+    "default_fraud_rate_ipw_self_normalized_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.88
+    },
+    "default_fraud_rate_ipw_self_normalized_rel_bias": {
+      "ci_high": 0.013401299268881894,
+      "ci_low": -0.0378865775260468,
+      "n": 200,
+      "unit": "relative error",
+      "value": -0.013124955256278855
+    },
+    "default_fraud_rate_ipw_self_normalized_variance_ratio": {
+      "ci_high": 48.83460763937341,
+      "ci_low": 28.893773468480635,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 37.527453037319475
+    },
+    "default_fraud_rate_ipw_variance_ratio": {
+      "ci_high": 48.74572398146732,
+      "ci_low": 29.083658091660077,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 37.806044763684596
+    },
+    "default_fraud_rate_naive_chargebacks_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.0
+    },
+    "default_fraud_rate_naive_chargebacks_rel_bias": {
+      "ci_high": -0.26737021453414345,
+      "ci_low": -0.27265183876290233,
+      "n": 200,
+      "unit": "relative error",
+      "value": -0.27003497376757196
+    },
+    "default_fraud_rate_naive_chargebacks_variance_ratio": {
+      "ci_high": 1.144554471370015,
+      "ci_low": 0.9230416360000432,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 1.0330653224026949
+    },
+    "default_fraud_rate_naive_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.0
+    },
+    "default_fraud_rate_naive_rel_bias": {
+      "ci_high": -0.38243289890013815,
+      "ci_low": -0.38871712700750516,
+      "n": 200,
+      "unit": "relative error",
+      "value": -0.38555041523617944
+    },
+    "default_fraud_rate_naive_variance_ratio": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 1.0
+    },
+    "default_recall_ipw_clipped_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.885
+    },
+    "default_recall_ipw_clipped_rel_bias": {
+      "ci_high": 0.0749720996685861,
+      "ci_low": 0.021158274219157176,
+      "n": 200,
+      "unit": "relative error",
+      "value": 0.045493548812012924
+    },
+    "default_recall_ipw_clipped_variance_ratio": {
+      "ci_high": 1781.8861551024231,
+      "ci_low": 1464.5146091785614,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 1615.2188986007163
+    },
+    "default_recall_ipw_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.885
+    },
+    "default_recall_ipw_rel_bias": {
+      "ci_high": 0.07023114891291976,
+      "ci_low": 0.018431214775028106,
+      "n": 200,
+      "unit": "relative error",
+      "value": 0.045493548812012924
+    },
+    "default_recall_ipw_self_normalized_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.885
+    },
+    "default_recall_ipw_self_normalized_rel_bias": {
+      "ci_high": 0.06963547180243411,
+      "ci_low": 0.020615714917403306,
+      "n": 200,
+      "unit": "relative error",
+      "value": 0.04533826494896544
+    },
+    "default_recall_ipw_self_normalized_variance_ratio": {
+      "ci_high": 1795.1845396556562,
+      "ci_low": 1438.7023179916844,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 1597.8881543395244
+    },
+    "default_recall_ipw_variance_ratio": {
+      "ci_high": 1781.7591935839803,
+      "ci_low": 1467.688133244088,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 1615.2188986007163
+    },
+    "default_recall_naive_chargebacks_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.0
+    },
+    "default_recall_naive_chargebacks_rel_bias": {
+      "ci_high": 0.3755002777854554,
+      "ci_low": 0.3662125772901332,
+      "n": 200,
+      "unit": "relative error",
+      "value": 0.3708226224543253
+    },
+    "default_recall_naive_chargebacks_variance_ratio": {
+      "ci_high": 42.1381549403058,
+      "ci_low": 24.759991780956256,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 32.714483400223436
+    },
+    "default_recall_naive_coverage": {
+      "n": 200,
+      "unit": "share of repetitions",
+      "value": 0.0
+    },
+    "default_recall_naive_rel_bias": {
+      "ci_high": 0.6385851349366403,
+      "ci_low": 0.6214427571375694,
+      "n": 200,
+      "unit": "relative error",
+      "value": 0.629940785468975
+    },
+    "default_recall_naive_variance_ratio": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n": 200,
+      "unit": "variance / naive variance",
+      "value": 1.0
+    },
+    "preregistered_criteria": {
+      "value": {
+        "clipped_and_self_normalized_reported": true,
+        "ipw_unbiased_and_covered": {
+          "fraud_rate": {
+            "abs_rel_bias": 0.01268188408877418,
+            "coverage": 0.885,
+            "pass": false
+          },
+          "recall": {
+            "abs_rel_bias": 0.045493548812012924,
+            "coverage": 0.885,
+            "pass": false
+          }
+        },
+        "naive_bias_below_minus_0_20": {
+          "naive_rel_bias_fraud_rate": -0.38555041523617944,
+          "pass": true
+        },
+        "variance_ratio_reported": true
+      }
+    },
+    "repetition_seeds": {
+      "value": [
+        1000,
+        1199
+      ]
+    },
+    "repetitions": {
+      "value": 200
+    },
+    "settings": {
+      "value": {
+        "default": {
+          "diagnostics": {
+            "mean_chargebacks": 160.205,
+            "mean_events": 128650.925,
+            "mean_explored": 1274.365,
+            "mean_explored_frauds": 5.225,
+            "mean_flagged_frauds": 846.3,
+            "mean_frauds": 1386.24,
+            "reps_with_zero_explored_frauds": 1
+          },
+          "mean_truth": {
+            "fraud_rate": 0.010776130805153468,
+            "recall": 0.6106832359643518
+          },
+          "settings": {
+            "chargeback_q": 0.3,
+            "explore_rate": 0.01,
+            "flag_rate": 0.01,
+            "rounds": 10
+          },
+          "summary": {
+            "fraud_rate": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.885
+                },
+                "rel_bias": {
+                  "ci_high": 0.010970460115057772,
+                  "ci_low": -0.03552851555865935,
+                  "n": 200,
+                  "value": -0.01268188408877418
+                },
+                "std": 0.0019543061932193653,
+                "variance_ratio": {
+                  "ci_high": 48.74572398146732,
+                  "ci_low": 29.083658091660077,
+                  "n": 200,
+                  "value": 37.806044763684596
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.885
+                },
+                "rel_bias": {
+                  "ci_high": 0.009953210926355623,
+                  "ci_low": -0.03714340852427013,
+                  "n": 200,
+                  "value": -0.01268188408877418
+                },
+                "std": 0.0019543061932193653,
+                "variance_ratio": {
+                  "ci_high": 49.04805018206845,
+                  "ci_low": 29.386604745921414,
+                  "n": 200,
+                  "value": 37.806044763684596
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.88
+                },
+                "rel_bias": {
+                  "ci_high": 0.013401299268881894,
+                  "ci_low": -0.0378865775260468,
+                  "n": 200,
+                  "value": -0.013124955256278855
+                },
+                "std": 0.0019470922639628723,
+                "variance_ratio": {
+                  "ci_high": 48.83460763937341,
+                  "ci_low": 28.893773468480635,
+                  "n": 200,
+                  "value": 37.527453037319475
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.38243289890013815,
+                  "ci_low": -0.38871712700750516,
+                  "n": 200,
+                  "value": -0.38555041523617944
+                },
+                "std": 0.00031784251330895094,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.26737021453414345,
+                  "ci_low": -0.27265183876290233,
+                  "n": 200,
+                  "value": -0.27003497376757196
+                },
+                "std": 0.0003230545617629086,
+                "variance_ratio": {
+                  "ci_high": 1.144554471370015,
+                  "ci_low": 0.9230416360000432,
+                  "n": 200,
+                  "value": 1.0330653224026949
+                }
+              }
+            },
+            "recall": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.885
+                },
+                "rel_bias": {
+                  "ci_high": 0.07023114891291976,
+                  "ci_low": 0.018431214775028106,
+                  "n": 200,
+                  "value": 0.045493548812012924
+                },
+                "std": 0.11562311078235243,
+                "variance_ratio": {
+                  "ci_high": 1781.7591935839803,
+                  "ci_low": 1467.688133244088,
+                  "n": 200,
+                  "value": 1615.2188986007163
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.885
+                },
+                "rel_bias": {
+                  "ci_high": 0.0749720996685861,
+                  "ci_low": 0.021158274219157176,
+                  "n": 200,
+                  "value": 0.045493548812012924
+                },
+                "std": 0.11562311078235243,
+                "variance_ratio": {
+                  "ci_high": 1781.8861551024231,
+                  "ci_low": 1464.5146091785614,
+                  "n": 200,
+                  "value": 1615.2188986007163
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.885
+                },
+                "rel_bias": {
+                  "ci_high": 0.06963547180243411,
+                  "ci_low": 0.020615714917403306,
+                  "n": 200,
+                  "value": 0.04533826494896544
+                },
+                "std": 0.11500113975692847,
+                "variance_ratio": {
+                  "ci_high": 1795.1845396556562,
+                  "ci_low": 1438.7023179916844,
+                  "n": 200,
+                  "value": 1597.8881543395244
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.6385851349366403,
+                  "ci_low": 0.6214427571375694,
+                  "n": 200,
+                  "value": 0.629940785468975
+                },
+                "std": 0.0028769277544008136,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.3755002777854554,
+                  "ci_low": 0.3662125772901332,
+                  "n": 200,
+                  "value": 0.3708226224543253
+                },
+                "std": 0.016455041780362667,
+                "variance_ratio": {
+                  "ci_high": 42.1381549403058,
+                  "ci_low": 24.759991780956256,
+                  "n": 200,
+                  "value": 32.714483400223436
+                }
+              }
+            }
+          }
+        },
+        "explore_0.005": {
+          "diagnostics": {
+            "mean_chargebacks": 161.05,
+            "mean_events": 128650.925,
+            "mean_explored": 635.91,
+            "mean_explored_frauds": 2.515,
+            "mean_flagged_frauds": 846.54,
+            "mean_frauds": 1386.24,
+            "reps_with_zero_explored_frauds": 16
+          },
+          "mean_truth": {
+            "fraud_rate": 0.010776130805153468,
+            "recall": 0.6108473989273869
+          },
+          "settings": {
+            "chargeback_q": 0.3,
+            "explore_rate": 0.005,
+            "flag_rate": 0.01,
+            "rounds": 10
+          },
+          "summary": {
+            "fraud_rate": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.915
+                },
+                "rel_bias": {
+                  "ci_high": 0.004238834111090438,
+                  "ci_low": -0.0568802691877406,
+                  "n": 200,
+                  "value": -0.026038344482153187
+                },
+                "std": 0.002479795452936559,
+                "variance_ratio": {
+                  "ci_high": 80.60636839162608,
+                  "ci_low": 46.06345758837413,
+                  "n": 200,
+                  "value": 61.029065617220006
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.915
+                },
+                "rel_bias": {
+                  "ci_high": 0.0033896271257080716,
+                  "ci_low": -0.059327364539237,
+                  "n": 200,
+                  "value": -0.026038344482153187
+                },
+                "std": 0.002479795452936559,
+                "variance_ratio": {
+                  "ci_high": 81.58439906880376,
+                  "ci_low": 45.741079104800605,
+                  "n": 200,
+                  "value": 61.029065617220006
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.905
+                },
+                "rel_bias": {
+                  "ci_high": 0.011138166150096331,
+                  "ci_low": -0.055906875117418035,
+                  "n": 200,
+                  "value": -0.02355731134317091
+                },
+                "std": 0.002486023786258266,
+                "variance_ratio": {
+                  "ci_high": 81.36506110952085,
+                  "ci_low": 47.680142323465766,
+                  "n": 200,
+                  "value": 61.33601570048043
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.38418224927704425,
+                  "ci_low": -0.3908387960434949,
+                  "n": 200,
+                  "value": -0.3873370297896607
+                },
+                "std": 0.00031742965635349,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.2687780205342549,
+                  "ci_low": -0.273596340353575,
+                  "n": 200,
+                  "value": -0.27121643574978427
+                },
+                "std": 0.00032138043118460594,
+                "variance_ratio": {
+                  "ci_high": 1.1625079581340705,
+                  "ci_low": 0.9099141734449314,
+                  "n": 200,
+                  "value": 1.0250471920654023
+                }
+              }
+            },
+            "recall": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.915
+                },
+                "rel_bias": {
+                  "ci_high": 0.12118720203400825,
+                  "ci_low": 0.04715722012404936,
+                  "n": 200,
+                  "value": 0.08447235834964852
+                },
+                "std": 0.15657762577581696,
+                "variance_ratio": {
+                  "ci_high": 7765.477488955076,
+                  "ci_low": 5930.199771339144,
+                  "n": 200,
+                  "value": 6820.967479140342
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.915
+                },
+                "rel_bias": {
+                  "ci_high": 0.11780855190560068,
+                  "ci_low": 0.051422162903324325,
+                  "n": 200,
+                  "value": 0.08447235834964852
+                },
+                "std": 0.15657762577581696,
+                "variance_ratio": {
+                  "ci_high": 7727.61091140779,
+                  "ci_low": 6002.708542032654,
+                  "n": 200,
+                  "value": 6820.967479140342
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.905
+                },
+                "rel_bias": {
+                  "ci_high": 0.11724685531066632,
+                  "ci_low": 0.048935763226625975,
+                  "n": 200,
+                  "value": 0.0822892500139847
+                },
+                "std": 0.15668448785898997,
+                "variance_ratio": {
+                  "ci_high": 7869.02550487959,
+                  "ci_low": 5884.3066311356915,
+                  "n": 200,
+                  "value": 6830.2810898627695
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.6435218865788587,
+                  "ci_low": 0.625831391885333,
+                  "n": 200,
+                  "value": 0.6346822254746263
+                },
+                "std": 0.001895861965943841,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.3778928008285305,
+                  "ci_low": 0.3683469131547539,
+                  "n": 200,
+                  "value": 0.37299692516263233
+                },
+                "std": 0.01638747711735238,
+                "variance_ratio": {
+                  "ci_high": 100.69017853493594,
+                  "ci_low": 56.69597092739896,
+                  "n": 200,
+                  "value": 74.71551056432708
+                }
+              }
+            }
+          }
+        },
+        "explore_0.02": {
+          "diagnostics": {
+            "mean_chargebacks": 159.01,
+            "mean_events": 128650.925,
+            "mean_explored": 2547.235,
+            "mean_explored_frauds": 10.64,
+            "mean_flagged_frauds": 846.93,
+            "mean_frauds": 1386.24,
+            "reps_with_zero_explored_frauds": 0
+          },
+          "mean_truth": {
+            "fraud_rate": 0.010776130805153468,
+            "recall": 0.6111269273595014
+          },
+          "settings": {
+            "chargeback_q": 0.3,
+            "explore_rate": 0.02,
+            "flag_rate": 0.01,
+            "rounds": 10
+          },
+          "summary": {
+            "fraud_rate": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.95
+                },
+                "rel_bias": {
+                  "ci_high": 0.011391096276579112,
+                  "ci_low": -0.01973700112061667,
+                  "n": 200,
+                  "value": -0.005015794065764599
+                },
+                "std": 0.0012538817925415713,
+                "variance_ratio": {
+                  "ci_high": 21.304806994009425,
+                  "ci_low": 12.12832491965297,
+                  "n": 200,
+                  "value": 16.259439797012384
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.95
+                },
+                "rel_bias": {
+                  "ci_high": 0.010929480567462615,
+                  "ci_low": -0.019695141534415827,
+                  "n": 200,
+                  "value": -0.005015794065764599
+                },
+                "std": 0.0012538817925415713,
+                "variance_ratio": {
+                  "ci_high": 21.643371701124895,
+                  "ci_low": 11.931105168820029,
+                  "n": 200,
+                  "value": 16.259439797012384
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.935
+                },
+                "rel_bias": {
+                  "ci_high": 0.011588899873712862,
+                  "ci_low": -0.018685641022121148,
+                  "n": 200,
+                  "value": -0.004583765354170068
+                },
+                "std": 0.0012718609979640936,
+                "variance_ratio": {
+                  "ci_high": 22.0649770806687,
+                  "ci_low": 12.558131757941458,
+                  "n": 200,
+                  "value": 16.72906565624181
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.3781560849161154,
+                  "ci_low": -0.38456077250232296,
+                  "n": 200,
+                  "value": -0.38119592706900407
+                },
+                "std": 0.0003109594839734652,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.26389589968983085,
+                  "ci_low": -0.26905583094380636,
+                  "n": 200,
+                  "value": -0.26655146142267805
+                },
+                "std": 0.00032234963584690663,
+                "variance_ratio": {
+                  "ci_high": 1.1808678131328614,
+                  "ci_low": 0.9741305299351384,
+                  "n": 200,
+                  "value": 1.0745997965514595
+                }
+              }
+            },
+            "recall": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.94
+                },
+                "rel_bias": {
+                  "ci_high": 0.033296268735763655,
+                  "ci_low": 0.003040521172863775,
+                  "n": 200,
+                  "value": 0.017629643313074136
+                },
+                "std": 0.07445235228005323,
+                "variance_ratio": {
+                  "ci_high": 399.09645904636744,
+                  "ci_low": 305.05830746933736,
+                  "n": 200,
+                  "value": 348.1476084048753
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.94
+                },
+                "rel_bias": {
+                  "ci_high": 0.03330361123707395,
+                  "ci_low": 0.0026668620810190715,
+                  "n": 200,
+                  "value": 0.017629643313074136
+                },
+                "std": 0.07445235228005323,
+                "variance_ratio": {
+                  "ci_high": 395.29310737733823,
+                  "ci_low": 306.4564306627146,
+                  "n": 200,
+                  "value": 348.1476084048753
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.94
+                },
+                "rel_bias": {
+                  "ci_high": 0.03322104430154727,
+                  "ci_low": 0.002469517875561235,
+                  "n": 200,
+                  "value": 0.017674995371304035
+                },
+                "std": 0.07530441785934672,
+                "variance_ratio": {
+                  "ci_high": 406.7026796095226,
+                  "ci_low": 312.4370243517079,
+                  "n": 200,
+                  "value": 356.16191689415604
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.6266889298821174,
+                  "ci_low": 0.6098900143087593,
+                  "n": 200,
+                  "value": 0.6182493247911913
+                },
+                "std": 0.003990218846329265,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.36893723251780663,
+                  "ci_low": 0.35996989358515213,
+                  "n": 200,
+                  "value": 0.3642755757079426
+                },
+                "std": 0.016088930022601807,
+                "variance_ratio": {
+                  "ci_high": 21.204753639423863,
+                  "ci_low": 12.710798784453058,
+                  "n": 200,
+                  "value": 16.25776697580969
+                }
+              }
+            }
+          }
+        },
+        "q_0.1": {
+          "diagnostics": {
+            "mean_chargebacks": 54.355,
+            "mean_events": 128650.925,
+            "mean_explored": 1275.33,
+            "mean_explored_frauds": 5.255,
+            "mean_flagged_frauds": 839.475,
+            "mean_frauds": 1386.24,
+            "reps_with_zero_explored_frauds": 1
+          },
+          "mean_truth": {
+            "fraud_rate": 0.010776130805153468,
+            "recall": 0.6057739792671181
+          },
+          "settings": {
+            "chargeback_q": 0.1,
+            "explore_rate": 0.01,
+            "flag_rate": 0.01,
+            "rounds": 10
+          },
+          "summary": {
+            "fraud_rate": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.915
+                },
+                "rel_bias": {
+                  "ci_high": 0.005147664274268951,
+                  "ci_low": -0.03914150702529353,
+                  "n": 200,
+                  "value": -0.016044647814449288
+                },
+                "std": 0.0018756934641894138,
+                "variance_ratio": {
+                  "ci_high": 42.76938223555071,
+                  "ci_low": 26.75350367481716,
+                  "n": 200,
+                  "value": 33.860342806470626
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.915
+                },
+                "rel_bias": {
+                  "ci_high": 0.007109097774201746,
+                  "ci_low": -0.03898409081286802,
+                  "n": 200,
+                  "value": -0.016044647814449288
+                },
+                "std": 0.0018756934641894138,
+                "variance_ratio": {
+                  "ci_high": 42.05608590185729,
+                  "ci_low": 26.763495766963164,
+                  "n": 200,
+                  "value": 33.860342806470626
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.92
+                },
+                "rel_bias": {
+                  "ci_high": 0.005223792988933314,
+                  "ci_low": -0.04077313822013262,
+                  "n": 200,
+                  "value": -0.016960382401092374
+                },
+                "std": 0.0018736842740034235,
+                "variance_ratio": {
+                  "ci_high": 42.38526196523584,
+                  "ci_low": 26.693828042841165,
+                  "n": 200,
+                  "value": 33.787841160711004
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.38703629292511454,
+                  "ci_low": -0.39403288761215655,
+                  "n": 200,
+                  "value": -0.39044420700369753
+                },
+                "std": 0.00032234147569471335,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.34806059482592305,
+                  "ci_low": -0.3546489769424809,
+                  "n": 200,
+                  "value": -0.3512616431310551
+                },
+                "std": 0.00032341138774592235,
+                "variance_ratio": {
+                  "ci_high": 1.051958103912594,
+                  "ci_low": 0.9613411201068127,
+                  "n": 200,
+                  "value": 1.0066493935890477
+                }
+              }
+            },
+            "recall": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.92
+                },
+                "rel_bias": {
+                  "ci_high": 0.07042315939024509,
+                  "ci_low": 0.02098488296441245,
+                  "n": 200,
+                  "value": 0.04584112246881324
+                },
+                "std": 0.11277953060770131,
+                "variance_ratio": {
+                  "ci_high": 1788.4393824110532,
+                  "ci_low": 1462.4751724832556,
+                  "n": 200,
+                  "value": 1608.54105142361
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.92
+                },
+                "rel_bias": {
+                  "ci_high": 0.07115876346681499,
+                  "ci_low": 0.019597375734893587,
+                  "n": 200,
+                  "value": 0.04584112246881324
+                },
+                "std": 0.11277953060770131,
+                "variance_ratio": {
+                  "ci_high": 1795.5537962591018,
+                  "ci_low": 1441.414235173593,
+                  "n": 200,
+                  "value": 1608.54105142361
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.915
+                },
+                "rel_bias": {
+                  "ci_high": 0.0709276279657063,
+                  "ci_low": 0.02262683737572137,
+                  "n": 200,
+                  "value": 0.04680192512840005
+                },
+                "std": 0.11263206768074002,
+                "variance_ratio": {
+                  "ci_high": 1810.1720445103522,
+                  "ci_low": 1434.6869253712862,
+                  "n": 200,
+                  "value": 1604.3373613247122
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.6524980676587008,
+                  "ci_low": 0.6339358808773546,
+                  "n": 200,
+                  "value": 0.6432509408446478
+                },
+                "std": 0.0028119928250500384,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.5507841436829668,
+                  "ci_low": 0.535560985708721,
+                  "n": 200,
+                  "value": 0.5434312236148379
+                },
+                "std": 0.009596154686998266,
+                "variance_ratio": {
+                  "ci_high": 15.020328230297844,
+                  "ci_low": 9.134408498131943,
+                  "n": 200,
+                  "value": 11.64571247982143
+                }
+              }
+            }
+          }
+        },
+        "q_0.6": {
+          "diagnostics": {
+            "mean_chargebacks": 317.13,
+            "mean_events": 128650.925,
+            "mean_explored": 1274.47,
+            "mean_explored_frauds": 5.39,
+            "mean_flagged_frauds": 851.445,
+            "mean_frauds": 1386.24,
+            "reps_with_zero_explored_frauds": 0
+          },
+          "mean_truth": {
+            "fraud_rate": 0.010776130805153468,
+            "recall": 0.6143765911524897
+          },
+          "settings": {
+            "chargeback_q": 0.6,
+            "explore_rate": 0.01,
+            "flag_rate": 0.01,
+            "rounds": 10
+          },
+          "summary": {
+            "fraud_rate": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.93
+                },
+                "rel_bias": {
+                  "ci_high": 0.023892769177343752,
+                  "ci_low": -0.020417222594302422,
+                  "n": 200,
+                  "value": 0.002309071718974723
+                },
+                "std": 0.0018705505604969732,
+                "variance_ratio": {
+                  "ci_high": 46.366453164906964,
+                  "ci_low": 27.611118296437276,
+                  "n": 200,
+                  "value": 35.365632336460656
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.93
+                },
+                "rel_bias": {
+                  "ci_high": 0.02442515224905478,
+                  "ci_low": -0.021825365434687223,
+                  "n": 200,
+                  "value": 0.002309071718974723
+                },
+                "std": 0.0018705505604969732,
+                "variance_ratio": {
+                  "ci_high": 46.42636468741354,
+                  "ci_low": 27.24230248662467,
+                  "n": 200,
+                  "value": 35.365632336460656
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.93
+                },
+                "rel_bias": {
+                  "ci_high": 0.02532661604457422,
+                  "ci_low": -0.02042623923319054,
+                  "n": 200,
+                  "value": 0.0022927301010774994
+                },
+                "std": 0.0018856536665517933,
+                "variance_ratio": {
+                  "ci_high": 46.946667526844855,
+                  "ci_low": 28.271595457151147,
+                  "n": 200,
+                  "value": 35.93903273923036
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.37858062895759736,
+                  "ci_low": -0.3848810204076676,
+                  "n": 200,
+                  "value": -0.38174408404184546
+                },
+                "std": 0.0003145420679571688,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": -0.15111272267037756,
+                  "ci_low": -0.15491692562660916,
+                  "n": 200,
+                  "value": -0.15304190235096662
+                },
+                "std": 0.0003435729715617136,
+                "variance_ratio": {
+                  "ci_high": 1.3892747167586113,
+                  "ci_low": 1.0273594697724164,
+                  "n": 200,
+                  "value": 1.1931100578071179
+                }
+              }
+            },
+            "recall": {
+              "ipw": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.92
+                },
+                "rel_bias": {
+                  "ci_high": 0.04910704899095024,
+                  "ci_low": 0.0023187159605765916,
+                  "n": 200,
+                  "value": 0.024992679129870528
+                },
+                "std": 0.10655984092422753,
+                "variance_ratio": {
+                  "ci_high": 1702.2398769891465,
+                  "ci_low": 1376.1737284142578,
+                  "n": 200,
+                  "value": 1527.9913899597723
+                }
+              },
+              "ipw_clipped": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.92
+                },
+                "rel_bias": {
+                  "ci_high": 0.04811544555307184,
+                  "ci_low": 0.0005552151364253282,
+                  "n": 200,
+                  "value": 0.024992679129870528
+                },
+                "std": 0.10655984092422753,
+                "variance_ratio": {
+                  "ci_high": 1692.4058675703375,
+                  "ci_low": 1374.3298546171031,
+                  "n": 200,
+                  "value": 1527.9913899597723
+                }
+              },
+              "ipw_self_normalized": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.925
+                },
+                "rel_bias": {
+                  "ci_high": 0.04786108624739715,
+                  "ci_low": 0.0027506187439974407,
+                  "n": 200,
+                  "value": 0.025462088269313492
+                },
+                "std": 0.1066093920675246,
+                "variance_ratio": {
+                  "ci_high": 1689.3257241528268,
+                  "ci_low": 1380.3928276602117,
+                  "n": 200,
+                  "value": 1529.4127757913213
+                }
+              },
+              "naive": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.6283369847735512,
+                  "ci_low": 0.6109865912386052,
+                  "n": 200,
+                  "value": 0.6196856960853432
+                },
+                "std": 0.0027260455607129746,
+                "variance_ratio": {
+                  "ci_high": 1.0,
+                  "ci_low": 1.0,
+                  "n": 200,
+                  "value": 1.0
+                }
+              },
+              "naive_chargebacks": {
+                "coverage": {
+                  "n": 200,
+                  "value": 0.0
+                },
+                "rel_bias": {
+                  "ci_high": 0.18374625246252554,
+                  "ci_low": 0.17833140191288885,
+                  "n": 200,
+                  "value": 0.18099573715620332
+                },
+                "std": 0.019351117255429102,
+                "variance_ratio": {
+                  "ci_high": 66.027441711866,
+                  "ci_low": 39.11538366273853,
+                  "n": 200,
+                  "value": 50.39017528013956
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "preregistration": "docs/preregistration/m5-selection-bias.md",
+  "provenance": {
+    "config_hash": "420993183c7449a6ca0e5aa16f12f11ce4060779dd053fd1a23b480b490cf5df",
+    "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_dirty": false,
+    "git_sha": "0586150863b61a165feb656a7278a3795a66dab8",
+    "python": "3.13.1",
+    "runtime_seconds": 310.8802180290222,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m5-selection-bias"
+}
