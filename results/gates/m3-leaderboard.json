@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "task": "m3-leaderboard",
+  "passed": true,
+  "sha": "97b4942d7b06a94e02c7e65fe47c7392773a39b7",
+  "branch": "agent/claude-b/m3-leaderboard",
+  "finished_at": 1797283467.90798,
+  "duration_seconds": 1478.4,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m3-leaderboard"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 36, need >= 12"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m3_leaderboard",
+        "--cov=fraudlab/models",
+        "--cov=fraudlab.eval.leaderboard",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 57.13,
+      "tail": [
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                           Stmts   Miss Branch BrPart  Cover   Missing",
+        "--------------------------------------------------------------------------",
+        "fraudlab/eval/leaderboard.py     349      6     80      7    97%   264, 271, 399, 551, 553, 663->667, 680",
+        "fraudlab/models/zoo.py           110      1      8      1    98%   126, 136->138",
+        "--------------------------------------------------------------------------",
+        "TOTAL                            459      7     88      8    97%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 97.26%",
+        "36 passed, 7 warnings in 56.47s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 216.87,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "211 passed, 117 warnings in 215.21s (0:03:35)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "95 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m03_leaderboard.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 74.58,
+      "tail": [
+        "simulator: 208836 rows, 1616 frauds",
+        "ulb: skipped: data/raw/creditcard.csv not found. ULB needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify ulb`.",
+        "paysim: skipped: data/raw/PS_20174392719_1491204439457_log.csv not found. PaySim needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify paysim`.",
+        "simulator: 1. xgboost 0.8891, 2. lightgbm 0.8781, 3. random_forest 0.8511, 4. logreg 0.7493, 5. isolation_forest 0.4562; mean tau 0.997",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m3_leaderboard.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m03_leaderboard.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 1127.31,
+      "tail": [
+        "simulator: 208836 rows, 1616 frauds",
+        "ulb: skipped: data/raw/creditcard.csv not found. ULB needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify ulb`.",
+        "paysim: skipped: data/raw/PS_20174392719_1491204439457_log.csv not found. PaySim needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify paysim`.",
+        "simulator: 1. xgboost 0.8891, 2. lightgbm 0.8781, 3. random_forest 0.8511, 4. logreg 0.7493, 5. isolation_forest 0.4562; mean tau 0.997",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m3_leaderboard.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['67b85bff6da29dd8b730ec9320ae133e57ff56889d55574207baad90518fce37']",
+        "run2=['67b85bff6da29dd8b730ec9320ae133e57ff56889d55574207baad90518fce37']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m3_leaderboard.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": []
+    }
+  ]
+}

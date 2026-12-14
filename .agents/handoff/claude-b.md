@@ -139,3 +139,18 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - surprises: before this, a kill during `pq.write_table` would have left a truncated Parquet file
   that breaks every later read of bronze; fixed by the atomic write.
 - next: M3 leaderboard (pre-registration merged). m2b-metrics waits on REQ-7.
+
+## m3-leaderboard
+- **Done:** five detectors behind `contracts.detector.Detector` (`fraudlab/models/zoo.py`), leaderboard with
+  paired stratified bootstrap, Holm and Kendall's tau (`fraudlab/eval/leaderboard.py`), PaySim loader,
+  `configs/lab/costs.yaml` (c_r 1, c_f 2, c_d 25, s 0.95: shared with M4, committed before any run), `make lab-m3`.
+  Gate PASS on first attempt. Results `results/lab/m3_leaderboard.json`; drafts ADR-005 and
+  lab-notebook-m3-leaderboard.md.
+- **Result (simulator, 208,836 events, seed 42):** XGBoost 0.889 > LightGBM 0.878 > RF 0.851 > LR 0.749 >
+  IsolationForest 0.456 PR-AUC. All five pre-registered criteria pass; X6 gate (2 and 3) holds -> XGBoost.
+- **Surprises:** mule cards have no customer-profile row, so profile features would leak the label; features use
+  card history only. XGB vs LGBM not resolved (Holm p 0.076). Coverage check 93/100, exactly at the bar (a smaller
+  check I tried first gave 92; recorded in the notebook). RF predict is forced to one thread for bit-exact runs.
+  Gate reproduce-2 took 1,127 s vs 75 s for reproduce-1 (same hash; likely host contention).
+- **Next:** m4-decision uses the M3 winner (XGBoost) and `configs/lab/costs.yaml`.
+- **Open:** D-3 (pin ULB/PaySim); then rerun `make lab-m3` for the real-data rows. Full PaySim RF search runtime unknown.

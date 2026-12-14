@@ -4,7 +4,8 @@
 
 LAB_TEST_PATHS := tests/fraudlab
 # Each entry is a command that regenerates results/lab/*.json from a fixed seed.
-LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py
+LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py \
+	experiments/m03_leaderboard.py
 
 .PHONY: lab-test lab-lint lab-reproduce
 
@@ -42,3 +43,7 @@ lab-backfill: ## M2b: run every daily partition (ingest -> dbt -> model -> score
 	$(PY) -m pipeline.orchestration
 lab-dagster: ## M2b: the same assets in the Dagster UI (local, http://localhost:3000)
 	$(PY) -m dagster dev -m pipeline.definitions
+
+.PHONY: lab-m3
+lab-m3: ## M3: cross-dataset leaderboard (simulator always; ULB, PaySim when present)
+	$(PY) experiments/m03_leaderboard.py --seed $(SEED)

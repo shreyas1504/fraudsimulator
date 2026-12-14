@@ -1,0 +1,9 @@
+# Decision costs for the lab (M3 leaderboard dollar cost, M4 three-way policy). Committed before
+# any run that uses them and never tuned to a result. Values are assumptions, not measured
+# business costs; they mirror the AgentGuard product defaults (agentguard/policy.yaml).
+# Currency units (USD), not cents. Fraud loss on an approved fraud = the transaction amount.
+review_cost: 1.0          # c_r: one step-up / confirmation request
+friction_cost: 2.0        # c_f: bothering a good customer with a step-up
+decline_cost: 25.0        # c_d: declining a good customer (lost margin, churn risk)
+step_up_catch_rate: 0.95  # s: share of frauds a step-up stops
+currency: USD
