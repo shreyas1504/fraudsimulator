@@ -835,3 +835,9 @@ def test_integrator_flag_does_not_extend_to_workers(repo):
         mq(repo, "--once", "--no-rerun", "--integrator-board").stdout.strip().splitlines()[-1]
     )
     assert out["rejected"] == ["agent/claude-b/rogue"] and not out["merged"], out
+
+
+def test_generated_files_do_not_embed_the_checkout_path():
+    """Prompts and cards must be identical in every worktree and in CI, so no absolute paths."""
+    for p in [*(ROOT / ".agents").glob("PROMPT_*.md"), *(ROOT / ".agents" / "tasks").glob("*.md")]:
+        assert str(ROOT) not in p.read_text(), p
