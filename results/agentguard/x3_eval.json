@@ -1,5 +1,5 @@
 {
-  "created_at": 1797257707.042944,
+  "created_at": 1797258600.025504,
   "data_kind": "simulated",
   "experiment": "x3_eval",
   "limitations": [
@@ -980,6 +980,16 @@
       "unit": "per 1,000 benign payments",
       "value": 2.0083423451259077
     },
+    "confirmations_per_1000_benign": {
+      "bootstrap_mean": 2.009746603808285,
+      "ci_high": 3.2569756310270854,
+      "ci_low": 0.9293536432377686,
+      "confirmations": 13,
+      "n": 6473,
+      "same_as": "confirmations_per_1000",
+      "unit": "per 1,000 benign payments",
+      "value": 2.0083423451259077
+    },
     "eval_config": {
       "value": {
         "adaptive": {
@@ -1124,6 +1134,18 @@
       },
       "volatile": true
     },
+    "macro_catch_rate": {
+      "ci_high": 0.859142857142857,
+      "ci_low": 0.8575714285714284,
+      "same_as": "north_star_macro_catch_rate",
+      "split": "eval",
+      "value": 0.8582857142857143
+    },
+    "macro_catch_rate_heldout_variants": {
+      "definition": "mean over attack types of the catch rate on variants 4-5 (eval only)",
+      "seen_variants": 0.8590412909349787,
+      "value": 0.8571428571428571
+    },
     "north_star_macro_catch_rate": {
       "ci_high": 0.859142857142857,
       "ci_low": 0.8575714285714284,
@@ -1135,13 +1157,13 @@
     "p50_latency_ms": {
       "n": 38581,
       "unit": "ms",
-      "value": 0.4197,
+      "value": 0.4157,
       "volatile": true
     },
     "p99_latency_ms": {
       "n": 38581,
       "unit": "ms",
-      "value": 1.1144,
+      "value": 0.5089,
       "volatile": true
     },
     "paired_difference_vs_full": {
@@ -1392,10 +1414,10 @@
   "provenance": {
     "config_hash": "66496b724eb247d7229f8767f8104fdb6d00f141ff8c624b91960bdc485ce3ab",
     "data_hash": "6848635eb07fa4e4094ca02993d26f96270a2b5b5bb7ed7dc3bf825c36c682bd",
-    "git_dirty": false,
-    "git_sha": "d7263dbc001c98c5726658f029770d311c8ae2b0",
+    "git_dirty": true,
+    "git_sha": "0a67846f82b73284da45edd33a0f2ceea3d28b74",
     "python": "3.13.1",
-    "runtime_seconds": 105.68451404571533,
+    "runtime_seconds": 103.96250867843628,
     "seed": 42
   },
   "schema_version": "1.0",

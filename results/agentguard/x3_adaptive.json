@@ -1,5 +1,5 @@
 {
-  "created_at": 1797257849.25707,
+  "created_at": 1797258738.750874,
   "data_kind": "simulated",
   "experiment": "x3_adaptive",
   "limitations": [
@@ -175,6 +175,18 @@
         }
       },
       "world": "adaptive-dev"
+    },
+    "evasion_rate_hardened_max_budget": {
+      "budget": 1000,
+      "definition": "mean over the 7 attack types of the evasion rate at the largest budget",
+      "n": 210,
+      "value": 0.2857142857142857
+    },
+    "evasion_rate_unhardened_max_budget": {
+      "budget": 1000,
+      "definition": "mean over the 7 attack types of the evasion rate at the largest budget",
+      "n": 210,
+      "value": 0.38095238095238093
     },
     "hardening": {
       "calibrated_on": "cal",
@@ -357,17 +369,17 @@
     },
     "source_eval": {
       "file": "x3_eval.json",
-      "value": "8609b44983af83e0d374034b5037fe09778c6cde71df2606cd8d396283f2d398"
+      "value": "3e55a14b653ced5e8e7bda58748270b6c71ce81dccf1845b2aa89e08ecfe101a"
     }
   },
   "preregistration": "docs/preregistration/x3-eval.md",
   "provenance": {
-    "config_hash": "0584da749e5c444b617ccd9466c22e2661d897209d9c7a1db237337650072fb4",
-    "data_hash": "f047e56e155cda806f65b032a13bd797768265068b34fd20f524bfccc5a3a54d",
-    "git_dirty": false,
-    "git_sha": "d7263dbc001c98c5726658f029770d311c8ae2b0",
+    "config_hash": "334ec7ac5506fdc7b994caa69c4af17f8574d61da7aaeaebbcd1122e806d4fbe",
+    "data_hash": "a36a474b00156ec5b8e065a5c8e6e8d803dfba38bf4d2319d881a35e58008140",
+    "git_dirty": true,
+    "git_sha": "0a67846f82b73284da45edd33a0f2ceea3d28b74",
     "python": "3.13.1",
-    "runtime_seconds": 138.4618718624115,
+    "runtime_seconds": 138.2081742286682,
     "seed": 42
   },
   "schema_version": "1.0",
