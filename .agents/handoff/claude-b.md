@@ -179,3 +179,13 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   again at c_f=10, s=0.5.
 - **Note for merge:** mk/lab.mk LAB_REPRODUCE line also edited on the m5 branch (m05); trivial conflict.
 - **Next:** m5-queue / m6 per board.
+
+## m4-conformal (done, gate PASS @ e59570308a)
+- Done: `fraudlab/models/conformal.py` (ceil((n+1)(1-alpha)) threshold, strict alerts, naive and full-set baselines,
+  logit-shift drift), `fraudlab/models/conformal_experiment.py`, `make lab-m4-conformal`; 19 tests, coverage 100%.
+- Result (simulator, XGBoost from M3, 1,000 splits): all three pre-registered criteria pass. Mean false-alert rate
+  0.00996 / 0.04993 / 0.09997 at alpha 0.01 / 0.05 / 0.10; drift at delta 2 gives 0.444 at alpha 0.05 (8.9x).
+- Surprise: the naive and full-set baselines are indistinguishable at 41k calibration rows. Time-ordered calibration
+  overshoots slightly (0.054 at alpha 0.05), from the simulator's drift.
+- Drafts: ADR-008, lab-notebook-m4-conformal.md. ULB/PaySim skipped (no M3 winner; D-3).
+- Next: agent_next (m6-redteam, m6-memos).

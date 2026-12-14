@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "task": "m4-conformal",
+  "passed": true,
+  "sha": "e59570308ac2b7edaa04a4e9e082c3abf5293a51",
+  "branch": "agent/claude-b/m4-conformal",
+  "finished_at": 1797288259.0904808,
+  "duration_seconds": 261.9,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m4-conformal"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 19, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m4_conformal",
+        "--cov=fraudlab.models.conformal",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 5.51,
+      "tail": [
+        "...................                                                      [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name    Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------",
+        "TOTAL      67      0      8      0   100%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 100.00%",
+        "19 passed in 5.13s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 230.59,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "260 passed, 117 warnings in 229.08s (0:03:49)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "116 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_conformal.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 11.54,
+      "tail": [
+        "simulator: 1000 splits of 82941 legitimate rows; drift ratio 8.88",
+        "ulb: skipped: ulb has no M3 winner",
+        "paysim: skipped: paysim has no M3 winner",
+        "simulator: mean within 2 se {'0.01': True, '0.05': True, '0.1': True}",
+        "simulator: share within binomial bound {'0.01': True, '0.05': True, '0.1': True}",
+        "simulator: drift alpha=0.05 delta=2.0 rate 0.4441 (8.88x alpha) pass=True",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m4_conformal.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_conformal.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 11.72,
+      "tail": [
+        "simulator: 1000 splits of 82941 legitimate rows; drift ratio 8.88",
+        "ulb: skipped: ulb has no M3 winner",
+        "paysim: skipped: paysim has no M3 winner",
+        "simulator: mean within 2 se {'0.01': True, '0.05': True, '0.1': True}",
+        "simulator: share within binomial bound {'0.01': True, '0.05': True, '0.1': True}",
+        "simulator: drift alpha=0.05 delta=2.0 rate 0.4441 (8.88x alpha) pass=True",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m4_conformal.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['117b0cf7b7b8ea7e7b2d6b835fddc043bb7bf14c52ce87ef81a7a26c5e832b9c']",
+        "run2=['117b0cf7b7b8ea7e7b2d6b835fddc043bb7bf14c52ce87ef81a7a26c5e832b9c']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m4_conformal.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    }
+  ]
+}
