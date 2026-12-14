@@ -3,9 +3,11 @@
   "branch": "agent/claude-a/x5-adapters",
   "claimed_at": 1797259934.616493,
   "claims": 1,
+  "done_at": 1797260383.272358,
   "gate_attempts": 0,
+  "gate_sha": "bd9e7d4bbe6fe921d53afc066c55c0292904d1aa",
   "owner": "claude-a",
-  "status": "claimed",
+  "status": "done",
   "task": "x5-adapters",
-  "updated_at": 1797259934.616508
+  "updated_at": 1797260383.2723908
 }
