@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m3-leaderboard",
+  "claimed_at": 1797272856.84369,
+  "claims": 1,
+  "done_at": 1797272859.196149,
+  "gate_attempts": 0,
+  "gate_sha": "3d5ced14aa88eef4b826e896055df2d460c927f2",
+  "owner": "cursor",
+  "status": "done",
+  "task": "prereg-m3-leaderboard",
+  "updated_at": 1797272859.1961799
+}

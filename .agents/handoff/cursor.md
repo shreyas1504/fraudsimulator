@@ -65,3 +65,6 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 
 ## resolve-reqs-2
 - REQ-5 applied: `run_gate.cov_target` makes file coverage paths real (pkg/mod.py -> pkg.mod); some earlier cards (x1 mandate_keys.py, x2 decision_log.py, m4/m5 file paths) may now measure lower than before. claude-b resumes with `scripts/agent_claim m2b-lakehouse-dbt --retry`
+
+## prereg-m3-leaderboard
+- wrote `docs/preregistration/m3-leaderboard.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
