@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "contracts-v1-1",
   "passed": true,
-  "sha": "c60af794002ec13b3bd1a34f61f2581241e2f41f",
+  "sha": "93652e774326094f120da69f3bbf981780db0fa6",
   "branch": "agent/cursor/contracts-v1-1",
-  "finished_at": 1797247530.7241979,
-  "duration_seconds": 28.0,
+  "finished_at": 1797248012.0231621,
+  "duration_seconds": 27.8,
   "attempt": 2,
   "python": "3.13.1",
   "steps": [
@@ -20,7 +20,7 @@
         "agent/cursor/contracts-v1-1"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.03,
       "tail": []
     },
     {
@@ -42,10 +42,10 @@
         "tests/root/test_contracts.py"
       ],
       "returncode": 0,
-      "seconds": 1.35,
+      "seconds": 0.41,
       "tail": [
         "............................................                             [100%]",
-        "44 passed in 1.21s"
+        "44 passed in 0.29s"
       ]
     },
     {
@@ -58,11 +58,11 @@
         "tests/root"
       ],
       "returncode": 0,
-      "seconds": 26.14,
+      "seconds": 26.97,
       "tail": [
-        "........................................................................ [ 51%]",
-        "....................................................................     [100%]",
-        "140 passed in 26.01s"
+        "........................................................................ [ 50%]",
+        "......................................................................   [100%]",
+        "142 passed in 26.83s"
       ]
     },
     {
@@ -79,7 +79,7 @@
         "tests/root"
       ],
       "returncode": 0,
-      "seconds": 0.03,
+      "seconds": 0.04,
       "tail": [
         "All checks passed!"
       ]
@@ -99,7 +99,7 @@
         "tests/root"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.03,
       "tail": [
         "24 files already formatted"
       ]

@@ -3,11 +3,11 @@
   "branch": "agent/cursor/contracts-v1-1",
   "claimed_at": 1797247438.149174,
   "claims": 1,
-  "done_at": 1797247530.776673,
+  "done_at": 1797248012.066009,
   "gate_attempts": 1,
-  "gate_sha": "c60af794002ec13b3bd1a34f61f2581241e2f41f",
+  "gate_sha": "93652e774326094f120da69f3bbf981780db0fa6",
   "owner": "cursor",
   "status": "done",
   "task": "contracts-v1-1",
-  "updated_at": 1797247530.776713
+  "updated_at": 1797248012.066049
 }
