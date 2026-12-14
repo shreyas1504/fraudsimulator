@@ -227,7 +227,8 @@ def load_dataset(name: str, cfg: dict[str, Any], seed: int) -> tuple[Dataset | N
     try:
         return loader(cfg[f"{name}_path"]), "ok"
     except FileNotFoundError as e:
-        return None, f"skipped: {e}"
+        # repo-relative paths only: the message is written into a committed results file
+        return None, "skipped: " + str(e).replace(f"{ROOT}/", "")
 
 
 def time_split(t: np.ndarray, fractions: tuple[float, float, float] | list[float]):
