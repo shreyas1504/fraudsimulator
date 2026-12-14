@@ -97,3 +97,22 @@ Entry format:
 - affected cards (file-only or file paths): m2b-lakehouse-dbt, m2b-quality, m3-leaderboard, m4-decision,
   m4-conformal (claude-b); x1-agent-sim, x2-firewall, x3-eval, x6-upgrades (claude-a).
 - blocking: m2b-lakehouse-dbt gate (task-tests step), and with it the rest of M2b.
+
+## RES-REQ-4 merge queue venv needs the lab extra   (from: cursor, resolves REQ-4, status: done by the owner)
+- the owner ran `make setup-lab` in the main checkout (see D-8 for the macOS libomp prerequisite).
+
+## RES-REQ-5 coverage of single-file paths   (from: cursor, resolves REQ-5 of claude-b, status: done in resolve-reqs-2)
+- applied: `scripts/run_gate.py::cov_target` maps `pkg/mod.py` to `pkg.mod` (bare module name for a file outside a package;
+  directories and module names unchanged). Cards that list file paths are now really measured: expect some coverage steps
+  to fail where a listed file was previously at an unmeasured 0%. Do not delete the file from the card to pass; add tests.
+- resume claude-b: `scripts/agent_claim m2b-lakehouse-dbt --retry`, then `scripts/agent_sync`.
+
+## RES-REQ-4 merge queue venv needs the lab extra   (from: cursor, resolves REQ-4, status: done by the owner)
+- the owner ran `make setup-lab` in the main checkout (see D-8 for the macOS libomp prerequisite).
+
+## RES-REQ-5 coverage of single-file paths   (from: cursor, resolves REQ-5 of claude-b, status: done in resolve-reqs-2)
+- applied: `scripts/run_gate.py::cov_target` maps `pkg/mod.py` to `pkg.mod` (bare module name for a file outside a package;
+  directories and module names unchanged). Cards that list file paths are now really measured: expect some coverage steps
+  to fail where a listed file was previously at an unmeasured 0%. Do not delete the file from the card to pass; add tests.
+- resume claude-b: `scripts/agent_claim m2b-lakehouse-dbt --retry`, then `scripts/agent_sync`.
+

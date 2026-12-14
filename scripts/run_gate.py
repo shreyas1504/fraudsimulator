@@ -51,6 +51,21 @@ def run(
     }
 
 
+def cov_target(root: Path, path: str) -> str:
+    """pytest-cov treats a `--cov` value that is not a directory as an importable module name, so a
+    file path measures nothing. Turn `pkg/mod.py` into `pkg.mod` when every parent is a package;
+    for a file in a non-package directory use the bare module name. Directories pass through."""
+    if not (path.endswith(".py") and (root / path).is_file()):
+        return path
+    rel = Path(path).with_suffix("")
+    cur = root
+    for part in rel.parts[:-1]:
+        cur = cur / part
+        if not (cur / "__init__.py").exists():
+            return rel.name
+    return ".".join(rel.parts)
+
+
 def collect_count(paths: list[str], root: Path) -> tuple[int, dict[str, Any]]:
     step = run("collect", [sys.executable, "-m", "pytest", "--collect-only", "-q", *paths], root)
     text = "\n".join(step["tail"])
@@ -116,7 +131,7 @@ def build_and_run(
         cmd = [py, "-m", "pytest", "-q", *tests]
         cov = spec.get("coverage")
         if cov:
-            cmd += [f"--cov={p}" for p in cov["paths"]]
+            cmd += [f"--cov={cov_target(root, p)}" for p in cov["paths"]]
             cmd += [
                 "--cov-report=term-missing:skip-covered",
                 f"--cov-fail-under={cov.get('min', 80)}",

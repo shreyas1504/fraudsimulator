@@ -240,6 +240,46 @@
       }
     },
     {
+      "id": "resolve-reqs-2",
+      "title": "Resolve REQ-5: gate coverage measures single-file paths",
+      "owner": "cursor",
+      "launch": 1,
+      "depends_on": [
+        "agent-ops"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "scripts/run_gate.py turns a coverage path that is a file into its module name before passing it to pytest-cov (directories unchanged), so file-only coverage is really measured.",
+      "files": [
+        "scripts/run_gate.py",
+        "tests/root/test_run_gate_cov.py"
+      ],
+      "acceptance": [
+        "cov_target maps pkg/mod.py to pkg.mod, a file in a non-package dir to its bare module, and leaves directories and module names alone.",
+        "An end-to-end pytest-cov run on the mapped target measures the file (no 'never imported' warning) and enforces the floor."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 3,
+      "gate": {
+        "tests": [
+          "tests/root/test_run_gate_cov.py"
+        ],
+        "min_tests": 5,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ]
+      }
+    },
+    {
       "id": "x1-agent-sim",
       "title": "X1 agent commerce simulator",
       "owner": "claude-a",
@@ -1562,7 +1602,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 6,
+      "priority": 7,
       "gate": {
         "tests": [
           "tests/root/app_shell"
@@ -1610,7 +1650,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 7,
+      "priority": 8,
       "gate": {
         "tests": [
           "tests/root/readme_numbers"
@@ -1663,7 +1703,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 18,
+      "priority": 19,
       "gate": {
         "tests": [
           "tests/root/x4_arena"
@@ -1707,7 +1747,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 19,
+      "priority": 20,
       "gate": {
         "tests": [
           "tests/root/x4_bench_release"
@@ -1746,7 +1786,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 20,
+      "priority": 21,
       "gate": {
         "tests": [
           "tests/root/adrs"
@@ -1793,7 +1833,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 21,
+      "priority": 22,
       "gate": {
         "tests": [
           "tests/root/launch1"
@@ -1834,7 +1874,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 22,
+      "priority": 23,
       "gate": {
         "tests": [
           "tests/root/m7_serving"
@@ -1883,7 +1923,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 23,
+      "priority": 24,
       "gate": {
         "tests": [
           "tests/root/m7_app"
@@ -1926,7 +1966,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 24,
+      "priority": 25,
       "gate": {
         "tests": [
           "tests/root/launch2"
@@ -1970,7 +2010,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 25,
+      "priority": 26,
       "gate": {
         "tests": [
           "tests/root/launch3"
@@ -2013,7 +2053,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 26,
+      "priority": 27,
       "gate": {
         "tests": [
           "tests/root/launch4"
@@ -2052,7 +2092,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 3,
+      "priority": 4,
       "gate": {
         "commands": [
           [
@@ -2084,7 +2124,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 4,
+      "priority": 5,
       "gate": {
         "commands": [
           [
@@ -2116,7 +2156,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 5,
+      "priority": 6,
       "gate": {
         "commands": [
           [
@@ -2148,7 +2188,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 8,
+      "priority": 9,
       "gate": {
         "commands": [
           [
@@ -2180,7 +2220,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 9,
+      "priority": 10,
       "gate": {
         "commands": [
           [
@@ -2212,7 +2252,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 10,
+      "priority": 11,
       "gate": {
         "commands": [
           [
@@ -2244,7 +2284,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 11,
+      "priority": 12,
       "gate": {
         "commands": [
           [
@@ -2276,7 +2316,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 12,
+      "priority": 13,
       "gate": {
         "commands": [
           [
@@ -2308,7 +2348,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 13,
+      "priority": 14,
       "gate": {
         "commands": [
           [
@@ -2340,7 +2380,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 14,
+      "priority": 15,
       "gate": {
         "commands": [
           [
@@ -2372,7 +2412,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 15,
+      "priority": 16,
       "gate": {
         "commands": [
           [
@@ -2404,7 +2444,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 16,
+      "priority": 17,
       "gate": {
         "commands": [
           [
@@ -2436,7 +2476,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 17,
+      "priority": 18,
       "gate": {
         "commands": [
           [

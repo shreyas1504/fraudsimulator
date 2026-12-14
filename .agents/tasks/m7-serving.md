@@ -1,7 +1,7 @@
 # m7-serving: M7 FastAPI /score with Redis online features
 
 ## Owner
-cursor  (launch 4, priority 22)
+cursor  (launch 4, priority 23)
 
 ## Depends on
 - m2-features-parity

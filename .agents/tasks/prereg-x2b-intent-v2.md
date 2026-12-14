@@ -1,7 +1,7 @@
 # prereg-x2b-intent-v2: Pre-register x2b-intent-v2
 
 ## Owner
-cursor  (launch 1, priority 5)
+cursor  (launch 1, priority 6)
 
 ## Depends on
 - agent-ops

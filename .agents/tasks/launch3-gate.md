@@ -1,7 +1,7 @@
 # launch3-gate: LAUNCH 3 gate: evidence base upgrades AgentGuard, tag v3.0
 
 ## Owner
-cursor  (launch 3, priority 25)
+cursor  (launch 3, priority 26)
 
 ## Depends on
 - launch2-gate

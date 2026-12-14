@@ -59,3 +59,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 ## prereg-x2b-intent-v2
 - `docs/preregistration/x2b-intent-v2.md`: v2 benign fixture (seed 44, corrected generator) frozen with a MANIFEST before any verifier commit; three pre-registered fixes (stem before filler check, general short/hyphenated plural rule, detached "s"); targets v2 false-mismatch <= 0.01, planted catch 1.000, v1 not worse than X2's recorded rate; any further fix needs a v3 pre-registration
 - board card for x2b-intent-v2 updated to match (manifest-before-verifier git-order test)
+
+## resolve-reqs-2
+- REQ-5 applied: `run_gate.cov_target` makes file coverage paths real (pkg/mod.py -> pkg.mod); some earlier cards (x1 mandate_keys.py, x2 decision_log.py, m4/m5 file paths) may now measure lower than before. claude-b resumes with `scripts/agent_claim m2b-lakehouse-dbt --retry`
+
+## resolve-reqs-2
+- REQ-5 applied: `run_gate.cov_target` makes file coverage paths real (pkg/mod.py -> pkg.mod); some earlier cards (x1 mandate_keys.py, x2 decision_log.py, m4/m5 file paths) may now measure lower than before. claude-b resumes with `scripts/agent_claim m2b-lakehouse-dbt --retry`
