@@ -39,3 +39,7 @@ class StateStore(Protocol):
     def count_since(self, key: str, since: float) -> int:
         """Number of recorded times >= ``since``."""
         ...
+
+    def count_between(self, key: str, since: float, until: float) -> int:
+        """Number of recorded times in [``since``, ``until``] (robust to out-of-order input)."""
+        ...

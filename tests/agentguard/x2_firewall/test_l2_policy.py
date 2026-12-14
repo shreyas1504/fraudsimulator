@@ -141,3 +141,14 @@ def test_policy_files_validate_and_bad_policies_are_rejected():
     bad2["l2"]["rules"][0]["action"] = "maybe"
     with pytest.raises(PolicyError):
         load_policy(bad2)
+
+
+def test_velocity_ignores_payments_later_than_now(shop):
+    """Out-of-order input (a later payment checked first) must not count toward the window."""
+    fw = l2(shop)
+    for k in range(6):  # six payments a day ahead
+        i = shop.intent()
+        fw.check(i, shop.cart(i), shop.ctx(t=86_000 + k))
+    i = shop.intent()
+    d = fw.check(i, shop.cart(i), shop.ctx(t=60))
+    assert d.action is Action.APPROVE, rules_fired(d)

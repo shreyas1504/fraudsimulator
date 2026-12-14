@@ -119,7 +119,7 @@ def _max_payments(rule, ctx, state):
 
 def _velocity(rule, ctx, state):
     key = _scope_key(ctx, rule.get("scope", "agent"))
-    n = state.count_since(key, ctx.now - float(rule["window_s"]))
+    n = state.count_between(key, ctx.now - float(rule["window_s"]), ctx.now)
     if n >= int(rule["max_count"]):
         return f"{n} payments by this {rule.get('scope', 'agent')} in {rule['window_s']}s"
     return None

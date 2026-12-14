@@ -132,7 +132,7 @@ def extract_features(ctx: CheckContext, state, velocity_window_s: float = 60.0) 
         "cold_start": float(not seen),
         "amount_vs_median": excess,
         "agent_velocity": math.log1p(
-            state.count_since(f"l4:agent:{agent}", ctx.now - velocity_window_s)
+            state.count_between(f"l4:agent:{agent}", ctx.now - velocity_window_s, ctx.now)
         ),
         "intent_attempts": math.log1p(state.get_int(f"l4:intent:{ctx.intent.mandate_id}")),
         "hour_unfamiliar": unfamiliar,

@@ -49,3 +49,6 @@ class RedisStateStore:
 
     def count_since(self, key: str, since: float) -> int:
         return int(self.r.zcount(self._k(key), float(since), "+inf"))
+
+    def count_between(self, key: str, since: float, until: float) -> int:
+        return int(self.r.zcount(self._k(key), float(since), float(until)))

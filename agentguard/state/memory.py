@@ -61,3 +61,9 @@ class MemoryStateStore:
         if not xs:
             return 0
         return len(xs) - bisect.bisect_left(xs, float(since))
+
+    def count_between(self, key: str, since: float, until: float) -> int:
+        xs = self._ts.get(key)
+        if not xs:
+            return 0
+        return bisect.bisect_right(xs, float(until)) - bisect.bisect_left(xs, float(since))

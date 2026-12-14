@@ -35,6 +35,9 @@ def script(s: StateStore) -> list:
     out.append(s.count_since("vel:a1", 150.0))
     out.append(s.count_since("vel:a1", 0.0))
     out.append(s.count_since("vel:none", 0.0))
+    out.append(s.count_between("vel:a1", 120.0, 180.0))  # window excludes the later 200.0
+    out.append(s.count_between("vel:a1", 100.0, 100.0))
+    out.append(s.count_between("vel:none", 0.0, 1e9))
     return out
 
 
@@ -58,6 +61,9 @@ def test_store_follows_the_contract(store):
         [1.0, 2.0, 5.0],
         2,
         4,
+        0,
+        2,
+        1,
         0,
     ]
 
