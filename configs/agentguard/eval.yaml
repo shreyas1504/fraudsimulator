@@ -1,0 +1,45 @@
+# X3 evaluation constants. Every value restates docs/preregistration/x3-eval.md or is a run-size
+# choice fixed before any X3 run. Never edited after results exist.
+master_seed: 42
+sim_config: configs/agentguard/sim.yaml       # the frozen X1 simulator (tag x1-frozen)
+policy: configs/agentguard/policy.yaml        # the shipped policy; X3 fills l4 weights + threshold
+
+# 20,000 benign sessions split 50/25/25; 1,000 attack sessions per type per split.
+# Variants 4 and 5 are held out of development and calibration.
+splits:
+  dev: {benign: 10000, attacks_per_type: 1000, variants: [1, 2, 3]}
+  cal: {benign: 5000, attacks_per_type: 1000, variants: [1, 2, 3]}
+  eval: {benign: 5000, attacks_per_type: 1000, variants: [1, 2, 3, 4, 5]}
+held_out_variants: [4, 5]
+
+# Success thresholds (pre-registered; evaluated on the eval split only).
+friction_budget_per_1000: 2.0     # benign confirmations per 1,000 benign payments
+north_star_min: 0.90
+north_star_ci_low_min: 0.85
+false_block_max: 0.001
+p99_latency_ms_max: 50.0
+heldout_gap_max: 0.10
+
+bootstrap: {resamples: 1000, seed: 42, level: 0.95}
+
+# Ablation: layer sets run through the same calibration and evaluation.
+configs:
+  full: [L1, L2, L3, L4]
+  L1: [L1]
+  L2: [L2]
+  L3: [L3]
+  L4: [L4]
+  L1+L2+L3: [L1, L2, L3]
+
+amount_rule_percentile: 99        # baseline: decline above this percentile of dev benign amounts
+calibration_max_confirm_runs: 6  # real-run confirmations of the offline threshold choice
+human_miss_rate_sensitivity: 0.10 # exploratory: the simulated human misses 10% of attacks
+
+adaptive:
+  budgets: [10, 50, 250, 1000]
+  episodes_per_type: 30
+  warmup_benign_sessions: 2000
+  hardening_rule_min_share: 0.5   # enable a disabled policy rule if it fires on >= this share of dev evasions
+  hardening_min_evasion: 0.10     # condition 6 applies to types whose pre-hardening evasion exceeds this
+  hardening_gain_min: 0.10
+  llm_variant: false              # optional; would replay configs/agentguard/llm_cache/ only

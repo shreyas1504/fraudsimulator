@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x3-eval",
+  "claimed_at": 1797253851.129554,
+  "claims": 1,
+  "done_at": 1797259367.3485692,
+  "gate_attempts": 1,
+  "gate_sha": "9ccc394dab146a1430dd775edc275664fbce811b",
+  "owner": "claude-a",
+  "status": "done",
+  "task": "x3-eval",
+  "updated_at": 1797259367.348605
+}

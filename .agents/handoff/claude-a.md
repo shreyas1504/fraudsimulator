@@ -71,3 +71,24 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   threshold 4 names `agentguard/layers/intent*.py`; the file is `l3_intent.py`, and the test and experiment
   check the wider `agentguard/layers/*intent*.py`. Fill the prereg `## Result` from the results file.
 - next: whatever agent_next gives (x3-eval).
+## x3-eval
+- done: AgentPay-Bench (`agentguard/bench/`: generate, score, evaluate, harden, figures,
+  taxonomy), adaptive attacker (`agentguard/sim/attacks/adaptive.py`), `experiments/x3_eval.py`,
+  `experiments/x3_adaptive.py`, `make product-x3`, `make product-bench`, constants in
+  `configs/agentguard/eval.yaml`. 38 task tests (written first), gate green on attempt 2.
+- results (`results/agentguard/x3_eval.json`, `x3_adaptive.json`, figures in
+  `results/agentguard/figures/`): north star 0.858 [0.858, 0.859] **miss**; confirmations
+  2.008 per 1,000 (budget 2) **miss**; false blocks 0.0040 **miss**; p99 about 0.5 ms met; full
+  beats every layer and baseline (met); held-out variants within gap (met). Adaptive: mean
+  evasion at B=1000 0.381 -> 0.286; hijack and split evade fully before and after hardening
+  (**miss** of condition 6 for those two), runaway retry 0.67 -> 0.
+- surprises: the whole north-star miss is hijacked credentials (0.008); scope-creep splits are
+  1.000 static but 1.000 evasion under search; L2 alone and L1+L2+L3 cannot meet the friction
+  budget at any threshold (velocity floors). Gate attempt 1 failed on README metric names and on
+  the adaptive data hash (it hashed x3_eval.json bytes, which carry latency); fixed, re-run,
+  earlier values identical.
+- for cursor: fill the prereg `## Result` from the results files (notebook has the table);
+  `make product-bench` writes `data-bench/` (add to .gitignore?). Each X3 experiment takes
+  about 4 minutes, so `make reproduce` is now ~10 minutes.
+- notebook `drafts/claude-a/lab-notebook-x3.md`; ADR-021 and ADR-025 evidence drafts.
+- next: x5-adapters.

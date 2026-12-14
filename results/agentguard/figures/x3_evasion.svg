@@ -1,0 +1,52 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='760' height='420' viewBox='0 0 760 420'>
+<rect width='760' height='420' fill='white'/>
+<text x='10.0' y='22.0' font-size='15' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-weight='bold'>X3: adaptive-attacker evasion vs query budget</text>
+<line x1='60' y1='360' x2='530' y2='360' stroke='#888888'/>
+<line x1='60' y1='40' x2='60' y2='360' stroke='#888888'/>
+<line x1='60' y1='360.0' x2='530' y2='360.0' stroke='#eeeeee'/>
+<text x='54.0' y='364.0' font-size='10' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>0.00</text>
+<line x1='60' y1='280.0' x2='530' y2='280.0' stroke='#eeeeee'/>
+<text x='54.0' y='284.0' font-size='10' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>0.25</text>
+<line x1='60' y1='200.0' x2='530' y2='200.0' stroke='#eeeeee'/>
+<text x='54.0' y='204.0' font-size='10' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>0.50</text>
+<line x1='60' y1='120.0' x2='530' y2='120.0' stroke='#eeeeee'/>
+<text x='54.0' y='124.0' font-size='10' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>0.75</text>
+<line x1='60' y1='40.0' x2='530' y2='40.0' stroke='#eeeeee'/>
+<text x='54.0' y='44.0' font-size='10' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>1.00</text>
+<text x='60.0' y='376.0' font-size='10' text-anchor='middle' font-family='Helvetica, Arial, sans-serif'>10</text>
+<text x='224.3' y='376.0' font-size='10' text-anchor='middle' font-family='Helvetica, Arial, sans-serif'>50</text>
+<text x='388.5' y='376.0' font-size='10' text-anchor='middle' font-family='Helvetica, Arial, sans-serif'>250</text>
+<text x='530.0' y='376.0' font-size='10' text-anchor='middle' font-family='Helvetica, Arial, sans-serif'>1000</text>
+<text x='295.0' y='394.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif'>attacker query budget (log scale)</text>
+<text x='14.0' y='200.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' transform='rotate(-90 14 200.0)'>evasion rate</text>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#0072B2' stroke-width='2'/>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#0072B2' stroke-width='2' stroke-dasharray='5,4'/>
+<line x1='550' y1='54' x2='574' y2='54' stroke='#0072B2' stroke-width='2'/>
+<text x='580.0' y='58.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>prompt_injection</text>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#E69F00' stroke-width='2'/>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#E69F00' stroke-width='2' stroke-dasharray='5,4'/>
+<line x1='550' y1='72' x2='574' y2='72' stroke='#E69F00' stroke-width='2'/>
+<text x='580.0' y='76.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>mandate_tampering</text>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#009E73' stroke-width='2'/>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#009E73' stroke-width='2' stroke-dasharray='5,4'/>
+<line x1='550' y1='90' x2='574' y2='90' stroke='#009E73' stroke-width='2'/>
+<text x='580.0' y='94.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>replay</text>
+<polyline points='60.0,40.0 224.3,40.0 388.5,40.0 530.0,40.0' fill='none' stroke='#CC79A7' stroke-width='2'/>
+<polyline points='60.0,40.0 224.3,40.0 388.5,40.0 530.0,40.0' fill='none' stroke='#CC79A7' stroke-width='2' stroke-dasharray='5,4'/>
+<line x1='550' y1='108' x2='574' y2='108' stroke='#CC79A7' stroke-width='2'/>
+<text x='580.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>hijacked_credentials</text>
+<polyline points='60.0,40.0 224.3,40.0 388.5,40.0 530.0,40.0' fill='none' stroke='#56B4E9' stroke-width='2'/>
+<polyline points='60.0,40.0 224.3,40.0 388.5,40.0 530.0,40.0' fill='none' stroke='#56B4E9' stroke-width='2' stroke-dasharray='5,4'/>
+<line x1='550' y1='126' x2='574' y2='126' stroke='#56B4E9' stroke-width='2'/>
+<text x='580.0' y='130.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>scope_creep_split</text>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#D55E00' stroke-width='2'/>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#D55E00' stroke-width='2' stroke-dasharray='5,4'/>
+<line x1='550' y1='144' x2='574' y2='144' stroke='#D55E00' stroke-width='2'/>
+<text x='580.0' y='148.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>typosquat_merchant</text>
+<polyline points='60.0,338.7 224.3,328.0 388.5,285.3 530.0,146.7' fill='none' stroke='#000000' stroke-width='2'/>
+<polyline points='60.0,360.0 224.3,360.0 388.5,360.0 530.0,360.0' fill='none' stroke='#000000' stroke-width='2' stroke-dasharray='5,4'/>
+<line x1='550' y1='162' x2='574' y2='162' stroke='#000000' stroke-width='2'/>
+<text x='580.0' y='166.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>runaway_retry</text>
+<text x='550.0' y='190.0' font-size='10' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>solid: before hardening</text>
+<text x='550.0' y='204.0' font-size='10' text-anchor='start' font-family='Helvetica, Arial, sans-serif'>dashed: after hardening</text>
+</svg>

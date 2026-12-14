@@ -1,0 +1,165 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='906' height='430' viewBox='0 0 906 430'>
+<rect width='906' height='430' fill='white'/>
+<text x='10.0' y='22.0' font-size='15' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-weight='bold'>X3: catch rate per attack type and configuration (eval)</text>
+<text x='196.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 196.0 112)'>prompt_injection</text>
+<text x='288.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 288.0 112)'>mandate_tampering</text>
+<text x='380.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 380.0 112)'>replay</text>
+<text x='472.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 472.0 112)'>hijacked_credentials</text>
+<text x='564.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 564.0 112)'>scope_creep_split</text>
+<text x='656.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 656.0 112)'>typosquat_merchant</text>
+<text x='748.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 748.0 112)'>runaway_retry</text>
+<text x='840.0' y='112.0' font-size='11' text-anchor='start' font-family='Helvetica, Arial, sans-serif' transform='rotate(-35 840.0 112)'>macro</text>
+<text x='142.0' y='139.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>L1</text>
+<rect x='150' y='120' width='90' height='28' fill='#f7fbff'/>
+<text x='195.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='242' y='120' width='90' height='28' fill='#08306b'/>
+<text x='287.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='334' y='120' width='90' height='28' fill='#08306b'/>
+<text x='379.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='426' y='120' width='90' height='28' fill='#f7fbff'/>
+<text x='471.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='518' y='120' width='90' height='28' fill='#f7fbff'/>
+<text x='563.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='610' y='120' width='90' height='28' fill='#f7fbff'/>
+<text x='655.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='702' y='120' width='90' height='28' fill='#c5d0e0'/>
+<text x='747.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.21</text>
+<rect x='794' y='120' width='90' height='28' fill='#acbbd0'/>
+<text x='839.0' y='138.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.32</text>
+<text x='142.0' y='169.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>L1+L2+L3</text>
+<rect x='150' y='150' width='90' height='28' fill='#1b4077'/>
+<text x='195.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.92</text>
+<rect x='242' y='150' width='90' height='28' fill='#08306b'/>
+<text x='287.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='334' y='150' width='90' height='28' fill='#08306b'/>
+<text x='379.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='426' y='150' width='90' height='28' fill='#f6fafe'/>
+<text x='471.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='518' y='150' width='90' height='28' fill='#08306b'/>
+<text x='563.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='610' y='150' width='90' height='28' fill='#08306b'/>
+<text x='655.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='702' y='150' width='90' height='28' fill='#08306b'/>
+<text x='747.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='794' y='150' width='90' height='28' fill='#2d4f82'/>
+<text x='839.0' y='168.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.85</text>
+<text x='142.0' y='199.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>L2</text>
+<rect x='150' y='180' width='90' height='28' fill='#1b4077'/>
+<text x='195.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.92</text>
+<rect x='242' y='180' width='90' height='28' fill='#3d5d8c'/>
+<text x='287.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.78</text>
+<rect x='334' y='180' width='90' height='28' fill='#1c4177'/>
+<text x='379.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.92</text>
+<rect x='426' y='180' width='90' height='28' fill='#f5fafe'/>
+<text x='471.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+<rect x='518' y='180' width='90' height='28' fill='#08306b'/>
+<text x='563.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='610' y='180' width='90' height='28' fill='#08306b'/>
+<text x='655.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='702' y='180' width='90' height='28' fill='#08306b'/>
+<text x='747.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='794' y='180' width='90' height='28' fill='#375888'/>
+<text x='839.0' y='198.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.80</text>
+<text x='142.0' y='229.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>L3</text>
+<rect x='150' y='210' width='90' height='28' fill='#08306b'/>
+<text x='195.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='242' y='210' width='90' height='28' fill='#153b73'/>
+<text x='287.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.95</text>
+<rect x='334' y='210' width='90' height='28' fill='#f7fbff'/>
+<text x='379.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='426' y='210' width='90' height='28' fill='#f7fbff'/>
+<text x='471.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='518' y='210' width='90' height='28' fill='#ccd7e5'/>
+<text x='563.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.18</text>
+<rect x='610' y='210' width='90' height='28' fill='#08306b'/>
+<text x='655.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='702' y='210' width='90' height='28' fill='#aabacf'/>
+<text x='747.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.32</text>
+<rect x='794' y='210' width='90' height='28' fill='#8197b6'/>
+<text x='839.0' y='228.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.49</text>
+<text x='142.0' y='259.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>L4</text>
+<rect x='150' y='240' width='90' height='28' fill='#b5c3d6'/>
+<text x='195.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.28</text>
+<rect x='242' y='240' width='90' height='28' fill='#d4dde9'/>
+<text x='287.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.15</text>
+<rect x='334' y='240' width='90' height='28' fill='#cad4e3'/>
+<text x='379.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.19</text>
+<rect x='426' y='240' width='90' height='28' fill='#f3f8fc'/>
+<text x='471.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.02</text>
+<rect x='518' y='240' width='90' height='28' fill='#b1c0d4'/>
+<text x='563.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.29</text>
+<rect x='610' y='240' width='90' height='28' fill='#f7fbff'/>
+<text x='655.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='702' y='240' width='90' height='28' fill='#08306b'/>
+<text x='747.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='794' y='240' width='90' height='28' fill='#b5c3d6'/>
+<text x='839.0' y='258.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.28</text>
+<text x='142.0' y='289.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>amount_rule</text>
+<rect x='150' y='270' width='90' height='28' fill='#dce4ee'/>
+<text x='195.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.11</text>
+<rect x='242' y='270' width='90' height='28' fill='#ebf1f8'/>
+<text x='287.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.05</text>
+<rect x='334' y='270' width='90' height='28' fill='#f4f8fd'/>
+<text x='379.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+<rect x='426' y='270' width='90' height='28' fill='#f4f8fd'/>
+<text x='471.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+<rect x='518' y='270' width='90' height='28' fill='#f5f9fe'/>
+<text x='563.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+<rect x='610' y='270' width='90' height='28' fill='#f3f8fd'/>
+<text x='655.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+<rect x='702' y='270' width='90' height='28' fill='#d3dde9'/>
+<text x='747.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.15</text>
+<rect x='794' y='270' width='90' height='28' fill='#ebf0f7'/>
+<text x='839.0' y='288.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.05</text>
+<text x='142.0' y='319.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>approve_all</text>
+<rect x='150' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='195.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='242' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='287.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='334' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='379.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='426' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='471.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='518' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='563.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='610' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='655.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='702' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='747.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='794' y='300' width='90' height='28' fill='#f7fbff'/>
+<text x='839.0' y='318.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<text x='142.0' y='349.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>full</text>
+<rect x='150' y='330' width='90' height='28' fill='#08306b'/>
+<text x='195.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='242' y='330' width='90' height='28' fill='#08306b'/>
+<text x='287.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='334' y='330' width='90' height='28' fill='#08306b'/>
+<text x='379.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='426' y='330' width='90' height='28' fill='#f5f9fe'/>
+<text x='471.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+<rect x='518' y='330' width='90' height='28' fill='#08306b'/>
+<text x='563.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='610' y='330' width='90' height='28' fill='#08306b'/>
+<text x='655.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='702' y='330' width='90' height='28' fill='#08306b'/>
+<text x='747.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>1.00</text>
+<rect x='794' y='330' width='90' height='28' fill='#2a4d80'/>
+<text x='839.0' y='348.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='white'>0.86</text>
+<text x='142.0' y='379.0' font-size='12' text-anchor='end' font-family='Helvetica, Arial, sans-serif'>random_step_up</text>
+<rect x='150' y='360' width='90' height='28' fill='#f7fbff'/>
+<text x='195.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='242' y='360' width='90' height='28' fill='#f7fbff'/>
+<text x='287.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='334' y='360' width='90' height='28' fill='#f6faff'/>
+<text x='379.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='426' y='360' width='90' height='28' fill='#f6faff'/>
+<text x='471.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='518' y='360' width='90' height='28' fill='#f4f8fd'/>
+<text x='563.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+<rect x='610' y='360' width='90' height='28' fill='#f7fbff'/>
+<text x='655.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.00</text>
+<rect x='702' y='360' width='90' height='28' fill='#eef4fa'/>
+<text x='747.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.04</text>
+<rect x='794' y='360' width='90' height='28' fill='#f5f9fe'/>
+<text x='839.0' y='378.0' font-size='11' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' fill='#222222'>0.01</text>
+</svg>

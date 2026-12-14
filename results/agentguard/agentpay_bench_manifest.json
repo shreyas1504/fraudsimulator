@@ -1,0 +1,106 @@
+{
+  "generator": "agentguard/bench/generate.py",
+  "held_out_variants": [
+    4,
+    5
+  ],
+  "master_seed": 42,
+  "name": "AgentPay-Bench",
+  "simulator_tag": "x1-frozen",
+  "splits": {
+    "cal": {
+      "by_type": {
+        "benign": 5000,
+        "hijacked_credentials": 1000,
+        "mandate_tampering": 1000,
+        "prompt_injection": 1000,
+        "replay": 1000,
+        "runaway_retry": 1000,
+        "scope_creep_split": 1000,
+        "typosquat_merchant": 1000
+      },
+      "by_variant": {
+        "1": 2284,
+        "2": 2404,
+        "3": 2312
+      },
+      "payments": {
+        "benign": 6602,
+        "fraud": 29349,
+        "setup": 2000
+      },
+      "seed": 17014504944871435970,
+      "sessions": 12000,
+      "stream_hash": "12a5816371f60964e3951e2a30f76fa189b6a307498182a45745c113159de880",
+      "variants": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dev": {
+      "by_type": {
+        "benign": 10000,
+        "hijacked_credentials": 1000,
+        "mandate_tampering": 1000,
+        "prompt_injection": 1000,
+        "replay": 1000,
+        "runaway_retry": 1000,
+        "scope_creep_split": 1000,
+        "typosquat_merchant": 1000
+      },
+      "by_variant": {
+        "1": 2380,
+        "2": 2295,
+        "3": 2325
+      },
+      "payments": {
+        "benign": 13176,
+        "fraud": 29533,
+        "setup": 2000
+      },
+      "seed": 425187770369576559,
+      "sessions": 17000,
+      "stream_hash": "0551be1da1b41c88ca1ad9b28cc089acf7b036106788386421ba84ae92116cac",
+      "variants": [
+        1,
+        2,
+        3
+      ]
+    },
+    "eval": {
+      "by_type": {
+        "benign": 5000,
+        "hijacked_credentials": 1000,
+        "mandate_tampering": 1000,
+        "prompt_injection": 1000,
+        "replay": 1000,
+        "runaway_retry": 1000,
+        "scope_creep_split": 1000,
+        "typosquat_merchant": 1000
+      },
+      "by_variant": {
+        "1": 1425,
+        "2": 1408,
+        "3": 1411,
+        "4": 1408,
+        "5": 1348
+      },
+      "payments": {
+        "benign": 6473,
+        "fraud": 30108,
+        "setup": 2000
+      },
+      "seed": 16462501408381340549,
+      "sessions": 12000,
+      "stream_hash": "015b5e6f09c3159703351cf852c0be9856cf9f7206fcaf7f264bcbf8153ae80a",
+      "variants": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}
