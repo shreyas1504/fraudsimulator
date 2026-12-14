@@ -1,7 +1,7 @@
 # x4-bench-release: X4 AgentPay-Bench v1.0 packaging, scoring docs, contribution guide
 
 ## Owner
-cursor  (launch 1, priority 19)
+cursor  (launch 1, priority 20)
 
 ## Depends on
 - x3-eval
