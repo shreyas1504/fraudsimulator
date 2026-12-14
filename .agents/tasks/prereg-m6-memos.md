@@ -1,7 +1,7 @@
 # prereg-m6-memos: Pre-register m6-memos
 
 ## Owner
-cursor  (launch 3, priority 12)
+cursor  (launch 3, priority 13)
 
 ## Depends on
 - agent-ops

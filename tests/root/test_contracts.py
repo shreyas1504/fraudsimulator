@@ -363,3 +363,31 @@ def test_data_hash_changes_with_file_content(tmp_path):
     h1 = results.data_hash([f])
     f.write_bytes(b"abd")
     assert results.data_hash([f]) != h1
+
+
+# ------------------------------------------------------------------ 1.1.0: attack variant id
+
+
+def test_contract_version_is_1_1_0():
+    assert CONTRACT_VERSION == "1.1.0"
+
+
+@pytest.mark.parametrize("variant", [1, 2, 3, 4, 5])
+def test_ground_truth_variant_accepts_1_to_5(variant):
+    ev = event_dict(agent=True)
+    ev["ground_truth"]["variant"] = variant
+    validate(ev, "payment_attempt")
+
+
+@pytest.mark.parametrize("variant", [0, 6, -1, 2.5, "3", None, True])
+def test_ground_truth_variant_rejects_everything_else(variant):
+    ev = event_dict(agent=True)
+    ev["ground_truth"]["variant"] = variant
+    with pytest.raises(ValidationError):
+        validate(ev, "payment_attempt")
+
+
+def test_events_without_variant_still_validate():
+    ev = event_dict(agent=True)
+    assert "variant" not in ev["ground_truth"]
+    validate(ev, "payment_attempt")

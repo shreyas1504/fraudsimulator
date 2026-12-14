@@ -1,7 +1,7 @@
 # prereg-m4-conformal: Pre-register m4-conformal
 
 ## Owner
-cursor  (launch 3, priority 8)
+cursor  (launch 3, priority 9)
 
 ## Depends on
 - agent-ops

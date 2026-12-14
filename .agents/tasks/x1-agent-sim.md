@@ -5,6 +5,7 @@ claude-a  (launch 1, priority 1)
 
 ## Depends on
 - agent-ops
+- contracts-v1-1
 
 ## Goal
 In-process, seeded simulator: users issue Ed25519-signed intent mandates, agents shop simulated merchants, build cart mandates bound to the intent by hash, and pay. Benign sessions plus the 7 attack types (prompt injection hidden in a merchant page, mandate tampering, replay, hijacked credentials, scope creep via split purchases, typosquatted merchant, runaway retry loop), each with ground truth and taxonomy tags (contracts.events.ATTACK_TAXONOMY). Emits `payment_attempt` events (source=agent).
@@ -37,6 +38,8 @@ Write these FIRST (failing), then build. Tests live in `tests/agentguard/x1_agen
 5. Attack parameters (rates, amounts) come from configs/agentguard/sim.yaml; fraud mix within configured tolerance over 10k sessions.
 6. The generator only emits simulated sessions against simulated merchants (a test asserts all merchant ids end in .example).
 7. Throughput: >= 2,000 sessions per second on a laptop (bench test, loose bound).
+8. Each attack type has 5 generator variants; every attack event carries ground_truth.variant in 1..5 (contracts 1.1.0). X3's pre-registration holds variants 4 and 5 out of development, so the generator must support selecting variants by id.
+9. When X1's gate is done, tag the merge commit `x1-frozen` (git tag x1-frozen): the generators are frozen from then on (X3 pre-registration).
 
 ## Pre-registration
 Not required.

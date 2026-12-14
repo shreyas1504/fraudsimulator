@@ -5,5 +5,5 @@ Changing a contract needs a request to the integrator (``.agents/requests.md``) 
 ``CONTRACT_VERSION``. Tracks code against these types; they never import each other.
 """
 
-CONTRACT_VERSION = "1.0.0"
+CONTRACT_VERSION = "1.1.0"
 SCHEMA_VERSION = "1.0"  # version of the data documents (Mandate, events, envelopes)

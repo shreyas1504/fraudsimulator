@@ -38,7 +38,8 @@ def compile_tasks() -> list[dict]:
     ]
     assert set(order) == set(prereg_ids), "PREREG_ORDER must list every prereg task"
     cursor_order = (
-        [f"prereg-{i}" for i in order[:3]]
+        ["contracts-v1-1"]
+        + [f"prereg-{i}" for i in order[:3]]
         + ["app-shell", "readme-numbers"]
         + [f"prereg-{i}" for i in order[3:]]
         + [

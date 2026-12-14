@@ -115,6 +115,22 @@ task(
     min_tests=60,
 )
 
+task(
+    id="contracts-v1-1",
+    title="Contracts 1.1.0: attack variant id in ground_truth",
+    owner="cursor",
+    launch=1,
+    depends_on=["agent-ops"],
+    goal="Additive contract change required by the X3 pre-registration (held-out attack variants): optional integer `ground_truth.variant` in 1..5. Bumps CONTRACT_VERSION to 1.1.0 and the schema lock.",
+    files=["contracts/**", "tests/root/test_contracts.py"],
+    acceptance=[
+        "ground_truth.variant accepts integers 1..5 and rejects 0, 6 and non-integers; events without it still validate.",
+        "CONTRACT_VERSION and schemas.lock.json agree (1.1.0).",
+    ],
+    gate_tests=["tests/root/test_contracts.py"],
+    min_tests=30,
+)
+
 # ------------------------------------------------------------------ integrator: pre-registrations first
 # (prereg tasks are generated from `prereg=True` on the task they unlock; order below sets priority)
 
@@ -140,7 +156,7 @@ task(
     title="X1 agent commerce simulator",
     owner="claude-a",
     launch=1,
-    depends_on=["agent-ops"],
+    depends_on=["agent-ops", "contracts-v1-1"],
     goal=(
         "In-process, seeded simulator: users issue Ed25519-signed intent mandates, agents shop simulated "
         "merchants, build cart mandates bound to the intent by hash, and pay. Benign sessions plus the 7 attack "
@@ -162,6 +178,8 @@ task(
         "Attack parameters (rates, amounts) come from configs/agentguard/sim.yaml; fraud mix within configured tolerance over 10k sessions.",
         "The generator only emits simulated sessions against simulated merchants (a test asserts all merchant ids end in .example).",
         "Throughput: >= 2,000 sessions per second on a laptop (bench test, loose bound).",
+        "Each attack type has 5 generator variants; every attack event carries ground_truth.variant in 1..5 (contracts 1.1.0). X3's pre-registration holds variants 4 and 5 out of development, so the generator must support selecting variants by id.",
+        "When X1's gate is done, tag the merge commit `x1-frozen` (git tag x1-frozen): the generators are frozen from then on (X3 pre-registration).",
     ],
     adr=[
         "ADR-022 which agent payment spec to model (AP2 vs x402 vs card-network tokens) and what we simplify",

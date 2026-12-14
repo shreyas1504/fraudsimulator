@@ -1,8 +1,8 @@
 {
-  "contract_version": "1.0.0",
+  "contract_version": "1.1.0",
   "schemas": {
     "mandate": "dbcf12d6c4400a26cfc3defc179d3ee7306498ee6b1af9be3a6ce7cb59db22cd",
-    "payment_attempt": "5d364076d24dc603bb5f4d317382bc6044c5b58126880384e420a3246adf4de8",
+    "payment_attempt": "9d3e04c65adfcce70bdb6332840ccd8b97f98b233a9975bb20bb07ee668e9a70",
     "detector": "b752855a96b33ba3afeaa312c0bf6d0edf1608b27e5c12e6bd87b72c906791e4",
     "decision_policy": "dab8ca01cb5e6d7e26c22e91f80602096dfb29796200b2b71e168011e0668c66",
     "results_envelope": "557fdd7db026a50614c9bab5fa29838b99ace870a1ea12b6ea2f576f777b3a36"

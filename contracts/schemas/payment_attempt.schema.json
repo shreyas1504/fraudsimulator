@@ -49,6 +49,7 @@
         "is_fraud": {"type": "boolean"},
         "scenario": {"type": "string", "description": "benign, a card scenario (card_testing, account_takeover, device_ring, merchant_collusion) or agent_attack"},
         "attack_type": {"enum": ["prompt_injection", "mandate_tampering", "replay", "hijacked_credentials", "scope_creep_split", "typosquat_merchant", "runaway_retry", null]},
+        "variant": {"type": "integer", "minimum": 1, "maximum": 5, "description": "attack generator variant id (1..5); variants 4 and 5 are held out of development (docs/preregistration/x3-eval.md)"},
         "taxonomy": {
           "type": "object",
           "additionalProperties": false,

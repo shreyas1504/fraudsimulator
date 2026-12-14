@@ -1,7 +1,7 @@
 # readme-numbers: README generator and README-numbers drift test
 
 ## Owner
-cursor  (launch 1, priority 5)
+cursor  (launch 1, priority 6)
 
 ## Depends on
 - agent-ops
