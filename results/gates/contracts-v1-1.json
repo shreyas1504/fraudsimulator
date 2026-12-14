@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "contracts-v1-1",
   "passed": true,
-  "sha": "93652e774326094f120da69f3bbf981780db0fa6",
+  "sha": "717899c74506457b5b4d167b38013a00fdd60cd4",
   "branch": "agent/cursor/contracts-v1-1",
-  "finished_at": 1797248012.0231621,
-  "duration_seconds": 27.8,
+  "finished_at": 1797248097.4729059,
+  "duration_seconds": 28.4,
   "attempt": 2,
   "python": "3.13.1",
   "steps": [
@@ -42,10 +42,10 @@
         "tests/root/test_contracts.py"
       ],
       "returncode": 0,
-      "seconds": 0.41,
+      "seconds": 1.35,
       "tail": [
         "............................................                             [100%]",
-        "44 passed in 0.29s"
+        "44 passed in 1.22s"
       ]
     },
     {
@@ -58,11 +58,11 @@
         "tests/root"
       ],
       "returncode": 0,
-      "seconds": 26.97,
+      "seconds": 26.55,
       "tail": [
         "........................................................................ [ 50%]",
         "......................................................................   [100%]",
-        "142 passed in 26.83s"
+        "142 passed in 26.42s"
       ]
     },
     {
