@@ -7,6 +7,7 @@ LAB_TEST_PATHS := tests/fraudlab
 LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py \
 	experiments/m03_leaderboard.py experiments/m04_decision.py experiments/m05_selection_bias.py
 LAB_REPRODUCE += experiments/m05_queue.py
+LAB_REPRODUCE += experiments/m06_memos.py
 
 .PHONY: lab-test lab-lint lab-reproduce
 
@@ -60,3 +61,9 @@ lab-m5: ## M5: selection bias from the review feedback loop (naive vs IPW), 200 
 .PHONY: lab-m5-queue
 lab-m5-queue: ## M5: analyst queue simulator (FIFO vs probability vs expected loss), Erlang-C validity
 	$(PY) experiments/m05_queue.py --seed $(SEED)
+
+.PHONY: lab-m6-memo-sets lab-m6-memos
+lab-m6-memo-sets: ## M6: regenerate the frozen memo sets (already committed; output must match the manifest)
+	$(PY) experiments/m06_memo_sets.py --seed $(SEED)
+lab-m6-memos: ## M6: rule verifier vs baselines on the frozen memo sets
+	$(PY) experiments/m06_memos.py --seed $(SEED)

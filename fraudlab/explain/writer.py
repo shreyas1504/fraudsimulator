@@ -121,3 +121,27 @@ class LLMWriter:
 def make_writer(llm: Callable[[str], str] | None = None) -> TemplateWriter | LLMWriter:
     """The template unless the caller supplies an LLM callable; no key is ever read or needed."""
     return TemplateWriter() if llm is None else LLMWriter(llm)
+
+
+def write_grounded_memo(
+    packet: FactsPacket,
+    llm: Callable[[str], str] | None = None,
+    verifier: Any = None,
+) -> tuple[str, str, Any]:
+    """Write a memo and verify it; an LLM draft that fails falls back to the template.
+
+    Returns (text, writer used: "template" | "llm" | "template_fallback", verification result).
+    """
+    from fraudlab.explain.verifier import GroundedVerifier
+
+    v = verifier or GroundedVerifier()
+    writer = make_writer(llm)
+    if isinstance(writer, TemplateWriter):
+        text = writer.write(packet, style=0)
+        return text, "template", v.verify(packet, text)
+    draft = writer.write(packet)
+    result = v.verify(packet, draft)
+    if result.verdict.value == "grounded":
+        return draft, "llm", result
+    text = TemplateWriter().write(packet, style=0)
+    return text, "template_fallback", v.verify(packet, text)
