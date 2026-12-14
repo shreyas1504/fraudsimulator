@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m4-conformal",
+  "claimed_at": 1797287769.35367,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m4-conformal",
+  "updated_at": 1797287769.3536892
+}
