@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import duckdb
 import pytest
+
 from pipeline.checks import (
     check_amount_range,
     check_freshness,
@@ -12,7 +13,6 @@ from pipeline.checks import (
     check_row_count_anomaly,
     run_checks,
 )
-
 from pipeline.lakehouse import connect
 
 
