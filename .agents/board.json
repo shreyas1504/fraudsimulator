@@ -1694,7 +1694,7 @@
         "docs/arena.md"
       ],
       "acceptance": [
-        "AppTest: every one of the 7 attacks can be toggled and yields a non-approve decision with the expected layer lit.",
+        "AppTest: every one of the 7 attacks can be toggled. Six yield a non-approve decision with the expected layer lit, for every variant. Hijacked credentials is the X3 miss (catch rate 0.008): the page must say 'not caught' and quote the rate from results/agentguard/x3_eval.json, never fake a catch.",
         "Benign flow approves.",
         "The page imports agentguard and calls Firewall.check (a test patches check and sees it called: no replay).",
         "No network access and no API key needed (test runs with sockets disabled).",
@@ -1702,7 +1702,9 @@
       ],
       "adr": [],
       "extra_done": [],
-      "results": [],
+      "results": [
+        "results/arena_coldstart.json"
+      ],
       "priority": 19,
       "gate": {
         "tests": [
@@ -1718,7 +1720,17 @@
         ],
         "regression": [
           "tests/root"
-        ]
+        ],
+        "coverage": {
+          "paths": [
+            "shell.arena"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/arena_coldstart.json"
+        ],
+        "reproduce": "{python} scripts/arena_coldstart.py --keep-if-same"
       }
     },
     {

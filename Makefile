@@ -9,12 +9,13 @@ TASK ?=
 unexport TASK
 
 .DEFAULT_GOAL := help
-.PHONY: help setup setup-lab setup-app test test-root lint fmt gate reproduce readme readme-check doctor clean hooks
+.PHONY: help setup setup-lab setup-app app test test-root lint fmt gate reproduce readme readme-check doctor clean hooks
 
 help:
 	@echo "setup        create .venv, install dev + product extras and the git hooks"
 	@echo "setup-lab    additionally install the lab extras (claude-b, integrator)"
 	@echo "setup-app    additionally install the app extras (integrator)"
+	@echo "app          run the Streamlit app (home page + Agent Checkout Arena)"
 	@echo "test         run every test (root + product + lab)"
 	@echo "lint         ruff check + ruff format --check"
 	@echo "fmt          ruff format + ruff check --fix"
@@ -37,6 +38,9 @@ setup-lab:
 
 setup-app:
 	.venv/bin/python -m pip install --quiet -e ".[app]"
+
+app:
+	$(PY) -m streamlit run app/Home.py
 
 hooks:
 	-$(PY) -m pre_commit install --install-hooks >/dev/null 2>&1 || $(PY) -m pre_commit install

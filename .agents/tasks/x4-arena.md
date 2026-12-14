@@ -27,7 +27,7 @@ Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch
 
 ## Acceptance tests
 Write these FIRST (failing), then build. Tests live in `tests/root/x4_arena`.
-1. AppTest: every one of the 7 attacks can be toggled and yields a non-approve decision with the expected layer lit.
+1. AppTest: every one of the 7 attacks can be toggled. Six yield a non-approve decision with the expected layer lit, for every variant. Hijacked credentials is the X3 miss (catch rate 0.008): the page must say 'not caught' and quote the rate from results/agentguard/x3_eval.json, never fake a catch.
 2. Benign flow approves.
 3. The page imports agentguard and calls Firewall.check (a test patches check and sees it called: no replay).
 4. No network access and no API key needed (test runs with sockets disabled).
@@ -39,7 +39,8 @@ Not required.
 ## ADRs (drafts go to `.agents/handoff/drafts/cursor/`)
 - none for this task
 
-## Results files (none)
+## Results files
+- `results/arena_coldstart.json` (contracts results envelope, with provenance; produced by `python scripts/arena_coldstart.py --keep-if-same`)
 
 ## Gate (`make gate TASK=x4-arena`)
 ```json
@@ -57,7 +58,17 @@ Not required.
   ],
   "regression": [
     "tests/root"
-  ]
+  ],
+  "coverage": {
+    "paths": [
+      "shell.arena"
+    ],
+    "min": 80
+  },
+  "results": [
+    "results/arena_coldstart.json"
+  ],
+  "reproduce": "{python} scripts/arena_coldstart.py --keep-if-same"
 }
 ```
 

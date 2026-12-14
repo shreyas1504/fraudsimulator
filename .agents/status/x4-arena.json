@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/x4-arena",
+  "claimed_at": 1797273098.894061,
+  "claims": 1,
+  "done_at": 1797273630.776112,
+  "gate_attempts": 0,
+  "gate_sha": "0d32bc8dcd53a28146c390a2e050d776c8dd732a",
+  "owner": "cursor",
+  "status": "done",
+  "task": "x4-arena",
+  "updated_at": 1797273630.7762518
+}

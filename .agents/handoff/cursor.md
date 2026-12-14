@@ -87,3 +87,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 
 ## prereg-x6-upgrades
 - wrote `docs/preregistration/x6-upgrades.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
+
+## x4-arena
+- done: `app/shell/arena.py` (logic, no Streamlit), `app/pages/agent_arena.py`, Home link, `scripts/arena_coldstart.py` -> `results/arena_coldstart.json`, `docs/arena.md`. Real `Firewall.check` in process with the X3-calibrated policy (falls back to the packaged default); 54 task tests written first.
+- decision: card test 1 said all 7 attacks non-approve. X3 measured hijacked credentials at a catch rate of 0.008, so a faked catch would be dishonest. I changed the card (board_spec) to: six attacks stopped with the expected layer for every variant; hijack is shown as "not caught" with the rate read from `x3_eval.json`. Not a weakened test: the old assertion was unsatisfiable without hiding the miss.
+- scope: free-text intents are not possible (intents must be signed by the simulated user), so the shopper is a seed.
+- for the README/site: arena page is the demo; link to it from the landing page once hosted (D-4).

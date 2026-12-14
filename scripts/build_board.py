@@ -95,6 +95,10 @@ def compile_tasks() -> list[dict]:
             }
             if t.get("cov"):
                 gate["coverage"] = {"paths": t["cov"], "min": 80}
+            if t["results"]:
+                gate["results"] = t["results"]
+            if t.get("reproduce"):
+                gate["reproduce"] = t["reproduce"]
             item["gate"] = gate
         else:
             area = AREA[owner]
