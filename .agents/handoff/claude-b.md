@@ -65,7 +65,7 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - surprises: Kafka 3.9 rejects an advertised 0.0.0.0 controller listener; partition skew vs a single global watermark
   drops on-time events when a consumer reads a backlog (documented in ADR-017; per-partition watermarks are the fix).
 - BLOCKER for merging (not for building): the merge queue's venv lacks the `lab` extra, so every lab task after
-  m2-simulator fails the queue's independent re-run on `import duckdb` (REQ-2). Needs `make setup-lab` in the main
+  m2-simulator fails the queue's independent re-run on `import duckdb` (REQ-4). Needs `make setup-lab` in the main
   checkout (cursor) or the human.
 - next: m2b-lakehouse-dbt (depends on this task merging), m3/m4/m5/m6 wait on pre-registrations.
 - open questions: none beyond REQ-2.

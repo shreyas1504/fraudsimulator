@@ -11,4 +11,4 @@
   (ADR-017).
 - Bug found in M2's simulator: merchant collusion assumed periods of at least two days; fixed (refund window capped
   at half the period), shipped default unchanged (same refund window at 14 days), regression test added.
-- Merge-queue note: lab tasks need the `lab` extra in the queue's venv (REQ-2).
+- Merge-queue note: lab tasks need the `lab` extra in the queue's venv (REQ-4).
