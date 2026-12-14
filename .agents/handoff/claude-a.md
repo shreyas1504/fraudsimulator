@@ -92,3 +92,15 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   about 4 minutes, so `make reproduce` is now ~10 minutes.
 - notebook `drafts/claude-a/lab-notebook-x3.md`; ADR-021 and ADR-025 evidence drafts.
 - next: x5-adapters.
+## x5-adapters
+- done: `agentguard/adapters/` (`ap2`, `x402`, `acp`, shared `base`), `ADAPTERS` registry;
+  `from_native(to_native(m)) == m` for every canonical mandate; firewall decisions identical via
+  adapter or direct. 40 task tests (written first), adapter coverage 86%, gate green.
+- specs verified 2026-12-14 from primary repos (details in ADR-026 draft): AP2 v0.2.0 (SD-JWT
+  mandates; v0.1 Intent/CartMandate are gone), x402 v2 (repo moved to x402-foundation; headers
+  renamed), ACP 2026-04-17 (dated folders, no tags).
+- surprises: only AP2 v0.2 has a user-signed spending ceiling; x402 and ACP intents are the
+  adapter's own reading (`SPEC["no_equivalent"]`). Not done: the stretch MCP server.
+- for cursor: if AP2 moves to ES256 SD-JWT for real interop, `contracts.mandate.SUPPORTED_ALGS`
+  would need ES256 (a contract change).
+- next: x6-upgrades (waits on claude-b's M3/M4 and prereg-x6).

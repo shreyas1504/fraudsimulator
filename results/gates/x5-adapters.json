@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "task": "x5-adapters",
+  "passed": true,
+  "sha": "bd9e7d4bbe6fe921d53afc066c55c0292904d1aa",
+  "branch": "agent/claude-a/x5-adapters",
+  "finished_at": 1797260367.4193149,
+  "duration_seconds": 38.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x5-adapters"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 40, need >= 12"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x5_adapters",
+        "--cov=agentguard/adapters",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 0.81,
+      "tail": [
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                          Stmts   Miss Branch BrPart  Cover   Missing",
+        "-------------------------------------------------------------------------",
+        "agentguard/adapters/acp.py       71      6     18      6    87%   110, 147-148, 179, 182, 195, 215->214",
+        "agentguard/adapters/ap2.py       87      5     18      5    90%   127, 169, 186, 209, 223",
+        "agentguard/adapters/base.py      92     19     28      4    79%   91, 114, 142, 147-149, 154-160, 171-172, 174, 194, 199-200",
+        "agentguard/adapters/x402.py      81      5     18      5    90%   93, 114, 148, 164, 206",
+        "-------------------------------------------------------------------------",
+        "TOTAL                           336     35     82     20    86%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 86.36%",
+        "40 passed in 0.47s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 36.67,
+      "tail": [
+        "........................................................................ [ 40%]",
+        "........................................................................ [ 81%]",
+        ".................................                                        [100%]",
+        "177 passed in 36.46s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "85 files already formatted"
+      ]
+    }
+  ]
+}
