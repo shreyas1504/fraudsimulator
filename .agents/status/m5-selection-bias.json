@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m5-selection-bias",
+  "claimed_at": 1797283501.137583,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m5-selection-bias",
+  "updated_at": 1797283501.1376052
+}
