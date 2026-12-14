@@ -1,0 +1,31 @@
+# Lakehouse models over the bronze Parquet the streaming sink writes (task m2b-lakehouse-dbt).
+# Run through pipeline/lakehouse.py, which sets the vars, the DuckDB file and the target path.
+name: fraudlab_lake
+version: "1.0.0"
+config-version: 2
+profile: fraudlab_lake
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: []
+
+vars:
+  bronze_glob: "data/lake/bronze/event_date=*/*.parquet"
+  allowed_lateness_seconds: 21600      # = fraudlab.features.definitions.ALLOWED_LATENESS_SECONDS
+  label_as_of_ts: 1768435200           # 2026-01-15T00:00:00Z; the pipeline passes its own
+  chargeback_min_days: 2
+  chargeback_mean_extra_days: 18
+  chargeback_max_days: 120
+
+models:
+  fraudlab_lake:
+    staging:
+      +materialized: view
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false   # no telemetry, no dbt/.user.yml

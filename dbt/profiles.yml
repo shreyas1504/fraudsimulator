@@ -1,0 +1,7 @@
+fraudlab_lake:
+  target: lake
+  outputs:
+    lake:
+      type: duckdb
+      path: "{{ env_var('FRAUDLAB_LAKE_DB', 'data/lake/warehouse.duckdb') }}"
+      threads: 1

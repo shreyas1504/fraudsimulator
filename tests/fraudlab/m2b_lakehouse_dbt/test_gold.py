@@ -3,9 +3,8 @@ feature definitions."""
 
 from __future__ import annotations
 
-from pipeline.lakehouse import CHARGEBACK
-
 from fraudlab.features.offline_duckdb import offline_features
+from pipeline.lakehouse import CHARGEBACK
 
 
 def test_no_label_is_visible_before_its_delay(lake, con):

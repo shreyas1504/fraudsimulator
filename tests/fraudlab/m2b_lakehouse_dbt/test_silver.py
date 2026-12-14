@@ -40,7 +40,7 @@ def test_late_events_land_in_their_event_time_partition(lake):
 
 def test_silver_enforces_the_schema(con):
     types = dict(
-        con.execute("select column_name, data_type from (describe silver_events)").fetchall()
+        con.execute("select column_name, column_type from (describe silver_events)").fetchall()
     )
     assert types["event_ts"] == "DOUBLE"
     assert types["amount_cents"] == "BIGINT"

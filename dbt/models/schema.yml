@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: stg_bronze_events
+    description: Bronze Parquet as written by the streaming sink (at-least-once; duplicates kept).
+    columns:
+      - name: event_id
+        data_tests: [not_null]
+      - name: kafka_offset
+        data_tests:
+          - not_null
+          - in_range: {min_value: 0}
+
+  - name: silver_events_all
+    description: Deduplicated, typed events with their arrival class against the partition watermark.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: arrival_class
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["on_time", "late", "too_late"]}
+
+  - name: silver_events
+    description: Silver layer. One row per unique event within the allowed lateness.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_ts
+        data_tests: [not_null]
+      - name: event_date
+        data_tests: [not_null]
+      - name: card_id
+        data_tests: [not_null]
+      - name: device_id
+        data_tests: [not_null]
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["card"]}
+      - name: amount_cents
+        data_tests:
+          - not_null
+          - in_range: {min_value: 1}
+      - name: arrival_class
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["on_time", "late"]}
+      - name: lateness_seconds
+        data_tests:
+          - in_range: {min_value: 0, max_value: "{{ var('allowed_lateness_seconds') }}"}
+      - name: scenario
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["benign", "card_testing", "account_takeover", "device_ring",
+                         "merchant_collusion", "unknown"]
+
+  - name: silver_late_quarantine
+    description: Events more than the allowed lateness behind their partition watermark.
+    columns:
+      - name: event_id
+        data_tests: [unique]
+      - name: arrival_class
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["too_late"]}
+
+  - name: gold_features
+    description: Point-in-time card features over silver in event-time order.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: card_tx_count_1h
+        data_tests: [not_null, {in_range: {min_value: 1}}]
+      - name: card_tx_count_24h
+        data_tests: [not_null, {in_range: {min_value: 1}}]
+      - name: card_distinct_devices_24h
+        data_tests: [not_null, {in_range: {min_value: 1}}]
+      - name: amount_vs_card_median_30d
+        data_tests:
+          - in_range: {min_value: 0}
+
+  - name: gold_labels
+    description: Labels and when each becomes available (chargeback delay).
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: is_fraud
+        data_tests: [not_null]
+      - name: label_delay_seconds
+        data_tests:
+          - not_null
+          - in_range:
+              min_value: "{{ var('chargeback_min_days') * 86400 }}"
+              max_value: "{{ var('chargeback_max_days') * 86400 }}"
+
+  - name: gold_labels_as_of
+    description: Labels as visible at label_as_of_ts.
+    columns:
+      - name: event_id
+        data_tests: [unique]
+
+  - name: gold_model_inputs
+    description: One training row per silver event (features, label, label availability time).
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]

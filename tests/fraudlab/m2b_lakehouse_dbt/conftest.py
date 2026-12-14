@@ -46,7 +46,8 @@ def lake(tmp_path_factory, events, too_late_event, sim_cfg):
 
     root = tmp_path_factory.mktemp("lake")
     produced = write_bronze(events, root, seed=5, faults=FAULTS, extra_events=[too_late_event])
-    as_of = float(sim_cfg["start_ts"]) + 2 * 86400
+    # As of ten days after the period: some fraud chargebacks have arrived, others are pending.
+    as_of = float(sim_cfg["start_ts"]) + (int(sim_cfg["days"]) + 10) * 86400
     report = build_lake(root, label_as_of_ts=as_of, docs=True)
     return {"root": root, "produced": produced, "report": report, "as_of": as_of}
 
