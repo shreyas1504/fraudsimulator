@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m4-decision",
+  "claimed_at": 1797272935.2578151,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-m4-decision",
+  "updated_at": 1797272935.2578309
+}
