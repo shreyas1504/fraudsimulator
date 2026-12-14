@@ -60,3 +60,7 @@ lab-m5: ## M5: selection bias from the review feedback loop (naive vs IPW), 200 
 .PHONY: lab-m5-queue
 lab-m5-queue: ## M5: analyst queue simulator (FIFO vs probability vs expected loss), Erlang-C validity
 	$(PY) experiments/m05_queue.py --seed $(SEED)
+
+.PHONY: lab-m6-redteam
+lab-m6-redteam: ## M6: constrained black-box red-team vs the M3 winner, adversarial retraining
+	$(PY) experiments/m06_redteam.py --seed $(SEED)

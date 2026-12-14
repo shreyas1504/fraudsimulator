@@ -1,0 +1,36 @@
+# M6 red-team. Pre-registration: docs/preregistration/m6-redteam.md
+# Every value here is fixed before the run and not tuned toward the pre-registered thresholds.
+task: m6-redteam
+experiment: m6_redteam
+m3_results: results/lab/m3_leaderboard.json   # the leaderboard winner and its configuration
+simulator:                  # identical to M3/M4 so the winner is refitted on the same data and split
+  overrides: {days: 21}
+  min_events: 200000
+split: [0.6, 0.2, 0.2]      # time-ordered train / validation / test
+recall_fpr: 0.01            # operating threshold flags 1% of legitimate validation rows (M3 convention)
+constraints:
+  amount_rel: 0.2           # amount within +/-20%
+  max_hour_shift: 6.0       # time of day shifted by up to 6 hours
+  max_parts: 3              # one purchase split into up to 3 equal parts
+  neighbours:               # stated assumption: categories a fraudster can plausibly book the same goods under
+    "5411": ["5812", "5541"]   # grocery <-> restaurants, fuel
+    "5812": ["5411", "4121"]   # restaurants <-> grocery, rideshare
+    "5541": ["5411"]           # fuel <-> grocery
+    "5999": ["5732", "6051"]   # online retail <-> electronics, gift cards/crypto
+    "5732": ["5999"]           # electronics <-> online retail
+    "4121": ["5812"]           # rideshare <-> restaurants
+    "6051": ["5999"]           # gift cards/crypto <-> online retail
+attack:
+  budgets: [10, 50, 250, 1000]
+  n_test_frauds: 2000       # sampled once from the test period's frauds
+  sample_seed: 42
+  n_collect: 2000           # frauds from the training+validation periods attacked to collect evasions
+  p_random: 0.3             # search: share of fresh random candidates per step
+  step_f: 0.04              # search: local step in the amount factor
+  step_h: 1.0               # search: local step in hours
+  p_switch: 0.25            # search: chance to redraw the category / number of parts
+bootstrap: {n_resamples: 1000, alpha: 0.05}   # over the attacked test transactions
+thresholds:
+  min_evasion_at_max: 0.30
+  min_reduction_at_max: 0.10
+  max_pr_auc_loss: 0.02
