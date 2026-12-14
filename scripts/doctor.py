@@ -287,7 +287,7 @@ def check_required_env(root: Path) -> list[str]:
 
 def check_workflows(root: Path) -> list[str]:
     problems: list[str] = []
-    # ci/ holds the pending workflow until scripts/install_ci.sh moves it to .github/workflows/
+    # ci/ is accepted too, in case a workflow is parked there while the token lacks the `workflow` scope
     wf_dirs = [root / ".github" / "workflows", root / "ci"]
     for path in sorted(p for d in wf_dirs for p in d.glob("*.y*ml")):
         text = path.read_text()

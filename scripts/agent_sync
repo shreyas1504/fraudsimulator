@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""agent_sync: bring the current task branch up to date with main (loop step 1).
+
+Fetches origin/main when reachable, then rebases onto the later of origin/main and local main
+(local main advances through scripts/merge_queue.py while GitHub pushes are unavailable)."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agentlib as al
+
+al.fetch_main()
+ref = al.main_ref()
+branch = al.current_branch()
+if not al.parse_branch(branch):
+    print(f"agent_sync: on '{branch}' (not a task branch); nothing to rebase. main is {ref}")
+    sys.exit(0)
+if al.non_bookkeeping(al.dirty_files()):
+    sys.exit("agent_sync: uncommitted changes; commit first")
+r = subprocess.run(["git", "rebase", ref], cwd=al.ROOT, capture_output=True, text=True)
+if r.returncode:
+    subprocess.run(["git", "rebase", "--abort"], cwd=al.ROOT, capture_output=True)
+    sys.exit(
+        f"agent_sync: rebase onto {ref} conflicted and was aborted:\n{r.stdout}{r.stderr}\n"
+        f"Resolve by merging {ref} manually, or log it in .agents/requests.md"
+    )
+print(f"agent_sync: {branch} is on {ref} ({al.head_sha()[:10]})")

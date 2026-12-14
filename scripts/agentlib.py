@@ -59,21 +59,29 @@ def has_remote(root: Path | None = None) -> bool:
     return bool(git("remote", root=root, check=False))
 
 
+def _git_ok(*args: str, root: Path) -> bool:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True).returncode == 0
+
+
 def main_ref(root: Path | None = None) -> str:
-    """The ref that defines 'done': origin/main when a remote exists, else local main."""
+    """The ref that defines 'done': the later of origin/main and local main.
+
+    Remote mode: origin/main is ahead (PRs merged on GitHub). Local mode (no push access yet, see
+    scripts/sync_remote.sh): the local merge queue advances `main` and origin/main is stale."""
     forced = os.environ.get("AGENT_MAIN_REF")
     if forced:
         return forced
     r = root or ROOT
-    for cand in ("origin/main", "main"):
-        if (
-            subprocess.run(
-                ["git", "rev-parse", "--verify", "--quiet", cand], cwd=r, capture_output=True
-            ).returncode
-            == 0
-        ):
-            return cand
-    return "HEAD"
+    has_origin = _git_ok("rev-parse", "--verify", "--quiet", "origin/main", root=r)
+    has_main = _git_ok("rev-parse", "--verify", "--quiet", "main", root=r)
+    if has_origin and has_main:
+        # origin/main wins when it is at or ahead of main; otherwise main (ahead or diverged-local)
+        return (
+            "origin/main"
+            if _git_ok("merge-base", "--is-ancestor", "main", "origin/main", root=r)
+            else "main"
+        )
+    return "origin/main" if has_origin else "main" if has_main else "HEAD"
 
 
 def fetch_main(root: Path | None = None) -> None:

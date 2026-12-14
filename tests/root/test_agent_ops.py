@@ -90,7 +90,7 @@ def repo(tmp_path: Path):
     (work / ".agents" / "board.json").write_text(json.dumps(BOARD, indent=2))
     (work / ".agents" / "handoff").mkdir()
     (work / ".gitignore").write_text(
-        "__pycache__/\n.agents/workers/\n.agents/STOP\n.pytest_cache/\n"
+        "__pycache__/\n.agents/workers/\n.agents/STOP\n.agents/logs/\n.pytest_cache/\n"
     )
     sh("git", "add", "-A", cwd=work)
     sh("git", "commit", "-q", "-m", "init", cwd=work)
@@ -653,3 +653,122 @@ def test_dirty_tree_is_not_a_failed_attempt(repo):
     for _ in range(4):
         assert script(repo, "run_gate.py", "b1", check=False).returncode == 1
     assert al.read_status("b1", repo).get("gate_attempts", 0) == 0
+
+
+# ---------------------------------------------------------------- main_ref + merge queue
+
+
+def test_main_ref_prefers_the_later_of_origin_and_local_main(repo):
+    assert al.main_ref(repo) == "origin/main"  # equal
+    (repo / "x.txt").write_text("x")
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "local ahead", cwd=repo)
+    assert al.main_ref(repo) == "main"  # local main ahead (offline merge-queue mode)
+    sh("git", "push", "-q", "origin", "main", cwd=repo)
+    assert al.main_ref(repo) == "origin/main"
+
+
+def finish_task(repo: Path, task: str, area: str, worker: str, passing: bool = True, n: int = 3):
+    script(repo, "agent_claim", task)
+    write_task_tests(repo, task, area, n, passing=passing)
+    assert script(repo, "run_gate.py", task, check=False).returncode == (0 if passing else 1)
+    (repo / ".agents" / "handoff" / f"{worker}.md").write_text(f"## {task}\n")
+    script(repo, "agent_done", task, "--no-push")
+
+
+def mq(repo: Path, *args: str):
+    return script(repo, "merge_queue.py", *args, check=False)
+
+
+def test_merge_queue_merges_a_verified_branch(repo):
+    finish_task(repo, "b1", "fraudlab", "claude-b")
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    before = al.git("rev-parse", "main", root=repo)
+    r = mq(repo, "--once")
+    assert r.returncode == 0, r.stderr
+    out = json.loads(r.stdout.strip().splitlines()[-1])
+    assert out["merged"] == ["agent/claude-b/b1"], r.stdout
+    assert al.git("rev-parse", "main", root=repo) != before
+    assert al.read_status_on_main("b1", repo)["status"] == "done"
+    # the worker's next lookup sees b1 as done on main and has nothing pending
+    assert script(repo, "agent_next", "claude-b").stdout.strip() == "idle"
+
+
+def test_merge_queue_refuses_when_main_is_checked_out(repo):
+    finish_task(repo, "b1", "fraudlab", "claude-b")
+    sh("git", "switch", "-q", "main", cwd=repo)
+    r = mq(repo, "--once", "--no-rerun")
+    assert "main is checked out" in r.stdout
+
+
+def test_merge_queue_rejects_ownership_violations_and_stale_gates(repo):
+    finish_task(repo, "b1", "fraudlab", "claude-b")
+    # sneak a file owned by claude-a onto the branch AFTER the gate passed
+    (repo / "agentguard").mkdir()
+    (repo / "agentguard" / "evil.py").write_text("x = 1\n")
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "evil", cwd=repo)
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    before = al.git("rev-parse", "main", root=repo)
+    r = mq(repo, "--once", "--no-rerun")
+    assert json.loads(r.stdout.strip().splitlines()[-1])["rejected"] == ["agent/claude-b/b1"]
+    assert "agentguard/evil.py" in r.stdout and "code changed after the gate passed" in r.stdout
+    assert al.git("rev-parse", "main", root=repo) == before
+
+
+def test_merge_queue_skips_in_progress_and_rejects_forged_done(repo):
+    script(repo, "agent_claim", "b1")  # claimed, and has real work in progress
+    (repo / "fraudlab").mkdir(exist_ok=True)
+    (repo / "fraudlab" / "wip.py").write_text("x = 1\n")
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "wip", cwd=repo)
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    out = json.loads(mq(repo, "--once", "--no-rerun").stdout.strip().splitlines()[-1])
+    assert out["skipped"] == ["agent/claude-b/b1"] and not out["merged"] and not out["rejected"]
+    # forge: status done without any gate record
+    sh("git", "switch", "-q", "agent/claude-b/b1", cwd=repo)
+    al.write_status("b1", repo, status="done")
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "forged", cwd=repo)
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    out = json.loads(mq(repo, "--once", "--no-rerun").stdout.strip().splitlines()[-1])
+    assert out["rejected"] == ["agent/claude-b/b1"]
+
+
+def test_merge_queue_independent_gate_rerun_catches_forged_evidence(repo):
+    finish_task(repo, "b1", "fraudlab", "claude-b")
+    # break the tests but keep the (now false) passing evidence valid by committing only a test change
+    # AFTER evidence is not allowed (non-bookkeeping), so instead forge the record's content
+    gate = repo / "results" / "gates" / "b1.json"
+    rec = json.loads(gate.read_text())
+    (repo / "tests" / "fraudlab" / "b1" / "test_it.py").write_text(
+        "def test_x():\n    assert False\n"
+    )
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "break tests", cwd=repo)
+    rec["sha"] = al.head_sha(repo)  # forged: claims pass for the broken commit
+    gate.write_text(json.dumps(rec))
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "forge evidence", cwd=repo)
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    out = json.loads(mq(repo, "--once").stdout.strip().splitlines()[-1])
+    assert out["rejected"] == ["agent/claude-b/b1"], out
+
+
+def test_merge_queue_merges_blocked_status_branch(repo):
+    script(repo, "agent_claim", "b1")
+    write_task_tests(repo, "b1", "fraudlab", 3, passing=False)
+    script(repo, "agent_block", "b1", "stuck", "--no-push")
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    out = json.loads(mq(repo, "--once", "--no-rerun").stdout.strip().splitlines()[-1])
+    assert "agent/claude-b/b1-blocked" in out["merged"], out
+    assert al.read_status_on_main("b1", repo)["status"] == "blocked"
+
+
+def test_agent_sync_rebases_onto_main(repo):
+    finish_task(repo, "b1", "fraudlab", "claude-b")
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    mq(repo, "--once", "--no-rerun")
+    mark_task = al.git("rev-parse", "main", root=repo)
+    sh("git", "switch", "-q", "-c", "agent/claude-a/t1", mark_task, cwd=repo)
+    assert script(repo, "agent_sync").returncode == 0

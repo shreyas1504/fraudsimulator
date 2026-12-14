@@ -18,6 +18,9 @@ cd $PARENT/agentguard-claude-b && export AGENT_ROLE=claude-b && claude --dangero
 cd $PARENT/agentguard-claude-a && scripts/run_agent.sh claude-a --max-runs 6 --max-hours 4
 cd $PARENT/agentguard-claude-b && scripts/run_agent.sh claude-b --max-runs 6 --max-hours 4
 
+# Local merge queue (needed until GitHub pushes work, see D-7). Leave it running in a third terminal:
+cd $ROOT && scripts/merge_queue.py --watch 30
+
 # Watch / steer from the main checkout:
 cd $ROOT && scripts/agent_board                # status of every task
 cd $ROOT && cat .agents/DECISIONS_NEEDED.md     # the only human touchpoint

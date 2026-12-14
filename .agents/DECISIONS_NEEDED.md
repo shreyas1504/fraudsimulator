@@ -36,3 +36,15 @@ throwaway VM without access to your home directory or credentials (plan: "Making
 
 ## D-6 Branch protection / auto-merge result  (from: cursor, status: open)
 See the end of the P0b report in `.agents/handoff/cursor.md` for what was configured on GitHub and what, if anything, you must do by hand.
+
+## D-7 GitHub push needs the `workflow` scope; running in local merge-queue mode  (from: cursor, status: open)
+Nothing has been pushed: `origin/main` is still the initial commit. The token cannot push `.github/workflows/ci.yml`,
+and `gh` in the agent sandbox cannot read your keyring token. Everything works locally meanwhile: finished task branches
+are merged into local `main` by `scripts/merge_queue.py`, which re-checks ownership, the gate evidence, and re-runs the
+gate in a clean worktree. To go online, once, from your own terminal:
+
+    gh auth refresh -h github.com -s workflow
+    scripts/sync_remote.sh        # push main + tags, then scripts/setup_github.sh (auto-merge, protect main)
+
+Until then the CI file exists in the tree but never runs, so the independent check is the merge queue. After the push, PRs
+auto-merge on GitHub and `merge_queue.py` can be stopped. This also resolves D-6 (branch protection is applied by `setup_github.sh`).

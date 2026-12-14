@@ -151,7 +151,6 @@ def test_precommit_has_ruff_and_ownership_hooks():
 
 def test_ci_workflow_structure():
     ci_path = ROOT / ".github" / "workflows" / "ci.yml"
-    # pending install: see scripts/install_ci.sh (needs `workflow` token scope)
     if not ci_path.exists():
         ci_path = ROOT / "ci" / "ci.yml"
     wf = yaml.safe_load(ci_path.read_text())

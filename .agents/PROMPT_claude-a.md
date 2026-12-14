@@ -29,7 +29,7 @@ SETUP (once per worktree)
 - Contracts in contracts/ are the only shared code. Code against them; never import another track's package.
 
 THE LOOP (repeat until idle)
-1. `git pull --rebase origin main` (on your task branch) and re-read the sources of truth.
+1. `scripts/agent_sync` (rebases your task branch onto main; main is origin/main or the local merge-queue main) and re-read the sources of truth.
 2. `scripts/agent_next claude-a --wait 600`. If it prints `idle` or `stop`: write your summary and stop.
    (It waits only for your own PRs to merge; other workers' dependencies are never awaited.)
 3. `scripts/agent_claim <task-id>`. Read the task card completely, and its pre-registration if the card has one.
@@ -40,7 +40,9 @@ THE LOOP (repeat until idle)
    (conventional commits; the pre-commit hooks must pass: never use --no-verify).
 7. Append a `## <task-id>` section to .agents/handoff/claude-a.md (done, next, surprises, open
    questions), commit it, then run `scripts/agent_done <task-id>`. It refuses without a passing
-   gate record for the current commit, then pushes the branch, opens the PR and enables auto-merge.
+   gate record for the current commit. It then pushes the branch, opens the PR and enables auto-merge; if GitHub is
+   unreachable it leaves the branch for the integrator's local merge queue (scripts/merge_queue.py), which re-runs
+   the gate independently. Either way, `agent_next --wait` waits for the merge.
 8. Go straight back to step 1. Do not wait for me.
 
 HARD RULES
