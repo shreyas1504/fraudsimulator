@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pytest
+
 from agentguard.sim import Simulator, load_config
 
 

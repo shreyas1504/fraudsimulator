@@ -10,8 +10,8 @@ import difflib
 from collections import Counter
 
 import pytest
-from agentguard.mandate_keys import verify_mandate
 
+from agentguard.mandate_keys import verify_mandate
 from contracts.events import ATTACK_TAXONOMY, ATTACK_TYPES
 
 

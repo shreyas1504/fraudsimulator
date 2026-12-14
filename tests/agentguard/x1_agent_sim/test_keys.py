@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 
 import pytest
+
 from agentguard.mandate_keys import (
     b64url_decode,
     b64url_encode,
@@ -13,7 +14,6 @@ from agentguard.mandate_keys import (
     sign_mandate,
     verify_mandate,
 )
-
 from contracts.mandate import Intent, Mandate, Signature, mandate_from_dict
 
 
