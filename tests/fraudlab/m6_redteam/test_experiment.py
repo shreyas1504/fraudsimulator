@@ -85,6 +85,8 @@ def test_small_run_writes_a_valid_envelope(small_cfg, tmp_path):
     assert r["retraining"]["evasions_added"] >= 0
     assert 0 < r["n_test_frauds"] <= 120  # min(n_test_frauds, frauds in the test period)
     assert r["attacks"]["undefended_search"]["n"] == r["n_test_frauds"]
+    if r["n_test_frauds"] < 120:
+        assert any("Deviation from the pre-registration" in x for x in env["limitations"])
     assert (tmp_path / "f.png").exists()
     assert "/Users/" not in out.read_text()
 

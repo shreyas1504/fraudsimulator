@@ -259,6 +259,13 @@ def run_redteam(
         f"{curves['retrained_search'][str(qmax)]['value']:.3f}, PR-AUC change {retrained_ap - clean_ap:+.4f}"
     )
 
+    limitations = list(LIMITATIONS)
+    if n < int(a["n_test_frauds"]):
+        limitations.append(
+            f"Deviation from the pre-registration: the test period holds only {n} fraudulent "
+            f"transactions, fewer than the {int(a['n_test_frauds'])} planned, so all {n} were "
+            "attacked and the confidence intervals are wider than planned."
+        )
     artifacts = None
     if out_figure is not None:
         f = Path(out_figure)
@@ -271,7 +278,7 @@ def run_redteam(
         data_paths=[m3_path, *ds.data_paths],
         metrics=metrics,
         preregistration=PREREG,
-        limitations=list(LIMITATIONS),
+        limitations=limitations,
         runtime_seconds=time.time() - t0,
         data_kind=ds.data_kind,
         artifacts=artifacts,

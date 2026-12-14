@@ -7,6 +7,7 @@ LAB_TEST_PATHS := tests/fraudlab
 LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py \
 	experiments/m03_leaderboard.py experiments/m04_decision.py experiments/m05_selection_bias.py
 LAB_REPRODUCE += experiments/m05_queue.py
+LAB_REPRODUCE += experiments/m06_redteam.py
 
 .PHONY: lab-test lab-lint lab-reproduce
 
