@@ -17,6 +17,12 @@ branch = al.current_branch()
 if not al.parse_branch(branch):
     print(f"agent_sync: on '{branch}' (not a task branch); nothing to rebase. main is {ref}")
     sys.exit(0)
+_, task = al.parse_branch(branch)
+if al.read_status(task).get("status") == "done":
+    # `results/gates/<task>.json` pins the commit that passed the gate; rebasing would move it and
+    # the merge queue would reject the branch (REQ-8). A done branch waits for the queue as it is.
+    print(f"agent_sync: {task} is done; leaving {branch} as it is for the merge queue")
+    sys.exit(0)
 if al.non_bookkeeping(al.dirty_files()):
     sys.exit("agent_sync: uncommitted changes; commit first")
 r = subprocess.run(["git", "rebase", ref], cwd=al.ROOT, capture_output=True, text=True)

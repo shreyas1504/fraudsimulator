@@ -1,7 +1,7 @@
 # x2-firewall: X2 layered firewall with 3-line SDK
 
 ## Owner
-claude-a  (launch 1, priority 2)
+claude-a  (launch 1, priority 3)
 
 ## Depends on
 - x1-agent-sim

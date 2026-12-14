@@ -841,3 +841,34 @@ def test_generated_files_do_not_embed_the_checkout_path():
     """Prompts and cards must be identical in every worktree and in CI, so no absolute paths."""
     for p in [*(ROOT / ".agents").glob("PROMPT_*.md"), *(ROOT / ".agents" / "tasks").glob("*.md")]:
         assert str(ROOT) not in p.read_text(), p
+
+
+def test_agent_sync_leaves_a_done_branch_alone(repo):
+    """REQ-8: rebasing a done branch moves the commit the gate record pins, and the queue rejects it."""
+    finish_task(repo, "b1", "fraudlab", "claude-b")
+    branch = al.current_branch(repo)
+    pinned = al.head_sha(repo)
+    sh("git", "switch", "-q", "main", cwd=repo)
+    sh("git", "commit", "-q", "--allow-empty", "-m", "main moves on", cwd=repo)
+    sh("git", "switch", "-q", branch, cwd=repo)
+    r = script(repo, "agent_sync")
+    assert r.returncode == 0, r.stderr
+    assert "done" in r.stdout
+    assert al.head_sha(repo) == pinned
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    out = json.loads(mq(repo, "--once", "--no-rerun").stdout.strip().splitlines()[-1])
+    assert out["merged"] == ["agent/claude-b/b1"], out
+
+
+def test_agent_sync_still_rebases_a_claimed_branch(repo):
+    script(repo, "agent_claim", "b1")
+    branch = al.current_branch(repo)
+    sh("git", "switch", "-q", "main", cwd=repo)
+    sh("git", "commit", "-q", "--allow-empty", "-m", "main moves on", cwd=repo)
+    moved = al.head_sha(repo)
+    sh("git", "switch", "-q", branch, cwd=repo)
+    assert script(repo, "agent_sync").returncode == 0
+    assert (
+        sh("git", "merge-base", "--is-ancestor", moved, "HEAD", cwd=repo, check=False).returncode
+        == 0
+    )

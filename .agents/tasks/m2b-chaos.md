@@ -62,7 +62,7 @@ Not required.
   ],
   "coverage": {
     "paths": [
-      "streaming"
+      "streaming/chaos.py"
     ],
     "min": 80
   }

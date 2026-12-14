@@ -1,7 +1,7 @@
 # x5-adapters: X5 protocol adapters onto the canonical Mandate
 
 ## Owner
-claude-a  (launch 2, priority 5)
+claude-a  (launch 2, priority 6)
 
 ## Depends on
 - x2-firewall

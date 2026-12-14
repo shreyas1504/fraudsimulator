@@ -65,7 +65,7 @@ REQUIRED: `docs/preregistration/m2b-metrics.md` (written by cursor in task `prer
   ],
   "coverage": {
     "paths": [
-      "pipeline"
+      "pipeline/bench.py"
     ],
     "min": 80
   },

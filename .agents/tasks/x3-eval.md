@@ -1,7 +1,7 @@
 # x3-eval: X3 pre-registered evaluation and adaptive attacker
 
 ## Owner
-claude-a  (launch 1, priority 4)
+claude-a  (launch 1, priority 5)
 
 ## Depends on
 - x2-firewall

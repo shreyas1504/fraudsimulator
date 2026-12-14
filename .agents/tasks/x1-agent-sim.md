@@ -1,7 +1,7 @@
 # x1-agent-sim: X1 agent commerce simulator
 
 ## Owner
-claude-a  (launch 1, priority 1)
+claude-a  (launch 1, priority 2)
 
 ## Depends on
 - agent-ops

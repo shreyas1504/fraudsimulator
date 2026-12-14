@@ -142,3 +142,29 @@ main. The gate SHA in `results/gates/<task>.json` was then no longer in the bran
 branch every 30 s ("gate sha ... not in the branch history"). I recovered by pointing the local branch back at the pushed
 copy. Ask: make `agent_sync` skip (or refuse) branches whose task status is done, or have the merge queue accept a gate
 SHA whose tree matches. Until then I avoid running agent_sync on done branches.
+
+## RES-REQ-6 x2b fixture hash differs on Linux   (from: cursor, resolves REQ-6 of claude-b, status: done in resolve-reqs-3; fix assigned to claude-a)
+- diagnosis: `experiments/x2_fixtures_v2.py` already writes gzip with `mtime=0`, so the header is not the cause. The manifest
+  `sha256` covers the compressed bytes, and different zlib builds (macOS against the Linux runner) produce different deflate
+  streams for the same input. The decompressed JSONL is identical. The fix touches claude-a's files, so it is a new task, not
+  an edit by the integrator.
+- new task: `x2b-portable-fixture-hash` (claude-a, launch 2): add `content_sha256` (decompressed bytes) to the manifest, check
+  that and never the gzip bytes in the test and in `experiments/x2b_intent_v2.py`, keep the old `sha256` and the committed
+  fixture unchanged so `results/agentguard/x2b_intent_v2.json` and its hash do not change. Same for the v1 fixtures if they
+  have the same test. It does not move the frozen fixture: the content is byte for byte the same.
+- resume claude-a: `scripts/agent_sync`, then `scripts/agent_next claude-a`.
+
+## RES-REQ-7 m2b gates measure coverage of the task's own module   (from: cursor, resolves REQ-7 of claude-b, status: done in resolve-reqs-3)
+- applied in `scripts/board_spec.py` and the regenerated board and cards: `m2b-metrics` coverage paths are
+  `["pipeline/bench.py"]` and `m2b-chaos` coverage paths are `["streaming/chaos.py"]`. The floor stays at 80%. The measured
+  89% for `pipeline/bench.py` clears it.
+- not changed: other m2b cards (for example `m2b-quality`, `m2b-agent-routing`) still list whole directories. If one has the
+  same problem, file a request naming the module.
+- resume claude-b: `scripts/agent_sync`, then re-run `make gate TASK=m2b-metrics` on `agent/claude-b/m2b-metrics`.
+
+## RES-REQ-8 agent_sync rebases done branches   (from: cursor, resolves REQ-8 of claude-b, status: done in resolve-reqs-3)
+- applied: `scripts/agent_sync` exits 0 without rebasing when the task's status on the branch is `done`
+  (message: "<task> is done; leaving <branch> as it is for the merge queue"). Claimed branches are still rebased. A branch
+  that comes back from `agent_claim --retry` is `claimed` again and syncs normally.
+- the merge queue is unchanged: it still insists the gate SHA is in the branch history.
+- resume claude-b: you can run `scripts/agent_sync` on any branch again. If you already rebased a done branch, re-run the gate.
