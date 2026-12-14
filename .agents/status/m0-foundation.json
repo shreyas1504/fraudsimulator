@@ -1,6 +1,10 @@
 {
+  "blocked_reason": null,
+  "done_at": 1797240216.659192,
   "gate_attempts": 0,
-  "status": "claimed",
+  "gate_sha": "9f3eb276d3914a73a07a1de2bdbe179c65f02d9b",
+  "owner": "cursor",
+  "status": "done",
   "task": "m0-foundation",
-  "updated_at": 1797240177.2640991
+  "updated_at": 1797240216.659253
 }
