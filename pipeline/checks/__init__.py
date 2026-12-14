@@ -19,7 +19,7 @@ REQUIRED_SILVER_COLUMNS = (
     "event_id",
     "event_ts",
     "event_date",
-    "card_id",
+    "entity_id",
     "device_id",
     "merchant_id",
     "amount_cents",
@@ -47,17 +47,26 @@ def _one(con: duckdb.DuckDBPyConnection, sql: str) -> Any:
     return con.execute(sql).fetchone()[0]
 
 
+# columns required only for one source: column -> the rows it is required on
+CONDITIONAL_SILVER_COLUMNS = {"card_id": "source = 'card'", "session_id": "source = 'agent'"}
+
+
 def check_null_rate(
     con: duckdb.DuckDBPyConnection,
     table: str,
     columns: list[str] | tuple[str, ...],
     max_rate: float = 0.0,
+    conditional: dict[str, str] | None = None,
 ) -> CheckResult:
+    """Worst null rate over ``columns`` (all rows) and ``conditional`` columns (only the rows
+    matching their condition)."""
+    scopes = dict.fromkeys(columns, "TRUE") | dict(conditional or {})
+    rates = {}
+    for c, where in scopes.items():
+        n = _one(con, f"SELECT count(*) FROM {table} WHERE {where}")
+        nulls = _one(con, f"SELECT count(*) FROM {table} WHERE ({where}) AND {c} IS NULL")
+        rates[c] = nulls / n if n else 0.0
     n = _one(con, f"SELECT count(*) FROM {table}")
-    rates = {
-        c: (_one(con, f"SELECT count(*) FROM {table} WHERE {c} IS NULL") / n if n else 0.0)
-        for c in columns
-    }
     worst = max(rates, key=lambda c: rates[c])
     return CheckResult(
         "null_rate",
@@ -73,11 +82,23 @@ def check_null_rate(
 def check_amount_range(
     con: duckdb.DuckDBPyConnection, table: str, lo: int = 1, hi: int = MAX_AMOUNT_CENTS
 ) -> CheckResult:
+    """Amounts within [lo, hi]; an agent browse step (no money moves) may be 0."""
     bad = _one(
-        con, f"SELECT count(*) FROM {table} WHERE amount_cents < {lo} OR amount_cents > {hi}"
+        con,
+        f"""SELECT count(*) FROM {table}
+            WHERE amount_cents > {hi}
+               OR (amount_cents < {lo}
+                   AND NOT (source = 'agent' AND CAST(agent_action AS VARCHAR) = 'browse'))
+               OR amount_cents < 0""",
     )
     return CheckResult(
-        "amount_range", table, bad == 0, "error", bad, 0, f"amount_cents outside [{lo}, {hi}]"
+        "amount_range",
+        table,
+        bad == 0,
+        "error",
+        bad,
+        0,
+        f"amount_cents outside [{lo}, {hi}] (agent browse steps may be 0)",
     )
 
 
@@ -178,7 +199,9 @@ def run_checks(
         as_of = _one(con, "SELECT max(event_ts) FROM stg_bronze_events")
     as_of = float(as_of) + as_of_offset_seconds
     return [
-        check_null_rate(con, "silver_events", REQUIRED_SILVER_COLUMNS),
+        check_null_rate(
+            con, "silver_events", REQUIRED_SILVER_COLUMNS, conditional=CONDITIONAL_SILVER_COLUMNS
+        ),
         check_amount_range(con, "silver_events", hi=max_amount_cents),
         check_freshness(con, "silver_events", as_of),
         check_row_count_anomaly(con, "silver_events"),

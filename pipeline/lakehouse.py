@@ -29,7 +29,7 @@ import yaml
 from fraudlab.features.definitions import ALLOWED_LATENESS_SECONDS
 from streaming.bronze_sink import DLQ_TOPIC, BronzeSink, read_quarantine
 from streaming.producer import FaultConfig, ProduceReport, publish
-from streaming.schemas import serialize
+from streaming.schemas import message_key, serialize
 
 ROOT = Path(__file__).resolve().parents[1]
 DBT_DIR = ROOT / "dbt"
@@ -88,7 +88,7 @@ def write_bronze(
     producer = broker.producer()
     report = publish(producer, TOPIC, events, seed=seed, faults=faults)
     for e in extra_events or []:
-        producer.send(TOPIC, e["card_id"].encode(), serialize(e))
+        producer.send(TOPIC, message_key(e), serialize(e))
     producer.flush()
     bronze, quarantine = Path(root) / "bronze", Path(root) / "quarantine"
     for d in (bronze, quarantine):
@@ -240,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--memory", action="store_true", help="simulate and stream bronze in memory")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
+    ap.add_argument("--agents", type=int, default=0, help="X1 agent sessions to mix in (--memory)")
     ap.add_argument("--as-of", type=float, default=None, help="label as-of time (epoch seconds)")
     ap.add_argument("--docs", action="store_true", help="also run dbt docs generate")
     args = ap.parse_args(argv)
@@ -248,7 +249,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.memory:
         from fraudlab.data.simulator import load_config, simulate
 
-        events = simulate(load_config(overrides=_overrides(args.set)), args.seed).events
+        cfg = load_config(overrides=_overrides(args.set))
+        events = simulate(cfg, args.seed).events
+        if args.agents:
+            from pipeline.agents import agent_events
+
+            start = float(cfg["start_ts"])
+            agents = agent_events(
+                seed=args.seed,
+                n_sessions=args.agents,
+                start_ts=start,
+                end_ts=start + int(cfg["days"]) * 86400,
+            )
+            events = sorted(
+                events + agents,
+                key=lambda e: (e["event_ts"], e["event_id"]),
+            )
         write_bronze(events, root, seed=args.seed)
     report = build_lake(root, label_as_of_ts=args.as_of, docs=args.docs)
     print(json.dumps(report.summary(), indent=2))

@@ -7,6 +7,9 @@ with u as (
         event_ts,
         is_fraud,
         scenario,
+        source,
+        attack_type,
+        variant,
         (cast(('0x' || substr(md5(event_id), 1, 8)) as ubigint) + 0.5) / 4294967296.0 as u
     from {{ ref('silver_events') }}
 ),
@@ -32,6 +35,9 @@ select
     event_ts,
     is_fraud,
     scenario,
+    source,
+    attack_type,
+    variant,
     label_delay_seconds,
     event_ts + label_delay_seconds as label_available_ts
 from delayed

@@ -15,7 +15,7 @@ import numpy as np
 
 from fraudlab.features.definitions import ALLOWED_LATENESS_SECONDS
 from fraudlab.features.replay import arrival_order
-from streaming.schemas import serialize
+from streaming.schemas import message_key, serialize
 
 Message = tuple[bytes | None, bytes, str]  # key, value, kind (event | duplicate | malformed)
 
@@ -73,7 +73,7 @@ def plan_messages(
     msgs: list[Message] = []
     watermark, out_of_order, max_late = float("-inf"), 0, 0.0
     for i, e in enumerate(ordered):
-        key, value = e["card_id"].encode(), serialize(e)
+        key, value = message_key(e), serialize(e)
         ts = float(e["event_ts"])
         if ts < watermark:
             out_of_order += 1

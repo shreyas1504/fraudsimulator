@@ -40,6 +40,7 @@ class LabResource(dg.ConfigurableResource):
     lake_root: str = str(DEFAULT_LAKE / "dagster")
     seed: int = 42
     sim_overrides: str = "{}"  # JSON merged into configs/lab/simulator.yaml
+    agent_sessions: int = 0  # X1 agent sessions mixed into the stream (0: card events only)
     max_amount_cents: int = MAX_AMOUNT_CENTS
     freshness_as_of_offset_seconds: float = 0.0
     decline_rate: float = 0.002
@@ -61,7 +62,9 @@ def build_assets(start_date: str, end_date: str) -> list[Any]:
 
     @dg.asset(partitions_def=parts)
     def bronze_events(context: dg.AssetExecutionContext, lab: LabResource) -> dg.MaterializeResult:
-        out = daily.ingest_day(lab.lake, context.partition_key, lab.seed, lab.sim_overrides)
+        out = daily.ingest_day(
+            lab.lake, context.partition_key, lab.seed, lab.sim_overrides, lab.agent_sessions
+        )
         return dg.MaterializeResult(metadata=_meta(out))
 
     @dg.asset(
@@ -154,13 +157,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--to", dest="end", default=None, help="last day, inclusive")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--sim", default="{}", help="simulator overrides as JSON")
+    ap.add_argument("--agents", type=int, default=0, help="X1 agent sessions to mix in")
     args = ap.parse_args(argv)
 
     start, end = simulator_period(json.loads(args.sim))
     first = args.start or start
     last = args.end or (dt.date.fromisoformat(end) - dt.timedelta(days=1)).isoformat()
     assets = build_assets(start, end)
-    lab = LabResource(lake_root=args.lake, seed=args.seed, sim_overrides=args.sim)
+    lab = LabResource(
+        lake_root=args.lake, seed=args.seed, sim_overrides=args.sim, agent_sessions=args.agents
+    )
     instance = dg.DagsterInstance.ephemeral()
     report, day = [], dt.date.fromisoformat(first)
     while day <= dt.date.fromisoformat(last):

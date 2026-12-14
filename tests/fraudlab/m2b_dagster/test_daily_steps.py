@@ -21,6 +21,7 @@ def _inputs(lake, day, n=400, seed=0):
             "event_ts": ts,
             "event_date": pd.to_datetime(ts, unit="s").date,
             "card_id": "c",
+            "source": "card",
             "merchant_category": "5411",
             "channel": np.where(fraud, "ecom", "pos"),
             "amount_cents": np.where(fraud, 90_000, 4_000) + rng.integers(0, 500, n),
