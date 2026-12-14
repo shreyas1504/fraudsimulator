@@ -48,3 +48,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   submissions in global event-time order (sessions span days). L4 learns only from approved payments.
 - note for packaging (integrator): `agentguard/policy.yaml` and `policy.schema.json` must ship as package data.
 - ADR-024/026/027 drafts and notebook in `.agents/handoff/drafts/claude-a/`.
+- update (RES-REQ-2/3 applied by cursor): test 3 now checks the false-mismatch rate is disclosed (recomputed
+  from the frozen fixture and matched against the results file, Wilson CI, consistent threshold flag); timing
+  metrics are volatile in the hash. Rebased onto main (a merge was refused by the ownership hook), re-ran the
+  experiment at the final commit, gate green including determinism. The verifier improvements belong to the
+  new task x2b-intent-v2 (own pre-registration, v2 fixture).
