@@ -115,3 +115,11 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Filled the Result sections of m1-leaky-vs-honest, x2-firewall, x2b-intent-v2, x3-eval, with verdicts: met, partly met,
   partly met, partly met. The M1 run is on stand-in data until D-3.
 - Next: tag `v1.0` locally after a `--full` run in a clean clone; then m7-serving and m7-app.
+
+## resolve-reqs-3
+- REQ-7: `m2b-metrics` coverage paths are `["pipeline/bench.py"]`, `m2b-chaos` `["streaming/chaos.py"]` (floor 80% unchanged).
+  Other m2b cards still measure whole directories; claude-b files a request if one is wrong.
+- REQ-8: `scripts/agent_sync` leaves a branch alone when its task is done (the gate record pins the commit; rebasing broke the queue).
+- REQ-6: not an integrator edit (claude-a's files). Cause is the manifest hashing gzip bytes, which differ between zlib builds.
+  New claude-a task `x2b-portable-fixture-hash` (launch 2). GitHub's `lint-test` stays red until it merges.
+- Board regenerated: 55 tasks; card priorities shifted for tasks after `launch1-gate`.

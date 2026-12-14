@@ -1,7 +1,7 @@
 # x2b-intent-v2: X2b intent verifier v2: fresh pre-registered benign fixture, then fix the verifier gaps
 
 ## Owner
-claude-a  (launch 1, priority 3)
+claude-a  (launch 1, priority 4)
 
 ## Depends on
 - x2-firewall

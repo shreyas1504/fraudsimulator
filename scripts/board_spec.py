@@ -171,6 +171,57 @@ task(
     min_tests=5,
 )
 
+task(
+    id="resolve-reqs-3",
+    title="Resolve REQ-6, REQ-7, REQ-8: portable fixture hash task, task-scoped coverage, agent_sync leaves done branches alone",
+    owner="cursor",
+    launch=2,
+    depends_on=["agent-ops"],
+    goal="REQ-7 (m2b-metrics and m2b-chaos measure coverage of their own modules only), REQ-8 (scripts/agent_sync does not rebase a branch whose task is done), REQ-6 (new claude-a task x2b-portable-fixture-hash).",
+    files=[
+        "scripts/agent_sync",
+        "scripts/board_spec.py",
+        "tests/root/test_agent_ops.py",
+        "tests/root/test_resolve_reqs_3.py",
+    ],
+    acceptance=[
+        "The m2b-metrics gate measures coverage of pipeline/bench.py and the m2b-chaos gate of streaming/chaos.py; the 80% floor is unchanged.",
+        "agent_sync on a branch whose task is done leaves HEAD where the gate record pins it and the merge queue still merges it; a claimed branch is still rebased.",
+        "The board has the new claude-a task x2b-portable-fixture-hash with a card.",
+    ],
+    gate_tests=["tests/root/test_resolve_reqs_3.py", "tests/root/test_agent_ops.py"],
+    min_tests=30,
+)
+task(
+    id="x2b-portable-fixture-hash",
+    title="Make the x2b v2 fixture hash platform independent (CI on Linux is red)",
+    owner="claude-a",
+    launch=2,
+    depends_on=["x2b-intent-v2"],
+    goal=(
+        "The v2 fixture's manifest sha256 covers the gzip bytes, which differ between zlib builds, so "
+        "test_generator_is_deterministic_and_reproduces_the_manifest fails on GitHub's Linux runners "
+        "(regenerated 67de9b70 against manifest 8dde69da) and the required lint-test check is red. Hash the "
+        "decompressed JSONL instead. The fixture content and the verifier do not change."
+    ),
+    files=[
+        "experiments/x2_fixtures_v2.py",
+        "experiments/x2_fixtures.py",
+        "experiments/x2b_intent_v2.py",
+        "tests/agentguard/fixtures/intent_v2/MANIFEST.json",
+        "tests/agentguard/fixtures/intent/MANIFEST.json",
+        "tests/agentguard/x2b_intent_v2/**",
+        "tests/agentguard/x2b_portable_fixture_hash/**",
+    ],
+    acceptance=[
+        "The manifest gains `content_sha256`, the sha256 of the decompressed JSONL bytes. The existing `sha256` of the committed .gz file is kept unchanged as a record of the file as built, so results/agentguard/x2b_intent_v2.json and its hash do not change.",
+        "The fixture test and experiments/x2b_intent_v2.py check `content_sha256` (portable) and never the .gz bytes; regenerating the fixture under a different gzip implementation (a test monkeypatches gzip.compress to use another compresslevel) still reproduces `content_sha256`.",
+        "The same fix is applied to the v1 fixtures if their test hashes gzip bytes; the committed fixture contents are byte-for-byte unchanged when decompressed, and the x2b freeze-order test still passes.",
+        "On the next push the GitHub lint-test check is green for this test (the integrator confirms after merge).",
+    ],
+    min_tests=5,
+)
+
 # ------------------------------------------------------------------ integrator: pre-registrations first
 # (prereg tasks are generated from `prereg=True` on the task they unlock; order below sets priority)
 
@@ -603,7 +654,7 @@ task(
     ],
     results=["results/lab/m2b_pipeline.json"],
     reproduce="{python} experiments/m02b_pipeline_bench.py --seed 42",
-    cov=["pipeline"],
+    cov=["pipeline/bench.py"],
     min_tests=5,
 )
 task(
@@ -617,7 +668,7 @@ task(
     acceptance=[
         "Killing the consumer mid-batch and restarting gives exactly-once results in silver (no loss, no duplicates), asserted against the fake broker in CI and Kafka in the integration test."
     ],
-    cov=["streaming"],
+    cov=["streaming/chaos.py"],
     min_tests=5,
 )
 task(
