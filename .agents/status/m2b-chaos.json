@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m2b-chaos",
   "claimed_at": 1797280106.328622,
   "claims": 1,
+  "done_at": 1797280674.452796,
   "gate_attempts": 0,
+  "gate_sha": "21b8b25c470f4a0b2143e706b55be89805f7a0f3",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2b-chaos",
-  "updated_at": 1797280106.3286378
+  "updated_at": 1797280674.452831
 }
