@@ -196,7 +196,11 @@ def main(argv: list[str] | None = None) -> int:
     spec = {} if status_only else dict(task.get("gate", {}))
     steps = build_and_run(task_id, spec, root, branch, base)
     passed = all(s["returncode"] == 0 for s in steps) and bool(steps)
-    attempts = int(st.get("gate_attempts", 0)) + (0 if passed else 1)
+    # A dirty tree is a usage error, not a failed attempt; it does not count toward the 3.
+    only_dirty = not passed and all(
+        s["returncode"] == 0 or s["name"] == "clean-tree" for s in steps
+    )
+    attempts = int(st.get("gate_attempts", 0)) + (0 if passed or only_dirty else 1)
     record = {
         "schema": 1,
         "task": task_id,

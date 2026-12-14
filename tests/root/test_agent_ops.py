@@ -636,3 +636,20 @@ def test_worker_prompts_exist_and_state_the_rules():
             "3 gate attempts",
         ]:
             assert needle in text, (role, needle)
+
+
+def test_dirty_files_reports_leading_space_paths(repo):
+    (repo / "scripts" / "check_results.py").write_text("# touched\n")  # tracked, modified
+    (repo / "newfile.txt").write_text("x")  # untracked
+    files = al.dirty_files(repo)
+    assert "scripts/check_results.py" in files and "newfile.txt" in files
+
+
+def test_dirty_tree_is_not_a_failed_attempt(repo):
+    script(repo, "agent_claim", "b1")
+    write_task_tests(repo, "b1", "fraudlab", 3)
+    (repo / "fraudlab").mkdir()
+    (repo / "fraudlab" / "wip.py").write_text("x")
+    for _ in range(4):
+        assert script(repo, "run_gate.py", "b1", check=False).returncode == 1
+    assert al.read_status("b1", repo).get("gate_attempts", 0) == 0

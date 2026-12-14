@@ -38,13 +38,13 @@ BOOKKEEPING_GLOBS = [
 # ----------------------------------------------------------------------------- git
 
 
-def git(*args: str, root: Path | None = None, check: bool = True) -> str:
+def git(*args: str, root: Path | None = None, check: bool = True, strip: bool = True) -> str:
     r = subprocess.run(
         ["git", *args], cwd=root or ROOT, capture_output=True, text=True, check=False
     )
     if check and r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed: {r.stderr.strip()}")
-    return r.stdout.strip()
+    return r.stdout.strip() if strip else r.stdout
 
 
 def head_sha(root: Path | None = None) -> str:
@@ -195,7 +195,7 @@ def write_overlay(worker: str, root: Path | None = None, **fields: Any) -> None:
 
 def dirty_files(root: Path | None = None) -> list[str]:
     """Paths with uncommitted changes (tracked or untracked), minus ignored files."""
-    out = git("status", "--porcelain", "--untracked-files=all", root=root)
+    out = git("status", "--porcelain", "--untracked-files=all", root=root, strip=False)
     files = []
     for line in out.splitlines():
         path = line[3:]
