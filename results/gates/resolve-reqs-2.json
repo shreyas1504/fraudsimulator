@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "task": "resolve-reqs-2",
-  "passed": false,
-  "sha": "fcb386f161b1db7043dfd4ca77c36fd9a2ed2cb4",
+  "passed": true,
+  "sha": "377747d7de44f919350d351b585b2c910e28587c",
   "branch": "agent/cursor/resolve-reqs-2",
-  "finished_at": 1797272470.902709,
-  "duration_seconds": 38.3,
-  "attempt": 2,
+  "finished_at": 1797272571.194119,
+  "duration_seconds": 37.3,
+  "attempt": 3,
   "python": "3.13.1",
   "steps": [
     {
@@ -20,7 +20,7 @@
         "agent/cursor/resolve-reqs-2"
       ],
       "returncode": 0,
-      "seconds": 0.05,
+      "seconds": 0.06,
       "tail": []
     },
     {
@@ -42,10 +42,10 @@
         "tests/root/test_run_gate_cov.py"
       ],
       "returncode": 0,
-      "seconds": 0.96,
+      "seconds": 0.68,
       "tail": [
         ".....                                                                    [100%]",
-        "5 passed in 0.68s"
+        "5 passed in 0.44s"
       ]
     },
     {
@@ -57,24 +57,13 @@
         "-q",
         "tests/root"
       ],
-      "returncode": 1,
-      "seconds": 36.88,
+      "returncode": 0,
+      "seconds": 36.17,
       "tail": [
-        "",
-        "    def test_real_board_is_consistent():",
-        "        board = al.load_board(ROOT)",
-        "        tasks = al.tasks_by_id(board)",
-        ">       assert len(tasks) == len(board[\"tasks\"]), \"duplicate task ids\"",
-        "E       AssertionError: duplicate task ids",
-        "E       assert 53 == 54",
-        "E        +  where 53 = len({'p0-product-brief': {'id': 'p0-product-brief', 'title': 'P0 product brief, licenses, repo hygiene, package split', 'o...tracts-v1-1', 'title': 'Contracts 1.1.0: attack variant id in ground_truth', 'owner': 'cursor', 'launch': 1, ...}, ...})",
-        "E        +  and   54 = len([{'id': 'p0-product-brief', 'title': 'P0 product brief, licenses, repo hygiene, package split', 'owner': 'cursor', 'la...reqs-2', 'title': 'Resolve REQ-5: gate coverage measures single-file paths', 'owner': 'cursor', 'launch': 1, ...}, ...])",
-        "",
-        "tests/root/test_agent_ops.py:129: AssertionError",
-        "=========================== short test summary info ============================",
-        "FAILED tests/root/readme_numbers/test_readme_numbers.py::test_real_repository_readme_is_current_and_traceable",
-        "FAILED tests/root/test_agent_ops.py::test_real_board_is_consistent - Assertio...",
-        "2 failed, 208 passed in 36.50s"
+        "........................................................................ [ 34%]",
+        "........................................................................ [ 68%]",
+        "..................................................................       [100%]",
+        "210 passed in 35.83s"
       ]
     },
     {
