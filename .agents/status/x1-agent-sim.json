@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x1-agent-sim",
+  "claimed_at": 1797249069.069949,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-a",
+  "status": "claimed",
+  "task": "x1-agent-sim",
+  "updated_at": 1797249069.069973
+}
