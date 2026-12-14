@@ -192,3 +192,14 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   again at c_f=10, s=0.5.
 - **Note for merge:** mk/lab.mk LAB_REPRODUCE line also edited on the m5 branch (m05); trivial conflict.
 - **Next:** m5-queue / m6 per board.
+
+## m6-redteam (done, gate PASS @ d43e44479e)
+- Done: `fraudlab/redteam/` (constraints + feature mapping, query-counted lockstep attacker with search and random
+  modes, experiment), `make lab-m6-redteam`; 25 tests incl. a Hypothesis constraint/budget property; coverage 98%.
+- Result: criteria 1-2 pass; 3 misses (evasion 0.240 at Q=1000 vs 0.30); 4 misses (retraining reduction 0.034,
+  PR-AUC loss 0.027). Only 267 test frauds exist (pre-registration said 2,000): D-11.
+- Surprises: evasion plateaus by Q=50, random ties search on the real model, 58% of evasions are splits.
+  My own pre-run sanity test "search >= random" failed on the broad toy model (both reach the whole reachable set);
+  I replaced it with a narrow-corner toy where search's purpose shows (0.78 vs 0.34), defaults unchanged.
+- Drafts: lab-notebook-m6-redteam.md (no ADR for this task).
+- Next: m6-memos.
