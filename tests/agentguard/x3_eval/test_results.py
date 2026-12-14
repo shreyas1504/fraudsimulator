@@ -49,7 +49,7 @@ def test_eval_results_carry_every_preregistered_metric(ev):
 
 def test_threshold_bookkeeping_follows_the_preregistration(ev):
     m = ev["metrics"]
-    cfg = ev["config"]["eval"]
+    cfg = ev["metrics"]["eval_config"]["value"]
     ns, conf = m["north_star_macro_catch_rate"], m["confirmations_per_1000"]
     met = m["preregistered_thresholds_met"]["value"]
     assert met["north_star"] is (
@@ -80,11 +80,9 @@ def test_fit_and_calibration_never_touch_the_evaluation_split(ev):
     assert cal["split"] == "cal"
     for name, c in cal["value"].items():
         assert m["ablation"]["value"][name]["threshold"] == c["threshold"]
-    assert (
-        ev["config"]["policy"]["decision"]["min_step_up_probability"]
-        == (cal["value"]["full"]["threshold"])
-    )
-    assert ev["config"]["policy"]["l4"]["weights"] == m["l4_fit"]["value"]["weights"]
+    policy = m["policy_full"]["value"]
+    assert policy["decision"]["min_step_up_probability"] == cal["value"]["full"]["threshold"]
+    assert policy["l4"]["weights"] == m["l4_fit"]["value"]["weights"]
     man = m["bench_manifest"]["value"]["splits"]
     assert set(man) == {"dev", "cal", "eval"} and len({s["seed"] for s in man.values()}) == 3
 
@@ -100,14 +98,17 @@ def test_adaptive_results_are_monotone_and_hardening_is_judged_as_registered(ad)
     h = m["hardening"]
     assert h["split"] == "adaptive-dev" and h["calibrated_on"] == "cal"
     met = m["preregistered_thresholds_met"]["value"]
-    gain = ad["config"]["adaptive"]["hardening_gain_min"]
-    floor = ad["config"]["adaptive"]["hardening_min_evasion"]
+    gain = m["adaptive_config"]["value"]["hardening_gain_min"]
+    floor = m["adaptive_config"]["value"]["hardening_min_evasion"]
     for t, b in m["evasion_before"]["value"].items():
         a = m["evasion_after"]["value"][t]
         want = None if b["1000"] <= floor else (b["1000"] - a["1000"] >= gain)
         assert met["hardening_gain"][t] == want
     assert met["non_decreasing"] is True
-    assert ad["config"]["eval_results_hash"] == m["source_eval"]["value"]
+    from contracts.results import results_hash
+
+    ev = json.loads((RES / "x3_eval.json").read_text())
+    assert m["source_eval"]["value"] == results_hash(ev)  # run against the committed eval
 
 
 def test_figures_are_regenerated_from_the_results_json_only(tmp_path):

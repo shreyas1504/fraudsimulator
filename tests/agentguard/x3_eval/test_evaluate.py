@@ -85,6 +85,10 @@ def test_runs_record_policy_inputs_features_and_latency(small_splits):
     doc = load_policy("configs/agentguard/policy.yaml")
     r = run_split(small_splits["dev"], doc, ["L1", "L2", "L3", "L4"], record=True, features=True)
     n = len(small_splits["dev"].payments())
-    assert len(r.actions) == len(r.latency_ms) == len(r.inputs) == len(r.features) == n
-    assert all(len(f) == 12 for f in r.features)
+    assert len(r.actions) == len(r.latency_ms) == len(r.inputs) == n
+    idx = [k for k, _ in r.features]
+    assert idx == sorted(set(idx)) and 0 < len(idx) < n  # L1 failures never reach L4
+    assert all(len(f) == 12 for _, f in r.features)
+    only = run_split(small_splits["dev"], doc, ["L4"], features=True)
+    assert [k for k, _ in only.features] == list(range(n))
     assert len(r.decisions(small_splits["dev"].payments())) == n

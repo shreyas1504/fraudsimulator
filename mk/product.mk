@@ -5,9 +5,11 @@
 PRODUCT_TEST_PATHS := tests/agentguard
 # Each entry is a command that regenerates results/agentguard/*.json from a fixed seed.
 PRODUCT_REPRODUCE := experiments/x2_latency.py \
-	experiments/x2b_intent_v2.py
+	experiments/x2b_intent_v2.py \
+	experiments/x3_eval.py \
+	experiments/x3_adaptive.py
 
-.PHONY: product-test product-lint product-reproduce product-sim product-x2 product-x2b
+.PHONY: product-test product-lint product-reproduce product-sim product-x2 product-x2b product-x3 product-bench
 
 product-test:
 	$(PY) -m pytest -q $(PRODUCT_TEST_PATHS)
@@ -30,3 +32,13 @@ product-x2:
 # X2b: intent verifier v2 on a fresh benign fixture (docs/preregistration/x2b-intent-v2.md).
 product-x2b:
 	$(PY) experiments/x2b_intent_v2.py --seed 42
+
+# X3: pre-registered evaluation and adaptive attacker (docs/preregistration/x3-eval.md).
+product-x3:
+	$(PY) experiments/x3_eval.py --seed 42 && $(PY) experiments/x3_adaptive.py --seed 42
+
+# AgentPay-Bench: write the released dataset (BENCH_OUT, default data-bench/) and check it.
+BENCH_OUT ?= data-bench
+product-bench:
+	$(PY) -m agentguard.bench.generate --out $(BENCH_OUT)
+	$(PY) -m agentguard.bench.generate --check results/agentguard/agentpay_bench_manifest.json

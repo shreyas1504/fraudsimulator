@@ -88,3 +88,8 @@ def test_decisions_file_lists_only_non_approvals(tmp_path):
     first = path.read_bytes()
     write_decisions(path, dec)
     assert path.read_bytes() == first  # no timestamp in the gzip header
+
+
+def test_scores_do_not_depend_on_the_order_labels_are_listed():
+    dec = {("a2", 0): "decline", ("b1", 1): "step_up"}
+    assert score(LABELS, dec, resamples=80) == score(LABELS[::-1], dec, resamples=80)
