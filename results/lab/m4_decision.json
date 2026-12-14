@@ -2,7 +2,7 @@
   "artifacts": [
     "results/lab/figures/m4_decision.png"
   ],
-  "created_at": 1797285301.482531,
+  "created_at": 1797287453.7479198,
   "data_kind": "simulated",
   "experiment": "m4_decision",
   "limitations": [
@@ -699,9 +699,9 @@
     "config_hash": "c5e21ac0b4ab0ab76b47ddb23f4af301a172b4e7f3b570dff156ef60c886f4c5",
     "data_hash": "f6825b50d15e61c8b136e690333273de5c55b2eada6b8f40f8c47596f45ba809",
     "git_dirty": false,
-    "git_sha": "cffa01e85a768ecb9f693434a672fc42e72b8d78",
+    "git_sha": "77871969fec571e7d8f6c76b4ce3643f391a0100",
     "python": "3.13.1",
-    "runtime_seconds": 4.118177890777588,
+    "runtime_seconds": 4.822775840759277,
     "seed": 42
   },
   "schema_version": "1.0",
