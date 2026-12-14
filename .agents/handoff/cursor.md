@@ -38,3 +38,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - board regenerated (49 tasks); cursor priorities shifted by one
 - also: `scripts/merge_queue.py --integrator-board` (off by default, cursor branches only) lets the integrator land a task that introduces itself on the board (bootstrap case); workers cannot use it (tested)
 - fixed: generated prompts embedded the absolute checkout path, so `build_board.py --check` failed in any other worktree or in CI (caught by the merge queue's independent gate re-run). Prompts now say "the parent of `git rev-parse --git-common-dir`"; regression test added
+
+## app-shell
+- `app/shell/` (banner, results loader, formatting) and `app/Home.py` (results overview read from `results/**/*.json`; invalid files are reported, never crash)
+- every page must call `shell.start(st, title)`; the smoke test renders `Home.py` and every file in `app/pages/` and fails without the banner. See `docs/runbooks/app-pages.md` for the snippet
+- numbers: AST test rejects numeric literals in `Home.py` and `app/shell/*.py`; values come only from results files
+- `streamlit` comes from the `app` extra (`pip install -e ".[app]"`, done in the main checkout's venv)

@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "task": "app-shell",
+  "passed": true,
+  "sha": "37304986e690922dac7a841b0056fe9ee67cb78d",
+  "branch": "agent/cursor/app-shell",
+  "finished_at": 1797248440.386126,
+  "duration_seconds": 33.6,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/app-shell"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 24, need >= 5"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root/app_shell",
+        "--cov=app/shell",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 3.03,
+      "tail": [
+        "........................                                                 [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                   Stmts   Miss Branch BrPart  Cover   Missing",
+        "------------------------------------------------------------------",
+        "app/shell/results.py      53      1     16      1    97%   39",
+        "------------------------------------------------------------------",
+        "TOTAL                     65      1     16      1    98%",
+        "",
+        "2 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 97.53%",
+        "24 passed in 2.59s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 29.84,
+      "tail": [
+        "........................................................................ [ 43%]",
+        "........................................................................ [ 86%]",
+        ".......................                                                  [100%]",
+        "167 passed in 29.51s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "29 files already formatted"
+      ]
+    }
+  ]
+}

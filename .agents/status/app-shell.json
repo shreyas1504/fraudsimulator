@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/app-shell",
+  "claimed_at": 1797248298.452348,
+  "claims": 1,
+  "done_at": 1797248469.095479,
+  "gate_attempts": 0,
+  "gate_sha": "37304986e690922dac7a841b0056fe9ee67cb78d",
+  "owner": "cursor",
+  "status": "done",
+  "task": "app-shell",
+  "updated_at": 1797248469.096226
+}
