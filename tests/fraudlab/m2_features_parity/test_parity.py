@@ -6,12 +6,12 @@ import itertools
 
 import fakeredis
 import pytest
+
+from fraudlab.data.simulator import load_config, simulate
 from fraudlab.features.offline_duckdb import offline_features
 from fraudlab.features.online_redis import OnlineFeatureStore
 from fraudlab.features.parity import compare
 from fraudlab.features.replay import arrival_order
-
-from fraudlab.data.simulator import load_config, simulate
 
 
 @pytest.fixture(scope="module")
@@ -36,8 +36,8 @@ def test_full_simulator_stream_has_zero_mismatches(stream, offline):
 
 
 def test_parity_check_has_teeth(stream, offline):
-    # An online store with an inclusive window edge must be caught.
-    online = OnlineFeatureStore(fakeredis.FakeRedis(), _bug_inclusive_edge=True).replay(
+    # An online store that forgets to drop too-late events must be caught.
+    online = OnlineFeatureStore(fakeredis.FakeRedis(), _bug_accept_too_late=True).replay(
         stream[:20000]
     )
     sub = {k: offline[k] for k in online}

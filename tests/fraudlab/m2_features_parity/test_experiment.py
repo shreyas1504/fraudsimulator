@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from fraudlab.features.parity import load_config, run_parity
-
 from contracts.results import results_hash, validate_envelope
+from fraudlab.features.parity import load_config, run_parity
 
 
 def test_parity_results_envelope_is_valid_and_deterministic(tmp_path):

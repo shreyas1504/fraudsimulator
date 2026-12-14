@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import fakeredis
+
 from fraudlab.features.definitions import RETENTION_SECONDS
 from fraudlab.features.offline_duckdb import offline_features
 from fraudlab.features.online_redis import OnlineFeatureStore
