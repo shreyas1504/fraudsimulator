@@ -1,9 +1,14 @@
 {
-  "blocked_reason": "gate coverage step passes --cov=pipeline/lakehouse.py, which coverage reads as a module name and measures 0% (real: 93% as pipeline.lakehouse); needs REQ-5 fix in scripts/run_gate.py",
-  "gate_attempts": 1,
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m2b-lakehouse-dbt",
+  "claimed_at": 1797274506.419286,
+  "claims": 1,
+  "done_at": 1797274601.84595,
+  "gate_attempts": 0,
+  "gate_sha": "532e2ef85a87b79b14f6e705d7d851f0593d9a8c",
   "owner": "claude-b",
-  "status": "blocked",
+  "status": "done",
   "task": "m2b-lakehouse-dbt",
-  "updated_at": 1797254609.4767418,
+  "updated_at": 1797274601.845999,
   "wip_branch": "agent/claude-b/m2b-lakehouse-dbt"
 }

@@ -74,3 +74,20 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: gate coverage step passes --cov=pipeline/lakehouse.py, which coverage reads as a module name and measures 0% (real: 93% as pipeline.lakehouse); needs REQ-5 fix in scripts/run_gate.py
 - work in progress is on branch `agent/claude-b/m2b-lakehouse-dbt` (gate attempts: 1)
 - next: take the next unblocked task
+## m2b-lakehouse-dbt
+- status: BLOCKED on the gate, not the code. Work is complete on `agent/claude-b/m2b-lakehouse-dbt`: dbt project
+  (8 models, 38 dbt tests), `pipeline/lakehouse.py`, 12 acceptance tests passing, regression + lint green,
+  `make lab-lakehouse`. Drafts: ADR-013/014/015, lab-notebook-m2b-lakehouse.md.
+- why blocked: `run_gate.py` passes `--cov=pipeline/lakehouse.py`; coverage reads a non-directory as a module
+  name and measures 0%, so the 80% floor can never pass. Real coverage by module name: 93%. Filed REQ-5 (fix in
+  run_gate: file path -> module name). Not retried: the failure is deterministic; no gate or test weakened.
+- resume: after REQ-5 lands, `scripts/agent_sync`, `scripts/agent_claim m2b-lakehouse-dbt --retry`, `make gate`.
+- surprises: dbt-duckdb holds the DuckDB file open in-process (readers open read-write); dbt telemetry file
+  turned off; per-partition watermark leaves 0 too-late events on the default run (2,821 late).
+- next: every other claude-b task is downstream of this (M2b chain) or waits on a cursor pre-registration
+  (M3-M6), so the board will report idle.
+## m2b-lakehouse-dbt (resolved)
+- done: REQ-5 fixed by cursor (`cov_target`); rebased onto main, re-claimed with --retry, gate PASS on attempt 2,
+  coverage of `pipeline/lakehouse.py` now really measured (93%). No code change needed.
+- next: m2b-quality (Pandera contracts on bronze/silver/gold), then m2b-dagster, m2b-chaos; M3-M6 pre-registrations
+  are now merged.

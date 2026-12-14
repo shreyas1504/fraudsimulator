@@ -32,3 +32,7 @@ lab-down:
 	docker compose -f docker-compose.lab.yml down
 lab-stream:
 	$(PY) -m streaming demo
+
+.PHONY: lab-lakehouse
+lab-lakehouse: ## M2b: simulate, stream in memory, build bronze/silver/gold with dbt-duckdb (+ docs)
+	$(PY) -m pipeline.lakehouse --memory --docs
