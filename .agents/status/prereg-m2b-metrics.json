@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m2b-metrics",
+  "claimed_at": 1797272957.859712,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-m2b-metrics",
+  "updated_at": 1797272957.859769
+}
