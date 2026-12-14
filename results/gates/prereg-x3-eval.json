@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "task": "prereg-x3-eval",
+  "passed": true,
+  "sha": "140682f5265ff609e9af5d9c13af58935ebf9e33",
+  "branch": "agent/cursor/prereg-x3-eval",
+  "finished_at": 1797240871.2855349,
+  "duration_seconds": 0.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/usr/local/bin/python3",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/prereg-x3-eval"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "{python} scripts/check_prereg.py docs/preregistration/x3-eval.md",
+      "argv": [
+        "/usr/local/bin/python3",
+        "scripts/check_prereg.py",
+        "docs/preregistration/x3-eval.md"
+      ],
+      "returncode": 0,
+      "seconds": 0.02,
+      "tail": []
+    }
+  ]
+}
