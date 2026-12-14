@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m2b-streaming",
+  "claimed_at": 1797250844.978893,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m2b-streaming",
+  "updated_at": 1797250844.978912
+}
