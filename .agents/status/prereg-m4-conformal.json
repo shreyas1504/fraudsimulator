@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-m4-conformal",
   "claimed_at": 1797272941.6684768,
   "claims": 1,
+  "done_at": 1797272943.277539,
   "gate_attempts": 0,
+  "gate_sha": "06940830af6a6fb2d16b5f6a43e2ab0e97bec5ec",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-m4-conformal",
-  "updated_at": 1797272941.6685052
+  "updated_at": 1797272943.277571
 }
