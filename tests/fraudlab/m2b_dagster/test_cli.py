@@ -5,17 +5,15 @@ from __future__ import annotations
 import json
 
 
-def test_cli_backfills_a_range(tmp_path, capsys):
+def test_cli_backfills_a_range(tmp_path, capsys, small):
     from pipeline.orchestration import main
-
-    from .conftest import SMALL
 
     rc = main(
         [
             "--lake", str(tmp_path / "lake"),
             "--from", "2026-01-01",
             "--to", "2026-01-02",
-            "--sim", json.dumps({**SMALL, "days": 2}),
+            "--sim", json.dumps({**small, "days": 2}),
         ]
     )  # fmt: skip
     assert rc == 0
