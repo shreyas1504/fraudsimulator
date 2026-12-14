@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "task": "m2b-lakehouse-dbt",
-  "passed": false,
-  "sha": "f064dec102bac55a5e4ac49ed3bd29ce1f148894",
+  "passed": true,
+  "sha": "532e2ef85a87b79b14f6e705d7d851f0593d9a8c",
   "branch": "agent/claude-b/m2b-lakehouse-dbt",
-  "finished_at": 1797254541.549644,
-  "duration_seconds": 519.4,
+  "finished_at": 1797274595.8450649,
+  "duration_seconds": 82.1,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -15,7 +15,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
         "scripts/check_ownership.py",
         "--base",
-        "main",
+        "origin/main",
         "--branch",
         "agent/claude-b/m2b-lakehouse-dbt"
       ],
@@ -40,28 +40,24 @@
         "pytest",
         "-q",
         "tests/fraudlab/m2b_lakehouse_dbt",
-        "--cov=pipeline/lakehouse.py",
+        "--cov=pipeline.lakehouse",
         "--cov-report=term-missing:skip-covered",
         "--cov-fail-under=80"
       ],
-      "returncode": 1,
-      "seconds": 459.08,
+      "returncode": 0,
+      "seconds": 10.26,
       "tail": [
-        "WARNING: Failed to generate report: No data to report.",
-        "",
-        "",
-        "ERROR: Coverage failure: total of 0 is less than fail-under=80",
-        "                                                                         [100%]",
+        "............                                                             [100%]",
         "================================ tests coverage ================================",
-        "FAIL Required test coverage of 80% not reached. Total coverage: 0.00%",
-        "12 passed in 8.27s",
-        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module pipeline/lakehouse.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
-        "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")",
-        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/coverage/control.py:981: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-no-data-collected",
-        "  self._warn(\"No data was collected.\", slug=\"no-data-collected\")",
-        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/pytest_cov/plugin.py:366: CovReportWarning: Failed to generate report: No data to report.",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
         "",
-        "  warnings.warn(CovReportWarning(message), stacklevel=1)"
+        "Name                    Stmts   Miss Branch BrPart  Cover   Missing",
+        "-------------------------------------------------------------------",
+        "pipeline/lakehouse.py     125      4     26      6    93%   89, 113, 124, 149, 183->186, 213->218",
+        "-------------------------------------------------------------------",
+        "TOTAL                     125      4     26      6    93%",
+        "Required test coverage of 80% reached. Total coverage: 93.38%",
+        "12 passed in 9.12s"
       ]
     },
     {
@@ -74,11 +70,11 @@
         "tests/fraudlab"
       ],
       "returncode": 0,
-      "seconds": 59.31,
+      "seconds": 70.36,
       "tail": [
         "........................................................................ [ 66%]",
         ".....................................                                    [100%]",
-        "109 passed in 58.13s"
+        "109 passed in 68.55s (0:01:08)"
       ]
     },
     {
@@ -96,7 +92,7 @@
         "pipeline"
       ],
       "returncode": 0,
-      "seconds": 0.07,
+      "seconds": 0.1,
       "tail": [
         "All checks passed!"
       ]
@@ -119,7 +115,7 @@
       "returncode": 0,
       "seconds": 0.03,
       "tail": [
-        "58 files already formatted"
+        "62 files already formatted"
       ]
     }
   ]

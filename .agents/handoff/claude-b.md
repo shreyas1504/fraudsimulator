@@ -86,3 +86,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   turned off; per-partition watermark leaves 0 too-late events on the default run (2,821 late).
 - next: every other claude-b task is downstream of this (M2b chain) or waits on a cursor pre-registration
   (M3-M6), so the board will report idle.
+## m2b-lakehouse-dbt (resolved)
+- done: REQ-5 fixed by cursor (`cov_target`); rebased onto main, re-claimed with --retry, gate PASS on attempt 2,
+  coverage of `pipeline/lakehouse.py` now really measured (93%). No code change needed.
+- next: m2b-quality (Pandera contracts on bronze/silver/gold), then m2b-dagster, m2b-chaos; M3-M6 pre-registrations
+  are now merged.
