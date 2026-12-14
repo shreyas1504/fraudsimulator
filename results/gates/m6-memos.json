@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "m6-memos",
   "passed": true,
-  "sha": "f5a2139ff90574cd9fb16a90e2cbfefd1207e512",
+  "sha": "f01454cfbffab05477bc6342142343296ffc4e4d",
   "branch": "agent/claude-b/m6-memos",
-  "finished_at": 1797289892.6467462,
-  "duration_seconds": 256.3,
+  "finished_at": 1797290226.6929128,
+  "duration_seconds": 262.9,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -20,7 +20,7 @@
         "agent/claude-b/m6-memos"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.05,
       "tail": []
     },
     {
@@ -45,7 +45,7 @@
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 4.77,
+      "seconds": 4.25,
       "tail": [
         "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
         "",
@@ -61,7 +61,7 @@
         "",
         "1 file skipped due to complete coverage.",
         "Required test coverage of 80% reached. Total coverage: 96.14%",
-        "27 passed in 4.25s"
+        "27 passed in 3.74s"
       ]
     },
     {
@@ -74,7 +74,7 @@
         "tests/fraudlab"
       ],
       "returncode": 0,
-      "seconds": 245.8,
+      "seconds": 253.28,
       "tail": [
         "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
         "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
@@ -90,7 +90,7 @@
         "    warn(",
         "",
         "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
-        "280 passed, 117 warnings in 244.34s (0:04:04)"
+        "324 passed, 117 warnings in 251.84s (0:04:11)"
       ]
     },
     {
@@ -108,7 +108,7 @@
         "pipeline"
       ],
       "returncode": 0,
-      "seconds": 0.06,
+      "seconds": 0.07,
       "tail": [
         "All checks passed!"
       ]
@@ -131,7 +131,7 @@
       "returncode": 0,
       "seconds": 0.03,
       "tail": [
-        "130 files already formatted"
+        "145 files already formatted"
       ]
     },
     {
@@ -142,7 +142,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m06_memos.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 1.4,
+      "seconds": 1.45,
       "tail": [
         "m6-memos: catch 300/300, false flags 0/1000, ungrounded 0.311 -> 0.000",
         "criterion planted_catch_rate: pass=True",
@@ -160,7 +160,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m06_memos.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 1.44,
+      "seconds": 1.33,
       "tail": [
         "m6-memos: catch 300/300, false flags 0/1000, ungrounded 0.311 -> 0.000",
         "criterion planted_catch_rate: pass=True",
