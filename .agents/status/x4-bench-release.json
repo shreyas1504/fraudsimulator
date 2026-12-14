@@ -3,9 +3,11 @@
   "branch": "agent/cursor/x4-bench-release",
   "claimed_at": 1797273940.1781461,
   "claims": 1,
+  "done_at": 1797274584.5725708,
   "gate_attempts": 0,
+  "gate_sha": "5280d1351be49169afee29ebf83e688c89a08e81",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "x4-bench-release",
-  "updated_at": 1797273940.1781619
+  "updated_at": 1797274584.5728698
 }
