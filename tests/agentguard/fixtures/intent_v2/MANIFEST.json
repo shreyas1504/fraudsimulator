@@ -1,0 +1,9 @@
+{
+  "count": 5000,
+  "file": "benign_v2.jsonl.gz",
+  "generator": "experiments/x2_fixtures_v2.py",
+  "preregistration": "docs/preregistration/x2b-intent-v2.md",
+  "seed": 44,
+  "sha256": "8dde69daed709b438aa8d01809b8de63d25eb83e1135b11fb2af99a81301c700",
+  "simulator_tag": "x1-frozen"
+}
