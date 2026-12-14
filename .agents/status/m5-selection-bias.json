@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m5-selection-bias",
   "claimed_at": 1797283501.137583,
   "claims": 1,
+  "done_at": 1797284980.0690858,
   "gate_attempts": 0,
+  "gate_sha": "45f402695d1b06a82a9c2cb548e7578a50652218",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m5-selection-bias",
-  "updated_at": 1797283501.1376052
+  "updated_at": 1797284980.0691268
 }
