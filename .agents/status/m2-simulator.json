@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m2-simulator",
+  "claimed_at": 1797249723.00956,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m2-simulator",
+  "updated_at": 1797249723.0095758
+}
