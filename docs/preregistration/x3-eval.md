@@ -66,4 +66,25 @@ Simulated only, from the X1 simulator and the AgentPay-Bench generator, one mast
 - Latency is in-process on one machine.
 
 ## Result
-pending
+Measured by `experiments/x3_eval.py` and `experiments/x3_adaptive.py` (master seed 42) on the held-out evaluation
+split only: `results/agentguard/x3_eval.json` and `results/agentguard/x3_adaptive.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Macro catch >= 0.90 with CI lower bound >= 0.85, at <= 2 confirmations per 1,000 | 0.8583 (95% CI 0.8576 to 0.8591); 2.0083 confirmations per 1,000 | **missed** |
+| 2 | False-block rate <= 0.001 | 0.0040 (20 of 5,000 benign sessions) | **missed** |
+| 3 | p99 latency < 50 ms | 0.5089 ms | met |
+| 4 | Full beats every single layer, paired CI lower bound > 0 | true for every layer (`full_beats_each_layer`) | met |
+| 5 | Full beats the amount-threshold rule and approve-all | 0.8583 against 0.0519 and 0.0000 | met |
+| 6 | Evasion non-decreasing in budget; hardening lowers evasion at B = 1000 by >= 0.10 for types above 0.10 | non-decreasing: true; hardening gain met for `runaway_retry`, missed for `hijacked_credentials` and `scope_creep_split` | **missed** |
+
+Overall: partly met (latency, ablation and baseline comparisons hold; the north star, the false-block bound and
+the hardening condition were missed).
+
+Where the north star fell short: six of the seven attack types are caught at 1.0000, and
+`hijacked_credentials` at 0.0080, so the macro average is capped near 0.857. The behavioural layer (L4) does not
+separate a thief using the real keys in scope from the user; held-out variants are caught as well as seen ones
+(heldout gap within the bound). Scope-creep splits are caught at 1.0000 on the evaluation set but evade in every episode under the
+adaptive search, before and after hardening. Confirmations also came in just over the budget (2.0083 against 2). Mean evasion at the largest budget fell from 0.3810 to 0.2857
+after hardening. Launch 3 (M6 red-team, X6 upgrades) targets these misses. The friction budget, false-block bound
+and north-star rate were not tuned after seeing results.
