@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 
 import pytest
-from fraudlab.data.simulator import load_config, simulate
-from fraudlab.data.simulator.__main__ import main
 
 from contracts.events import PaymentAttempt
 from contracts.validate import validate
+from fraudlab.data.simulator import load_config, simulate
+from fraudlab.data.simulator.__main__ import main
 
 
 def test_every_event_validates_against_the_contract(sim):
