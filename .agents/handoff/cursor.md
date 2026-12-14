@@ -73,3 +73,6 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 
 ## prereg-m5-queue
 - wrote `docs/preregistration/m5-queue.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
+
+## prereg-m2b-metrics
+- wrote `docs/preregistration/m2b-metrics.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
