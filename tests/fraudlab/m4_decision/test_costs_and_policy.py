@@ -68,7 +68,7 @@ def test_policy_picks_the_lowest_expected_cost_action(cost, amount, p):
 def test_policy_implements_the_decision_policy_contract_with_reasons():
     pol = ThreeWayPolicy(COST)
     assert isinstance(pol, DecisionPolicy)
-    d = pol.decide(0.5, 100_00, {})
+    d = pol.decide(0.9, 100_00, {})  # approve 90, step-up 5.7, decline 2.5
     assert d.action == Action.DECLINE
     assert d.reasons and d.reasons[0].layer == "cost_policy"
     assert d.policy_version
