@@ -84,3 +84,6 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - wrote `docs/preregistration/m6-memos.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
 ## prereg-m2b-metrics
 - wrote `docs/preregistration/m2b-metrics.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)
+
+## prereg-x6-upgrades
+- wrote `docs/preregistration/x6-upgrades.md` (thresholds are stated priors or PRD values, fixed before the run; see the file)

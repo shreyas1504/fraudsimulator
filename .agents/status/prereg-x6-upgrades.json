@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-x6-upgrades",
+  "claimed_at": 1797272963.1206772,
+  "claims": 1,
+  "done_at": 1797272964.641116,
+  "gate_attempts": 0,
+  "gate_sha": "276c27f388b5c890ecc857c636616f8373dabb7c",
+  "owner": "cursor",
+  "status": "done",
+  "task": "prereg-x6-upgrades",
+  "updated_at": 1797272964.641149
+}
