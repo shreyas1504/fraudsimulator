@@ -3,9 +3,11 @@
   "branch": "agent/claude-a/x1-agent-sim",
   "claimed_at": 1797249069.069949,
   "claims": 1,
+  "done_at": 1797249984.6940649,
   "gate_attempts": 0,
+  "gate_sha": "947646499049ee3402c1a3cea6b1e9ef6ac253b6",
   "owner": "claude-a",
-  "status": "claimed",
+  "status": "done",
   "task": "x1-agent-sim",
-  "updated_at": 1797249069.069973
+  "updated_at": 1797249984.694282
 }

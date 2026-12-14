@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "task": "x1-agent-sim",
+  "passed": true,
+  "sha": "947646499049ee3402c1a3cea6b1e9ef6ac253b6",
+  "branch": "agent/claude-a/x1-agent-sim",
+  "finished_at": 1797249980.60407,
+  "duration_seconds": 37.2,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x1-agent-sim"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 31, need >= 12"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x1_agent_sim",
+        "--cov=agentguard/sim",
+        "--cov=agentguard/mandate_keys.py",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 21.07,
+      "tail": [
+        "",
+        "Name                                  Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------------------------------------",
+        "agentguard/sim/attacks/typosquat.py      58      1     20      4    94%   31->52, 39->52, 49->52, 67",
+        "agentguard/sim/config.py                 72      5     16      4    90%   57, 63, 76, 88, 91",
+        "agentguard/sim/session.py               140      1     20      0    99%   94",
+        "agentguard/sim/simulator.py              49      1     12      0    98%   39",
+        "---------------------------------------------------------------------------------",
+        "TOTAL                                   773      8    168      8    98%",
+        "",
+        "10 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 98.30%",
+        "31 passed in 20.82s",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module agentguard/mandate_keys.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
+        "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 15.63,
+      "tail": [
+        "................................                                         [100%]",
+        "32 passed in 15.45s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "24 files already formatted"
+      ]
+    }
+  ]
+}
