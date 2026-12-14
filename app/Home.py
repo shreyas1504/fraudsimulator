@@ -17,6 +17,12 @@ st.write(
     "evidence that its numbers can be trusted."
 )
 
+st.page_link(
+    "pages/agent_arena.py",
+    label="Try the Agent Checkout Arena: toggle an attack, watch the firewall decide",
+    icon="🛒",
+)
+
 loaded = load_results()
 st.header("Results overview")
 
