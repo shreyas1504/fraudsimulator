@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m6-memos",
+  "claimed_at": 1797272952.044775,
+  "claims": 1,
+  "done_at": 1797272953.78588,
+  "gate_attempts": 0,
+  "gate_sha": "db697d124e15ed0b58aae421c39c115b9f26f36b",
+  "owner": "cursor",
+  "status": "done",
+  "task": "prereg-m6-memos",
+  "updated_at": 1797272953.785913
+}
