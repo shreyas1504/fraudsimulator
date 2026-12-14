@@ -1,7 +1,7 @@
 # prereg-x6-upgrades: Pre-register x6-upgrades
 
 ## Owner
-cursor  (launch 3, priority 15)
+cursor  (launch 3, priority 17)
 
 ## Depends on
 - agent-ops

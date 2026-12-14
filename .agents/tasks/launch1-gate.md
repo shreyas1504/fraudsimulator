@@ -1,7 +1,7 @@
 # launch1-gate: LAUNCH 1 gate: tag v1.0
 
 ## Owner
-cursor  (launch 1, priority 19)
+cursor  (launch 1, priority 21)
 
 ## Depends on
 - x1-agent-sim

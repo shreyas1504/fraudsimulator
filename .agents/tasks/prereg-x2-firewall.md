@@ -1,7 +1,7 @@
 # prereg-x2-firewall: Pre-register x2-firewall
 
 ## Owner
-cursor  (launch 1, priority 3)
+cursor  (launch 1, priority 4)
 
 ## Depends on
 - agent-ops

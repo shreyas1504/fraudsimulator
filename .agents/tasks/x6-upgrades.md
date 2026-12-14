@@ -1,7 +1,7 @@
 # x6-upgrades: X6 swap in the lab's upgraded behavioral model, cost policy and verifier
 
 ## Owner
-claude-a  (launch 3, priority 5)
+claude-a  (launch 3, priority 6)
 
 ## Depends on
 - x3-eval

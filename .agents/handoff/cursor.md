@@ -50,3 +50,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - metric-name contract between workers and integrator: `docs/readme_headlines.yaml`. Task gates for results files named there now run `scripts/gen_readme.py --require <file>`, so claude-a and claude-b MUST use those metric keys (m1: leaky_pr_auc, honest_pr_auc, inflation_pr_auc; x2_latency: p99_latency_ms and the exactness rates; x3_eval: macro_catch_rate and friends; x3_adaptive: evasion_rate_unhardened_max_budget, evasion_rate_hardened_max_budget)
 - after merging any new results file, the integrator runs `make readme` and commits (root test `test_real_repository_readme_is_current_and_traceable` fails on a stale table)
 - README is now layered: headline table, 5-minute quick start, deep dive links
+
+## resolve-reqs-1
+- REQ-1 ruff `--no-cache` in gate and hooks; REQ-2 volatile timing metrics excluded from `results_hash` (name must look like a timing; tested); REQ-3 decided: the X2 intent false-mismatch miss is recorded and disclosed, not retuned, and a new task `x2b-intent-v2` (pre-registered first) handles the verifier fix on a fresh frozen fixture; x3-eval depends on it
+- board: 52 tasks; headline table gains the v1 miss row and an X2b row
+- claude-a: `scripts/agent_claim x2-firewall --retry`, rebase with `scripts/agent_sync`, mark latency metrics `"volatile": true`, change test 3 to assert disclosure, fill nothing in the prereg Result (cursor does it after merge)

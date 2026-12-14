@@ -35,12 +35,12 @@ Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch
 Write these FIRST (failing), then build. Tests live in `tests/agentguard/x2_firewall`.
 1. Signature, replay, expiry and hash-binding tests: every tampered mandate rejected, every valid one accepted (Hypothesis property tests with random mutations).
 2. Policy rules: unit tests per rule, including the split-purchase cumulative case (each fits the limit, together exceed it).
-3. Intent verifier catches 100% of planted mismatches in a fixed test set; its false-mismatch rate on benign carts stays under the threshold in docs/preregistration/x2-firewall.md.
+3. Intent verifier catches 100% of planted mismatches in a fixed test set. Its false-mismatch rate on the frozen benign fixture is measured and DISCLOSED, not asserted: the test checks that results/agentguard/x2_latency.json carries intent_false_mismatch_rate with its Wilson CI and a boolean preregistered_thresholds_met.intent_false_mismatch equal to (rate <= the 0.01 bound in docs/preregistration/x2-firewall.md). A miss is a recorded result (the pre-registration forbids retuning against the frozen fixtures); the integrator fills the pre-registration Result section.
 4. Every decision (approve, step_up, decline) carries a non-empty reason trace naming the layer that fired (validates against contracts decision schema).
 5. Hash-chained log: any edit, deletion or reorder of a past entry is detected by verify(); property test over random tampering.
 6. StateStore contract tests run against both the memory store and a fakeredis store (identical behaviour).
 7. Works with zero API keys; the LLM judge is a plug-in whose absence is the default and is covered by a test.
-8. p99 decision latency measured on 10k benign + attack decisions is under 50 ms (excluding any LLM call); the measured value is written to results/agentguard/x2_latency.json with provenance.
+8. p99 decision latency measured on 10k benign + attack decisions is under 50 ms (excluding any LLM call); the measured value is written to results/agentguard/x2_latency.json with provenance. Latency metrics carry `"volatile": true` so the determinism hash ignores their measured value (contracts.results.results_hash); every other metric must still be byte-identical across two runs.
 9. SDK example from the README (3 lines) runs as a doctest/test.
 
 ## Pre-registration

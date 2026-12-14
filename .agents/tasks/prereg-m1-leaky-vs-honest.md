@@ -1,7 +1,7 @@
 # prereg-m1-leaky-vs-honest: Pre-register m1-leaky-vs-honest
 
 ## Owner
-cursor  (launch 1, priority 2)
+cursor  (launch 1, priority 3)
 
 ## Depends on
 - agent-ops

@@ -131,12 +131,37 @@ task(
     min_tests=30,
 )
 
+task(
+    id="resolve-reqs-1",
+    title="Resolve REQ-1..3: gate ruff without cache, volatile timing metrics in the determinism hash, disclosed-miss rule, X2b",
+    owner="cursor",
+    launch=1,
+    depends_on=["agent-ops"],
+    goal="REQ-1 (ruff --no-cache in the gate and hooks), REQ-2 (metrics flagged volatile and named like a timing are excluded from results_hash), REQ-3 (x2-firewall test discloses the pre-registered miss instead of asserting the bound; new task x2b-intent-v2 with its own pre-registration).",
+    files=[
+        "contracts/results.py",
+        "scripts/run_gate.py",
+        "scripts/hook.sh",
+        "scripts/board_spec.py",
+        "docs/readme_headlines.yaml",
+        "tests/root/test_results_hash.py",
+    ],
+    acceptance=[
+        "A volatile timing metric changing does not change results_hash; a non-volatile metric, a volatile non-timing metric, and removal of the volatile flag all do.",
+        "The ruff steps of the gate and hooks pass --no-cache.",
+        "The board is regenerated and x3-eval depends on x2b-intent-v2.",
+    ],
+    gate_tests=["tests/root/test_results_hash.py", "tests/root/test_agent_ops.py"],
+    min_tests=8,
+)
+
 # ------------------------------------------------------------------ integrator: pre-registrations first
 # (prereg tasks are generated from `prereg=True` on the task they unlock; order below sets priority)
 
 PREREG_ORDER = [
     "m1-leaky-vs-honest",
     "x2-firewall",
+    "x2b-intent-v2",
     "x3-eval",
     "m3-leaderboard",
     "m4-decision",
@@ -213,12 +238,12 @@ task(
     acceptance=[
         "Signature, replay, expiry and hash-binding tests: every tampered mandate rejected, every valid one accepted (Hypothesis property tests with random mutations).",
         "Policy rules: unit tests per rule, including the split-purchase cumulative case (each fits the limit, together exceed it).",
-        "Intent verifier catches 100% of planted mismatches in a fixed test set; its false-mismatch rate on benign carts stays under the threshold in docs/preregistration/x2-firewall.md.",
+        "Intent verifier catches 100% of planted mismatches in a fixed test set. Its false-mismatch rate on the frozen benign fixture is measured and DISCLOSED, not asserted: the test checks that results/agentguard/x2_latency.json carries intent_false_mismatch_rate with its Wilson CI and a boolean preregistered_thresholds_met.intent_false_mismatch equal to (rate <= the 0.01 bound in docs/preregistration/x2-firewall.md). A miss is a recorded result (the pre-registration forbids retuning against the frozen fixtures); the integrator fills the pre-registration Result section.",
         "Every decision (approve, step_up, decline) carries a non-empty reason trace naming the layer that fired (validates against contracts decision schema).",
         "Hash-chained log: any edit, deletion or reorder of a past entry is detected by verify(); property test over random tampering.",
         "StateStore contract tests run against both the memory store and a fakeredis store (identical behaviour).",
         "Works with zero API keys; the LLM judge is a plug-in whose absence is the default and is covered by a test.",
-        "p99 decision latency measured on 10k benign + attack decisions is under 50 ms (excluding any LLM call); the measured value is written to results/agentguard/x2_latency.json with provenance.",
+        'p99 decision latency measured on 10k benign + attack decisions is under 50 ms (excluding any LLM call); the measured value is written to results/agentguard/x2_latency.json with provenance. Latency metrics carry `"volatile": true` so the determinism hash ignores their measured value (contracts.results.results_hash); every other metric must still be byte-identical across two runs.',
         "SDK example from the README (3 lines) runs as a doctest/test.",
     ],
     results=["results/agentguard/x2_latency.json"],
@@ -238,11 +263,44 @@ task(
     min_tests=25,
 )
 task(
+    id="x2b-intent-v2",
+    title="X2b intent verifier v2: fresh pre-registered benign fixture, then fix the verifier gaps",
+    owner="claude-a",
+    launch=1,
+    depends_on=["x2-firewall"],
+    prereg=True,
+    goal=(
+        "X2 recorded a miss: the intent verifier flagged 461 of 5,000 benign carts on the v1 fixture (bound 0.01), about half from "
+        "generator bugs (suffix and plural ordering) and half from real gaps (filler word checked before stemming; short-token "
+        "plurals; a detached 's' token). The v1 miss stays reported. Build a v2 benign fixture (new seeds, generator bugs fixed) "
+        "and freeze it, with its hash, BEFORE touching the verifier; then fix the verifier gaps and measure on v2 only."
+    ),
+    files=[
+        "agentguard/layers/intent*.py",
+        "experiments/x2_fixtures_v2.py",
+        "experiments/x2b_intent_v2.py",
+        "tests/agentguard/x2b_intent_v2/**",
+        "tests/agentguard/fixtures/intent_v2/**",
+        "results/agentguard/x2b_intent_v2.json",
+    ],
+    acceptance=[
+        "The v2 fixture is generated by a deterministic script, committed in its own commit before any verifier change, and its sha256 equals the hash pinned in docs/preregistration/x2b-intent-v2.md (a test recomputes it).",
+        "A test replays the planted-mismatch set and the v1 benign fixture unchanged: planted catch stays 1.000 and the v1 rate is recomputed and reported next to v2 (never overwritten).",
+        "No verifier parameter or word list is tuned on the v2 fixture beyond the pre-registered fixes (each fix is a stemming or tokenisation rule with a unit test, not a per-example exception).",
+        "Results file carries intent_false_mismatch_rate_v2, intent_catch_rate_planted_v2 and intent_false_mismatch_rate_v1 with Wilson CIs; a miss is recorded as a miss.",
+        "No regression: all x2_firewall tests still pass.",
+    ],
+    results=["results/agentguard/x2b_intent_v2.json"],
+    reproduce="{python} experiments/x2b_intent_v2.py --seed 42",
+    adr=[],
+    min_tests=8,
+)
+task(
     id="x3-eval",
     title="X3 pre-registered evaluation and adaptive attacker",
     owner="claude-a",
     launch=1,
-    depends_on=["x2-firewall"],
+    depends_on=["x2-firewall", "x2b-intent-v2"],
     prereg=True,
     goal=(
         "Run the pre-registered evaluation: catch rate per attack type per layer (ablation heatmap), catch rate at the fixed "
