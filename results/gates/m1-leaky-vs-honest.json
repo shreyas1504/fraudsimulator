@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "m1-leaky-vs-honest",
   "passed": true,
-  "sha": "493c5d0dcce32346f9a4a8f925961c77fe1feab1",
+  "sha": "2e603a5cbf130c694f0a48b99103adc8b283ea49",
   "branch": "agent/claude-b/m1-leaky-vs-honest",
-  "finished_at": 1797249694.999588,
-  "duration_seconds": 40.6,
+  "finished_at": 1797250201.921843,
+  "duration_seconds": 41.0,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -20,7 +20,7 @@
         "agent/claude-b/m1-leaky-vs-honest"
       ],
       "returncode": 0,
-      "seconds": 0.06,
+      "seconds": 0.04,
       "tail": []
     },
     {
@@ -45,7 +45,7 @@
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 4.7,
+      "seconds": 4.13,
       "tail": [
         "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
         "",
@@ -61,7 +61,7 @@
         "",
         "3 files skipped due to complete coverage.",
         "Required test coverage of 80% reached. Total coverage: 94.35%",
-        "29 passed in 3.98s"
+        "29 passed in 3.24s"
       ]
     },
     {
@@ -77,7 +77,7 @@
       "seconds": 3.24,
       "tail": [
         "..............................                                           [100%]",
-        "30 passed in 2.84s"
+        "30 passed in 2.86s"
       ]
     },
     {
@@ -139,7 +139,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m01_leaky_vs_honest.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 15.02,
+      "seconds": 15.36,
       "tail": [
         "m1 [simulated] leaky=1.0000 honest=0.2916 inflation=0.7084 CI=[0.5917, 0.7800] -> results/lab/m1_leaky_vs_honest.json"
       ]
@@ -152,7 +152,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m01_leaky_vs_honest.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 15.12,
+      "seconds": 15.36,
       "tail": [
         "m1 [simulated] leaky=1.0000 honest=0.2916 inflation=0.7084 CI=[0.5917, 0.7800] -> results/lab/m1_leaky_vs_honest.json"
       ]
