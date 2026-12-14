@@ -52,9 +52,17 @@ Offsets = dict[tuple[str, int], int]  # (topic, partition) -> next offset to rea
 
 
 class InMemoryBroker:
-    """Partitioned topics, key-hash partitioning and per-group committed offsets, in memory."""
+    """Partitioned topics, key-hash partitioning and per-group committed offsets, in memory.
 
-    def __init__(self) -> None:
+    ``offset_base`` is every partition's log start offset (as in a Kafka topic whose older records
+    have been deleted by retention): the first record gets that offset, and a new consumer group
+    starts there. Daily ingests use it so offsets keep growing across days, as in one topic.
+    """
+
+    def __init__(self, offset_base: int = 0) -> None:
+        if offset_base < 0:
+            raise ValueError("offset_base must be >= 0")
+        self.base = offset_base
         self.topics: dict[str, list[list[Record]]] = {}
         self._committed: dict[tuple[str, str], dict[int, int]] = defaultdict(dict)
         self._rr = 0
@@ -78,7 +86,7 @@ class InMemoryBroker:
         return InMemoryConsumer(self, group, topics)
 
     def end_offsets(self, topic: str) -> dict[int, int]:
-        return {p: len(recs) for p, recs in enumerate(self.topics[topic])}
+        return {p: self.base + len(recs) for p, recs in enumerate(self.topics[topic])}
 
     def committed(self, group: str, topic: str) -> dict[int, int]:
         return dict(self._committed[(group, topic)])
@@ -99,8 +107,9 @@ class InMemoryProducer:
             self.b.create_topic(topic)
         p = self.b.partition_for(topic, key)
         log = self.b.topics[topic][p]
-        log.append(Record(topic, p, len(log), key, value, dict(headers or {})))
-        self.b.send_seq[(topic, p, len(log) - 1)] = self.b._sent
+        offset = self.b.base + len(log)
+        log.append(Record(topic, p, offset, key, value, dict(headers or {})))
+        self.b.send_seq[(topic, p, offset)] = self.b._sent
         self.b._sent += 1
 
     def flush(self) -> None:
@@ -119,7 +128,7 @@ class InMemoryConsumer:
         for t in topics:
             committed = broker._committed[(group, t)]
             for p in range(len(broker.topics[t])):
-                self.pos[(t, p)] = committed.get(p, 0)
+                self.pos[(t, p)] = committed.get(p, broker.base)
 
     def poll_batch(self, max_records: int = 500, timeout: float = 0.0) -> list[Record]:
         out: list[Record] = []
@@ -127,12 +136,12 @@ class InMemoryConsumer:
             heads = [
                 (self.b.send_seq[(t, p, off)], t, p)
                 for (t, p), off in self.pos.items()
-                if off < len(self.b.topics[t][p])
+                if off - self.b.base < len(self.b.topics[t][p])
             ]
             if not heads:
                 break
             _, t, p = min(heads)
-            out.append(self.b.topics[t][p][self.pos[(t, p)]])
+            out.append(self.b.topics[t][p][self.pos[(t, p)] - self.b.base])
             self.pos[(t, p)] += 1
         return out
 

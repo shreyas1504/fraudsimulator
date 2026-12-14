@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "task": "m2b-dagster",
+  "passed": true,
+  "sha": "9381b161310b0ea91d3bdfac7f198973ec3111bd",
+  "branch": "agent/claude-b/m2b-dagster",
+  "finished_at": 1797276761.708853,
+  "duration_seconds": 143.8,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m2b-dagster"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 15, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m2b_dagster",
+        "--cov=pipeline",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 53.69,
+      "tail": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1275daa70>",
+        "  gc.collect()",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x12785f100>",
+        "  gc.collect()",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x127d2ec50>",
+        "  gc.collect()",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x12785ce50>",
+        "  gc.collect()",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x11bfd73d0>",
+        "  gc.collect()",
+        "ResourceWarning: Enable tracemalloc to get the object allocation traceback"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 88.22,
+      "tail": [
+        "........................................................................ [ 47%]",
+        "........................................................................ [ 95%]",
+        ".......                                                                  [100%]",
+        "=============================== warnings summary ===============================",
+        "tests/fraudlab/m2b_dagster/test_checks_block.py: 10 warnings",
+        "tests/fraudlab/m2b_dagster/test_cli.py: 10 warnings",
+        "tests/fraudlab/m2b_dagster/test_partitions.py: 75 warnings",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/dagster/_core/storage/event_log/sql_event_log.py:3334: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).",
+        "    evaluation_event_timestamp=datetime.utcfromtimestamp(event.timestamp),",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "151 passed, 95 warnings in 86.61s (0:01:26)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "75 files already formatted"
+      ]
+    }
+  ]
+}
