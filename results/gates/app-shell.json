@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "task": "app-shell",
+  "passed": false,
+  "sha": "3c59a992943dffe8807a1ec486f5515f43eb281a",
+  "branch": "agent/cursor/app-shell",
+  "finished_at": 1797248403.574771,
+  "duration_seconds": 0.0,
+  "attempt": 0,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "clean-tree",
+      "argv": [],
+      "returncode": 1,
+      "seconds": 0,
+      "tail": [
+        "commit your work first; uncommitted: ['app/shell/.gitkeep', 'app/Home.py', 'app/shell/__init__.py', 'app/shell/banner.py', 'app/shell/results.py', 'docs/runbooks/app-pages.md', 'tests/root/app_shell/test_app_shell.py']"
+      ]
+    }
+  ]
+}
