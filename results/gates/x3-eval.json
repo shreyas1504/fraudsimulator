@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "task": "x3-eval",
+  "passed": true,
+  "sha": "9ccc394dab146a1430dd775edc275664fbce811b",
+  "branch": "agent/claude-a/x3-eval",
+  "finished_at": 1797259322.97085,
+  "duration_seconds": 541.7,
+  "attempt": 2,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x3-eval"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 38, need >= 15"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x3_eval",
+        "--cov=agentguard/bench",
+        "--cov=agentguard/sim/attacks/adaptive.py",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 15.85,
+      "tail": [
+        "Name                           Stmts   Miss Branch BrPart  Cover   Missing",
+        "--------------------------------------------------------------------------",
+        "agentguard/bench/evaluate.py     165     12     38      9    89%   54->56, 57, 59, 63, 200, 214->210, 254, 264-270",
+        "agentguard/bench/figures.py      102      2     22      2    97%   124, 188",
+        "agentguard/bench/generate.py     127      2     24      2    97%   196, 201",
+        "agentguard/bench/harden.py        41      0      8      1    98%   74->73",
+        "agentguard/bench/score.py        133      1     30      1    99%   260",
+        "--------------------------------------------------------------------------",
+        "TOTAL                            577     17    122     15    95%",
+        "",
+        "2 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 95.14%",
+        "38 passed in 15.47s",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module agentguard/sim/attacks/adaptive.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
+        "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 36.47,
+      "tail": [
+        "........................................................................ [ 52%]",
+        ".................................................................        [100%]",
+        "137 passed in 36.19s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "75 files already formatted"
+      ]
+    },
+    {
+      "name": "{python} scripts/gen_readme.py --require",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/gen_readme.py",
+        "--require",
+        "results/agentguard/x3_eval.json",
+        "results/agentguard/x3_adaptive.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.09,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x3_eval.py --seed 42 && /Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x3_adaptive.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 243.57,
+      "tail": [
+        "x3_eval: north star 0.8583 [0.8576, 0.8591] conf/1000 2.008 false block 0.0040 p99 0.480 ms met={'north_star': False, 'false_block': False, 'full_beats_each_layer': True, 'full_beats_baselines': True, 'heldout_within_gap': True} -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x3_eval.json",
+        "x3_adaptive: before@1000 prompt_injection=0.00, mandate_tampering=0.00, replay=0.00, hijacked_credentials=1.00, scope_creep_split=1.00, typosquat_merchant=0.00, runaway_retry=0.67 | after@1000 prompt_injection=0.00, mandate_tampering=0.00, replay=0.00, hijacked_credentials=1.00, scope_creep_split=1.00, typosquat_merchant=0.00, runaway_retry=0.00 | enabled=[] met={'non_decreasing': True, 'hardening_gain': {'prompt_injection': None, 'mandate_tampering': None, 'replay': None, 'hijacked_credentials': False, 'scope_creep_split': False, 'typosquat_merchant': None, 'runaway_retry': True}, 'hardening': False}"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x3_eval.py --seed 42 && /Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x3_adaptive.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 244.8,
+      "tail": [
+        "x3_eval: north star 0.8583 [0.8576, 0.8591] conf/1000 2.008 false block 0.0040 p99 0.521 ms met={'north_star': False, 'false_block': False, 'full_beats_each_layer': True, 'full_beats_baselines': True, 'heldout_within_gap': True} -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x3_eval.json",
+        "x3_adaptive: before@1000 prompt_injection=0.00, mandate_tampering=0.00, replay=0.00, hijacked_credentials=1.00, scope_creep_split=1.00, typosquat_merchant=0.00, runaway_retry=0.67 | after@1000 prompt_injection=0.00, mandate_tampering=0.00, replay=0.00, hijacked_credentials=1.00, scope_creep_split=1.00, typosquat_merchant=0.00, runaway_retry=0.00 | enabled=[] met={'non_decreasing': True, 'hardening_gain': {'prompt_injection': None, 'mandate_tampering': None, 'replay': None, 'hijacked_credentials': False, 'scope_creep_split': False, 'typosquat_merchant': None, 'runaway_retry': True}, 'hardening': False}"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['3e55a14b653ced5e8e7bda58748270b6c71ce81dccf1845b2aa89e08ecfe101a', 'a8ac35029a62357e525862a68ba1682aad6805a021559b86b726be340cfab279']",
+        "run2=['3e55a14b653ced5e8e7bda58748270b6c71ce81dccf1845b2aa89e08ecfe101a', 'a8ac35029a62357e525862a68ba1682aad6805a021559b86b726be340cfab279']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/agentguard/x3_eval.json",
+        "results/agentguard/x3_adaptive.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    }
+  ]
+}
