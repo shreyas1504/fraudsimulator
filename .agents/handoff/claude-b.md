@@ -37,3 +37,19 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - open questions: (1) README headline uses the simulated file until ULB is pinned (D-3); after that, run
   `python experiments/m01_leaky_vs_honest.py --seed 42 --data ulb` -> `results/lab/m1_leaky_vs_honest_ulb.json`
   and report side by side per the pre-registration; integrator decides which file feeds the headline.
+
+## m2-features-parity
+- done: `fraudlab/features/{definitions,offline_duckdb,online_redis,replay,parity}.py`, `experiments/m02_parity.py`,
+  `configs/lab/m2_parity.yaml`, LAB_REPRODUCE now lists m01 and m02. 31 tests (written first, d5bcf02).
+  `results/lab/m2_parity.json`: zero mismatches on the full simulator stream with injected late and too-late arrivals.
+  Gate passed on attempt 1. Drafts: ADR-018, lab notebook.
+- semantics pinned in `definitions.py` docstring: open window (t-W, t), ties excluded, point in time AS OF ARRIVAL
+  (an event sees only earlier-arrived events), allowed lateness 6 h (dropped beyond), retention 30 d + 6 h.
+  M2b's feature consumer should call `OnlineFeatureStore(redis_client).process(event)` (works with real redis-py).
+- deviations from the card: offline is an inequality self-join in DuckDB, not RANGE window frames (the
+  arrival-order condition cannot be a frame over event time). The tie-order property is stated over contiguous runs
+  of equal timestamps (see lab notebook for why the broader version is false by design).
+- surprises: earlier claude-b branches were caught by the merge queue's clean ruff run (stale ruff cache; REQ-1).
+  Resolved an mk/lab.mk conflict with m1 on rebase (LAB_REPRODUCE lists both).
+- next: m2b-streaming.
+- open questions: none.
