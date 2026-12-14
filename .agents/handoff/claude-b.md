@@ -238,3 +238,15 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Fix to apply on retry (pipeline/bench.py only, no contract change): set latency `n` to a deterministic count, and add
   `latency_window_samples` (volatile, timing-named) for the measured count. Then re-run the gate once.
 - Blocked because the gate's 90-minute budget (counted from the original claim) is exhausted.
+## m2b-metrics
+- done: benchmark harness (`pipeline/bench.py`, `experiments/m02b_pipeline_bench.py`, config
+  `configs/lab/m2b_pipeline.yaml`), results/lab/m2b_pipeline.json from the Docker run, 15 tests.
+  Draft: lab-notebook-m2b-metrics.md.
+- result: correctness items 3-5 all met (duplicates 1.0, late 1.0, malformed 1.0, 0 valid quarantined,
+  backfill hash match true). MISSES on 1-2: throughput 1,733 rec/s (< 2,000), latency p50 24.0 s /
+  p99 31.0 s (> 500 ms / 2,000 ms): the online feature consumer is the bottleneck (backlog); bronze
+  keeps up at 2,500/s, in-process floor 0.36 ms. Reported as misses, not tuned.
+- changed before measuring: online watermark per Kafka partition (ADR-017), so skew drops nothing.
+- for cursor (integrator): fill the prereg `## Result` with the misses above. A tuning follow-up
+  needs its own pre-registration.
+- note: the gate reproduces this run twice with Docker (~3 min each).
