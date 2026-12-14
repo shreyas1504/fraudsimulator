@@ -154,3 +154,16 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   Gate reproduce-2 took 1,127 s vs 75 s for reproduce-1 (same hash; likely host contention).
 - **Next:** m4-decision uses the M3 winner (XGBoost) and `configs/lab/costs.yaml`.
 - **Open:** D-3 (pin ULB/PaySim); then rerun `make lab-m3` for the real-data rows. Full PaySim RF search runtime unknown.
+
+## m5-selection-bias
+- **Done:** `fraudlab/bias/` (feedback loop, `Observed` that refuses unreviewed labels, naive / naive+chargebacks /
+  IPW / clipped / self-normalised estimators with compact-multinomial bootstrap, 200-rep experiment on 4 worker
+  processes), `make lab-m5`. Gate PASS first attempt. Results `results/lab/m5_selection_bias.json`; drafts
+  ADR-007 and lab-notebook-m5-selection-bias.md. Branch is based on m3-leaderboard (reuses its simulator features).
+- **Result:** naive fraud-rate bias -0.386 (criterion 1 pass). IPW bias -0.013 (fraud rate) / +0.045 (recall),
+  coverage 0.885 for both -> **criterion 2 MISS** (needs >= 0.90). Cause: ~5.2 explored frauds per repetition;
+  at e=0.02 coverage is 0.95. Reported, nothing tuned.
+- **Surprises:** clipping at p99 is a no-op under uniform exploration (two weight values). Recall variance ratios
+  ~1,600 because naive recall barely varies.
+- **Next:** m5-queue / m4 / m6 per the board.
+- **Open:** integrator fills the prereg Result section with the miss.

@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "task": "m5-selection-bias",
+  "passed": true,
+  "sha": "45f402695d1b06a82a9c2cb548e7578a50652218",
+  "branch": "agent/claude-b/m5-selection-bias",
+  "finished_at": 1797284961.980848,
+  "duration_seconds": 799.5,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m5-selection-bias"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 12, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m5_selection_bias",
+        "--cov=fraudlab/bias",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 11.33,
+      "tail": [
+        "............                                                             [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                             Stmts   Miss Branch BrPart  Cover   Missing",
+        "----------------------------------------------------------------------------",
+        "fraudlab/bias/feedback_loop.py      74      4     16      4    91%   40, 42, 63, 85",
+        "fraudlab/bias/ipw.py               126      6     26      6    92%   59, 62, 66, 72, 148, 194",
+        "fraudlab/bias/m5.py                 90      0     20      2    98%   121->123, 218->220",
+        "----------------------------------------------------------------------------",
+        "TOTAL                              290     10     62     12    94%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 93.75%",
+        "12 passed in 10.96s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 221.52,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "223 passed, 117 warnings in 220.23s (0:03:40)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "102 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m05_selection_bias.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 284.53,
+      "tail": [
+        "m5: 200 repetitions x 5 settings done",
+        "fraud_rate: naive bias -0.386 cov 0.00; naive_chargebacks bias -0.270 cov 0.00; ipw bias -0.013 cov 0.89; ipw_clipped bias -0.013 cov 0.89; ipw_self_normalized bias -0.013 cov 0.88",
+        "recall: naive bias +0.630 cov 0.00; naive_chargebacks bias +0.371 cov 0.00; ipw bias +0.045 cov 0.89; ipw_clipped bias +0.045 cov 0.89; ipw_self_normalized bias +0.045 cov 0.89",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m5_selection_bias.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m05_selection_bias.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 280.52,
+      "tail": [
+        "m5: 200 repetitions x 5 settings done",
+        "fraud_rate: naive bias -0.386 cov 0.00; naive_chargebacks bias -0.270 cov 0.00; ipw bias -0.013 cov 0.89; ipw_clipped bias -0.013 cov 0.89; ipw_self_normalized bias -0.013 cov 0.88",
+        "recall: naive bias +0.630 cov 0.00; naive_chargebacks bias +0.371 cov 0.00; ipw bias +0.045 cov 0.89; ipw_clipped bias +0.045 cov 0.89; ipw_self_normalized bias +0.045 cov 0.89",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m5_selection_bias.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['97755ccc93dd7c2bcfeebb1136e1d18e722719e6d6cd8084f46b156a7f1db1a7']",
+        "run2=['97755ccc93dd7c2bcfeebb1136e1d18e722719e6d6cd8084f46b156a7f1db1a7']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m5_selection_bias.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    }
+  ]
+}
