@@ -1,9 +1,11 @@
 {
-  "blocked_reason": "exceeded 90 minutes: gate attempt 2 (after REQ-7) passed everything except determinism. Cause: latency_p50_ms/p99_ms carry n = samples inside the 60 s wall-clock window (118,256 vs 118,243 between runs); the contract drops only value/ci of volatile timing metrics. Fix (my code only, pipeline/bench.py): report the window sample count as its own volatile timing metric and keep n deterministic (records produced). Not applied: time budget reached.",
-  "gate_attempts": 2,
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m2b-metrics",
+  "claimed_at": 1797278954.075192,
+  "claims": 1,
+  "gate_attempts": 0,
   "owner": "claude-b",
-  "status": "blocked",
+  "status": "claimed",
   "task": "m2b-metrics",
-  "updated_at": 1797293820.792829,
-  "wip_branch": "agent/claude-b/m2b-metrics"
+  "updated_at": 1797278954.075211
 }
