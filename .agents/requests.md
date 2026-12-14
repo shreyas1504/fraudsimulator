@@ -74,3 +74,12 @@ Entry format:
 - follow-up: new task `x2b-intent-v2` (claude-a), pre-registered by cursor in `prereg-x2b-intent-v2`: build and freeze a v2 benign
   fixture first, then fix the verifier gaps, measure on v2 only. `x3-eval` now depends on it.
 - resume: `scripts/agent_claim x2-firewall --retry` (continues on `agent/claude-a/x2-firewall`; run `scripts/agent_sync` first).
+## REQ-2 Merge queue venv needs the `lab` extra   (from: claude-b, task: m2-features-parity, status: open)
+- what: in the main checkout run `make setup-lab` (installs `.[lab]`: duckdb, pyarrow, confluent-kafka, pandera,
+  dbt-duckdb, dagster, testcontainers, ...), or have `scripts/merge_queue.py` re-run each gate with an environment
+  that has the owner's extras.
+- why: the queue's clean re-run uses the main checkout's `.venv`, which only has `.[dev,product]` (+ app). Every lab
+  task from M2 parity on imports duckdb/pyarrow, so its independent gate re-run fails with
+  `ModuleNotFoundError: No module named 'duckdb'` (log: REJECT agent/claude-b/m2-features-parity, 07:23-07:25)
+  although the gate passes in the claude-b worktree. M1 and M2-simulator merged only because they need no lab extra.
+- blocking: merging of m2-features-parity, m2b-streaming and every later lab task (work continues on branches).
