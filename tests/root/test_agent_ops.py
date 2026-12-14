@@ -772,3 +772,57 @@ def test_agent_sync_rebases_onto_main(repo):
     mark_task = al.git("rev-parse", "main", root=repo)
     sh("git", "switch", "-q", "-c", "agent/claude-a/t1", mark_task, cwd=repo)
     assert script(repo, "agent_sync").returncode == 0
+
+
+def _cursor_task_not_on_main(repo: Path) -> None:
+    """An integrator branch that introduces its own task (board.json edit) and finishes it."""
+    sh("git", "switch", "-q", "-c", "agent/cursor/newc", cwd=repo)
+    board = json.loads((repo / ".agents" / "board.json").read_text())
+    board["tasks"].append(
+        {"id": "newc", "owner": "cursor", "priority": 9, "depends_on": [], "launch": 1, "gate": {}}
+    )
+    (repo / ".agents" / "board.json").write_text(json.dumps(board, indent=2))
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "board: newc", cwd=repo)
+    script(repo, "agent_claim", "newc")
+    assert script(repo, "run_gate.py", "newc", check=False).returncode == 0
+    (repo / ".agents" / "handoff" / "cursor.md").write_text("## newc\n")
+    script(repo, "agent_done", "newc", "--no-push")
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+
+
+def test_merge_queue_refuses_unknown_task_unless_integrator_flag(repo):
+    _cursor_task_not_on_main(repo)
+    out = json.loads(mq(repo, "--once", "--no-rerun").stdout.strip().splitlines()[-1])
+    assert out["rejected"] == ["agent/cursor/newc"], out  # default: main's board is authoritative
+    out = json.loads(
+        mq(repo, "--once", "--no-rerun", "--integrator-board").stdout.strip().splitlines()[-1]
+    )
+    assert out["merged"] == ["agent/cursor/newc"], out
+
+
+def test_integrator_flag_does_not_extend_to_workers(repo):
+    sh("git", "switch", "-q", "-c", "agent/claude-b/rogue", cwd=repo)
+    board = json.loads((repo / ".agents" / "board.json").read_text())
+    board["tasks"].append(
+        {
+            "id": "rogue",
+            "owner": "claude-b",
+            "priority": 9,
+            "depends_on": [],
+            "launch": 1,
+            "gate": {},
+        }
+    )
+    (repo / ".agents" / "board.json").write_text(json.dumps(board, indent=2))
+    (repo / ".agents" / "status").mkdir(exist_ok=True)
+    (repo / ".agents" / "status" / "rogue.json").write_text(
+        json.dumps({"task": "rogue", "status": "done"})
+    )
+    sh("git", "add", "-A", cwd=repo)
+    sh("git", "commit", "-q", "-m", "rogue", cwd=repo)
+    sh("git", "switch", "-q", "--detach", "main", cwd=repo)
+    out = json.loads(
+        mq(repo, "--once", "--no-rerun", "--integrator-board").stdout.strip().splitlines()[-1]
+    )
+    assert out["rejected"] == ["agent/claude-b/rogue"] and not out["merged"], out

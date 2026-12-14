@@ -36,3 +36,4 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - `ground_truth.variant` (integer 1..5, optional) added to `payment_attempt`; CONTRACT_VERSION 1.1.0, schema lock updated
 - reason: X3 pre-registration holds attack variants 4 and 5 out of development; x1-agent-sim now depends on this task and must emit `variant`, and must tag the merge `x1-frozen`
 - board regenerated (49 tasks); cursor priorities shifted by one
+- also: `scripts/merge_queue.py --integrator-board` (off by default, cursor branches only) lets the integrator land a task that introduces itself on the board (bootstrap case); workers cannot use it (tested)

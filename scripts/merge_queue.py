@@ -69,7 +69,9 @@ def main_checked_out(root: Path) -> str | None:
     return None
 
 
-def verify(root: Path, branch: str, main: str) -> tuple[str | None, str | None, list[str]]:
+def verify(
+    root: Path, branch: str, main: str, allow_board_from_cursor: bool = False
+) -> tuple[str | None, str | None, list[str]]:
     """Return (task, worker, problems)."""
     parsed = al.parse_branch(branch)
     if not parsed:
@@ -82,6 +84,13 @@ def verify(root: Path, branch: str, main: str) -> tuple[str | None, str | None, 
         return base, worker, ["main has no .agents/board.json"]
     board = json.loads(board_text)
     t = al.tasks_by_id(board).get(base)
+    if t is None and worker == "cursor" and allow_board_from_cursor:
+        # Opt-in (--integrator-board), used only by the integrator's own invocation: the integrator owns
+        # board.json, so a cursor branch may introduce the task it implements. Off by default.
+        branch_board = show(root, branch, ".agents/board.json")
+        if branch_board is not None:
+            board = json.loads(branch_board)
+            t = al.tasks_by_id(board).get(base)
     if t is None:
         return base, worker, [f"task {base} is not on main's board"]
     st_text = show(root, branch, f".agents/status/{base}.json")
@@ -174,7 +183,9 @@ def merge_branch(root: Path, branch: str, main: str) -> str | None:
     return None if r2.returncode == 0 else f"main moved concurrently: {r2.stderr.strip()}"
 
 
-def one_pass(root: Path, rerun: bool = True) -> dict[str, list[str]]:
+def one_pass(
+    root: Path, rerun: bool = True, integrator_board: bool = False
+) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {"merged": [], "rejected": [], "skipped": []}
     holder = main_checked_out(root)
     if holder:
@@ -195,7 +206,7 @@ def one_pass(root: Path, rerun: bool = True) -> dict[str, list[str]]:
         main = "main"
         if is_ancestor(root, branch, main):
             continue
-        task, _worker, problems = verify(root, branch, main)
+        task, _worker, problems = verify(root, branch, main, integrator_board)
         if task is None:
             out["skipped"].append(branch)
             continue
@@ -230,15 +241,20 @@ def main(argv: list[str] | None = None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--once", action="store_true")
     g.add_argument("--watch", type=int, metavar="SECONDS")
+    ap.add_argument(
+        "--integrator-board",
+        action="store_true",
+        help="let agent/cursor/* branches introduce their own task on the board (integrator use only)",
+    )
     ap.add_argument("--no-rerun", action="store_true", help="skip the independent gate re-run")
     args = ap.parse_args(argv)
     root = al.ROOT
     if args.once:
-        res = one_pass(root, rerun=not args.no_rerun)
+        res = one_pass(root, rerun=not args.no_rerun, integrator_board=args.integrator_board)
         print(json.dumps(res))
         return 0
     while not al.stop_requested(root):
-        one_pass(root, rerun=not args.no_rerun)
+        one_pass(root, rerun=not args.no_rerun, integrator_board=args.integrator_board)
         time.sleep(args.watch)
     return 0
 
