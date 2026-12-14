@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m1-leaky-vs-honest",
+  "claimed_at": 1797240740.89287,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-m1-leaky-vs-honest",
+  "updated_at": 1797240740.892891
+}
