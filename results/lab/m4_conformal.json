@@ -1,0 +1,316 @@
+{
+  "artifacts": [
+    "results/lab/figures/m4_conformal.png"
+  ],
+  "created_at": 1797287971.175594,
+  "data_kind": "simulated",
+  "experiment": "m4_conformal",
+  "limitations": [
+    "The guarantee needs exchangeability between calibration and test rows; the coverage experiment pools and shuffles rows, which real transaction streams over time do not allow (the drift demonstration and the time-ordered diagnostic show what happens without it).",
+    "The guarantee is marginal over legitimate rows, not conditional on any subgroup.",
+    "Drift is simulated as a shift of legitimate scores on the logit scale; real drift can change the shape of the distribution as well as its location.",
+    "Simulator results do not transfer to real fraud rates or amounts.",
+    "ulb was not run: skipped: ulb has no M3 winner",
+    "paysim was not run: skipped: paysim has no M3 winner"
+  ],
+  "metrics": {
+    "datasets": {
+      "value": {
+        "paysim": {
+          "message": "skipped: paysim has no M3 winner",
+          "status": "skipped"
+        },
+        "simulator": {
+          "alphas": {
+            "0.01": {
+              "conformal": {
+                "binomial_bound": 0.011465772596885323,
+                "mean": 0.00995900749921632,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.01109208844734875,
+                "se": 2.188961201483804e-05,
+                "share_within_binomial_bound": 0.981
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 0.028407706590147335,
+                  "ratio_to_alpha": 2.8407706590147335,
+                  "se": 3.7781953464381676e-05
+                },
+                "1.0": {
+                  "mean": 0.06710277061078827,
+                  "ratio_to_alpha": 6.710277061078827,
+                  "se": 6.701559839860382e-05
+                },
+                "2.0": {
+                  "mean": 0.23850980203033442,
+                  "ratio_to_alpha": 23.85098020303344,
+                  "se": 8.872017980987935e-05
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.011465772596885323,
+                "mean": 0.009983820018808324,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.010538689686769066,
+                "se": 1.0889453394121607e-05,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.011465772596885323,
+                "mean": 0.009983627112922283,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.011116201683103856,
+                "se": 2.1839595364570576e-05,
+                "share_within_binomial_bound": 0.98
+              }
+            },
+            "0.05": {
+              "conformal": {
+                "binomial_bound": 0.05321067100234637,
+                "mean": 0.049933109884015336,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.05263919365339635,
+                "se": 4.972146677224505e-05,
+                "share_within_binomial_bound": 0.98
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 0.11061604494707146,
+                  "ratio_to_alpha": 2.212320898941429,
+                  "se": 7.730092121731408e-05
+                },
+                "1.0": {
+                  "mean": 0.20364469147114853,
+                  "ratio_to_alpha": 4.07289382942297,
+                  "se": 8.098999584157363e-05
+                },
+                "2.0": {
+                  "mean": 0.4441445829615876,
+                  "ratio_to_alpha": 8.88289165923175,
+                  "se": 0.00010032251141451258
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.05321067100234637,
+                "mean": 0.04997248679800343,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.05133707892262063,
+                "se": 2.4915278390817476e-05,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.05321067100234637,
+                "mean": 0.04995630681681175,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.052640399315184105,
+                "se": 4.9781607243925326e-05,
+                "share_within_binomial_bound": 0.979
+              }
+            },
+            "0.1": {
+              "conformal": {
+                "binomial_bound": 0.10441947066532134,
+                "mean": 0.09996559041257747,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.1034711002869475,
+                "se": 6.89312343840421e-05,
+                "share_within_binomial_bound": 0.973
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 0.19100786091485616,
+                  "ratio_to_alpha": 1.9100786091485615,
+                  "se": 7.698447807892154e-05
+                },
+                "1.0": {
+                  "mean": 0.291402811603289,
+                  "ratio_to_alpha": 2.91402811603289,
+                  "se": 7.524606578832202e-05
+                },
+                "2.0": {
+                  "mean": 0.6362096163584191,
+                  "ratio_to_alpha": 6.362096163584191,
+                  "se": 0.00010404879470908123
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.10441947066532134,
+                "mean": 0.09997800872899135,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.10171083407682477,
+                "se": 3.45738772674488e-05,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.10441947066532134,
+                "mean": 0.09999059583805552,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.1034711002869475,
+                "se": 6.894410056077998e-05,
+                "share_within_binomial_bound": 0.971
+              }
+            }
+          },
+          "criteria": {
+            "drift_breaks": {
+              "alpha": 0.05,
+              "delta": 2.0,
+              "false_alert_rate": 0.4441445829615876,
+              "pass": true,
+              "ratio_to_alpha": 8.88289165923175
+            },
+            "mean_within_2se": {
+              "0.01": true,
+              "0.05": true,
+              "0.1": true
+            },
+            "share_within_binomial": {
+              "0.01": true,
+              "0.05": true,
+              "0.1": true
+            }
+          },
+          "legit_rows": 82941,
+          "model": "xgboost",
+          "n_cal": 41470,
+          "n_splits": 1000,
+          "n_test": 41471,
+          "split_seeds": [
+            3000,
+            3999
+          ],
+          "status": "ok",
+          "time_ordered": {
+            "0.01": {
+              "false_alert_rate": 0.011301204819277108,
+              "n_cal": 41441,
+              "n_test": 41500,
+              "shifted": {
+                "0.5": 0.03113253012048193,
+                "1.0": 0.07216867469879518,
+                "2.0": 0.2433734939759036
+              }
+            },
+            "0.05": {
+              "false_alert_rate": 0.05392771084337349,
+              "n_cal": 41441,
+              "n_test": 41500,
+              "shifted": {
+                "0.5": 0.11551807228915663,
+                "1.0": 0.2092289156626506,
+                "2.0": 0.4472530120481928
+              }
+            },
+            "0.1": {
+              "false_alert_rate": 0.10233734939759036,
+              "n_cal": 41441,
+              "n_test": 41500,
+              "shifted": {
+                "0.5": 0.19380722891566265,
+                "1.0": 0.2910361445783132,
+                "2.0": 0.6329879518072289
+              }
+            }
+          },
+          "val_pr_auc": 0.8773965666515634,
+          "val_pr_auc_matches_m3": true
+        },
+        "ulb": {
+          "message": "skipped: ulb has no M3 winner",
+          "status": "skipped"
+        }
+      }
+    },
+    "preregistered_criteria": {
+      "value": {
+        "simulator": {
+          "drift_breaks": {
+            "alpha": 0.05,
+            "delta": 2.0,
+            "false_alert_rate": 0.4441445829615876,
+            "pass": true,
+            "ratio_to_alpha": 8.88289165923175
+          },
+          "mean_within_2se": {
+            "0.01": true,
+            "0.05": true,
+            "0.1": true
+          },
+          "share_within_binomial": {
+            "0.01": true,
+            "0.05": true,
+            "0.1": true
+          }
+        }
+      }
+    },
+    "simulator_drift_far_alpha_0.05_delta_2.0": {
+      "n": 1000,
+      "value": 0.4441445829615876
+    },
+    "simulator_far_conformal_alpha_0.01": {
+      "n": 1000,
+      "p95": 0.01109208844734875,
+      "se": 2.188961201483804e-05,
+      "value": 0.00995900749921632
+    },
+    "simulator_far_conformal_alpha_0.05": {
+      "n": 1000,
+      "p95": 0.05263919365339635,
+      "se": 4.972146677224505e-05,
+      "value": 0.049933109884015336
+    },
+    "simulator_far_conformal_alpha_0.1": {
+      "n": 1000,
+      "p95": 0.1034711002869475,
+      "se": 6.89312343840421e-05,
+      "value": 0.09996559041257747
+    },
+    "simulator_far_full_set_alpha_0.01": {
+      "n": 1000,
+      "value": 0.009983820018808324
+    },
+    "simulator_far_full_set_alpha_0.05": {
+      "n": 1000,
+      "value": 0.04997248679800343
+    },
+    "simulator_far_full_set_alpha_0.1": {
+      "n": 1000,
+      "value": 0.09997800872899135
+    },
+    "simulator_far_naive_alpha_0.01": {
+      "n": 1000,
+      "value": 0.009983627112922283
+    },
+    "simulator_far_naive_alpha_0.05": {
+      "n": 1000,
+      "value": 0.04995630681681175
+    },
+    "simulator_far_naive_alpha_0.1": {
+      "n": 1000,
+      "value": 0.09999059583805552
+    }
+  },
+  "preregistration": "docs/preregistration/m4-conformal.md",
+  "provenance": {
+    "config_hash": "33a1654f3e8e36f491621394e481e84232f9b470c76a08d72130e465b89ab85b",
+    "data_hash": "f6825b50d15e61c8b136e690333273de5c55b2eada6b8f40f8c47596f45ba809",
+    "git_dirty": false,
+    "git_sha": "843d734be618ff828d4a0d2f5123ed52ed4acca7",
+    "python": "3.13.1",
+    "runtime_seconds": 10.14999771118164,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m4-conformal"
+}
