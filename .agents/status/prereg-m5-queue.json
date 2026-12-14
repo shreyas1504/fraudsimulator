@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m5-queue",
+  "claimed_at": 1797272867.865375,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-m5-queue",
+  "updated_at": 1797272867.865391
+}
