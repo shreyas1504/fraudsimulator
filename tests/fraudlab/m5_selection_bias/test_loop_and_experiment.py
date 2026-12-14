@@ -10,10 +10,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 import yaml
-from fraudlab.bias.feedback_loop import LoopSettings, run_feedback_loop
-from fraudlab.bias.m5 import load_config, run_m5
 
 from contracts.results import results_hash, validate_envelope
+from fraudlab.bias.feedback_loop import LoopSettings, run_feedback_loop
+from fraudlab.bias.m5 import load_config, run_m5
 
 ROOT = Path(__file__).resolve().parents[3]
 
