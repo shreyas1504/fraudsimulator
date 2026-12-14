@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "x1-agent-sim",
   "passed": true,
-  "sha": "947646499049ee3402c1a3cea6b1e9ef6ac253b6",
+  "sha": "11b36e8d71458ea4153288eaa1adce947695e7a8",
   "branch": "agent/claude-a/x1-agent-sim",
-  "finished_at": 1797249980.60407,
-  "duration_seconds": 37.2,
+  "finished_at": 1797250670.884414,
+  "duration_seconds": 36.6,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -20,7 +20,7 @@
         "agent/claude-a/x1-agent-sim"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.06,
       "tail": []
     },
     {
@@ -46,7 +46,7 @@
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 21.07,
+      "seconds": 21.11,
       "tail": [
         "",
         "Name                                  Stmts   Miss Branch BrPart  Cover   Missing",
@@ -60,7 +60,7 @@
         "",
         "10 files skipped due to complete coverage.",
         "Required test coverage of 80% reached. Total coverage: 98.30%",
-        "31 passed in 20.82s",
+        "31 passed in 20.83s",
         "/Users/shreyas/Desktop/agentguard-claude-a/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module agentguard/mandate_keys.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
         "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")"
       ]
@@ -75,10 +75,10 @@
         "tests/agentguard"
       ],
       "returncode": 0,
-      "seconds": 15.63,
+      "seconds": 14.95,
       "tail": [
         "................................                                         [100%]",
-        "32 passed in 15.45s"
+        "32 passed in 14.78s"
       ]
     },
     {
@@ -93,7 +93,7 @@
         "experiments"
       ],
       "returncode": 0,
-      "seconds": 0.06,
+      "seconds": 0.07,
       "tail": [
         "All checks passed!"
       ]
@@ -113,7 +113,7 @@
       "returncode": 0,
       "seconds": 0.03,
       "tail": [
-        "24 files already formatted"
+        "25 files already formatted"
       ]
     }
   ]
