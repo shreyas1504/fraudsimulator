@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "x4-arena",
   "passed": true,
-  "sha": "c5fe89f2b3125bc5e2c85097514f0348f26038c8",
+  "sha": "0d32bc8dcd53a28146c390a2e050d776c8dd732a",
   "branch": "agent/cursor/x4-arena",
-  "finished_at": 1797273443.116179,
-  "duration_seconds": 58.5,
+  "finished_at": 1797273598.381272,
+  "duration_seconds": 63.2,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -29,7 +29,7 @@
       "returncode": 0,
       "seconds": 0,
       "tail": [
-        "collected 54, need >= 10"
+        "collected 55, need >= 10"
       ]
     },
     {
@@ -45,9 +45,9 @@
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 10.75,
+      "seconds": 11.25,
       "tail": [
-        "......................................................                   [100%]",
+        ".......................................................                  [100%]",
         "================================ tests coverage ================================",
         "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
         "",
@@ -57,7 +57,7 @@
         "----------------------------------------------------------------",
         "TOTAL                  138      2     14      1    98%",
         "Required test coverage of 80% reached. Total coverage: 98.03%",
-        "54 passed in 10.34s"
+        "55 passed in 10.90s"
       ]
     },
     {
@@ -70,13 +70,13 @@
         "tests/root"
       ],
       "returncode": 0,
-      "seconds": 45.33,
+      "seconds": 49.75,
       "tail": [
-        "........................................................................ [ 27%]",
-        "........................................................................ [ 54%]",
-        "........................................................................ [ 81%]",
-        "..................................................                       [100%]",
-        "266 passed in 44.94s"
+        "........................................................................ [ 26%]",
+        "........................................................................ [ 53%]",
+        "........................................................................ [ 80%]",
+        "...................................................                      [100%]",
+        "267 passed in 49.32s"
       ]
     },
     {
@@ -94,7 +94,7 @@
         "tests/root"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.05,
       "tail": [
         "All checks passed!"
       ]
@@ -125,12 +125,13 @@
       "argv": [
         "bash",
         "-c",
-        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python scripts/arena_coldstart.py"
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python scripts/arena_coldstart.py --keep-if-same"
       ],
       "returncode": 0,
-      "seconds": 0.57,
+      "seconds": 0.67,
       "tail": [
-        "arena cold start: median 0.13s over 3 runs"
+        "arena cold start: results hash unchanged, file kept",
+        "arena cold start: median 0.15s over 3 runs"
       ]
     },
     {
@@ -138,12 +139,13 @@
       "argv": [
         "bash",
         "-c",
-        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python scripts/arena_coldstart.py"
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python scripts/arena_coldstart.py --keep-if-same"
       ],
       "returncode": 0,
-      "seconds": 0.7,
+      "seconds": 0.58,
       "tail": [
-        "arena cold start: median 0.15s over 3 runs"
+        "arena cold start: results hash unchanged, file kept",
+        "arena cold start: median 0.13s over 3 runs"
       ]
     },
     {
@@ -164,7 +166,7 @@
         "results/arena_coldstart.json"
       ],
       "returncode": 0,
-      "seconds": 0.14,
+      "seconds": 0.06,
       "tail": []
     }
   ]
