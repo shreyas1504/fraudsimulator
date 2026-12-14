@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 
 import pytest
+
+from contracts.results import results_hash, validate_envelope
 from fraudlab.data.ulb import COLUMNS, frame_hash, make_ulb_standin
 from fraudlab.eval.m1 import load_config, run_m1
 from fraudlab.eval.waterfall import plot_waterfall
-
-from contracts.results import results_hash, validate_envelope
 
 SMALL = {"standin": {"n_rows": 20_000, "n_fraud": 200}, "bootstrap": {"n_resamples": 100}}
 
@@ -20,8 +20,9 @@ def two_runs(tmp_path_factory):
     cfg = load_config(overrides=SMALL)
     envs = []
     for i in (1, 2):
-        out = d / f"run{i}.json"
-        envs.append(run_m1(cfg, seed=42, out_json=out, out_figure=d / f"run{i}.png"))
+        # Identical output paths for both runs (the figure path is part of the envelope).
+        envs.append(run_m1(cfg, seed=42, out_json=d / "m1.json", out_figure=d / "m1.png"))
+        (d / f"run{i}.json").write_text((d / "m1.json").read_text())
     return d, envs
 
 
