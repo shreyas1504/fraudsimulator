@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "task": "m2b-agent-routing",
+  "passed": true,
+  "sha": "a7676bcf4b89a2f0c58f051ed0c982ccfff1d79c",
+  "branch": "agent/claude-b/m2b-agent-routing",
+  "finished_at": 1797278808.381616,
+  "duration_seconds": 108.7,
+  "attempt": 2,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m2b-agent-routing"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 13, need >= 6"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m2b_agent_routing",
+        "--cov=pipeline",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 18.15,
+      "tail": [
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                          Stmts   Miss Branch BrPart  Cover   Missing",
+        "-------------------------------------------------------------------------",
+        "pipeline/agents.py               27      1     12      1    95%   60",
+        "pipeline/checks/__init__.py      60      9      6      2    83%   145-153, 198->200",
+        "pipeline/daily.py               130     14     14      6    86%   80, 89, 121, 138, 169-179, 203-208, 229-230",
+        "pipeline/lakehouse.py           147      7     34     10    91%   91, 96, 122, 133, 173, 191, 211->214, 222, 249->269, 254->268",
+        "pipeline/orchestration.py        90      1      8      1    98%   89",
+        "-------------------------------------------------------------------------",
+        "TOTAL                           459     32     74     20    90%",
+        "",
+        "2 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 90.24%",
+        "13 passed, 15 warnings in 16.96s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 89.72,
+      "tail": [
+        "........................................................................ [ 43%]",
+        "........................................................................ [ 87%]",
+        "....................                                                     [100%]",
+        "=============================== warnings summary ===============================",
+        "tests/fraudlab/m2b_agent_routing/test_daily_with_agents.py: 5 warnings",
+        "tests/fraudlab/m2b_agent_routing/test_entry_points.py: 10 warnings",
+        "tests/fraudlab/m2b_dagster/test_checks_block.py: 10 warnings",
+        "tests/fraudlab/m2b_dagster/test_cli.py: 10 warnings",
+        "tests/fraudlab/m2b_dagster/test_partitions.py: 75 warnings",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/dagster/_core/storage/event_log/sql_event_log.py:3334: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).",
+        "    evaluation_event_timestamp=datetime.utcfromtimestamp(event.timestamp),",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "164 passed, 110 warnings in 88.22s (0:01:28)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "80 files already formatted"
+      ]
+    }
+  ]
+}
