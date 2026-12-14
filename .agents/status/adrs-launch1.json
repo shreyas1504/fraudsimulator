@@ -3,11 +3,11 @@
   "branch": "agent/cursor/adrs-launch1",
   "claimed_at": 1797274889.473175,
   "claims": 1,
-  "done_at": 1797275163.0120268,
+  "done_at": 1797275362.133733,
   "gate_attempts": 0,
   "gate_sha": "830f4dd8bbcb38605fe839faadf33ad12aba4449",
   "owner": "cursor",
   "status": "done",
   "task": "adrs-launch1",
-  "updated_at": 1797275163.012198
+  "updated_at": 1797275362.133771
 }
