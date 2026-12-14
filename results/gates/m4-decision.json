@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "task": "m4-decision",
+  "passed": true,
+  "sha": "79e7262a6998254eeb8fcbd5471c8d10db3ccbe0",
+  "branch": "agent/claude-b/m4-decision",
+  "finished_at": 1797285577.303526,
+  "duration_seconds": 236.0,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m4-decision"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 18, need >= 12"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m4_decision",
+        "--cov=fraudlab/decision",
+        "--cov=fraudlab.models.calibrate",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 5.5,
+      "tail": [
+        "..................                                                       [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                      Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------------------------",
+        "fraudlab/decision/m4.py     214      6     46      5    96%   308-310, 345->348, 362->366, 364->366, 374-375, 378",
+        "---------------------------------------------------------------------",
+        "TOTAL                       399      6     66      5    98%",
+        "",
+        "4 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 97.63%",
+        "18 passed in 5.12s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 216.96,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "229 passed, 117 warnings in 215.70s (0:03:35)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "104 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_decision.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 5.52,
+      "tail": [
+        "simulator: saving per 10k 4433.34",
+        "ulb: skipped: ulb has no M3 winner",
+        "paysim: skipped: paysim has no M3 winner",
+        "simulator: calibrator isotonic, three-way expected_cost, saving per 10k 4433.34 [2059.27, 7499.03]",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m4_decision.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_decision.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 5.66,
+      "tail": [
+        "simulator: saving per 10k 4433.34",
+        "ulb: skipped: ulb has no M3 winner",
+        "paysim: skipped: paysim has no M3 winner",
+        "simulator: calibrator isotonic, three-way expected_cost, saving per 10k 4433.34 [2059.27, 7499.03]",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m4_decision.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['02cd60d8d7fa8e75465e4522032f531a3d4b18160393c0842432930c0403fb03']",
+        "run2=['02cd60d8d7fa8e75465e4522032f531a3d4b18160393c0842432930c0403fb03']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m4_decision.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    }
+  ]
+}
