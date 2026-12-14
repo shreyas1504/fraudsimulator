@@ -54,3 +54,16 @@ auto-merge on GitHub and `merge_queue.py` can be stopped. This also resolves D-6
 (`Library not loaded: @rpath/libomp.dylib`). Fix: `brew install libomp` (free). Already done on this machine.
 Linux CI is unaffected. Also: `make setup` followed by `make setup-lab` runs setup twice; if the lab install ever
 fails with `No such file ... .venv/bin/<script>`, just re-run `make setup-lab`.
+
+## D-9 Publishing AgentPay-Bench v1.0 needs your accounts  (from: cursor, status: open)
+The release is built and verified locally: `make bench-release` writes `dist/agentpay-bench/` (data, manifest, baseline
+decisions, expected scores, dataset card with CC-BY-4.0 notice and checksums, `CITATION.cff`, contribution guide). Nothing
+has been uploaded. To publish (free):
+1. Hugging Face Datasets: create an account, then `pip install huggingface_hub`, `huggingface-cli login`, and
+   `huggingface-cli upload <you>/agentpay-bench dist/agentpay-bench . --repo-type dataset`. The card `README.md` has the
+   YAML front matter the Hub expects.
+2. Zenodo (DOI): connect your GitHub account at zenodo.org, enable the repository, then publish a GitHub release (tag
+   `bench-v1.0.0`); Zenodo archives it and mints the DOI. Add the DOI to `CITATION.cff` (`doi:` field) and to the card,
+   then rebuild.
+3. Replace `repository-code` in `CITATION.cff` if the repository is renamed (D-1).
+Until then every doc must say "available from the repository", not "on Hugging Face".
