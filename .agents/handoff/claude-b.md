@@ -69,3 +69,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   checkout (cursor) or the human.
 - next: m2b-lakehouse-dbt (depends on this task merging), m3/m4/m5/m6 wait on pre-registrations.
 - open questions: none beyond REQ-2.
+
+## m2b-lakehouse-dbt (BLOCKED)
+- reason: gate coverage step passes --cov=pipeline/lakehouse.py, which coverage reads as a module name and measures 0% (real: 93% as pipeline.lakehouse); needs REQ-5 fix in scripts/run_gate.py
+- work in progress is on branch `agent/claude-b/m2b-lakehouse-dbt` (gate attempts: 1)
+- next: take the next unblocked task
