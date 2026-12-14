@@ -93,3 +93,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - decision: card test 1 said all 7 attacks non-approve. X3 measured hijacked credentials at a catch rate of 0.008, so a faked catch would be dishonest. I changed the card (board_spec) to: six attacks stopped with the expected layer for every variant; hijack is shown as "not caught" with the rate read from `x3_eval.json`. Not a weakened test: the old assertion was unsatisfiable without hiding the miss.
 - scope: free-text intents are not possible (intents must be signed by the simulated user), so the shopper is a seed.
 - for the README/site: arena page is the demo; link to it from the landing page once hosted (D-4).
+
+## x4-bench-release
+- done: `scripts/package_bench.py` (build / verify / validate-pack), `make bench-release`, dataset card template (CC-BY-4.0 front matter, checksums, honest misses read from `x3_eval.json`), `CITATION.cff`, `docs/bench/CONTRIBUTING_ATTACKS.md` with a worked, validated example pack. Scoring the packaged eval split with the baseline decisions reproduces the X3 numbers exactly (22 task tests, written first).
+- caught by a test: my first card generator read the thresholds-met metric one level too shallow and would have printed "every threshold met"; the test failed, fixed, now strict key access.
+- publishing needs accounts: D-9.
+- for README: the benchmark section can link `docs/bench/` and `make bench-release`.

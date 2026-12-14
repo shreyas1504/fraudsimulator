@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use AgentPay-Bench, please cite it as below."
+type: dataset
+title: "AgentPay-Bench: a simulated benchmark of attacks on AI-agent payments"
+version: 1.0.0
+license: CC-BY-4.0
+repository-code: "https://github.com/shreyas1504/fraudsimulator"
+abstract: >-
+  AgentPay-Bench is a seeded, simulated benchmark of AI shopping agents paying under a signed
+  user intent, with seven attack types (prompt injection, mandate tampering, replay, hijacked
+  credentials, scope-creep splits, typosquat merchants, runaway retries) in five variants each,
+  three disjoint splits, and a scoring script. All data is simulated; no real payments,
+  customers or merchants are involved.
+keywords:
+  - agentic payments
+  - fraud detection
+  - prompt injection
+  - benchmark
+  - simulated data
+authors:
+  - family-names: Vyamajala
+    given-names: Sai Shreyas
