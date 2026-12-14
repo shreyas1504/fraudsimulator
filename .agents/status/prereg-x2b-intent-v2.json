@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-x2b-intent-v2",
+  "claimed_at": 1797252606.011764,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-x2b-intent-v2",
+  "updated_at": 1797252606.0118132
+}
