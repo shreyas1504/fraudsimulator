@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m1-leaky-vs-honest",
   "claimed_at": 1797249075.503034,
   "claims": 1,
+  "done_at": 1797249711.713314,
   "gate_attempts": 0,
+  "gate_sha": "493c5d0dcce32346f9a4a8f925961c77fe1feab1",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m1-leaky-vs-honest",
-  "updated_at": 1797249075.5030558
+  "updated_at": 1797249711.713356
 }
