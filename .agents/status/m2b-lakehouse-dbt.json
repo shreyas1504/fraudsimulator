@@ -3,10 +3,12 @@
   "branch": "agent/claude-b/m2b-lakehouse-dbt",
   "claimed_at": 1797274506.419286,
   "claims": 1,
+  "done_at": 1797274601.84595,
   "gate_attempts": 0,
+  "gate_sha": "532e2ef85a87b79b14f6e705d7d851f0593d9a8c",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2b-lakehouse-dbt",
-  "updated_at": 1797274506.4193249,
+  "updated_at": 1797274601.845999,
   "wip_branch": "agent/claude-b/m2b-lakehouse-dbt"
 }
