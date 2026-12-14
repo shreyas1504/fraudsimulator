@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-x2b-intent-v2",
   "claimed_at": 1797252606.011764,
   "claims": 1,
+  "done_at": 1797252645.294621,
   "gate_attempts": 0,
+  "gate_sha": "cb6446405a19831febc25a3518b4e0f29ed877c1",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-x2b-intent-v2",
-  "updated_at": 1797252606.0118132
+  "updated_at": 1797252645.294698
 }
