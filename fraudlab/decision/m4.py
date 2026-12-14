@@ -183,6 +183,16 @@ def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int,
     saving_rows = rows["best_single_threshold"] - rows["three_way"]
     s_lo, s_hi = _ci_per10k(saving_rows, counts, alpha)
     saving = {"value": _per10k(saving_rows), "ci_low": s_lo, "ci_high": s_hi, "n": len(saving_rows)}
+    # Decomposition (not a pre-registered metric): how much of the saving the step-up arm adds on
+    # top of an amount-aware approve/decline rule.
+    step_rows = rows["two_way_expected_cost"] - rows["three_way"]
+    t_lo, t_hi = _ci_per10k(step_rows, counts, alpha)
+    saving_step_up = {
+        "value": _per10k(step_rows),
+        "ci_low": t_lo,
+        "ci_high": t_hi,
+        "n": len(step_rows),
+    }
 
     # Sensitivity over c_f and s: re-choose both policies on validation, evaluate on test.
     sens = []
@@ -264,6 +274,7 @@ def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int,
         },
         "policies": policies,
         "saving": saving,
+        "saving_vs_two_way_expected_cost": saving_step_up,
         "sensitivity": sens,
         "pareto": pareto,
         "criteria": criteria,
@@ -314,6 +325,10 @@ def run_m4(
         for cal_name, c in res["calibration"].items():
             metrics[f"{name}_{cal_name}_brier"] = {"value": c["brier"], "n": res["test_rows"]}
             metrics[f"{name}_{cal_name}_ece"] = {"value": c["ece"], "n": res["test_rows"]}
+        metrics[f"{name}_saving_vs_two_way_expected_cost_per_10k"] = {
+            **res["saving_vs_two_way_expected_cost"],
+            "unit": "USD per 10,000 transactions",
+        }
         metrics[f"{name}_chosen_calibrator"] = {"value": res["chosen_calibrator"]}
         metrics[f"{name}_step_ups_per_10k"] = {
             "value": res["policies"]["three_way"]["step_ups_per_10k"]
