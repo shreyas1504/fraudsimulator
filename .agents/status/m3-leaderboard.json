@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m3-leaderboard",
   "claimed_at": 1797280979.7489479,
   "claims": 1,
+  "done_at": 1797283488.708821,
   "gate_attempts": 0,
+  "gate_sha": "97b4942d7b06a94e02c7e65fe47c7392773a39b7",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m3-leaderboard",
-  "updated_at": 1797280979.7489972
+  "updated_at": 1797283488.708858
 }
