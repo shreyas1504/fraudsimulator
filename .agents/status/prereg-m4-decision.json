@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-m4-decision",
   "claimed_at": 1797272935.2578151,
   "claims": 1,
+  "done_at": 1797272937.8763452,
   "gate_attempts": 0,
+  "gate_sha": "1035ed8ca3ebe9a14ef4e37908b8b5f04ed79982",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-m4-decision",
-  "updated_at": 1797272935.2578309
+  "updated_at": 1797272937.8763788
 }
