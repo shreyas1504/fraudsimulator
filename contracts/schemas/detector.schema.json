@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shreyas1504/agentguard/contracts/schemas/detector.schema.json",
+  "title": "Detector card",
+  "description": "Metadata every model carries into results. The code interface is contracts.detector.Detector: fit(X, y, sample_weight=None) -> self; predict_proba(X) -> float array of shape (n, 2), column 1 = P(fraud), values in [0, 1].",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "contract_version", "family"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string"},
+    "contract_version": {"type": "string"},
+    "family": {"enum": ["linear", "tree_ensemble", "boosting", "anomaly", "rules", "other"]},
+    "features": {"type": "array", "items": {"type": "string"}},
+    "calibrated": {"type": "boolean"},
+    "trained_on": {"type": "string"},
+    "seed": {"type": "integer"}
+  }
+}

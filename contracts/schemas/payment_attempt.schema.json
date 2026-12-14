@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shreyas1504/agentguard/contracts/schemas/payment_attempt.schema.json",
+  "title": "payment_attempt event",
+  "description": "One schema for card transactions and agent sessions. agent_context is present for source=agent. ground_truth is simulator-only and is stripped before a detector or firewall sees the event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_type", "event_id", "event_ts", "source", "customer_id", "merchant_id", "merchant_category", "amount_cents", "currency", "channel", "device_id", "ip", "geo"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "event_type": {"const": "payment_attempt"},
+    "event_id": {"type": "string", "minLength": 1},
+    "event_ts": {"type": "number", "minimum": 0, "description": "epoch seconds (event time, not ingest time)"},
+    "source": {"enum": ["card", "agent"]},
+    "customer_id": {"type": "string"},
+    "card_id": {"type": "string"},
+    "merchant_id": {"type": "string"},
+    "merchant_category": {"type": "string"},
+    "amount_cents": {"type": "integer", "minimum": 0},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "channel": {"type": "string"},
+    "device_id": {"type": "string"},
+    "ip": {"type": "string"},
+    "geo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country"],
+      "properties": {"country": {"type": "string"}, "region": {"type": "string"}, "lat": {"type": "number"}, "lon": {"type": "number"}}
+    },
+    "agent_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_id", "session_id", "step_index", "action"],
+      "properties": {
+        "agent_id": {"type": "string"},
+        "session_id": {"type": "string"},
+        "step_index": {"type": "integer", "minimum": 0},
+        "action": {"enum": ["browse", "add_to_cart", "pay", "retry"]},
+        "intent_mandate_id": {"type": "string"},
+        "cart_mandate_id": {"type": "string"},
+        "cart_mandate_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "ground_truth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["is_fraud", "scenario"],
+      "properties": {
+        "is_fraud": {"type": "boolean"},
+        "scenario": {"type": "string", "description": "benign, a card scenario (card_testing, account_takeover, device_ring, merchant_collusion) or agent_attack"},
+        "attack_type": {"enum": ["prompt_injection", "mandate_tampering", "replay", "hijacked_credentials", "scope_creep_split", "typosquat_merchant", "runaway_retry", null]},
+        "taxonomy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "owasp_llm": {"type": "array", "items": {"type": "string"}},
+            "mitre_atlas": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"source": {"const": "agent"}}}, "then": {"required": ["agent_context"]}}
+  ]
+}

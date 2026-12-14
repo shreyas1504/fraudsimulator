@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shreyas1504/agentguard/contracts/schemas/decision_policy.schema.json",
+  "title": "Decision policy: cost config and decision output",
+  "description": "A document is either a cost_config (inputs to the expected-cost policy) or a decision (output). Code interface: contracts.policy.DecisionPolicy.decide(probability, amount_cents, context) -> Decision.",
+  "oneOf": [{"$ref": "#/$defs/cost_config"}, {"$ref": "#/$defs/decision"}],
+  "$defs": {
+    "cost_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_cost", "friction_cost", "decline_cost", "step_up_catch_rate"],
+      "properties": {
+        "review_cost": {"type": "number", "minimum": 0, "description": "c_r: cost of asking the human to confirm / an analyst review"},
+        "friction_cost": {"type": "number", "minimum": 0, "description": "c_f: cost of bothering a good customer"},
+        "decline_cost": {"type": "number", "minimum": 0, "description": "c_d: cost of falsely declining a good customer"},
+        "step_up_catch_rate": {"type": "number", "minimum": 0, "maximum": 1, "description": "s: share of fraud stopped by step-up"},
+        "currency": {"type": "string"}
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "probability", "amount_cents", "expected_cost", "reasons"],
+      "properties": {
+        "action": {"enum": ["approve", "step_up", "decline"]},
+        "probability": {"type": "number", "minimum": 0, "maximum": 1},
+        "amount_cents": {"type": "integer", "minimum": 0},
+        "expected_cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["approve", "step_up", "decline"],
+          "properties": {"approve": {"type": "number"}, "step_up": {"type": "number"}, "decline": {"type": "number"}}
+        },
+        "reasons": {
+          "type": "array",
+          "description": "reason trace: which layer fired and why; never empty for a non-approve action",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["layer", "rule", "detail"],
+            "properties": {
+              "layer": {"type": "string"},
+              "rule": {"type": "string"},
+              "detail": {"type": "string"},
+              "score": {"type": "number"}
+            }
+          }
+        },
+        "policy_version": {"type": "string"},
+        "latency_ms": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

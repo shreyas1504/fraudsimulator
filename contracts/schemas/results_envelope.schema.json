@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shreyas1504/agentguard/contracts/schemas/results_envelope.schema.json",
+  "title": "Results JSON envelope",
+  "description": "Every number in a doc or README comes from a file with this envelope. Provenance is mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "task", "experiment", "created_at", "provenance", "metrics", "data_kind", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "task": {"type": "string", "minLength": 1},
+    "experiment": {"type": "string", "minLength": 1},
+    "created_at": {"type": "number", "description": "epoch seconds (volatile; ignored by the determinism hash)"},
+    "preregistration": {"type": ["string", "null"], "description": "path under docs/preregistration/, null only for non-experiments"},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["git_sha", "git_dirty", "config_hash", "data_hash", "seed", "runtime_seconds"],
+      "properties": {
+        "git_sha": {"type": "string", "minLength": 7},
+        "git_dirty": {"type": "boolean"},
+        "config_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "data_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "seed": {"type": "integer"},
+        "runtime_seconds": {"type": "number", "minimum": 0, "description": "volatile; ignored by the determinism hash"},
+        "python": {"type": "string"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value"],
+        "properties": {
+          "value": {"type": ["number", "string", "boolean", "array", "object", "null"]},
+          "ci_low": {"type": "number"},
+          "ci_high": {"type": "number"},
+          "n": {"type": "integer", "minimum": 0},
+          "baseline": {"type": "string"},
+          "unit": {"type": "string"}
+        }
+      }
+    },
+    "data_kind": {"enum": ["simulated", "public_third_party", "mixed"], "description": "AgentGuard data is always simulated; lab results on ULB or PaySim are public_third_party (PaySim itself is synthetic, ULB is real but anonymized and never redistributed)"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {"type": "array", "items": {"type": "string"}}
+  }
+}

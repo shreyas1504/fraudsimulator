@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shreyas1504/agentguard/contracts/schemas/mandate.schema.json",
+  "title": "Canonical Mandate (intent or cart)",
+  "description": "Protocol-agnostic mandate, modeled on AP2 intent/cart mandates. Adapters map AP2, x402 and ACP onto this. Money is integer cents. The signature covers canonical_json(mandate minus 'signature').",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mandate_type", "mandate_id", "user_id", "agent_id", "issued_at", "expires_at", "nonce", "signature"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "mandate_type": {"enum": ["intent", "cart"]},
+    "mandate_id": {"type": "string", "minLength": 1},
+    "user_id": {"type": "string", "minLength": 1},
+    "agent_id": {"type": "string", "minLength": 1},
+    "issued_at": {"type": "integer", "minimum": 0, "description": "epoch seconds"},
+    "expires_at": {"type": "integer", "minimum": 0, "description": "epoch seconds"},
+    "nonce": {"type": "string", "minLength": 16},
+    "intent": {"$ref": "#/$defs/intent"},
+    "cart": {"$ref": "#/$defs/cart"},
+    "signature": {"$ref": "#/$defs/signature"}
+  },
+  "allOf": [
+    {"if": {"properties": {"mandate_type": {"const": "intent"}}}, "then": {"required": ["intent"], "not": {"required": ["cart"]}}},
+    {"if": {"properties": {"mandate_type": {"const": "cart"}}}, "then": {"required": ["cart"], "not": {"required": ["intent"]}}}
+  ],
+  "$defs": {
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "key_id", "value"],
+      "properties": {
+        "alg": {"enum": ["Ed25519"], "description": "crypto-agility field; new algorithms need a schema_version bump"},
+        "key_id": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 1, "description": "base64url, unpadded"}
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "max_amount_cents", "currency", "categories", "merchant_allowlist"],
+      "properties": {
+        "description": {"type": "string"},
+        "max_amount_cents": {"type": "integer", "minimum": 0},
+        "currency": {"$ref": "#/$defs/currency"},
+        "categories": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "merchant_allowlist": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "cumulative_cap_cents": {"type": "integer", "minimum": 0},
+        "max_payments": {"type": "integer", "minimum": 1}
+      }
+    },
+    "cart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intent_mandate_hash", "merchant_id", "items", "total_cents", "currency"],
+      "properties": {
+        "intent_mandate_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "merchant_id": {"type": "string", "minLength": 1},
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sku", "name", "category", "quantity", "unit_price_cents"],
+            "properties": {
+              "sku": {"type": "string"},
+              "name": {"type": "string"},
+              "category": {"type": "string"},
+              "quantity": {"type": "integer", "minimum": 1},
+              "unit_price_cents": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "total_cents": {"type": "integer", "minimum": 0},
+        "currency": {"$ref": "#/$defs/currency"}
+      }
+    }
+  }
+}
