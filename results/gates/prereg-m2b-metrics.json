@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "task": "prereg-m2b-metrics",
+  "passed": true,
+  "sha": "669dce81da917cd773dcf76d38966b4904424a4a",
+  "branch": "agent/cursor/prereg-m2b-metrics",
+  "finished_at": 1797272959.77841,
+  "duration_seconds": 0.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/prereg-m2b-metrics"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "{python} scripts/check_prereg.py docs/preregistration/m2b-metrics.md",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_prereg.py",
+        "docs/preregistration/m2b-metrics.md"
+      ],
+      "returncode": 0,
+      "seconds": 0.02,
+      "tail": []
+    }
+  ]
+}

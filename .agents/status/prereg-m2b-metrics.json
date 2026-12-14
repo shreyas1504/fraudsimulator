@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-m2b-metrics",
   "claimed_at": 1797272957.859712,
   "claims": 1,
+  "done_at": 1797272959.828907,
   "gate_attempts": 0,
+  "gate_sha": "669dce81da917cd773dcf76d38966b4904424a4a",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-m2b-metrics",
-  "updated_at": 1797272957.859769
+  "updated_at": 1797272959.828943
 }
