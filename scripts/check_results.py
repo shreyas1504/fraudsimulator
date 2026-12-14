@@ -9,6 +9,7 @@ check_results.py --hash FILE    print the determinism hash (see contracts.result
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,11 +20,36 @@ sys.path.insert(0, str(ROOT))
 from contracts import results  # noqa: E402
 
 
-def prereg_commit_time(rel: str) -> float | None:
-    out = subprocess.run(
-        ["git", "log", "-1", "--format=%ct", "--", rel], cwd=ROOT, capture_output=True, text=True
-    ).stdout.strip()
-    return float(out) if out else None
+def _frozen_part(text: str) -> str:
+    """A pre-registration without its ``## Result`` section (filling that in is allowed)."""
+    return re.split(r"^##\s+Result\b", text, maxsplit=1, flags=re.M | re.I)[0]
+
+
+def prereg_commit_time(rel: str, root: Path | None = None) -> float | None:
+    """When the pre-registration last changed *outside* its Result section (None: not committed).
+
+    Filling in ``## Result`` after the run is the point of the file, so it does not count as moving
+    the goalposts; any edit above it does.
+    """
+    root = root or ROOT
+    log = subprocess.run(
+        ["git", "log", "--format=%H %ct", "--", rel], cwd=root, capture_output=True, text=True
+    ).stdout.split("\n")
+    commits = [line.split() for line in log if line.strip()]  # newest first
+    if not commits:
+        return None
+
+    def frozen(sha: str) -> str:
+        shown = subprocess.run(
+            ["git", "show", f"{sha}:{rel}"], cwd=root, capture_output=True, text=True
+        )
+        return _frozen_part(shown.stdout) if shown.returncode == 0 else ""
+
+    for i, (sha, ts) in enumerate(commits):
+        older = frozen(commits[i + 1][0]) if i + 1 < len(commits) else None
+        if older is None or frozen(sha) != older:
+            return float(ts)
+    return float(commits[-1][1])
 
 
 def check_file(path: Path) -> list[str]:

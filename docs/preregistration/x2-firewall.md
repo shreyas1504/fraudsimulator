@@ -53,4 +53,24 @@ Simulated only. Mandates and carts come from the in-process simulator (X1) with 
 - Simulated carts only; real merchant catalogues are messier.
 
 ## Result
-pending
+Measured by `experiments/x2_latency.py` on the frozen X1 simulator (seed 42): `results/agentguard/x2_latency.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | L1 rejects every mutated mandate and accepts every valid one | 10,000 of 10,000 and 10,000 of 10,000 (1.0000 each) | met |
+| 2 | Log tamper detection = 1.000 | 1,000 of 1,000 | met |
+| 3a | Intent verifier planted-mismatch catch = 1.000 | 500 of 500 | met |
+| 3b | False-mismatch rate on benign carts <= 0.01 | 0.0922 (95% CI 0.0845 to 0.1005) | **missed** |
+| 4 | p99 latency < 50 ms and p50 < 5 ms | p99 1.5465 ms, p50 0.4265 ms | met |
+| 5 | Reason-trace coverage = 1.000 | 1.0000 for approve, step_up and decline | met |
+| 6 | StateStore contract identical on memory and fakeredis | `tests/agentguard/x2_firewall/test_state_store.py` passes | met |
+
+Overall: partly met (every criterion met except the intent verifier's false-mismatch rate).
+
+The miss is recorded, not hidden: the verifier flagged 461 of 5,000 benign carts against a bound of 50. The causes found
+(about 250 flags were artefacts of the fixture generator and about 200 were genuine verifier gaps such as filler
+words checked before stemming and plurals of short tokens) are in request REQ-3 in `.agents/requests.md`. The fix was attempted on a new, separately frozen fixture in X2b
+(`docs/preregistration/x2b-intent-v2.md`) and also missed. A naive exact-match verifier flags 0.7816 of the
+same carts (`metrics.intent_false_mismatch_rate_exact_baseline`), so the rules-first design is far better than
+the baseline but not good enough for the stated bound. Latency is wall-clock on one machine and volatile, so it
+is excluded from the determinism hash.

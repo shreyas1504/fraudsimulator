@@ -55,4 +55,25 @@ The 0.10 and 0.05 values are priors from the author's earlier experience with th
 - Simulated stand-in data cannot show real-world fraud behaviour.
 
 ## Result
-pending
+Run on the labelled synthetic stand-in (`data_kind=simulated`): `results/lab/m1_leaky_vs_honest.json`
+(seed 42). The run on the real ULB file has not been run yet (it waits on decision D-3, data checksums), so this result
+does not yet say anything about real data.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Inflation >= 0.10 PR-AUC points | 0.7084 (leaky 1.0000 vs honest 0.2916) | met |
+| 2 | Lower bound of the 95% CI of the inflation > 0.05 | 0.5917 | met |
+| 3 | Ablation parts sum to the inflation within 1e-9 | difference 0.0 | met |
+| 4 | Zero test rows in the honest fit; scaler fit on train | 0 rows; true | met |
+| 5 | Two runs, identical results hash | checked by the task gate | met |
+
+Overall: met (all five success criteria, on the stand-in data).
+
+What the ablation showed against the hypothesis. Removing the label copy accounts for most of the gap
+(0.6108), as predicted. The second prediction, that scoring on rows the model was fit on is the other
+big cause, was **not supported**: scoring held-out rows only moved PR-AUC by -0.0340 (it went up), and
+choosing the threshold on validation moved it by -0.0038. The second largest step was the switch to a
+time-ordered split (0.1353), which the hypothesis had called small. The scaler step is negligible
+(0.0000), as predicted. The ablation is a descriptive decomposition along a fixed order, not a causal
+estimate, and the stand-in's drift is a modelling assumption, so the size of the time-split step follows
+from that assumption.

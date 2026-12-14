@@ -50,4 +50,21 @@ All fixed now:
 - One fixture, one seed: the Wilson interval reflects sampling of carts, not variation across generators.
 
 ## Result
-pending
+Measured by `experiments/x2b_intent_v2.py` on a v2 benign fixture frozen before any verifier change (seed 44):
+`results/agentguard/x2b_intent_v2.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | `intent_false_mismatch_rate_v2` <= 0.01 (at most 50 of 5,000) | 0.0280 (140 of 5,000; 95% CI 0.0238 to 0.0329) | **missed** |
+| 2 | `intent_catch_rate_planted_v2` = 1.000 | 500 of 500 | met |
+| 3 | v1 rate no higher than X2's recorded rate | 0.0390 (`intent_false_mismatch_rate_v1`), against 0.0922 recorded by X2 | met |
+| 4 | v2 fixture frozen before any verifier change | `fixture_frozen_first` is true (commit order checked by a test) | met |
+| 5 | Every change is one of the three pre-registered fixes | met by the task gate (`results/gates/x2b-intent-v2.json`) | met |
+
+Overall: partly met (the three fixes lowered the false-mismatch rate on the v2 fixture from 0.0350 to 0.0280, but not
+to the bound of 0.01).
+
+The bound was X2's stated prior and was not moved. The remaining false mismatches are listed by category in
+`metrics.failing_categories_v2` of the results file. The claim to make is that the rules-first verifier catches every planted
+mismatch and flags a few percent of benign carts, not that it meets the one-percent bound; the exact-match
+baseline flags 0.9514 of the same fixture.

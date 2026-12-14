@@ -104,3 +104,14 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - done: `docs/decisions/` with TEMPLATE, index and ADR-000, 001, 002, 021-028 finalised from the worker drafts (ADR-000 and ADR-028 written here). `tests/root/adrs` checks the template sections, that every `results/...json#key` and every `metrics.<key>` named resolves, and that quoted decimals cite a results file.
 - honest notes carried into the ADRs: X2 intent false-mismatch missed (0.0922 vs one percent), X2b v2 improved it but still missed, X3 north star and false-block missed, hijacked credentials are the open problem.
 - ADR-003..020 are intentionally absent until their launches produce evidence.
+
+## launch1-gate
+- `scripts/launch_gate.py --launch 1 [--json OUT] [--full]`: go/no-go. Eight fast checks (tasks-done, board-current, doctor,
+  readme-numbers, results-valid, preregistrations, adrs, release-notes) in an empty environment; `--full` also runs the whole
+  test suite and `make doctor reproduce`. Run `--full` once in a clean clone before tagging.
+- Missed thresholds are machine-checked: any `preregistered_thresholds_met` entry that is false in a results file linked from a
+  launch pre-registration must appear in `docs/launch/launch<N>.md` as `` `<results file>: <key>` ``.
+- `check_results.py` now ignores edits inside `## Result` when checking that a pre-registration was not changed after the run.
+- Filled the Result sections of m1-leaky-vs-honest, x2-firewall, x2b-intent-v2, x3-eval, with verdicts: met, partly met,
+  partly met, partly met. The M1 run is on stand-in data until D-3.
+- Next: tag `v1.0` locally after a `--full` run in a clean clone; then m7-serving and m7-app.
