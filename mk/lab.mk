@@ -4,7 +4,7 @@
 
 LAB_TEST_PATHS := tests/fraudlab
 # Each entry is a command that regenerates results/lab/*.json from a fixed seed.
-LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py
+LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py
 
 .PHONY: lab-test lab-lint lab-reproduce
 

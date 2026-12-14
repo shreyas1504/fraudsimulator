@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "task": "m2-features-parity",
+  "passed": true,
+  "sha": "17731f7e5539843daf2a3d84ad9b07f158091e3f",
+  "branch": "agent/claude-b/m2-features-parity",
+  "finished_at": 1797250827.302312,
+  "duration_seconds": 130.0,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m2-features-parity"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 31, need >= 10"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m2_features_parity",
+        "--cov=fraudlab/features",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 45.97,
+      "tail": [
+        "...............................                                          [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                                  Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------------------------------------",
+        "fraudlab/features/offline_duckdb.py      22      0      4      1    96%   78->80",
+        "fraudlab/features/parity.py              73      0     16      2    98%   87->89, 144->146",
+        "---------------------------------------------------------------------------------",
+        "TOTAL                                   207      0     38      3    99%",
+        "",
+        "4 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 98.78%",
+        "31 passed in 45.39s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 35.78,
+      "tail": [
+        "........................................................................ [ 91%]",
+        ".......                                                                  [100%]",
+        "79 passed in 35.07s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "37 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m02_parity.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 23.45,
+      "tail": [
+        "m2 parity: 140094 events, 139945 compared, 149 too late, 0 mismatches -> results/lab/m2_parity.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m02_parity.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 23.51,
+      "tail": [
+        "m2 parity: 140094 events, 139945 compared, 149 too late, 0 mismatches -> results/lab/m2_parity.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['d5590c9e521c981037e1c10d4d46614666540274eb6d37abc85ec208a0c561f5']",
+        "run2=['d5590c9e521c981037e1c10d4d46614666540274eb6d37abc85ec208a0c561f5']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m2_parity.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.13,
+      "tail": []
+    }
+  ]
+}

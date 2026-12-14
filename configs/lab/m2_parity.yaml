@@ -1,0 +1,7 @@
+# M2 feature parity: replay the simulator stream through Redis (online) and DuckDB (offline).
+task: m2-features-parity
+experiment: m2_parity
+simulator: {}               # overrides of configs/lab/simulator.yaml (empty: the shipped config)
+replay:
+  late_fraction: 0.02       # arrive late, within the allowed lateness (6 h)
+  too_late_fraction: 0.001  # arrive beyond the allowed lateness: dropped on both sides
