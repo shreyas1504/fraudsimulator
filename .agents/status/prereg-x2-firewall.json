@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-x2-firewall",
+  "claimed_at": 1797240812.173314,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-x2-firewall",
+  "updated_at": 1797240812.1733289
+}
