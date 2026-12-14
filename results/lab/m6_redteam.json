@@ -1,0 +1,354 @@
+{
+  "artifacts": [
+    "results/lab/figures/m6_redteam.png"
+  ],
+  "created_at": 1797288666.015169,
+  "data_kind": "simulated",
+  "experiment": "m6_redteam",
+  "limitations": [
+    "A search attacker on simulated data: a real adversary can change features this one cannot (device, IP, account age) and can adapt to retraining.",
+    "Evasion is measured against a fixed threshold that flags 1% of legitimate validation rows.",
+    "The merchant-category neighbour map is an assumption (configs/lab/m6_redteam.yaml).",
+    "Split parts update velocity counts and first-seen flags; for a card with history the 30-day median used by the amount ratio is not recomputed to include the earlier parts.",
+    "The attacker sees model scores (score-based black box); a label-only attacker would need more queries.",
+    "Deviation from the pre-registration: the test period holds only 267 fraudulent transactions, fewer than the 2000 planned, so all 267 were attacked and the confidence intervals are wider than planned."
+  ],
+  "metrics": {
+    "clean_pr_auc_change": {
+      "value": -0.027192128456293374
+    },
+    "evasion_reduction_at_max": {
+      "ci_high": 0.0749063670411985,
+      "ci_low": -0.00749063670411985,
+      "n": 267,
+      "value": 0.033707865168539325
+    },
+    "evasion_retrained_random_q10": {
+      "ci_high": 0.07865168539325842,
+      "ci_low": 0.026217228464419477,
+      "n": 267,
+      "value": 0.052434456928838954
+    },
+    "evasion_retrained_random_q1000": {
+      "ci_high": 0.23595505617977527,
+      "ci_low": 0.14232209737827714,
+      "n": 267,
+      "value": 0.18726591760299627
+    },
+    "evasion_retrained_random_q250": {
+      "ci_high": 0.21722846441947566,
+      "ci_low": 0.12734082397003746,
+      "n": 267,
+      "value": 0.17228464419475656
+    },
+    "evasion_retrained_random_q50": {
+      "ci_high": 0.1647940074906367,
+      "ci_low": 0.0898876404494382,
+      "n": 267,
+      "value": 0.12734082397003746
+    },
+    "evasion_retrained_search_q10": {
+      "ci_high": 0.09737827715355805,
+      "ci_low": 0.04119850187265917,
+      "n": 267,
+      "value": 0.06741573033707865
+    },
+    "evasion_retrained_search_q1000": {
+      "ci_high": 0.2546816479400749,
+      "ci_low": 0.16104868913857678,
+      "n": 267,
+      "value": 0.20599250936329588
+    },
+    "evasion_retrained_search_q250": {
+      "ci_high": 0.250936329588015,
+      "ci_low": 0.15730337078651685,
+      "n": 267,
+      "value": 0.20224719101123595
+    },
+    "evasion_retrained_search_q50": {
+      "ci_high": 0.20599250936329588,
+      "ci_low": 0.1198501872659176,
+      "n": 267,
+      "value": 0.16104868913857678
+    },
+    "evasion_undefended_random_q10": {
+      "ci_high": 0.18352059925093633,
+      "ci_low": 0.09737827715355805,
+      "n": 267,
+      "value": 0.13857677902621723
+    },
+    "evasion_undefended_random_q1000": {
+      "ci_high": 0.28099250936329584,
+      "ci_low": 0.18352059925093633,
+      "n": 267,
+      "value": 0.23220973782771537
+    },
+    "evasion_undefended_random_q250": {
+      "ci_high": 0.28099250936329584,
+      "ci_low": 0.18352059925093633,
+      "n": 267,
+      "value": 0.23220973782771537
+    },
+    "evasion_undefended_random_q50": {
+      "ci_high": 0.24719101123595505,
+      "ci_low": 0.15355805243445692,
+      "n": 267,
+      "value": 0.19850187265917604
+    },
+    "evasion_undefended_search_q10": {
+      "ci_high": 0.1647940074906367,
+      "ci_low": 0.0898876404494382,
+      "n": 267,
+      "value": 0.12734082397003746
+    },
+    "evasion_undefended_search_q1000": {
+      "ci_high": 0.29213483146067415,
+      "ci_low": 0.19101123595505617,
+      "n": 267,
+      "value": 0.2397003745318352
+    },
+    "evasion_undefended_search_q250": {
+      "ci_high": 0.2846441947565543,
+      "ci_low": 0.18352059925093633,
+      "n": 267,
+      "value": 0.23220973782771537
+    },
+    "evasion_undefended_search_q50": {
+      "ci_high": 0.2696629213483146,
+      "ci_low": 0.16853932584269662,
+      "n": 267,
+      "value": 0.21722846441947566
+    },
+    "preregistered_criteria": {
+      "value": {
+        "constraints_hold": {
+          "pass": true,
+          "property_test": "tests/fraudlab/m6_redteam/test_attack.py::test_attacker_never_violates_a_constraint_or_the_budget",
+          "violations_in_run": 0
+        },
+        "non_decreasing": {
+          "pass": true,
+          "per_arm": {
+            "retrained_random": true,
+            "retrained_search": true,
+            "undefended_random": true,
+            "undefended_search": true
+          }
+        },
+        "retraining": {
+          "budget": 1000,
+          "pass": false,
+          "pr_auc_loss": 0.027192128456293374,
+          "reduction": 0.033707865168539325
+        },
+        "undefended_evasion_at_max": {
+          "budget": 1000,
+          "pass": false,
+          "value": 0.2397003745318352
+        }
+      }
+    },
+    "redteam": {
+      "value": {
+        "attacks": {
+          "retrained_random": {
+            "detected_before_attack": 242,
+            "evaded": 50,
+            "median_queries_to_evade": 28.0,
+            "n": 267,
+            "queries_used": 195847,
+            "split_share_of_evasions": 0.22,
+            "violations": 0
+          },
+          "retrained_search": {
+            "detected_before_attack": 242,
+            "evaded": 55,
+            "median_queries_to_evade": 19.0,
+            "n": 267,
+            "queries_used": 189420,
+            "split_share_of_evasions": 0.32727272727272727,
+            "violations": 0
+          },
+          "undefended_random": {
+            "detected_before_attack": 246,
+            "evaded": 62,
+            "median_queries_to_evade": 7.0,
+            "n": 267,
+            "queries_used": 185970,
+            "split_share_of_evasions": 0.7096774193548387,
+            "violations": 0
+          },
+          "undefended_search": {
+            "detected_before_attack": 246,
+            "evaded": 64,
+            "median_queries_to_evade": 9.5,
+            "n": 267,
+            "queries_used": 183893,
+            "split_share_of_evasions": 0.578125,
+            "violations": 0
+          }
+        },
+        "budgets": [
+          10,
+          50,
+          250,
+          1000
+        ],
+        "criteria": {
+          "constraints_hold": {
+            "pass": true,
+            "property_test": "tests/fraudlab/m6_redteam/test_attack.py::test_attacker_never_violates_a_constraint_or_the_budget",
+            "violations_in_run": 0
+          },
+          "non_decreasing": {
+            "pass": true,
+            "per_arm": {
+              "retrained_random": true,
+              "retrained_search": true,
+              "undefended_random": true,
+              "undefended_search": true
+            }
+          },
+          "retraining": {
+            "budget": 1000,
+            "pass": false,
+            "pr_auc_loss": 0.027192128456293374,
+            "reduction": 0.033707865168539325
+          },
+          "undefended_evasion_at_max": {
+            "budget": 1000,
+            "pass": false,
+            "value": 0.2397003745318352
+          }
+        },
+        "curves": {
+          "retrained_random": {
+            "10": {
+              "ci_high": 0.07865168539325842,
+              "ci_low": 0.026217228464419477,
+              "value": 0.052434456928838954
+            },
+            "1000": {
+              "ci_high": 0.23595505617977527,
+              "ci_low": 0.14232209737827714,
+              "value": 0.18726591760299627
+            },
+            "250": {
+              "ci_high": 0.21722846441947566,
+              "ci_low": 0.12734082397003746,
+              "value": 0.17228464419475656
+            },
+            "50": {
+              "ci_high": 0.1647940074906367,
+              "ci_low": 0.0898876404494382,
+              "value": 0.12734082397003746
+            }
+          },
+          "retrained_search": {
+            "10": {
+              "ci_high": 0.09737827715355805,
+              "ci_low": 0.04119850187265917,
+              "value": 0.06741573033707865
+            },
+            "1000": {
+              "ci_high": 0.2546816479400749,
+              "ci_low": 0.16104868913857678,
+              "value": 0.20599250936329588
+            },
+            "250": {
+              "ci_high": 0.250936329588015,
+              "ci_low": 0.15730337078651685,
+              "value": 0.20224719101123595
+            },
+            "50": {
+              "ci_high": 0.20599250936329588,
+              "ci_low": 0.1198501872659176,
+              "value": 0.16104868913857678
+            }
+          },
+          "undefended_random": {
+            "10": {
+              "ci_high": 0.18352059925093633,
+              "ci_low": 0.09737827715355805,
+              "value": 0.13857677902621723
+            },
+            "1000": {
+              "ci_high": 0.28099250936329584,
+              "ci_low": 0.18352059925093633,
+              "value": 0.23220973782771537
+            },
+            "250": {
+              "ci_high": 0.28099250936329584,
+              "ci_low": 0.18352059925093633,
+              "value": 0.23220973782771537
+            },
+            "50": {
+              "ci_high": 0.24719101123595505,
+              "ci_low": 0.15355805243445692,
+              "value": 0.19850187265917604
+            }
+          },
+          "undefended_search": {
+            "10": {
+              "ci_high": 0.1647940074906367,
+              "ci_low": 0.0898876404494382,
+              "value": 0.12734082397003746
+            },
+            "1000": {
+              "ci_high": 0.29213483146067415,
+              "ci_low": 0.19101123595505617,
+              "value": 0.2397003745318352
+            },
+            "250": {
+              "ci_high": 0.2846441947565543,
+              "ci_low": 0.18352059925093633,
+              "value": 0.23220973782771537
+            },
+            "50": {
+              "ci_high": 0.2696629213483146,
+              "ci_low": 0.16853932584269662,
+              "value": 0.21722846441947566
+            }
+          }
+        },
+        "model": "xgboost",
+        "n_test_frauds": 267,
+        "retrained_threshold": 0.09583459049463272,
+        "retraining": {
+          "clean_pr_auc_after": 0.8619319444102405,
+          "clean_pr_auc_before": 0.8891240728665338,
+          "clean_pr_auc_change": -0.027192128456293374,
+          "collected_from": 1349,
+          "collection": {
+            "detected_before_attack": 1278,
+            "evaded": 485,
+            "median_queries_to_evade": 7.0,
+            "n": 1349,
+            "queries_used": 806286,
+            "split_share_of_evasions": 0.5835051546391753,
+            "violations": 0
+          },
+          "evasion_reduction_at_max": {
+            "ci_high": 0.0749063670411985,
+            "ci_low": -0.00749063670411985,
+            "value": 0.033707865168539325
+          },
+          "evasions_added": 919
+        },
+        "threshold": 0.02508714236319065
+      }
+    }
+  },
+  "preregistration": "docs/preregistration/m6-redteam.md",
+  "provenance": {
+    "config_hash": "01514ad4a3960868737bbbfd8b87d1ff4a0289bcb40e6a4ecd4f61945eca2a7d",
+    "data_hash": "f6825b50d15e61c8b136e690333273de5c55b2eada6b8f40f8c47596f45ba809",
+    "git_dirty": false,
+    "git_sha": "1b2f43f86e3df679c42cdd1c8d78980b5162c703",
+    "python": "3.13.1",
+    "runtime_seconds": 6.007353067398071,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m6-redteam"
+}

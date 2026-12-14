@@ -204,3 +204,22 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   (Verdict, score, rationale)` is consulted only after the rules pass. `write_grounded_memo(packet, llm=None)` gives the
   template-fallback pipeline.
 - Drafts: ADR-009, lab-notebook-m6-memos.md.
+## m4-conformal (done, gate PASS @ e59570308a)
+- Done: `fraudlab/models/conformal.py` (ceil((n+1)(1-alpha)) threshold, strict alerts, naive and full-set baselines,
+  logit-shift drift), `fraudlab/models/conformal_experiment.py`, `make lab-m4-conformal`; 19 tests, coverage 100%.
+- Result (simulator, XGBoost from M3, 1,000 splits): all three pre-registered criteria pass. Mean false-alert rate
+  0.00996 / 0.04993 / 0.09997 at alpha 0.01 / 0.05 / 0.10; drift at delta 2 gives 0.444 at alpha 0.05 (8.9x).
+- Surprise: the naive and full-set baselines are indistinguishable at 41k calibration rows. Time-ordered calibration
+  overshoots slightly (0.054 at alpha 0.05), from the simulator's drift.
+- Drafts: ADR-008, lab-notebook-m4-conformal.md. ULB/PaySim skipped (no M3 winner; D-3).
+- Next: agent_next (m6-redteam, m6-memos).
+## m6-redteam (done, gate PASS @ d43e44479e)
+- Done: `fraudlab/redteam/` (constraints + feature mapping, query-counted lockstep attacker with search and random
+  modes, experiment), `make lab-m6-redteam`; 25 tests incl. a Hypothesis constraint/budget property; coverage 98%.
+- Result: criteria 1-2 pass; 3 misses (evasion 0.240 at Q=1000 vs 0.30); 4 misses (retraining reduction 0.034,
+  PR-AUC loss 0.027). Only 267 test frauds exist (pre-registration said 2,000): D-11.
+- Surprises: evasion plateaus by Q=50, random ties search on the real model, 58% of evasions are splits.
+  My own pre-run sanity test "search >= random" failed on the broad toy model (both reach the whole reachable set);
+  I replaced it with a narrow-corner toy where search's purpose shows (0.78 vs 0.34), defaults unchanged.
+- Drafts: lab-notebook-m6-redteam.md (no ADR for this task).
+- Next: m6-memos.

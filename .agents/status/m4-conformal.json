@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m4-conformal",
+  "claimed_at": 1797287769.35367,
+  "claims": 1,
+  "done_at": 1797288274.602297,
+  "gate_attempts": 0,
+  "gate_sha": "e59570308ac2b7edaa04a4e9e082c3abf5293a51",
+  "owner": "claude-b",
+  "status": "done",
+  "task": "m4-conformal",
+  "updated_at": 1797288274.602334
+}

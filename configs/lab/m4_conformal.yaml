@@ -1,0 +1,24 @@
+# M4 conformal false-alert control. Pre-registration: docs/preregistration/m4-conformal.md
+# Every value here is fixed before the run and not tuned toward the pre-registered thresholds.
+task: m4-conformal
+experiment: m4_conformal
+m3_results: results/lab/m3_leaderboard.json   # the leaderboard winner and its configuration
+datasets: [simulator, ulb, paysim]
+simulator:                  # identical to M3/M4 so the winner is refitted on the same data and split
+  overrides: {days: 21}
+  min_events: 200000
+ulb_path: data/raw/creditcard.csv
+paysim_path: data/raw/PS_20174392719_1491204439457_log.csv
+split: [0.6, 0.2, 0.2]
+alphas: [0.01, 0.05, 0.10]
+splits:                     # legitimate validation+test rows, random 50/50, seeds 3000..3999
+  first_seed: 3000
+  n: 1000
+drift:
+  deltas: [0.5, 1.0, 2.0]   # shift of legitimate test scores, in calibration sd on the logit scale
+  alpha: 0.05               # criterion 3 is stated at alpha = 0.05 ...
+  criterion_delta: 2.0      # ... and delta = 2.0
+thresholds:
+  mean_se: 2.0              # criterion 1: mean <= alpha + 2 se
+  share_min: 0.90           # criterion 2: >= 90% of splits within alpha + 3 binomial sd
+  drift_factor: 2.0         # criterion 3: drifted rate >= 2 alpha
