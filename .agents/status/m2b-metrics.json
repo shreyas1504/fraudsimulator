@@ -1,9 +1,11 @@
 {
-  "blocked_reason": "gate coverage spans all of pipeline/ with only this task's tests (56%); task module pipeline/bench.py is 89%; every other step incl. both Docker reproductions passed; REQ-7",
-  "gate_attempts": 1,
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m2b-metrics",
+  "claimed_at": 1797278954.075192,
+  "claims": 1,
+  "gate_attempts": 0,
   "owner": "claude-b",
-  "status": "blocked",
+  "status": "claimed",
   "task": "m2b-metrics",
-  "updated_at": 1797280065.435541,
-  "wip_branch": "agent/claude-b/m2b-metrics"
+  "updated_at": 1797278954.075211
 }
