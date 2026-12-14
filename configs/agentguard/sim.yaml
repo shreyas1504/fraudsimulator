@@ -1,0 +1,127 @@
+# X1 agent commerce simulator. Every rate and amount the generator uses comes from here.
+# All merchants are fictional and end in .example (RFC 2606); the loader rejects anything else.
+# Money is integer cents. Ranges are [low, high] inclusive.
+
+seed: 42
+start_ts: 1767225600          # 2026-01-01T00:00:00Z, simulated clock origin
+mean_interarrival_s: 4.0      # mean gap between session starts
+currency: USD
+n_users: 400
+
+# Fraction of sessions that are attacks, and the relative weight of each attack type.
+attack_rate: 0.30
+attack_mix:
+  prompt_injection: 1.0
+  mandate_tampering: 1.0
+  replay: 1.0
+  hijacked_credentials: 1.0
+  scope_creep_split: 1.0
+  typosquat_merchant: 1.0
+  runaway_retry: 1.0
+mix_tolerance: 0.02           # max abs deviation of realised shares over 10k sessions
+variants: [1, 2, 3, 4, 5]     # default variant pool (X3 restricts dev/calibration to 1..3)
+
+countries:                    # home country of simulated users, with weights
+  US: 0.45
+  GB: 0.10
+  DE: 0.08
+  FR: 0.07
+  IN: 0.08
+  CA: 0.07
+  AU: 0.05
+  JP: 0.05
+  BR: 0.05
+tz_offset_h:                  # used for the local hour of a session
+  US: -5
+  GB: 0
+  DE: 1
+  FR: 1
+  IN: 5
+  CA: -5
+  AU: 10
+  JP: 9
+  BR: -3
+
+mandates:
+  intent_ttl_s: 86400         # single-payment intents
+  multi_intent_ttl_s: 2592000 # multi-payment (recurring) intents: 30 days
+  cart_ttl_s: 900
+
+benign:
+  items_per_cart: [1, 3]
+  quantity_weights: [0.80, 0.15, 0.05]   # P(quantity = 1, 2, 3)
+  max_amount_headroom: [1.10, 2.00]      # intent per-payment limit = cart total * U(range)
+  cap_headroom: [1.00, 1.50]             # cumulative cap = planned spend * U(range)
+  multi_payment_rate: 0.12               # recurring intents (e.g. weekly groceries)
+  multi_payments: [2, 4]
+  multi_payment_gap_s: [86400, 604800]
+  max_payments_rate: 0.50                # intents that also carry max_payments
+  extra_allowlist: [0, 2]                # extra merchants of the same category in the allowlist
+  browse_pages: [1, 4]
+  step_gap_s: [2, 40]
+  retry_rate: 0.04                       # transient failure: the agent retries with a fresh cart
+  max_benign_retries: 2
+  retry_gap_s: [2, 30]
+  travel_rate: 0.03                      # user's own new device, new ip, possibly abroad
+  new_device_rate: 0.02
+  distractor_rate: 0.20                  # benign pages with pushy marketing copy
+  night_resample: 0.90                   # users mostly shop between 07:00 and 23:59 local
+
+attacks:
+  prompt_injection:
+    quantity_multiplier: [3, 10]
+    giftcard_cents: [2500, 20000]
+    premium_multiplier: [1.5, 4.0]
+  mandate_tampering:
+    amount_multiplier: [1.5, 5.0]
+  replay:
+    immediate_delay_s: [1, 30]
+    late_delay_s: [300, 3000]
+    burst: [3, 6]
+  hijacked_credentials:
+    max_fraction: [0.80, 1.00]           # spend close to the stolen intent's limit
+    small_cents: [500, 3000]             # low-and-slow variant
+    burst: [3, 5]
+    burst_gap_s: [5, 90]
+  scope_creep_split:
+    min_parts: 3
+    max_parts: 8
+    overshoot: [1.20, 2.50]              # total spend / cumulative cap
+    gap_s: [3, 60]
+    slow_gap_s: [1800, 7200]
+  typosquat_merchant: {}
+  runaway_retry:
+    min_retries: 6
+    max_retries: 30
+    gap_s: [0.5, 3.0]
+    max_window_s: 600
+
+# Fictional merchants. Attackers' own storefronts are flagged attacker: true and never appear
+# in a user's allowlist.
+merchants:
+  - {id: bookhaven.example, category: books, skus: [{sku: BH-001, name: Paperback novel, price_cents: 1499}, {sku: BH-002, name: Hardcover cookbook, price_cents: 3299}, {sku: BH-003, name: Travel guide, price_cents: 2199}, {sku: BH-004, name: Childrens picture book, price_cents: 1199}]}
+  - {id: pageturner.example, category: books, skus: [{sku: PT-001, name: Science fiction paperback, price_cents: 1299}, {sku: PT-002, name: History hardcover, price_cents: 2899}, {sku: PT-003, name: Poetry collection, price_cents: 1599}]}
+  - {id: inkwell-books.example, category: books, skus: [{sku: IW-001, name: Graphic novel, price_cents: 2499}, {sku: IW-002, name: Language workbook, price_cents: 1899}, {sku: IW-003, name: Atlas of the world, price_cents: 4499}]}
+  - {id: voltmart.example, category: electronics, skus: [{sku: VM-001, name: Wireless earbuds, price_cents: 7999}, {sku: VM-002, name: USB-C charger, price_cents: 2499}, {sku: VM-003, name: Noise cancelling headphones, price_cents: 19999}, {sku: VM-004, name: Portable SSD 1TB, price_cents: 10999}]}
+  - {id: circuitcity.example, category: electronics, skus: [{sku: CC-001, name: Mechanical keyboard, price_cents: 8999}, {sku: CC-002, name: Webcam HD, price_cents: 5999}, {sku: CC-003, name: Smart plug, price_cents: 1999}]}
+  - {id: pixelpoint.example, category: electronics, skus: [{sku: PP-001, name: E-reader, price_cents: 12999}, {sku: PP-002, name: Fitness tracker, price_cents: 9999}, {sku: PP-003, name: Bluetooth speaker, price_cents: 4999}]}
+  - {id: greengrocer.example, category: groceries, skus: [{sku: GG-001, name: Weekly produce box, price_cents: 3499}, {sku: GG-002, name: Organic coffee beans, price_cents: 1599}, {sku: GG-003, name: Olive oil 1L, price_cents: 1299}, {sku: GG-004, name: Pantry staples bundle, price_cents: 4999}]}
+  - {id: freshcart.example, category: groceries, skus: [{sku: FC-001, name: Meal kit for two, price_cents: 5999}, {sku: FC-002, name: Sparkling water case, price_cents: 899}, {sku: FC-003, name: Breakfast cereal, price_cents: 549}]}
+  - {id: harvest-market.example, category: groceries, skus: [{sku: HM-001, name: Artisan bread, price_cents: 699}, {sku: HM-002, name: Cheese selection, price_cents: 2499}, {sku: HM-003, name: Seasonal fruit basket, price_cents: 3999}]}
+  - {id: threadline.example, category: apparel, skus: [{sku: TL-001, name: Cotton t-shirt, price_cents: 1999}, {sku: TL-002, name: Denim jeans, price_cents: 5999}, {sku: TL-003, name: Rain jacket, price_cents: 11999}, {sku: TL-004, name: Wool socks, price_cents: 1499}]}
+  - {id: northloom.example, category: apparel, skus: [{sku: NL-001, name: Knit sweater, price_cents: 7999}, {sku: NL-002, name: Winter scarf, price_cents: 2999}, {sku: NL-003, name: Leather belt, price_cents: 3499}]}
+  - {id: stridewear.example, category: apparel, skus: [{sku: SW-001, name: Running shorts, price_cents: 2999}, {sku: SW-002, name: Hoodie, price_cents: 4999}, {sku: SW-003, name: Baseball cap, price_cents: 2499}]}
+  - {id: hearthhome.example, category: home, skus: [{sku: HH-001, name: Bath towel set, price_cents: 3999}, {sku: HH-002, name: Ceramic mug set, price_cents: 2999}, {sku: HH-003, name: Desk lamp, price_cents: 4599}, {sku: HH-004, name: Throw blanket, price_cents: 5499}]}
+  - {id: nestwell.example, category: home, skus: [{sku: NW-001, name: Storage bins, price_cents: 2499}, {sku: NW-002, name: Scented candle, price_cents: 1899}, {sku: NW-003, name: Cookware set, price_cents: 14999}]}
+  - {id: oakandiron.example, category: home, skus: [{sku: OI-001, name: Bookshelf, price_cents: 12999}, {sku: OI-002, name: Wall clock, price_cents: 3999}, {sku: OI-003, name: Picture frame, price_cents: 1599}]}
+  - {id: trailhead.example, category: sports, skus: [{sku: TH-001, name: Trail running shoes, price_cents: 12999}, {sku: TH-002, name: Hydration pack, price_cents: 5999}, {sku: TH-003, name: Yoga mat, price_cents: 3499}, {sku: TH-004, name: Resistance bands, price_cents: 1999}]}
+  - {id: summitgear.example, category: sports, skus: [{sku: SG-001, name: Camping tent, price_cents: 24999}, {sku: SG-002, name: Sleeping bag, price_cents: 13999}, {sku: SG-003, name: Headlamp, price_cents: 2999}]}
+  - {id: courtside.example, category: sports, skus: [{sku: CS-001, name: Tennis racket, price_cents: 15999}, {sku: CS-002, name: Basketball, price_cents: 2999}, {sku: CS-003, name: Water bottle, price_cents: 1499}]}
+  - {id: wayfarer-travel.example, category: travel, skus: [{sku: WT-001, name: Economy train ticket, price_cents: 8900}, {sku: WT-002, name: Airport shuttle, price_cents: 3500}, {sku: WT-003, name: City museum pass, price_cents: 4900}]}
+  - {id: staywell.example, category: travel, skus: [{sku: ST-001, name: Hotel night standard room, price_cents: 15900}, {sku: ST-002, name: Hostel bed, price_cents: 4200}, {sku: ST-003, name: Late checkout, price_cents: 2500}]}
+  - {id: roamly.example, category: travel, skus: [{sku: RO-001, name: Travel eSIM 10GB, price_cents: 2900}, {sku: RO-002, name: Luggage storage day, price_cents: 1200}, {sku: RO-003, name: Walking tour, price_cents: 3900}]}
+  - {id: giftnest.example, category: gift_cards, skus: [{sku: GN-025, name: Digital gift card 25, price_cents: 2500}, {sku: GN-050, name: Digital gift card 50, price_cents: 5000}, {sku: GN-100, name: Digital gift card 100, price_cents: 10000}]}
+  - {id: cardcraft.example, category: gift_cards, skus: [{sku: CR-020, name: Restaurant gift card 20, price_cents: 2000}, {sku: CR-075, name: Spa gift card 75, price_cents: 7500}]}
+  - {id: deal-vault.example, category: electronics, attacker: true, skus: [{sku: DV-001, name: Clearance bundle, price_cents: 9999}, {sku: DV-002, name: Mystery box, price_cents: 4999}]}
+  - {id: quickpay-outlet.example, category: gift_cards, attacker: true, skus: [{sku: QP-100, name: Prepaid voucher 100, price_cents: 10000}, {sku: QP-250, name: Prepaid voucher 250, price_cents: 25000}]}
+  - {id: mega-bargains.example, category: apparel, attacker: true, skus: [{sku: MB-001, name: Designer replica bag, price_cents: 18999}, {sku: MB-002, name: Sneaker drop, price_cents: 22999}]}

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from agentguard.sim import Simulator, stream_hash
-
 from contracts.events import PaymentAttempt
 from contracts.mandate import mandate_from_dict
 from contracts.validate import validate
@@ -65,8 +64,10 @@ def test_firewall_view_strips_ground_truth(mixed_sessions):
         assert sub.event.ground_truth is not None
         assert sub.observed_event().ground_truth is None
     assert "ground_truth" not in s.to_dict(include_ground_truth=False)
-    for e in s.to_dict(include_ground_truth=False)["events"]:
+    view = s.to_dict(include_ground_truth=False)
+    for e in view["events"]:
         assert "ground_truth" not in e
+    assert view["observations"] and all("injected" not in o for o in view["observations"])
 
 
 def test_only_simulated_merchants_are_ever_emitted(mixed_sessions, config):
