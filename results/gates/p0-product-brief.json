@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "task": "p0-product-brief",
+  "passed": true,
+  "sha": "5488368523d20b6d126a6d28c117413670cd917f",
+  "branch": "main",
+  "finished_at": 1797239752.306207,
+  "duration_seconds": 0.9,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "origin/main",
+        "--branch",
+        "main"
+      ],
+      "returncode": 0,
+      "seconds": 0.24,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 10, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root/test_p0_product_brief.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.2,
+      "tail": [
+        "..........                                                               [100%]",
+        "10 passed in 0.08s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "23 files already formatted"
+      ]
+    },
+    {
+      "name": "{python} scripts/build_board.py --check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/build_board.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": []
+    }
+  ]
+}
