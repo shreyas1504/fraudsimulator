@@ -1,7 +1,7 @@
 # prereg-m3-leaderboard: Pre-register m3-leaderboard
 
 ## Owner
-cursor  (launch 3, priority 6)
+cursor  (launch 3, priority 7)
 
 ## Depends on
 - agent-ops

@@ -1,7 +1,7 @@
 # prereg-m4-decision: Pre-register m4-decision
 
 ## Owner
-cursor  (launch 3, priority 7)
+cursor  (launch 3, priority 8)
 
 ## Depends on
 - agent-ops

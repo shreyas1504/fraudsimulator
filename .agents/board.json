@@ -154,12 +154,53 @@
       }
     },
     {
+      "id": "contracts-v1-1",
+      "title": "Contracts 1.1.0: attack variant id in ground_truth",
+      "owner": "cursor",
+      "launch": 1,
+      "depends_on": [
+        "agent-ops"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Additive contract change required by the X3 pre-registration (held-out attack variants): optional integer `ground_truth.variant` in 1..5. Bumps CONTRACT_VERSION to 1.1.0 and the schema lock.",
+      "files": [
+        "contracts/**",
+        "tests/root/test_contracts.py"
+      ],
+      "acceptance": [
+        "ground_truth.variant accepts integers 1..5 and rejects 0, 6 and non-integers; events without it still validate.",
+        "CONTRACT_VERSION and schemas.lock.json agree (1.1.0)."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 1,
+      "gate": {
+        "tests": [
+          "tests/root/test_contracts.py"
+        ],
+        "min_tests": 30,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ]
+      }
+    },
+    {
       "id": "x1-agent-sim",
       "title": "X1 agent commerce simulator",
       "owner": "claude-a",
       "launch": 1,
       "depends_on": [
-        "agent-ops"
+        "agent-ops",
+        "contracts-v1-1"
       ],
       "prereg_required": false,
       "prereg_file": null,
@@ -177,7 +218,9 @@
         "Signatures: valid mandates verify with the user's public key; the cart's intent_mandate_hash equals Mandate.hash() of the intent.",
         "Attack parameters (rates, amounts) come from configs/agentguard/sim.yaml; fraud mix within configured tolerance over 10k sessions.",
         "The generator only emits simulated sessions against simulated merchants (a test asserts all merchant ids end in .example).",
-        "Throughput: >= 2,000 sessions per second on a laptop (bench test, loose bound)."
+        "Throughput: >= 2,000 sessions per second on a laptop (bench test, loose bound).",
+        "Each attack type has 5 generator variants; every attack event carries ground_truth.variant in 1..5 (contracts 1.1.0). X3's pre-registration holds variants 4 and 5 out of development, so the generator must support selecting variants by id.",
+        "When X1's gate is done, tag the merge commit `x1-frozen` (git tag x1-frozen): the generators are frozen from then on (X3 pre-registration)."
       ],
       "adr": [
         "ADR-022 which agent payment spec to model (AP2 vs x402 vs card-network tokens) and what we simplify",
@@ -1387,7 +1430,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 4,
+      "priority": 5,
       "gate": {
         "tests": [
           "tests/root/app_shell"
@@ -1435,7 +1478,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 5,
+      "priority": 6,
       "gate": {
         "tests": [
           "tests/root/readme_numbers"
@@ -1488,7 +1531,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 15,
+      "priority": 16,
       "gate": {
         "tests": [
           "tests/root/x4_arena"
@@ -1532,7 +1575,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 16,
+      "priority": 17,
       "gate": {
         "tests": [
           "tests/root/x4_bench_release"
@@ -1571,7 +1614,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 17,
+      "priority": 18,
       "gate": {
         "tests": [
           "tests/root/adrs"
@@ -1618,7 +1661,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 18,
+      "priority": 19,
       "gate": {
         "tests": [
           "tests/root/launch1"
@@ -1659,7 +1702,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 19,
+      "priority": 20,
       "gate": {
         "tests": [
           "tests/root/m7_serving"
@@ -1708,7 +1751,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 20,
+      "priority": 21,
       "gate": {
         "tests": [
           "tests/root/m7_app"
@@ -1751,7 +1794,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 21,
+      "priority": 22,
       "gate": {
         "tests": [
           "tests/root/launch2"
@@ -1795,7 +1838,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 22,
+      "priority": 23,
       "gate": {
         "tests": [
           "tests/root/launch3"
@@ -1838,7 +1881,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 23,
+      "priority": 24,
       "gate": {
         "tests": [
           "tests/root/launch4"
@@ -1877,7 +1920,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 1,
+      "priority": 2,
       "gate": {
         "commands": [
           [
@@ -1909,7 +1952,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 2,
+      "priority": 3,
       "gate": {
         "commands": [
           [
@@ -1941,7 +1984,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 3,
+      "priority": 4,
       "gate": {
         "commands": [
           [
@@ -1973,7 +2016,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 6,
+      "priority": 7,
       "gate": {
         "commands": [
           [
@@ -2005,7 +2048,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 7,
+      "priority": 8,
       "gate": {
         "commands": [
           [
@@ -2037,7 +2080,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 8,
+      "priority": 9,
       "gate": {
         "commands": [
           [
@@ -2069,7 +2112,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 9,
+      "priority": 10,
       "gate": {
         "commands": [
           [
@@ -2101,7 +2144,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 10,
+      "priority": 11,
       "gate": {
         "commands": [
           [
@@ -2133,7 +2176,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 11,
+      "priority": 12,
       "gate": {
         "commands": [
           [
@@ -2165,7 +2208,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 12,
+      "priority": 13,
       "gate": {
         "commands": [
           [
@@ -2197,7 +2240,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 13,
+      "priority": 14,
       "gate": {
         "commands": [
           [
@@ -2229,7 +2272,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 14,
+      "priority": 15,
       "gate": {
         "commands": [
           [

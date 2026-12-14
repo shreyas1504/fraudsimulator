@@ -1,7 +1,7 @@
 # prereg-m6-redteam: Pre-register m6-redteam
 
 ## Owner
-cursor  (launch 3, priority 11)
+cursor  (launch 3, priority 12)
 
 ## Depends on
 - agent-ops

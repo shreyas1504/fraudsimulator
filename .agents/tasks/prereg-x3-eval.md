@@ -1,7 +1,7 @@
 # prereg-x3-eval: Pre-register x3-eval
 
 ## Owner
-cursor  (launch 1, priority 3)
+cursor  (launch 1, priority 4)
 
 ## Depends on
 - agent-ops

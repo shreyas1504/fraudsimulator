@@ -31,3 +31,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 ## prereg-x3-eval
 - wrote `docs/preregistration/x3-eval.md`: north star >= 0.90 (CI lower bound >= 0.85) at <= 2 confirmations per 1,000, false block <= 0.001, p99 < 50 ms, full beats every single layer (paired CI > 0), hardening cuts evasion >= 0.10
 - design asks for claude-a: dev/calibration/evaluation splits 50/25/25 from disjoint seeds, attack variants 4 and 5 appear only in evaluation, generator frozen with git tag `x1-frozen` before tuning (X1 owner must tag), 5 variants per attack type, 1,000 sessions per type per split, 20,000 benign
+
+## contracts-v1-1
+- `ground_truth.variant` (integer 1..5, optional) added to `payment_attempt`; CONTRACT_VERSION 1.1.0, schema lock updated
+- reason: X3 pre-registration holds attack variants 4 and 5 out of development; x1-agent-sim now depends on this task and must emit `variant`, and must tag the merge `x1-frozen`
+- board regenerated (49 tasks); cursor priorities shifted by one
