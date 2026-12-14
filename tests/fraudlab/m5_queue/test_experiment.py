@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 import yaml
-from fraudlab.queue.experiment import alert_pool, arrivals, load_config, run_queue
 
 from contracts.results import results_hash, validate_envelope
+from fraudlab.queue.experiment import alert_pool, arrivals, load_config, run_queue
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -26,7 +26,8 @@ def small_cfg():
             "simulator": {"overrides": {"days": 4, "entities": {"n_customers": 1500}}},
             "utilisation": [0.5, 1.5],
             "staffing": {"analysts": [4, 10, 16]},
-            "validity": {"n_arrivals": 20_000, "warmup": 2_000, "rho": [0.5]},
+            "validity": {"n_arrivals": 200_000, "warmup": 2_000, "rho": [0.5], "c": 2},
+            "supplementary_validity": {"n_arrivals": 20_000, "seeds": 1},
             "bootstrap": {"n_resamples": 100},
             "workers": 1,
         }
@@ -106,3 +107,16 @@ def test_entry_point(small_cfg, tmp_path):
     assert proc.returncode == 0, proc.stderr
     assert "expected_loss" in proc.stdout
     validate_envelope(json.loads(out.read_text()))
+
+
+def test_failed_validity_withholds_policy_results(small_cfg, tmp_path):
+    cfg = {**small_cfg, "validity": {**small_cfg["validity"], "tolerance": 0.0}}
+    cfg["seeds"] = {"first": 2000, "count": 1}
+    env = run_queue(cfg, seed=42, out_json=tmp_path / "w.json", out_figure=tmp_path / "w.png")
+    validate_envelope(env)
+    m = env["metrics"]
+    assert m["policy_results_withheld"]["value"] is True
+    assert m["utilisation"]["value"] == {"status": "withheld"}
+    assert "withheld" in m["preregistered_criteria"]["value"]["overload_gain"]["status"]
+    assert not (tmp_path / "w.png").exists()
+    assert "artifacts" not in env
