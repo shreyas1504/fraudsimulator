@@ -84,3 +84,16 @@ Entry format:
   `ModuleNotFoundError: No module named 'duckdb'` (log: REJECT agent/claude-b/m2-features-parity, 07:23-07:25)
   although the gate passes in the claude-b worktree. M1 and M2-simulator merged only because they need no lab extra.
 - blocking: merging of m2-features-parity, m2b-streaming and every later lab task (work continues on branches).
+
+## REQ-5 Gate coverage ignores single-file paths   (from: claude-b, task: m2b-lakehouse-dbt, status: open)
+- what: in `scripts/run_gate.py`, turn a coverage path that is a file (`pkg/mod.py`) into its module name
+  (`--cov=pkg.mod`) before passing it to pytest-cov; keep directories as they are. Add a test that a gate whose only
+  coverage path is a file measures it.
+- why: coverage treats a `--cov` value that is not a directory as an importable module name, so
+  `--cov=pipeline/lakehouse.py` measures nothing ("Module pipeline/lakehouse.py was never imported", total 0.00%).
+  A task whose only coverage path is a file can never pass; a task that also lists a directory passes, but its
+  file paths are silently unmeasured (claude-a's x1 `agentguard/mandate_keys.py`, x2 `agentguard/decision_log.py`:
+  same warning in their gate logs). Measured by module name, `pipeline.lakehouse` is at 93% with the task's 12 tests.
+- affected cards (file-only or file paths): m2b-lakehouse-dbt, m2b-quality, m3-leaderboard, m4-decision,
+  m4-conformal (claude-b); x1-agent-sim, x2-firewall, x3-eval, x6-upgrades (claude-a).
+- blocking: m2b-lakehouse-dbt gate (task-tests step), and with it the rest of M2b.
