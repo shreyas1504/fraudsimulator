@@ -1,0 +1,930 @@
+{
+  "artifacts": [
+    "results/lab/figures/m3_leaderboard.png"
+  ],
+  "created_at": 1797281955.579812,
+  "data_kind": "simulated",
+  "experiment": "m3_leaderboard",
+  "limitations": [
+    "The simulator ranking says little about real fraud: its attacks and features are modelling assumptions (see the simulator datasheet), so a model that fits them well need not transfer.",
+    "Hyperparameter search is small (8 configurations per model) and equal across models; it favours models that are robust at their defaults.",
+    "The chosen configuration is fitted on the training split only (not refitted on train plus validation), so validation can pick the threshold for the cost metric without leakage.",
+    "Dollar cost uses the single approve/decline threshold chosen on validation with the assumed costs in configs/lab/costs.yaml; review and friction costs enter only in M4.",
+    "Rank stability uses the first 200 of the 1,000 paired bootstrap resamples of the test rows; it measures sampling noise on a fixed test period, not stability across time periods.",
+    "Isolation Forest is unsupervised and sees no labels except through configuration choice on validation PR-AUC.",
+    "ulb was not run: skipped: data/raw/creditcard.csv not found. ULB needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify ulb`.",
+    "paysim was not run: skipped: data/raw/PS_20174392719_1491204439457_log.csv not found. PaySim needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify paysim`."
+  ],
+  "metrics": {
+    "bootstrap_ci_coverage": {
+      "n": 100,
+      "unit": "trials covering the known PR-AUC",
+      "value": 93
+    },
+    "leaderboard": {
+      "value": {
+        "paysim": {
+          "message": "skipped: data/raw/PS_20174392719_1491204439457_log.csv not found. PaySim needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify paysim`.",
+          "status": "skipped"
+        },
+        "simulator": {
+          "criteria": {
+            "boost_beats_logreg": {
+              "best_boosted": "xgboost",
+              "gap_pr_auc": 0.13983957211951192,
+              "p_holm": 0.01998001998001998,
+              "pass": true
+            },
+            "contract_pass": true,
+            "isolation_forest_last": {
+              "last": "isolation_forest",
+              "pass": true
+            },
+            "rank_stable": {
+              "mean_tau": 0.9969999999999999,
+              "p5_tau": 0.9999999999999999,
+              "pass": true
+            }
+          },
+          "data_kind": "simulated",
+          "events_hash": "72506f2d6c58b053cfd7f005ea3b5ce0becfce5fe7b0e8c113f435ca0b6d016a",
+          "feature_names": [
+            "log_amount",
+            "is_ecom",
+            "is_refund",
+            "hour_sin",
+            "hour_cos",
+            "card_seen_before",
+            "new_country_for_card",
+            "new_device_for_card",
+            "new_ip_for_card",
+            "card_tx_count_1h",
+            "card_tx_count_24h",
+            "card_distinct_devices_24h",
+            "amount_vs_card_median_30d",
+            "has_card_history",
+            "mcc_4121",
+            "mcc_5411",
+            "mcc_5541",
+            "mcc_5732",
+            "mcc_5812",
+            "mcc_5999",
+            "mcc_6051"
+          ],
+          "frauds": 1616,
+          "pairwise": [
+            {
+              "a": "logreg",
+              "b": "random_forest",
+              "ci_high": -0.06547157788610669,
+              "ci_low": -0.13821244629473908,
+              "diff_pr_auc": -0.10184159612584598,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "xgboost",
+              "ci_high": -0.10287657523142649,
+              "ci_low": -0.17565104227071082,
+              "diff_pr_auc": -0.13983957211951192,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "lightgbm",
+              "ci_high": -0.0924699216288317,
+              "ci_low": -0.16552394326319647,
+              "diff_pr_auc": -0.12884561710358144,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "isolation_forest",
+              "ci_high": 0.3455191444528319,
+              "ci_low": 0.24024662751003853,
+              "diff_pr_auc": 0.2930960478441203,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "xgboost",
+              "ci_high": -0.023239795527773666,
+              "ci_low": -0.054673710676303076,
+              "diff_pr_auc": -0.037997975993665944,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "lightgbm",
+              "ci_high": -0.013415428512216322,
+              "ci_low": -0.04148867721691149,
+              "diff_pr_auc": -0.027004020977735466,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "isolation_forest",
+              "ci_high": 0.4539455439177615,
+              "ci_low": 0.335124234845026,
+              "diff_pr_auc": 0.3949376439699663,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "xgboost",
+              "b": "lightgbm",
+              "ci_high": 0.022859801713980145,
+              "ci_low": -0.0008757296749384441,
+              "diff_pr_auc": 0.010993955015930479,
+              "p_holm": 0.07592407592407592,
+              "p_raw": 0.07592407592407592
+            },
+            {
+              "a": "xgboost",
+              "b": "isolation_forest",
+              "ci_high": 0.492587086534899,
+              "ci_low": 0.3718770005813261,
+              "diff_pr_auc": 0.4329356199636322,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "lightgbm",
+              "b": "isolation_forest",
+              "ci_high": 0.48276831262704406,
+              "ci_low": 0.3597456131796368,
+              "diff_pr_auc": 0.42194166494770174,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            }
+          ],
+          "prior_floor_pr_auc": 0.0063926066032992555,
+          "rank_stability": {
+            "mean_tau": 0.9969999999999999,
+            "n_resamples": 200,
+            "p5_tau": 0.9999999999999999
+          },
+          "ranking": [
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "max_depth": 5,
+                "min_child_weight": 5,
+                "n_estimators": 400,
+                "scale_pos_weight": 1.0,
+                "subsample": 0.8
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 9308.842447386693,
+                "ci_low": 3568.8056360284436,
+                "n": 41767,
+                "unit": "USD",
+                "value": 6305.8922115545765
+              },
+              "cost_threshold": 0.05579696223139763,
+              "model": "xgboost",
+              "pr_auc": {
+                "ci_high": 0.9186738521032718,
+                "ci_low": 0.8572272724531114,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.8891240728665338
+              },
+              "rank": 1,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.947565543071161,
+                "ci_low": 0.8838951310861424,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.9176029962546817
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.872140276712478
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 1,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.872403701121056
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8719118439868262
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8773965666515634
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8702356779106871
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8547536371410999
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8674518094765113
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8760161722943912
+                }
+              ]
+            },
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "min_child_samples": 20,
+                "n_estimators": 400,
+                "num_leaves": 63,
+                "scale_pos_weight": 1.0,
+                "subsample": 0.8
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 9858.136267866976,
+                "ci_low": 3995.546424210502,
+                "n": 41767,
+                "unit": "USD",
+                "value": 6768.451169583643
+              },
+              "cost_threshold": 0.010752476950841361,
+              "model": "lightgbm",
+              "pr_auc": {
+                "ci_high": 0.9103198989965386,
+                "ci_low": 0.8436626483954933,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.8781301178506034
+              },
+              "rank": 2,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.9438202247191011,
+                "ci_low": 0.8764044943820225,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.9101123595505618
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8594818934640616
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8673058779889293
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.840746160515037
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 31,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8680154752849165
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.858298498837914
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.5709712914712143
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8501340566795261
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8730004769573253
+                }
+              ]
+            },
+            {
+              "config": {
+                "class_weight": "balanced_subsample",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "min_samples_leaf": 1,
+                "n_estimators": 200
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 11512.373165417672,
+                "ci_low": 5540.460890176455,
+                "n": 41767,
+                "unit": "USD",
+                "value": 8295.723896856369
+              },
+              "cost_threshold": 0.045,
+              "model": "random_forest",
+              "pr_auc": {
+                "ci_high": 0.8868382431682964,
+                "ci_low": 0.8133481286862455,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.8511260968728679
+              },
+              "rank": 3,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.9213483146067416,
+                "ci_low": 0.8389513108614233,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.8764044943820225
+              },
+              "search": [
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": null,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8516005896758112
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.7885190589993144
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8000522003768731
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8194871012721802
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8024093233615118
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.7869678815271177
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.77516611374112
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.7880852146214343
+                }
+              ]
+            },
+            {
+              "config": {
+                "C": 1.0,
+                "class_weight": null
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 11777.316661479157,
+                "ci_low": 5918.023140278211,
+                "n": 41767,
+                "unit": "USD",
+                "value": 8737.833696458927
+              },
+              "cost_threshold": 0.06647290268197525,
+              "model": "logreg",
+              "pr_auc": {
+                "ci_high": 0.7926636417612013,
+                "ci_low": 0.7020038174789177,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.7492845007470219
+              },
+              "rank": 4,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.8352059925093633,
+                "ci_low": 0.7378277153558053,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.7827715355805244
+              },
+              "search": [
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.7490814291758885
+                },
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7485311651679193
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7457752895631358
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7485913994392406
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.7475855458488516
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.749108913704998
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.7375187989076065
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7481114795800835
+                }
+              ]
+            },
+            {
+              "config": {
+                "bootstrap": false,
+                "max_features": 0.5,
+                "max_samples": 1024,
+                "n_estimators": 100
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 14103.412921684585,
+                "ci_low": 7837.602772523763,
+                "n": 41767,
+                "unit": "USD",
+                "value": 10813.814734120237
+              },
+              "cost_threshold": 0.940043698225428,
+              "model": "isolation_forest",
+              "pr_auc": {
+                "ci_high": 0.5171898415794652,
+                "ci_low": 0.39192075474032684,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.4561884529029016
+              },
+              "rank": 5,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.700374531835206,
+                "ci_low": 0.5805243445692884,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.6404494382022472
+              },
+              "search": [
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.388182969694227
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.4638981064316953
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.29393353219750795
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.29393353219750795
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.23822264957712166
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.479076108522701
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.5392729457360195
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.38417712853273195
+                }
+              ]
+            }
+          ],
+          "rows": 208836,
+          "split_rows": {
+            "test": 41767,
+            "train": 125302,
+            "validation": 41767
+          },
+          "status": "ok",
+          "test_frauds": 267
+        },
+        "ulb": {
+          "message": "skipped: data/raw/creditcard.csv not found. ULB needs a free Kaggle login and is never redistributed: download it by hand, then run `python scripts/download_data.py verify ulb`.",
+          "status": "skipped"
+        }
+      }
+    },
+    "preregistered_criteria": {
+      "value": {
+        "global": {
+          "coverage": {
+            "covered": 93,
+            "pass": true,
+            "trials": 100
+          },
+          "holm_hand_example": true
+        },
+        "simulator": {
+          "boost_beats_logreg": {
+            "best_boosted": "xgboost",
+            "gap_pr_auc": 0.13983957211951192,
+            "p_holm": 0.01998001998001998,
+            "pass": true
+          },
+          "contract_pass": true,
+          "isolation_forest_last": {
+            "last": "isolation_forest",
+            "pass": true
+          },
+          "rank_stable": {
+            "mean_tau": 0.9969999999999999,
+            "p5_tau": 0.9999999999999999,
+            "pass": true
+          }
+        }
+      }
+    },
+    "simulator_isolation_forest_cost_per_10k": {
+      "ci_high": 14103.412921684585,
+      "ci_low": 7837.602772523763,
+      "n": 41767,
+      "unit": "USD",
+      "value": 10813.814734120237
+    },
+    "simulator_isolation_forest_pr_auc": {
+      "ci_high": 0.5171898415794652,
+      "ci_low": 0.39192075474032684,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.4561884529029016
+    },
+    "simulator_isolation_forest_recall_at_1pct_fpr": {
+      "ci_high": 0.700374531835206,
+      "ci_low": 0.5805243445692884,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.6404494382022472
+    },
+    "simulator_lightgbm_cost_per_10k": {
+      "ci_high": 9858.136267866976,
+      "ci_low": 3995.546424210502,
+      "n": 41767,
+      "unit": "USD",
+      "value": 6768.451169583643
+    },
+    "simulator_lightgbm_pr_auc": {
+      "ci_high": 0.9103198989965386,
+      "ci_low": 0.8436626483954933,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.8781301178506034
+    },
+    "simulator_lightgbm_recall_at_1pct_fpr": {
+      "ci_high": 0.9438202247191011,
+      "ci_low": 0.8764044943820225,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.9101123595505618
+    },
+    "simulator_logreg_cost_per_10k": {
+      "ci_high": 11777.316661479157,
+      "ci_low": 5918.023140278211,
+      "n": 41767,
+      "unit": "USD",
+      "value": 8737.833696458927
+    },
+    "simulator_logreg_pr_auc": {
+      "ci_high": 0.7926636417612013,
+      "ci_low": 0.7020038174789177,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.7492845007470219
+    },
+    "simulator_logreg_recall_at_1pct_fpr": {
+      "ci_high": 0.8352059925093633,
+      "ci_low": 0.7378277153558053,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.7827715355805244
+    },
+    "simulator_prior_floor_pr_auc": {
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.0063926066032992555
+    },
+    "simulator_random_forest_cost_per_10k": {
+      "ci_high": 11512.373165417672,
+      "ci_low": 5540.460890176455,
+      "n": 41767,
+      "unit": "USD",
+      "value": 8295.723896856369
+    },
+    "simulator_random_forest_pr_auc": {
+      "ci_high": 0.8868382431682964,
+      "ci_low": 0.8133481286862455,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.8511260968728679
+    },
+    "simulator_random_forest_recall_at_1pct_fpr": {
+      "ci_high": 0.9213483146067416,
+      "ci_low": 0.8389513108614233,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.8764044943820225
+    },
+    "simulator_rank_stability_mean_tau": {
+      "n": 200,
+      "value": 0.9969999999999999
+    },
+    "simulator_winner": {
+      "value": "xgboost"
+    },
+    "simulator_xgboost_cost_per_10k": {
+      "ci_high": 9308.842447386693,
+      "ci_low": 3568.8056360284436,
+      "n": 41767,
+      "unit": "USD",
+      "value": 6305.8922115545765
+    },
+    "simulator_xgboost_pr_auc": {
+      "ci_high": 0.9186738521032718,
+      "ci_low": 0.8572272724531114,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.8891240728665338
+    },
+    "simulator_xgboost_recall_at_1pct_fpr": {
+      "ci_high": 0.947565543071161,
+      "ci_low": 0.8838951310861424,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.9176029962546817
+    }
+  },
+  "preregistration": "docs/preregistration/m3-leaderboard.md",
+  "provenance": {
+    "config_hash": "386e8ff2a7125a48774e3c9f54a4b0ecc6a5b97d99666d873c54aca5492c4fd0",
+    "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_dirty": false,
+    "git_sha": "3957a12fccc0e21bfde6ec68bba35dff719b0c72",
+    "python": "3.13.1",
+    "runtime_seconds": 73.49512910842896,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m3-leaderboard"
+}
