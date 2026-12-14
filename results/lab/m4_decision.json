@@ -1,0 +1,709 @@
+{
+  "artifacts": [
+    "results/lab/figures/m4_decision.png"
+  ],
+  "created_at": 1797287453.7479198,
+  "data_kind": "simulated",
+  "experiment": "m4_decision",
+  "limitations": [
+    "Costs (configs/lab/costs.yaml) are assumptions, not measured business values; the step-up catch rate s is an assumption about customer behaviour.",
+    "Calibration and the policy search both use the validation split (as pre-registered); the calibrator is chosen by cross-fitted Brier score inside validation to limit the reuse.",
+    "The step-up's effect is taken in expectation (a fraction s of stepped-up frauds is stopped), so realised costs are deterministic given the labels.",
+    "Simulator results do not transfer to real fraud rates or amounts.",
+    "ulb was not run: skipped: ulb has no M3 winner",
+    "paysim was not run: skipped: paysim has no M3 winner"
+  ],
+  "metrics": {
+    "datasets": {
+      "value": {
+        "paysim": {
+          "message": "skipped: paysim has no M3 winner",
+          "status": "skipped"
+        },
+        "simulator": {
+          "calibration": {
+            "isotonic": {
+              "brier": 0.001591634357030804,
+              "ece": 0.0006984768566750618,
+              "reliability": [
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.00023946360153256704,
+                  "mean_pred": 0.00028347105579037556,
+                  "n": 4176
+                },
+                {
+                  "frac_fraud": 0.0007183908045977011,
+                  "mean_pred": 0.0004127575323715536,
+                  "n": 4176
+                },
+                {
+                  "frac_fraud": 0.06297892720306514,
+                  "mean_pred": 0.0696152258618176,
+                  "n": 4176
+                }
+              ]
+            },
+            "platt": {
+              "brier": 0.0015226392263857724,
+              "ece": 0.0006298640934929305,
+              "reliability": [
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 2.3562369489126346e-06,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 5.1748171980433206e-06,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 8.423084206742806e-06,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 1.3058631905670747e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 2.124884826042012e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 3.929239531724699e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 9.132556929583104e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0002886776269610631,
+                  "n": 4176
+                },
+                {
+                  "frac_fraud": 0.0009578544061302681,
+                  "mean_pred": 0.0010406695168347125,
+                  "n": 4176
+                },
+                {
+                  "frac_fraud": 0.06297892720306514,
+                  "mean_pred": 0.06872620830978977,
+                  "n": 4176
+                }
+              ]
+            },
+            "raw": {
+              "brier": 0.0015425704314653258,
+              "ece": 0.00017902340534921177,
+              "reliability": [
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 4.056619350104162e-06,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 8.367070953614769e-06,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 1.306170921380287e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 1.9494927975629424e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 3.0403727345251617e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 5.326486434375446e-05,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.00011492053697795177,
+                  "n": 4177
+                },
+                {
+                  "frac_fraud": 0.0,
+                  "mean_pred": 0.0003281198080553953,
+                  "n": 4176
+                },
+                {
+                  "frac_fraud": 0.0009578544061302681,
+                  "mean_pred": 0.001057721369479309,
+                  "n": 4176
+                },
+                {
+                  "frac_fraud": 0.06297892720306514,
+                  "mean_pred": 0.061860007616030936,
+                  "n": 4176
+                }
+              ]
+            }
+          },
+          "chosen_calibrator": "isotonic",
+          "criteria": {
+            "never_worse_on_validation": true,
+            "property_tests": "tests/fraudlab/m4_decision/test_costs_and_policy.py",
+            "reliability_error_le_0_02": {
+              "calibrator": "isotonic",
+              "ece": 0.0006984768566750618,
+              "pass": true
+            },
+            "saving_positive_ci": {
+              "ci_low": 2059.2667297148464,
+              "pass": true,
+              "saving_per_10k": 4433.342112193836
+            },
+            "sensitivity_all_cells_reported": true
+          },
+          "cv_brier": {
+            "isotonic": 0.002015609833313669,
+            "platt": 0.002028998175603439
+          },
+          "data_kind": "simulated",
+          "model": "xgboost",
+          "model_config": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.05,
+            "max_depth": 5,
+            "min_child_weight": 5,
+            "n_estimators": 400,
+            "scale_pos_weight": 1.0,
+            "subsample": 0.8
+          },
+          "pareto": [
+            {
+              "cost_per_10k": 6305.8922115545765,
+              "efficient": false,
+              "label": "best single threshold",
+              "step_ups_per_10k": 0.0
+            },
+            {
+              "cost_per_10k": 2036.1776043287769,
+              "efficient": false,
+              "label": "expected cost, c_f x 0.25",
+              "step_ups_per_10k": 344.0515239303756
+            },
+            {
+              "cost_per_10k": 1878.1025690138154,
+              "efficient": false,
+              "label": "expected cost, c_f x 0.5",
+              "step_ups_per_10k": 279.407187492518
+            },
+            {
+              "cost_per_10k": 1872.5500993607393,
+              "efficient": true,
+              "label": "expected cost, c_f x 1",
+              "step_ups_per_10k": 204.70706538654917
+            },
+            {
+              "cost_per_10k": 2014.2163669882923,
+              "efficient": false,
+              "label": "expected cost, c_f x 2",
+              "step_ups_per_10k": 134.0771422414825
+            },
+            {
+              "cost_per_10k": 1985.6646395479688,
+              "efficient": true,
+              "label": "expected cost, c_f x 4",
+              "step_ups_per_10k": 76.136662915699
+            },
+            {
+              "cost_per_10k": 2502.223525749994,
+              "efficient": true,
+              "label": "expected cost, c_f x 8",
+              "step_ups_per_10k": 35.19524983838916
+            },
+            {
+              "cost_per_10k": 2767.5892450978045,
+              "efficient": true,
+              "label": "expected cost, c_f x 16",
+              "step_ups_per_10k": 0.0
+            },
+            {
+              "cost_per_10k": 2767.5892450978045,
+              "efficient": true,
+              "label": "expected cost, c_f x 32",
+              "step_ups_per_10k": 0.0
+            },
+            {
+              "cost_per_10k": 2767.5892450978045,
+              "efficient": true,
+              "label": "expected cost, c_f x 64",
+              "step_ups_per_10k": 0.0
+            }
+          ],
+          "policies": {
+            "approve_all": {
+              "cost_per_10k": {
+                "ci_high": 18152.64497091004,
+                "ci_low": 9936.461620418033,
+                "n": 41767,
+                "value": 13627.062034620634
+              }
+            },
+            "best_single_threshold": {
+              "cost_per_10k": {
+                "ci_high": 9756.304379055233,
+                "ci_low": 3644.5407857878226,
+                "n": 41767,
+                "value": 6305.8922115545765
+              },
+              "threshold": 0.07954545454545454
+            },
+            "three_way": {
+              "chosen_mode": "expected_cost",
+              "cost_per_10k": {
+                "ci_high": 3017.2181267507835,
+                "ci_low": 1148.410416716547,
+                "n": 41767,
+                "value": 1872.5500993607393
+              },
+              "declines_per_10k": 45.72988244307707,
+              "policy": {
+                "costs": {
+                  "currency": "USD",
+                  "decline_cost": 25.0,
+                  "friction_cost": 2.0,
+                  "review_cost": 1.0,
+                  "step_up_catch_rate": 0.95
+                },
+                "mode": "expected_cost",
+                "t_decline": null,
+                "t_step": null,
+                "version": "fraudlab-m4-1"
+              },
+              "step_ups_per_10k": 204.70706538654917
+            },
+            "two_way_expected_cost": {
+              "cost_per_10k": {
+                "ci_high": 4211.724627097948,
+                "ci_low": 1533.000694328058,
+                "n": 41767,
+                "value": 2767.5892450978045
+              }
+            }
+          },
+          "saving": {
+            "ci_high": 7499.02812028635,
+            "ci_low": 2059.2667297148464,
+            "n": 41767,
+            "value": 4433.342112193836
+          },
+          "saving_vs_two_way_expected_cost": {
+            "ci_high": 1895.6569271194958,
+            "ci_low": 139.17032884813347,
+            "n": 41767,
+            "value": 895.0391457370647
+          },
+          "sensitivity": [
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 5778.881712835491,
+              "ci_includes_zero": false,
+              "ci_low": 1294.6716905691096,
+              "friction_cost": 0.5,
+              "saving_per_10k": 3165.8869442382743,
+              "step_up_catch_rate": 0.5
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6399.505698278544,
+              "ci_includes_zero": false,
+              "ci_low": 1615.5719108387,
+              "friction_cost": 0.5,
+              "saving_per_10k": 3625.7727392439006,
+              "step_up_catch_rate": 0.7
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7317.281340531998,
+              "ci_includes_zero": false,
+              "ci_low": 2025.7548782531665,
+              "friction_cost": 0.5,
+              "saving_per_10k": 4277.383939473747,
+              "step_up_catch_rate": 0.85
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7884.811935858453,
+              "ci_includes_zero": false,
+              "ci_low": 2433.7793922235255,
+              "friction_cost": 0.5,
+              "saving_per_10k": 4762.088969760816,
+              "step_up_catch_rate": 0.95
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 8411.313537002898,
+              "ci_includes_zero": false,
+              "ci_low": 2709.6660042617373,
+              "friction_cost": 0.5,
+              "saving_per_10k": 5132.204850719468,
+              "step_up_catch_rate": 1.0
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 5687.626086383988,
+              "ci_includes_zero": false,
+              "ci_low": 1209.5426712476358,
+              "friction_cost": 1.0,
+              "saving_per_10k": 3091.4142744271794,
+              "step_up_catch_rate": 0.5
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6246.941921852177,
+              "ci_includes_zero": false,
+              "ci_low": 1471.396886297795,
+              "friction_cost": 1.0,
+              "saving_per_10k": 3474.0168075274737,
+              "step_up_catch_rate": 0.7
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7268.211782028873,
+              "ci_includes_zero": false,
+              "ci_low": 1956.9059993535566,
+              "friction_cost": 1.0,
+              "saving_per_10k": 4225.943567888525,
+              "step_up_catch_rate": 0.85
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7820.6837904326385,
+              "ci_includes_zero": false,
+              "ci_low": 2354.904841142528,
+              "friction_cost": 1.0,
+              "saving_per_10k": 4691.873728062825,
+              "step_up_catch_rate": 0.95
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 8360.620406062202,
+              "ci_includes_zero": false,
+              "ci_low": 2664.659240548759,
+              "friction_cost": 1.0,
+              "saving_per_10k": 5082.28984605071,
+              "step_up_catch_rate": 1.0
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 5458.781484186077,
+              "ci_includes_zero": false,
+              "ci_low": 1073.837060358656,
+              "friction_cost": 2.0,
+              "saving_per_10k": 2923.182177317021,
+              "step_up_catch_rate": 0.5
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6115.139559939663,
+              "ci_includes_zero": false,
+              "ci_low": 1318.0140362008283,
+              "friction_cost": 2.0,
+              "saving_per_10k": 3330.3160389781406,
+              "step_up_catch_rate": 0.7
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6826.238896736658,
+              "ci_includes_zero": false,
+              "ci_low": 1621.2111266071297,
+              "friction_cost": 2.0,
+              "saving_per_10k": 3869.3894701558647,
+              "step_up_catch_rate": 0.85
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7499.02812028635,
+              "ci_includes_zero": false,
+              "ci_low": 2059.2667297148464,
+              "friction_cost": 2.0,
+              "saving_per_10k": 4433.342112193836,
+              "step_up_catch_rate": 0.95
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7985.9160341896695,
+              "ci_includes_zero": false,
+              "ci_low": 2277.0106184308192,
+              "friction_cost": 2.0,
+              "saving_per_10k": 4779.689707185099,
+              "step_up_catch_rate": 1.0
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 5538.384579931525,
+              "ci_includes_zero": false,
+              "ci_low": 1023.6080518112384,
+              "friction_cost": 5.0,
+              "saving_per_10k": 2833.2391601024733,
+              "step_up_catch_rate": 0.5
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6078.670283956231,
+              "ci_includes_zero": false,
+              "ci_low": 1291.293048339598,
+              "friction_cost": 5.0,
+              "saving_per_10k": 3266.1931668542147,
+              "step_up_catch_rate": 0.7
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6507.161802379869,
+              "ci_includes_zero": false,
+              "ci_low": 1459.408145186391,
+              "friction_cost": 5.0,
+              "saving_per_10k": 3623.502047070654,
+              "step_up_catch_rate": 0.85
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6937.953913975145,
+              "ci_includes_zero": false,
+              "ci_low": 1671.5215810328725,
+              "friction_cost": 5.0,
+              "saving_per_10k": 3968.6312160317952,
+              "step_up_catch_rate": 0.95
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7419.02381066392,
+              "ci_includes_zero": false,
+              "ci_low": 1885.5980798237845,
+              "friction_cost": 5.0,
+              "saving_per_10k": 4288.660904541864,
+              "step_up_catch_rate": 1.0
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6204.9646551104925,
+              "ci_includes_zero": false,
+              "ci_low": 961.2417997462111,
+              "friction_cost": 10.0,
+              "saving_per_10k": 3172.096391888333,
+              "step_up_catch_rate": 0.5
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6028.468072880501,
+              "ci_includes_zero": false,
+              "ci_low": 1157.9983479780688,
+              "friction_cost": 10.0,
+              "saving_per_10k": 3219.0758254124075,
+              "step_up_catch_rate": 0.7
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6307.303508152368,
+              "ci_includes_zero": false,
+              "ci_low": 1222.2867395312087,
+              "friction_cost": 10.0,
+              "saving_per_10k": 3408.5511288816533,
+              "step_up_catch_rate": 0.85
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 6709.701154619675,
+              "ci_includes_zero": false,
+              "ci_low": 1361.8917087652928,
+              "friction_cost": 10.0,
+              "saving_per_10k": 3677.4630689300157,
+              "step_up_catch_rate": 0.95
+            },
+            {
+              "chosen_mode": "expected_cost",
+              "ci_high": 7208.5633993344,
+              "ci_includes_zero": false,
+              "ci_low": 1724.4624344578258,
+              "friction_cost": 10.0,
+              "saving_per_10k": 4118.763617209759,
+              "step_up_catch_rate": 1.0
+            }
+          ],
+          "status": "ok",
+          "test_frauds": 267,
+          "test_rows": 41767,
+          "val_pr_auc": 0.8773965666515634,
+          "val_pr_auc_matches_m3": true,
+          "validation": {
+            "search": {
+              "best_cutoff_pair_cost": 10813.50050000002,
+              "best_cutoffs": [
+                0.006613756613756613,
+                0.64
+              ],
+              "chosen": "expected_cost",
+              "expected_cost_rule_cost": 7060.756500000001,
+              "n_candidates": 20,
+              "validation_cost": 7060.756500000001
+            },
+            "single_cost": 19592.08,
+            "single_threshold": 0.07954545454545454,
+            "three_way_cost": 7060.756500000001
+          }
+        },
+        "ulb": {
+          "message": "skipped: ulb has no M3 winner",
+          "status": "skipped"
+        }
+      }
+    },
+    "preregistered_criteria": {
+      "value": {
+        "simulator": {
+          "never_worse_on_validation": true,
+          "property_tests": "tests/fraudlab/m4_decision/test_costs_and_policy.py",
+          "reliability_error_le_0_02": {
+            "calibrator": "isotonic",
+            "ece": 0.0006984768566750618,
+            "pass": true
+          },
+          "saving_positive_ci": {
+            "ci_low": 2059.2667297148464,
+            "pass": true,
+            "saving_per_10k": 4433.342112193836
+          },
+          "sensitivity_all_cells_reported": true
+        }
+      }
+    },
+    "simulator_approve_all_cost_per_10k": {
+      "ci_high": 18152.64497091004,
+      "ci_low": 9936.461620418033,
+      "n": 41767,
+      "unit": "USD",
+      "value": 13627.062034620634
+    },
+    "simulator_best_single_threshold_cost_per_10k": {
+      "ci_high": 9756.304379055233,
+      "ci_low": 3644.5407857878226,
+      "n": 41767,
+      "unit": "USD",
+      "value": 6305.8922115545765
+    },
+    "simulator_chosen_calibrator": {
+      "value": "isotonic"
+    },
+    "simulator_isotonic_brier": {
+      "n": 41767,
+      "value": 0.001591634357030804
+    },
+    "simulator_isotonic_ece": {
+      "n": 41767,
+      "value": 0.0006984768566750618
+    },
+    "simulator_platt_brier": {
+      "n": 41767,
+      "value": 0.0015226392263857724
+    },
+    "simulator_platt_ece": {
+      "n": 41767,
+      "value": 0.0006298640934929305
+    },
+    "simulator_raw_brier": {
+      "n": 41767,
+      "value": 0.0015425704314653258
+    },
+    "simulator_raw_ece": {
+      "n": 41767,
+      "value": 0.00017902340534921177
+    },
+    "simulator_saving_per_10k": {
+      "ci_high": 7499.02812028635,
+      "ci_low": 2059.2667297148464,
+      "n": 41767,
+      "unit": "USD per 10,000 transactions",
+      "value": 4433.342112193836
+    },
+    "simulator_saving_vs_two_way_expected_cost_per_10k": {
+      "ci_high": 1895.6569271194958,
+      "ci_low": 139.17032884813347,
+      "n": 41767,
+      "unit": "USD per 10,000 transactions",
+      "value": 895.0391457370647
+    },
+    "simulator_step_ups_per_10k": {
+      "value": 204.70706538654917
+    },
+    "simulator_three_way_cost_per_10k": {
+      "ci_high": 3017.2181267507835,
+      "ci_low": 1148.410416716547,
+      "n": 41767,
+      "unit": "USD",
+      "value": 1872.5500993607393
+    },
+    "simulator_two_way_expected_cost_cost_per_10k": {
+      "ci_high": 4211.724627097948,
+      "ci_low": 1533.000694328058,
+      "n": 41767,
+      "unit": "USD",
+      "value": 2767.5892450978045
+    }
+  },
+  "preregistration": "docs/preregistration/m4-decision.md",
+  "provenance": {
+    "config_hash": "c5e21ac0b4ab0ab76b47ddb23f4af301a172b4e7f3b570dff156ef60c886f4c5",
+    "data_hash": "f6825b50d15e61c8b136e690333273de5c55b2eada6b8f40f8c47596f45ba809",
+    "git_dirty": false,
+    "git_sha": "77871969fec571e7d8f6c76b4ce3643f391a0100",
+    "python": "3.13.1",
+    "runtime_seconds": 4.822775840759277,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m4-decision"
+}

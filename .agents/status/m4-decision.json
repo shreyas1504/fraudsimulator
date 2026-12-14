@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m4-decision",
+  "claimed_at": 1797284988.7509482,
+  "claims": 1,
+  "done_at": 1797285593.375295,
+  "gate_attempts": 0,
+  "gate_sha": "79e7262a6998254eeb8fcbd5471c8d10db3ccbe0",
+  "owner": "claude-b",
+  "status": "done",
+  "task": "m4-decision",
+  "updated_at": 1797285593.375339
+}
