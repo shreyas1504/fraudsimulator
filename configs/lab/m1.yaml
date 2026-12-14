@@ -1,0 +1,23 @@
+# M1 leaky vs honest. Pre-registration: docs/preregistration/m1-leaky-vs-honest.md
+# Every value here is fixed before the run; the stand-in parameters were set once from the ULB
+# shape (rows, fraud count) and are not tuned toward the pre-registered thresholds.
+task: m1-leaky-vs-honest
+experiment: m1_leaky_vs_honest
+ulb_path: data/raw/creditcard.csv
+standin:
+  n_rows: 284807
+  n_fraud: 492
+  drift: 0.8
+  strength_max: 1.5
+  card_testing_share: 0.4
+split:
+  leaky_test_size: 0.3            # legacy: random stratified 70/30, Time dropped
+  honest_fractions: [0.6, 0.2, 0.2]  # time-ordered train / validation / test
+  random_val_fraction_of_train: 0.25 # threshold-on-validation step, before the time split
+model:
+  max_iter: 1000                  # LogisticRegression(class_weight="balanced"), as in legacy
+bootstrap:
+  n_resamples: 1000
+  alpha: 0.05
+  stratified: true
+secondary_gbm: true

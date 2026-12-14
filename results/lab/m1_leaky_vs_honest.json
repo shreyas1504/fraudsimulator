@@ -1,0 +1,183 @@
+{
+  "artifacts": [
+    "results/lab/figures/m1_waterfall.png"
+  ],
+  "created_at": 1797249604.122508,
+  "data_kind": "simulated",
+  "experiment": "m1_leaky_vs_honest",
+  "limitations": [
+    "The ablation order is fixed by the pre-registration; the attribution of inflation to causes is a descriptive decomposition along that order, not a causal estimate.",
+    "PR-AUC does not depend on the decision threshold, so the 'threshold on validation' step moves PR-AUC only through the smaller training set it requires; its effect on recall and precision at the threshold is reported per step.",
+    "In the random-split steps the validation rows are carved out of the 70% training part (test rows stay identical); the time-ordered step then switches to 60/20/20 by Time.",
+    "The inflation CI uses independent bootstraps of the leaky (all rows) and honest (test rows) evaluation sets because the row sets differ.",
+    "data_kind=simulated: synthetic stand-in with the ULB shape (fraudlab/data/ulb.py). Its fraud-tactic drift over time is a modelling assumption, so the size of the split effect here follows from that assumption and says nothing about real card fraud."
+  ],
+  "metrics": {
+    "ablation": {
+      "value": [
+        {
+          "delta": 0.6108178063339756,
+          "field": "label_copy",
+          "fix": "remove_label_copy",
+          "from": true,
+          "pr_auc_after": 0.38918219366602436,
+          "pr_auc_before": 1.0,
+          "precision_after": 0.5699208443271768,
+          "recall_after": 0.43902439024390244,
+          "step": 1,
+          "threshold_after": 0.9613055794811881,
+          "to": false
+        },
+        {
+          "delta": -0.03395923171951415,
+          "field": "eval_rows",
+          "fix": "score_held_out_rows_only",
+          "from": "all",
+          "pr_auc_after": 0.4231414253855385,
+          "pr_auc_before": 0.38918219366602436,
+          "precision_after": 0.5826086956521739,
+          "recall_after": 0.4527027027027027,
+          "step": 2,
+          "threshold_after": 0.9613055794811881,
+          "to": "test"
+        },
+        {
+          "delta": 2.0392177359773722e-05,
+          "field": "scaler_fit",
+          "fix": "scaler_inside_pipeline",
+          "from": "all",
+          "pr_auc_after": 0.42312103320817873,
+          "pr_auc_before": 0.4231414253855385,
+          "precision_after": 0.5826086956521739,
+          "recall_after": 0.4527027027027027,
+          "step": 3,
+          "threshold_after": 0.9613043819204291,
+          "to": "train"
+        },
+        {
+          "delta": -0.003845179084783823,
+          "field": "threshold_on",
+          "fix": "threshold_on_validation",
+          "from": "test",
+          "pr_auc_after": 0.42696621229296255,
+          "pr_auc_before": 0.42312103320817873,
+          "precision_after": 0.7719298245614035,
+          "recall_after": 0.2972972972972973,
+          "step": 4,
+          "threshold_after": 0.9853441345713656,
+          "to": "validation"
+        },
+        {
+          "delta": 0.1353294405858897,
+          "field": "split",
+          "fix": "time_ordered_split",
+          "from": "random",
+          "pr_auc_after": 0.29163677170707286,
+          "pr_auc_before": 0.42696621229296255,
+          "precision_after": 0.4095238095238095,
+          "recall_after": 0.4215686274509804,
+          "step": 5,
+          "threshold_after": 0.968886080632588,
+          "to": "time"
+        }
+      ]
+    },
+    "ablation_sum_minus_inflation": {
+      "value": 0.0
+    },
+    "frauds": {
+      "value": 492
+    },
+    "honest_gbm_pr_auc": {
+      "baseline": "honest_pr_auc (secondary row, not part of the success threshold)",
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.1530287518365536
+    },
+    "honest_pr_auc": {
+      "baseline": "leaky_pr_auc",
+      "ci_high": 0.4076723239619448,
+      "ci_low": 0.21305024213914645,
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.29163677170707286
+    },
+    "honest_precision_at_val_threshold": {
+      "n": 56961,
+      "value": 0.4095238095238095
+    },
+    "honest_recall_at_val_threshold": {
+      "n": 56961,
+      "value": 0.4215686274509804
+    },
+    "honest_scaler_fit_equals_train": {
+      "value": true
+    },
+    "honest_test_frauds": {
+      "value": 102
+    },
+    "honest_test_rows": {
+      "value": 56961
+    },
+    "honest_val_threshold": {
+      "value": 0.968886080632588
+    },
+    "inflation_ci_method": {
+      "value": "independent"
+    },
+    "inflation_pr_auc": {
+      "ci_high": 0.7800319828430098,
+      "ci_low": 0.5916781265024016,
+      "n": 341768,
+      "unit": "PR-AUC points",
+      "value": 0.7083632282929271
+    },
+    "leaky_pr_auc": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n": 284807,
+      "unit": "PR-AUC",
+      "value": 1.0
+    },
+    "leaky_precision_at_threshold": {
+      "n": 284807,
+      "value": 1.0
+    },
+    "leaky_recall_at_threshold": {
+      "n": 284807,
+      "value": 1.0
+    },
+    "preregistered_criteria": {
+      "value": {
+        "ablation_sums_within_1e_9": true,
+        "determinism": "checked by the task gate (two runs, same results hash)",
+        "inflation_at_least_0_10": true,
+        "inflation_ci_low_above_0_05": true,
+        "no_test_rows_in_fit_and_scaler_on_train": true
+      }
+    },
+    "rows": {
+      "value": 284807
+    },
+    "test_rows_in_honest_fit": {
+      "value": 0
+    },
+    "trivial_prior_pr_auc": {
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.001790698899246853
+    }
+  },
+  "preregistration": "docs/preregistration/m1-leaky-vs-honest.md",
+  "provenance": {
+    "config_hash": "04b8ab7d3308a725dea46eaa9006230a12eb25cbca90d9e0ddb41d50d5a339bd",
+    "data_hash": "2e8ab965f55a685fc5f9b1bc013d728acbef0253034c1292fcec5debefe16aea",
+    "git_dirty": false,
+    "git_sha": "257d0dbe28593b1b5c170d80a2bc0f9a8c3e94f2",
+    "python": "3.13.1",
+    "runtime_seconds": 14.133,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m1-leaky-vs-honest"
+}
