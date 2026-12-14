@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x2b-intent-v2",
+  "claimed_at": 1797253210.285512,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-a",
+  "status": "claimed",
+  "task": "x2b-intent-v2",
+  "updated_at": 1797253210.2855282
+}
