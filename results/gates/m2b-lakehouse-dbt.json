@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "task": "m2b-lakehouse-dbt",
+  "passed": false,
+  "sha": "f064dec102bac55a5e4ac49ed3bd29ce1f148894",
+  "branch": "agent/claude-b/m2b-lakehouse-dbt",
+  "finished_at": 1797254541.549644,
+  "duration_seconds": 519.4,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m2b-lakehouse-dbt"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 12, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m2b_lakehouse_dbt",
+        "--cov=pipeline/lakehouse.py",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 1,
+      "seconds": 459.08,
+      "tail": [
+        "WARNING: Failed to generate report: No data to report.",
+        "",
+        "",
+        "ERROR: Coverage failure: total of 0 is less than fail-under=80",
+        "                                                                         [100%]",
+        "================================ tests coverage ================================",
+        "FAIL Required test coverage of 80% not reached. Total coverage: 0.00%",
+        "12 passed in 8.27s",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/coverage/inorout.py:577: CoverageWarning: Module pipeline/lakehouse.py was never imported. (module-not-imported); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-module-not-imported",
+        "  self.warn(f\"Module {pkg} was never imported.\", slug=\"module-not-imported\")",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/coverage/control.py:981: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-no-data-collected",
+        "  self._warn(\"No data was collected.\", slug=\"no-data-collected\")",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/pytest_cov/plugin.py:366: CovReportWarning: Failed to generate report: No data to report.",
+        "",
+        "  warnings.warn(CovReportWarning(message), stacklevel=1)"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 59.31,
+      "tail": [
+        "........................................................................ [ 66%]",
+        ".....................................                                    [100%]",
+        "109 passed in 58.13s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "58 files already formatted"
+      ]
+    }
+  ]
+}
