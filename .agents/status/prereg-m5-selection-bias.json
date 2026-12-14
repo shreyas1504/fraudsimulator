@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m5-selection-bias",
+  "claimed_at": 1797272862.9720619,
+  "claims": 1,
+  "done_at": 1797272864.4404979,
+  "gate_attempts": 0,
+  "gate_sha": "f1791c3289a30f5704e4f35dcf14b38aa810541f",
+  "owner": "cursor",
+  "status": "done",
+  "task": "prereg-m5-selection-bias",
+  "updated_at": 1797272864.440533
+}
