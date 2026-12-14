@@ -106,7 +106,7 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - done: six daily-partitioned Dagster assets (bronze_events -> lake_tables -> fraud_model -> scores ->
   decisions -> queue_sim), five asset checks on lake_tables (null_rate, amount_range, label_delay
   blocking; freshness, row_count_anomaly warn), identical-hash reruns, 3-day backfill, CLI backfill
-  (`make lab-backfill`) and `make lab-dagster`. 18 tests. Drafts: ADR-012, lab-notebook-m2b-dagster.md.
+  (`make lab-backfill`) and `make lab-dagster`. 15 tests. Drafts: ADR-012, lab-notebook-m2b-dagster.md.
 - surprises: found and fixed a real bug: per-day ingest restarted Kafka offsets at 0, so silver's
   offset-ordered watermark quarantined earlier days as too late (130,140 of 140,094 events on day 14).
   `InMemoryBroker(offset_base)` (log start offset) + per-day base; regression test added.
