@@ -72,9 +72,10 @@ def test_packages_are_split():
     for pkg in ["agentguard", "fraudlab"]:
         mod = importlib.import_module(pkg)
         assert hasattr(mod, "__version__")
-    assert importlib.import_module("agentguard").__file__ != importlib.import_module(
-        "fraudlab"
-    ).__file__
+    assert (
+        importlib.import_module("agentguard").__file__
+        != importlib.import_module("fraudlab").__file__
+    )
 
 
 def test_project_is_renamed_to_agentguard():

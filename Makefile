@@ -1,0 +1,65 @@
+# AgentGuard root Makefile. Owned by the integrator (cursor).
+# Per-owner targets live in mk/product.mk (claude-a) and mk/lab.mk (claude-b) so nobody
+# edits the same file. Run `make help`.
+
+SHELL := /bin/bash
+PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+TASK ?=
+
+.DEFAULT_GOAL := help
+.PHONY: help setup setup-lab setup-app test test-root lint fmt gate reproduce doctor clean hooks
+
+help:
+	@echo "setup        create .venv, install dev + product extras and the git hooks"
+	@echo "setup-lab    additionally install the lab extras (claude-b, integrator)"
+	@echo "setup-app    additionally install the app extras (integrator)"
+	@echo "test         run every test (root + product + lab)"
+	@echo "lint         ruff check + ruff format --check"
+	@echo "fmt          ruff format + ruff check --fix"
+	@echo "gate TASK=x  run the task's gate and write results/gates/x.json"
+	@echo "reproduce    doctor, then every experiment's reproduce target"
+	@echo "doctor       fail if any paid service, secret or non-free dependency is required"
+
+setup:
+	python3 -m venv .venv
+	.venv/bin/python -m pip install --quiet --upgrade pip
+	.venv/bin/python -m pip install --quiet -e ".[dev,product]"
+	$(MAKE) hooks
+
+setup-lab:
+	.venv/bin/python -m pip install --quiet -e ".[lab]"
+
+setup-app:
+	.venv/bin/python -m pip install --quiet -e ".[app]"
+
+hooks:
+	-$(PY) -m pre_commit install --install-hooks >/dev/null 2>&1 || $(PY) -m pre_commit install
+
+test: test-root product-test lab-test
+
+test-root:
+	$(PY) -m pytest -q tests/root
+
+lint:
+	$(PY) -m ruff check .
+	$(PY) -m ruff format --check .
+
+fmt:
+	$(PY) -m ruff format .
+	$(PY) -m ruff check --fix .
+
+gate:
+	@test -n "$(TASK)" || { echo "usage: make gate TASK=<task-id>   (TASK is required)"; exit 2; }
+	$(PY) scripts/run_gate.py "$(TASK)"
+
+doctor:
+	$(PY) scripts/doctor.py
+
+reproduce: doctor product-reproduce lab-reproduce
+	@echo "reproduce: done"
+
+clean:
+	rm -rf .pytest_cache .ruff_cache .hypothesis .coverage htmlcov
+
+include mk/product.mk
+include mk/lab.mk

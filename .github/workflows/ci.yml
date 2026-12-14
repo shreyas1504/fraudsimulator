@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (all extras)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,product,lab,app]"
+      - run: make lint
+      - run: make test
+
+  # The free-infrastructure guard: no secrets, no paid service, scrubbed environment.
+  doctor-reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,product,lab,app]"
+      - name: make doctor + make reproduce with an empty environment (no keys, no tokens)
+        run: |
+          env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 make doctor reproduce
+
+  ownership:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Branch must be agent/<worker>/<task> and touch only that worker's paths
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/check_ownership.py --branch "$HEAD_REF" --base "$BASE_SHA"
+
+  # Re-runs the task gate for agent branches. Skipped (counts as passing) for other PRs.
+  gate:
+    if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,product,lab,app]"
+      - name: Run the gate for the task named by the branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          TASK="${HEAD_REF##*/}"
+          make gate TASK="$TASK"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-evidence
+          path: results/gates/

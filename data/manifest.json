@@ -1,0 +1,25 @@
+{
+  "_note": "sha256 is null until a human downloads the file from Kaggle, verifies it, and runs `python scripts/download_data.py pin <name>`. Row counts come from the dataset pages. No credentials are used by this repo.",
+  "datasets": {
+    "ulb": {
+      "title": "Credit Card Fraud Detection (ULB / Worldline)",
+      "page": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+      "kaggle_slug": "mlg-ulb/creditcardfraud",
+      "file": "data/raw/creditcard.csv",
+      "rows": 284807,
+      "size_bytes": null,
+      "sha256": null,
+      "license": "see dataset page; not redistributed"
+    },
+    "paysim": {
+      "title": "PaySim synthetic mobile-money transactions",
+      "page": "https://www.kaggle.com/datasets/ealaxi/paysim1",
+      "kaggle_slug": "ealaxi/paysim1",
+      "file": "data/raw/PS_20174392719_1491204439457_log.csv",
+      "rows": 6362620,
+      "size_bytes": null,
+      "sha256": null,
+      "license": "see dataset page; not redistributed"
+    }
+  }
+}

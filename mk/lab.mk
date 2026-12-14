@@ -1,0 +1,19 @@
+# Lab track targets. Owner: claude-b. Included by the root Makefile.
+# Contract with the integrator: keep these target names; add experiment entries to
+# LAB_REPRODUCE below (one line per experiment script under experiments/m*).
+
+LAB_TEST_PATHS := tests/fraudlab
+# Each entry is a command that regenerates results/lab/*.json from a fixed seed.
+LAB_REPRODUCE :=
+
+.PHONY: lab-test lab-lint lab-reproduce
+
+lab-test:
+	$(PY) -m pytest -q $(LAB_TEST_PATHS)
+
+lab-lint:
+	$(PY) -m ruff check fraudlab tests/fraudlab experiments streaming pipeline
+
+lab-reproduce:
+	@for c in $(LAB_REPRODUCE); do echo "reproduce[lab]: $$c"; $(PY) $$c || exit 1; done
+	@echo "lab-reproduce: $(words $(LAB_REPRODUCE)) experiment(s)"
