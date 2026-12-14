@@ -1,7 +1,7 @@
 # app-shell: App shell: Home.py, navigation, results loader, honesty banner
 
 ## Owner
-cursor  (launch 1, priority 5)
+cursor  (launch 1, priority 6)
 
 ## Depends on
 - agent-ops

@@ -1,7 +1,7 @@
 # launch4-gate: LAUNCH 4 gate: write-up, model card, datasheet, threat model, postmortem, tag v4.0
 
 ## Owner
-cursor  (launch 4, priority 24)
+cursor  (launch 4, priority 26)
 
 ## Depends on
 - launch3-gate

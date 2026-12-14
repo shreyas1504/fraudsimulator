@@ -1,7 +1,7 @@
 # prereg-m2b-metrics: Pre-register m2b-metrics
 
 ## Owner
-cursor  (launch 2, priority 14)
+cursor  (launch 2, priority 16)
 
 ## Depends on
 - agent-ops

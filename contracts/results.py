@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import platform
+import re
 import subprocess
 import time
 from collections.abc import Iterable
@@ -15,6 +16,11 @@ from .canonical import canonical_json, sha256_hex
 from .validate import validate
 
 VOLATILE_PROVENANCE = ("runtime_seconds", "python", "git_sha", "git_dirty")
+# A metric may carry `"volatile": true` to say its value is a wall-clock measurement. Only metrics whose
+# name looks like a timing (latency, *_ms, *_seconds, throughput) are honoured, so the flag cannot be used
+# to hide a nondeterministic accuracy number from the determinism check.
+TIMING_METRIC = re.compile(r"(latency|_ms$|_seconds$|throughput|per_second)")
+VOLATILE_METRIC_FIELDS = ("value", "ci_low", "ci_high")
 
 
 def _git(*args: str, cwd: Path | None = None) -> str:
@@ -103,4 +109,14 @@ def results_hash(env: dict[str, Any]) -> str:
     stable.pop("created_at", None)
     for key in VOLATILE_PROVENANCE:
         stable.get("provenance", {}).pop(key, None)
+    for name, metric in stable.get("metrics", {}).items():
+        if (
+            isinstance(metric, dict)
+            and metric.get("volatile") is True
+            and TIMING_METRIC.search(name)
+        ):
+            for field in VOLATILE_METRIC_FIELDS:
+                metric.pop(
+                    field, None
+                )  # the key and the flag stay in the hash; the measured value does not
     return sha256_hex(canonical_json(stable))

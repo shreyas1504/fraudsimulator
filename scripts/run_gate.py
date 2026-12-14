@@ -126,8 +126,8 @@ def build_and_run(
         add("regression", [py, "-m", "pytest", "-q", *spec["regression"]])
     lint = [p for p in spec.get("lint", []) if (root / p).exists()]
     if lint:
-        add("ruff-check", [py, "-m", "ruff", "check", *lint])
-        add("ruff-format", [py, "-m", "ruff", "format", "--check", *lint])
+        add("ruff-check", [py, "-m", "ruff", "check", "--no-cache", *lint])
+        add("ruff-format", [py, "-m", "ruff", "format", "--check", "--no-cache", *lint])
     for argv in spec.get("commands", []):
         add(" ".join(argv[:3]), [py if a == "{python}" else a for a in argv])
     if spec.get("reproduce"):

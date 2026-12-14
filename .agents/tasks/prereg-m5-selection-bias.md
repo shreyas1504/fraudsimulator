@@ -1,7 +1,7 @@
 # prereg-m5-selection-bias: Pre-register m5-selection-bias
 
 ## Owner
-cursor  (launch 3, priority 10)
+cursor  (launch 3, priority 12)
 
 ## Depends on
 - agent-ops

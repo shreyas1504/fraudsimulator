@@ -1,10 +1,11 @@
 # x3-eval: X3 pre-registered evaluation and adaptive attacker
 
 ## Owner
-claude-a  (launch 1, priority 3)
+claude-a  (launch 1, priority 4)
 
 ## Depends on
 - x2-firewall
+- x2b-intent-v2
 - prereg-x3-eval
 
 ## Goal

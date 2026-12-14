@@ -1,7 +1,7 @@
 # prereg-m5-queue: Pre-register m5-queue
 
 ## Owner
-cursor  (launch 3, priority 11)
+cursor  (launch 3, priority 13)
 
 ## Depends on
 - agent-ops

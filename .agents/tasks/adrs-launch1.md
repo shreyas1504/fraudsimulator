@@ -1,7 +1,7 @@
 # adrs-launch1: ADRs for launch 1
 
 ## Owner
-cursor  (launch 1, priority 18)
+cursor  (launch 1, priority 20)
 
 ## Depends on
 - x3-eval

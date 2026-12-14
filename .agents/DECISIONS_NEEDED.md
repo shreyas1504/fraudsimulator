@@ -48,3 +48,9 @@ gate in a clean worktree. To go online, once, from your own terminal:
 
 Until then the CI file exists in the tree but never runs, so the independent check is the merge queue. After the push, PRs
 auto-merge on GitHub and `merge_queue.py` can be stopped. This also resolves D-6 (branch protection is applied by `setup_github.sh`).
+
+## D-8 macOS needs libomp for LightGBM  (from: cursor, status: answered)
+`make setup-lab` installs LightGBM, which loads `libomp` at import time and fails on a Mac without it
+(`Library not loaded: @rpath/libomp.dylib`). Fix: `brew install libomp` (free). Already done on this machine.
+Linux CI is unaffected. Also: `make setup` followed by `make setup-lab` runs setup twice; if the lab install ever
+fails with `No such file ... .venv/bin/<script>`, just re-run `make setup-lab`.
