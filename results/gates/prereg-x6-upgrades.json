@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "task": "prereg-x6-upgrades",
+  "passed": true,
+  "sha": "276c27f388b5c890ecc857c636616f8373dabb7c",
+  "branch": "agent/cursor/prereg-x6-upgrades",
+  "finished_at": 1797272964.591258,
+  "duration_seconds": 0.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/prereg-x6-upgrades"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "{python} scripts/check_prereg.py docs/preregistration/x6-upgrades.md",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_prereg.py",
+        "docs/preregistration/x6-upgrades.md"
+      ],
+      "returncode": 0,
+      "seconds": 0.02,
+      "tail": []
+    }
+  ]
+}
