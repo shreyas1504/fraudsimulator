@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import pytest
-from agentguard.adapters import ADAPTERS
 
+from agentguard.adapters import ADAPTERS
 from agentguard.sim import Simulator, load_config
 
 

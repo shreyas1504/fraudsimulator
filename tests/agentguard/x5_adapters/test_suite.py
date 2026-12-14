@@ -5,9 +5,9 @@ from __future__ import annotations
 import copy
 
 import pytest
-from agentguard.adapters import ADAPTERS
 
 from agentguard import Firewall, context_from_event
+from agentguard.adapters import ADAPTERS
 from contracts.mandate import UnknownSchemaVersion, UnsupportedAlgorithm
 from contracts.policy import Action
 

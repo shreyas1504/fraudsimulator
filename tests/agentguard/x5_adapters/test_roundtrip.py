@@ -5,10 +5,10 @@ from __future__ import annotations
 import dataclasses
 import random
 
-from agentguard.adapters import ADAPTERS
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
+from agentguard.adapters import ADAPTERS
 from agentguard.sim import Simulator, load_config
 
 SIM = Simulator(load_config(), seed=99)
