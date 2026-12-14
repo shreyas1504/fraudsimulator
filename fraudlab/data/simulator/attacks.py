@@ -161,6 +161,7 @@ def merchant_collusion(cfg: dict[str, Any], ent: Entities, rng: np.random.Genera
     t0, t1 = _period(cfg)
     mer = ent.merchants
     colluders = mer.index[mer["colluding"].to_numpy()]
+    refund_max = min(48 * 3600.0, (t1 - t0) / 2)  # refunds stay inside the simulated period
     out = []
     for mi, m in enumerate(colluders):
         geo = {
@@ -173,7 +174,7 @@ def merchant_collusion(cfg: dict[str, Any], ent: Entities, rng: np.random.Genera
             cid, card = f"mule-{mi:02d}-{j:03d}", f"card-mule-{mi:02d}-{j:03d}"
             device, ip = f"mdev-{mi:02d}-{j:03d}", ip_from_index("100.67", mi * 256 + j)
             n = 1 + rng.poisson(c["txns_per_card_mean"] - 1)
-            times = np.sort(rng.uniform(t0, t1 - 2 * 86400, n))
+            times = np.sort(rng.uniform(t0, t1 - refund_max, n))
             base = np.exp(rng.normal(c["base_mu"], c["base_sigma"]))
             for t, ts in enumerate(times):
                 cents = base * c["ramp"] ** t * 100
@@ -181,7 +182,7 @@ def merchant_collusion(cfg: dict[str, Any], ent: Entities, rng: np.random.Genera
                     _event(ts, cid, card, m, mer.at[m, "mcc"], cents, "ecom", device, ip, geo, "merchant_collusion")
                 )
                 if rng.random() < c["refund_prob"]:
-                    rts = ts + rng.uniform(3600, 48 * 3600)
+                    rts = ts + rng.uniform(min(3600.0, refund_max / 2), refund_max)
                     out.append(
                         _event(rts, cid, card, m, mer.at[m, "mcc"], cents, "refund", device, ip, geo, "merchant_collusion")
                     )

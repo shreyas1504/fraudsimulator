@@ -23,3 +23,12 @@ SEED ?= 42
 .PHONY: lab-simulate
 lab-simulate:
 	$(PY) -m fraudlab.data.simulator --seed $(SEED)
+
+# M2b streaming: local services (free images) and one pipeline run
+.PHONY: lab-up lab-down lab-stream
+lab-up:
+	docker compose -f docker-compose.lab.yml up -d
+lab-down:
+	docker compose -f docker-compose.lab.yml down
+lab-stream:
+	$(PY) -m streaming demo
