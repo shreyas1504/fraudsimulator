@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m6-memos",
+  "claimed_at": 1797289186.204449,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m6-memos",
+  "updated_at": 1797289186.2044759
+}
