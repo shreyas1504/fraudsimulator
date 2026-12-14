@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/readme-numbers",
+  "claimed_at": 1797248537.1056352,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "readme-numbers",
+  "updated_at": 1797248537.105651
+}
