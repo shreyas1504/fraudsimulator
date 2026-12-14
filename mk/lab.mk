@@ -5,7 +5,8 @@
 LAB_TEST_PATHS := tests/fraudlab
 # Each entry is a command that regenerates results/lab/*.json from a fixed seed.
 LAB_REPRODUCE := experiments/m01_leaky_vs_honest.py experiments/m02_parity.py \
-	experiments/m03_leaderboard.py experiments/m04_decision.py experiments/m05_selection_bias.py
+	experiments/m03_leaderboard.py experiments/m04_decision.py experiments/m04_conformal.py \
+	experiments/m05_selection_bias.py
 
 .PHONY: lab-test lab-lint lab-reproduce
 
@@ -51,6 +52,10 @@ lab-m3: ## M3: cross-dataset leaderboard (simulator always; ULB, PaySim when pre
 .PHONY: lab-m4
 lab-m4: ## M4: calibration and the three-way expected-cost policy (needs results/lab/m3_leaderboard.json)
 	$(PY) experiments/m04_decision.py --seed $(SEED)
+
+.PHONY: lab-m4-conformal
+lab-m4-conformal: ## M4: split conformal false-alert control over 1,000 splits, drift demo (needs results/lab/m3_leaderboard.json)
+	$(PY) experiments/m04_conformal.py --seed $(SEED)
 
 .PHONY: lab-m5
 lab-m5: ## M5: selection bias from the review feedback loop (naive vs IPW), 200 repetitions
