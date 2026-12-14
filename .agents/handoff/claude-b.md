@@ -154,3 +154,16 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   Gate reproduce-2 took 1,127 s vs 75 s for reproduce-1 (same hash; likely host contention).
 - **Next:** m4-decision uses the M3 winner (XGBoost) and `configs/lab/costs.yaml`.
 - **Open:** D-3 (pin ULB/PaySim); then rerun `make lab-m3` for the real-data rows. Full PaySim RF search runtime unknown.
+
+## m4-decision
+- **Done:** `fraudlab/models/calibrate.py` (Platt by MLE, isotonic, Brier, equal-mass ECE, cross-fitted choice),
+  `fraudlab/decision/{costs,policy,m4}.py` (`ThreeWayPolicy` implements `contracts.policy.DecisionPolicy`; search
+  on validation over the expected-cost rule and all cut-off pairs incl. the best single threshold),
+  `make lab-m4`. Gate PASS first attempt. Drafts ADR-003, ADR-004, lab-notebook-m4-decision.md.
+- **Result (simulator):** saving vs best single threshold 4,433 USD/10k [2,059, 7,499]; all criteria pass; X6 may
+  adopt. Step-up arm alone adds 895 [139, 1,896] over an amount-aware two-way rule (added decomposition, not
+  pre-registered).
+- **Surprises:** Platt beats isotonic on test Brier; raw XGBoost already calibrated (ECE 0.00018). Saving rises
+  again at c_f=10, s=0.5.
+- **Note for merge:** mk/lab.mk LAB_REPRODUCE line also edited on the m5 branch (m05); trivial conflict.
+- **Next:** m5-queue / m6 per board.
