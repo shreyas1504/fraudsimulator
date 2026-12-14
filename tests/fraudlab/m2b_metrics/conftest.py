@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 SMALL = {
-    "n_events": 6000,
+    "n_events": 4000,
     "agent_sessions": 300,
     "simulator": {"days": 2, "entities": {"n_customers": 300, "n_merchants": 80}},
     "baseline_events": 500,

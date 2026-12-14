@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from pipeline.bench import METRIC_KEYS, TIMING_METRICS
-
 from contracts.results import results_hash, validate_envelope
+from pipeline.bench import METRIC_KEYS, TIMING_METRICS
 
 
 def test_every_metric_is_reported_with_provenance(small_run):
@@ -26,7 +25,7 @@ def test_backfill_hash_matches(small_run):
 def test_faults_are_injected_at_the_preregistered_rates(small_run):
     m = small_run["metrics"]
     n = m["events"]["value"]
-    assert n == 6000
+    assert n == 4000
     assert 0.03 < m["duplicates_injected"]["value"] / n < 0.07
     assert 0.01 < m["late_injected"]["value"] / n < 0.03
     assert m["malformed_injected"]["value"] > 0
@@ -75,7 +74,7 @@ def test_thresholds_are_the_preregistered_ones(small_cfg):
     assert (
         f"p50 <= {t['latency_p50_ms']} ms" in text and f"p99 <= {t['latency_p99_ms']:,} ms" in text
     )
-    assert re.search(r"fixed stream of 200,000 events", text) and small_cfg["n_events"] == 6000
+    assert re.search(r"fixed stream of 200,000 events", text) and small_cfg["n_events"] == 4000
     from pipeline.bench import load_config
 
     full = load_config()

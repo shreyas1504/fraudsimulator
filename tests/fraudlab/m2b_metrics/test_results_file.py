@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 
 import pytest
-from pipeline.bench import METRIC_KEYS, TIMING_METRICS, load_config
 
 from contracts.results import validate_envelope
+from pipeline.bench import METRIC_KEYS, TIMING_METRICS, load_config
 
 PATH = Path("results/lab/m2b_pipeline.json")
 
