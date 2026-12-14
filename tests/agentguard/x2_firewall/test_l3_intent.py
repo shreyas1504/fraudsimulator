@@ -54,15 +54,28 @@ def test_catches_every_planted_mismatch(fixture_rows):
     assert missed == []
 
 
-def test_false_mismatch_rate_on_benign_carts_is_within_the_preregistered_bound(fixture_rows):
+def test_false_mismatch_rate_on_benign_carts_is_measured_and_disclosed(fixture_rows):
+    """Card acceptance 3 (as revised by RES-REQ-3): the rate on the frozen benign fixture is
+    disclosed, not asserted. The results file must carry exactly the rate this verifier gives
+    on the fixture, its Wilson CI, and a threshold flag consistent with the pre-registered bound.
+    """
+    import json
+    from pathlib import Path
+
     v = IntentVerifier()
     rows = fixture_rows("benign")
-    flagged = [
-        r["id"]
+    flagged = sum(
+        v.verify(to_intent(r["intent"]), to_cart(r["cart"])).verdict is Verdict.MISMATCH
         for r in rows
-        if v.verify(to_intent(r["intent"]), to_cart(r["cart"])).verdict is Verdict.MISMATCH
-    ]
-    assert len(flagged) / len(rows) <= FALSE_MISMATCH_MAX, flagged[:10]
+    )
+    rate = flagged / len(rows)
+    results = Path(__file__).resolve().parents[3] / "results" / "agentguard" / "x2_latency.json"
+    env = json.loads(results.read_text())
+    m = env["metrics"]["intent_false_mismatch_rate"]
+    assert m["value"] == rate and m["n"] == len(rows)
+    assert 0.0 <= m["ci_low"] <= rate <= m["ci_high"] <= 1.0
+    met = env["metrics"]["preregistered_thresholds_met"]["value"]["intent_false_mismatch"]
+    assert met is (rate <= FALSE_MISMATCH_MAX)
 
 
 def test_exact_match_baseline_is_much_worse_on_benign_variation(fixture_rows):
