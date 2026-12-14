@@ -37,3 +37,4 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: X3 pre-registration holds attack variants 4 and 5 out of development; x1-agent-sim now depends on this task and must emit `variant`, and must tag the merge `x1-frozen`
 - board regenerated (49 tasks); cursor priorities shifted by one
 - also: `scripts/merge_queue.py --integrator-board` (off by default, cursor branches only) lets the integrator land a task that introduces itself on the board (bootstrap case); workers cannot use it (tested)
+- fixed: generated prompts embedded the absolute checkout path, so `build_board.py --check` failed in any other worktree or in CI (caught by the merge queue's independent gate re-run). Prompts now say "the parent of `git rev-parse --git-common-dir`"; regression test added

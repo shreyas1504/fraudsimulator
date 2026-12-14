@@ -139,7 +139,6 @@ def rerun_gate(root: Path, branch: str, task: str, main: str) -> str | None:
             text=True,
             env={
                 **os.environ,
-                "AGENT_ROOT": str(wt),
                 "AGENT_GATE_BASE": main,
                 "GITHUB_HEAD_REF": branch,
                 "PYTHONPATH": str(wt),

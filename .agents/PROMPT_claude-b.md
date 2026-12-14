@@ -1,7 +1,7 @@
 ROLE = claude-b
 
 You are one of three AI workers building AgentGuard, an open-source firewall and
-benchmark for AI-agent payments. The main checkout is /Users/shreyas/Desktop/fraudsimulator; you work in your own worktree (see SETUP).
+benchmark for AI-agent payments. The main checkout is the parent of `git rev-parse --git-common-dir`; you work in your own worktree (see SETUP).
 Work autonomously, back to back, until nothing is left for you. Do not ask me
 questions; log them in .agents/DECISIONS_NEEDED.md and keep going.
 

@@ -62,8 +62,17 @@ BOARD = {
 }
 
 
+SCRUB_ENV = (
+    "AGENT_ROLE",
+    "AGENT_MAIN_REF",
+    "AGENT_ROOT",
+    "AGENT_GATE_BASE",
+    "GITHUB_HEAD_REF",
+)
+
+
 def sh(*cmd: str, cwd: Path, env: dict | None = None, check: bool = True):
-    full_env = {k: v for k, v in os.environ.items() if k not in ("AGENT_ROLE", "AGENT_MAIN_REF")}
+    full_env = {k: v for k, v in os.environ.items() if k not in SCRUB_ENV}
     full_env.update(env or {})
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=full_env)
     if check and r.returncode != 0:
@@ -826,3 +835,9 @@ def test_integrator_flag_does_not_extend_to_workers(repo):
         mq(repo, "--once", "--no-rerun", "--integrator-board").stdout.strip().splitlines()[-1]
     )
     assert out["rejected"] == ["agent/claude-b/rogue"] and not out["merged"], out
+
+
+def test_generated_files_do_not_embed_the_checkout_path():
+    """Prompts and cards must be identical in every worktree and in CI, so no absolute paths."""
+    for p in [*(ROOT / ".agents").glob("PROMPT_*.md"), *(ROOT / ".agents" / "tasks").glob("*.md")]:
+        assert str(ROOT) not in p.read_text(), p
