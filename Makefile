@@ -5,6 +5,8 @@
 SHELL := /bin/bash
 PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 TASK ?=
+# Never leak TASK into child processes (a nested `make gate` inside a test would recurse).
+unexport TASK
 
 .DEFAULT_GOAL := help
 .PHONY: help setup setup-lab setup-app test test-root lint fmt gate reproduce doctor clean hooks

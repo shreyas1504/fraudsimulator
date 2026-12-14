@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "task": "m0-foundation",
+  "passed": false,
+  "sha": "beefddd9cb654032c84d5ab73a9a8d2bf2d3f1aa",
+  "branch": "main",
+  "finished_at": 1797240177.2637131,
+  "duration_seconds": 0.0,
+  "attempt": 0,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "clean-tree",
+      "argv": [],
+      "returncode": 1,
+      "seconds": 0,
+      "tail": [
+        "commit your work first; uncommitted: ['Makefile', 'tests/root/test_m0_foundation.py']"
+      ]
+    }
+  ]
+}

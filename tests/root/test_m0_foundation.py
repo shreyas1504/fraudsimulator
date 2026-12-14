@@ -128,7 +128,9 @@ def test_makefile_has_required_targets():
 def test_make_gate_requires_task():
     # When this test runs inside `make gate TASK=...`, MAKEFLAGS carries TASK=... into the child
     # make and would recurse forever. Scrub make's inherited state.
-    env = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MAKELEVEL", "MFLAGS")}
+    env = {
+        k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MAKELEVEL", "MFLAGS", "TASK")
+    }
     out = subprocess.run(["make", "gate"], cwd=ROOT, capture_output=True, text=True, env=env)
     assert out.returncode != 0
     assert "TASK" in out.stderr + out.stdout
