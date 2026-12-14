@@ -9,7 +9,7 @@ TASK ?=
 unexport TASK
 
 .DEFAULT_GOAL := help
-.PHONY: help setup setup-lab setup-app test test-root lint fmt gate reproduce doctor clean hooks
+.PHONY: help setup setup-lab setup-app test test-root lint fmt gate reproduce readme readme-check doctor clean hooks
 
 help:
 	@echo "setup        create .venv, install dev + product extras and the git hooks"
@@ -61,7 +61,13 @@ gate:
 doctor:
 	$(PY) scripts/doctor.py
 
-reproduce: doctor product-reproduce lab-reproduce
+readme:
+	$(PY) scripts/gen_readme.py
+
+readme-check:
+	$(PY) scripts/gen_readme.py --check
+
+reproduce: doctor product-reproduce lab-reproduce readme
 	@echo "reproduce: done"
 
 clean:

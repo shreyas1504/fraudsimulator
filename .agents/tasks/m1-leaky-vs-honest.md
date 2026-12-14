@@ -79,7 +79,15 @@ REQUIRED: `docs/preregistration/m1-leaky-vs-honest.md` (written by cursor in tas
   "results": [
     "results/lab/m1_leaky_vs_honest.json"
   ],
-  "reproduce": "{python} experiments/m01_leaky_vs_honest.py --seed 42"
+  "reproduce": "{python} experiments/m01_leaky_vs_honest.py --seed 42",
+  "commands": [
+    [
+      "{python}",
+      "scripts/gen_readme.py",
+      "--require",
+      "results/lab/m1_leaky_vs_honest.json"
+    ]
+  ]
 }
 ```
 

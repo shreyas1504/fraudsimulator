@@ -15,6 +15,12 @@ from textwrap import dedent
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import board_spec as spec  # noqa: E402
+import yaml  # noqa: E402
+
+HEADLINE_FILES = {
+    h["file"]
+    for h in yaml.safe_load((ROOT / "docs" / "readme_headlines.yaml").read_text())["headlines"]
+}
 
 AREA = {"claude-a": "agentguard", "claude-b": "fraudlab"}
 LINT = {
@@ -105,6 +111,11 @@ def compile_tasks() -> list[dict]:
                 gate["results"] = t["results"]
             if t.get("reproduce"):
                 gate["reproduce"] = t["reproduce"]
+            headline_files = [r for r in t["results"] if r in HEADLINE_FILES]
+            if headline_files:  # the metric-name contract in docs/readme_headlines.yaml
+                gate["commands"] = [
+                    ["{python}", "scripts/gen_readme.py", "--require", *headline_files]
+                ]
             item["gate"] = gate
         tasks.append(item)
     for tid in order:
