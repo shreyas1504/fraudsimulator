@@ -140,7 +140,13 @@ def test_real_kafka_and_real_redis_feature_parity(kafka_bootstrap, redis_client,
     )
     fc.run_until_idle(max_empty_polls=3)
     by_id = {e["event_id"]: e for e in events}
-    # Large fetches from one partition can push event time past another partition's events, so a
-    # few on-time events may be dropped as too late (partition skew); none may be lost or doubled.
-    assert len(fc.processed) + fc.stats["too_late"] == len(events)
-    assert fc.features == offline_features([by_id[i] for i in fc.processed])
+    # Large fetches from one partition can run far ahead of another in event time. Each partition
+    # keeps its own watermark (ADR-017), so that skew drops nothing: every event is processed once,
+    # and the features equal the offline definition applied per partition in the order consumed.
+    assert fc.stats["too_late"] == 0
+    assert sorted(fc.processed) == sorted(by_id)
+    expected = {}
+    for part in sorted(set(fc.partition_of.values())):
+        order = [by_id[i] for i in fc.processed if fc.partition_of[i] == part]
+        expected.update(offline_features(order))
+    assert fc.features == expected
