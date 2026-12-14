@@ -5,6 +5,7 @@ python -m pipeline.lakehouse --lake data/lake      # build silver/gold over an e
 
 Layout under the lake root (git-ignored):
   bronze/event_date=YYYY-MM-DD/part-*.parquet      streaming sink output, duplicates included
+  quarantine/event_date=YYYY-MM-DD/part-*.parquet  events that broke the ingestion contract
   silver/events/event_date=YYYY-MM-DD/*.parquet    unique events by event-time day
   silver/late_quarantine.parquet                   events beyond the allowed lateness
   gold/{features,labels,model_inputs}.parquet
@@ -26,7 +27,7 @@ import duckdb
 import yaml
 
 from fraudlab.features.definitions import ALLOWED_LATENESS_SECONDS
-from streaming.bronze_sink import DLQ_TOPIC, BronzeSink
+from streaming.bronze_sink import DLQ_TOPIC, BronzeSink, read_quarantine
 from streaming.producer import FaultConfig, ProduceReport, publish
 from streaming.schemas import serialize
 
@@ -54,12 +55,15 @@ class LakeReport:
     gold_rows: int
     dbt_failed: list[str]
     dbt_results: list[dict[str, str]] = field(repr=False)
+    contract_quarantined: int = 0
+    checks: list[dict[str, Any]] = field(default_factory=list)
 
     def summary(self) -> dict[str, Any]:
         out = asdict(self)
         results = out.pop("dbt_results")
         out["dbt_models"] = sum(r["resource_type"] == "model" for r in results)
         out["dbt_tests"] = sum(r["resource_type"] == "test" for r in results)
+        out["checks_failed"] = [c["name"] for c in out.pop("checks") if not c["passed"]]
         return out
 
 
@@ -84,10 +88,13 @@ def write_bronze(
     for e in extra_events or []:
         producer.send(TOPIC, e["card_id"].encode(), serialize(e))
     producer.flush()
-    bronze = Path(root) / "bronze"
-    if bronze.exists():
-        shutil.rmtree(bronze)
-    BronzeSink(broker.consumer("bronze", [TOPIC]), broker.producer(), bronze).run_until_idle()
+    bronze, quarantine = Path(root) / "bronze", Path(root) / "quarantine"
+    for d in (bronze, quarantine):
+        if d.exists():
+            shutil.rmtree(d)
+    BronzeSink(
+        broker.consumer("bronze", [TOPIC]), broker.producer(), bronze, quarantine_root=quarantine
+    ).run_until_idle()
     return report
 
 
@@ -144,6 +151,8 @@ def build_lake(
     root: str | Path, label_as_of_ts: float | None = None, docs: bool = False
 ) -> LakeReport:
     """Run ``dbt build`` (models + tests) over ``root/bronze`` and export silver/gold Parquet."""
+    from pipeline.checks import run_checks
+
     root = Path(root).resolve()
     if not any((root / "bronze").glob("event_date=*/*.parquet")):
         raise FileNotFoundError(f"no bronze Parquet under {root / 'bronze'}")
@@ -179,6 +188,8 @@ def build_lake(
             gold_rows=q("SELECT count(*) FROM gold_model_inputs"),
             dbt_failed=failed,
             dbt_results=results,
+            contract_quarantined=len(read_quarantine(root / "quarantine")),
+            checks=[c.as_dict() for c in run_checks(con)] if not failed else [],
         )
         if not failed:
             _export(con, root)

@@ -64,3 +64,9 @@ def test_several_violations_on_one_row_are_all_reported(events):
     e["amount_cents"], e["currency"] = 0, "XXX"
     bad = contract_violations(event_frame([e, events[1]]))
     assert list(bad) == [0] and {"amount_positive", "currency_supported"} <= set(bad[0])
+
+
+def test_a_structurally_wrong_frame_raises_instead_of_passing(events):
+    frame = event_frame(events[:5]).drop(columns=["currency"])
+    with pytest.raises(ValueError, match="ingest contract"):
+        contract_violations(frame)

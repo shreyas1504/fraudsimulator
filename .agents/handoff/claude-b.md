@@ -91,3 +91,13 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   coverage of `pipeline/lakehouse.py` now really measured (93%). No code change needed.
 - next: m2b-quality (Pandera contracts on bronze/silver/gold), then m2b-dagster, m2b-chaos; M3-M6 pre-registrations
   are now merged.
+
+## m2b-quality
+- done: Pandera ingestion contract (12 rules, one corrupted fixture each), row-level quarantine in the
+  bronze sink (bad batch quarantined, offsets committed, run completes), 5 asset checks in
+  `pipeline/checks` wired into `build_lake` (report: `contract_quarantined`, `checks`). 28 tests.
+  Draft: ADR-016, lab-notebook-m2b-quality.md.
+- surprises: none blocking. Pandera failure cases carry row index + check name for dataframe-level
+  checks, which makes per-row quarantine simple; a structural mismatch now raises.
+- next: m2b-dagster (assets over the lake, these checks as asset checks), then m2b-chaos.
+- open: PR #2 (lakehouse) is red on GitHub only because of claude-a's x2b fixture test (REQ-6).
