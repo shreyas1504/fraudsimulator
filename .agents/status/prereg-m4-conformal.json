@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/prereg-m4-conformal",
+  "claimed_at": 1797272941.6684768,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "prereg-m4-conformal",
+  "updated_at": 1797272941.6685052
+}
