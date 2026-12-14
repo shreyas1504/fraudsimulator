@@ -1,0 +1,27 @@
+# M4 calibration and three-way decision policy. Pre-registration: docs/preregistration/m4-decision.md
+# Every value here is fixed before the run and not tuned toward the pre-registered thresholds.
+task: m4-decision
+experiment: m4_decision
+m3_results: results/lab/m3_leaderboard.json   # the leaderboard winner and its configuration
+datasets: [simulator, ulb, paysim]
+simulator:                  # identical to M3 so the winner is refitted on the same data and split
+  overrides: {days: 21}
+  min_events: 200000
+ulb_path: data/raw/creditcard.csv
+paysim_path: data/raw/PS_20174392719_1491204439457_log.csv
+split: [0.6, 0.2, 0.2]
+costs_path: configs/lab/costs.yaml
+calibration:
+  folds: 5                  # cross-fitted Brier inside validation picks Platt or isotonic
+  ece_bins: 10              # equal-mass bins
+three_way_candidates: 150   # probability cut-off candidates per axis (plus the best single threshold)
+bootstrap:
+  n_resamples: 1000         # paired, rows of the test split
+  alpha: 0.05
+sensitivity:
+  friction_cost: [0.5, 1.0, 2.0, 5.0, 10.0]
+  step_up_catch_rate: [0.5, 0.7, 0.85, 0.95, 1.0]
+pareto:
+  friction_multipliers: [0.25, 0.5, 1, 2, 4, 8, 16, 32, 64]
+thresholds:
+  ece_max: 0.02
