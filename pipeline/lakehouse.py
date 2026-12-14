@@ -73,14 +73,16 @@ def write_bronze(
     seed: int = 42,
     faults: FaultConfig | None = None,
     extra_events: list[dict[str, Any]] | None = None,
+    offset_base: int = 0,
 ) -> ProduceReport:
     """Simulator events -> in-memory topic (with faults) -> bronze Parquet via the streaming sink.
 
     ``extra_events`` are sent after everything else, as-is (e.g. a planted too-late event).
+    ``offset_base`` is the topic's log start offset (daily ingests continue one topic's offsets).
     """
     from streaming.broker import InMemoryBroker
 
-    broker = InMemoryBroker()
+    broker = InMemoryBroker(offset_base=offset_base)
     broker.create_topic(TOPIC, 3)
     broker.create_topic(DLQ_TOPIC, 1)
     producer = broker.producer()
@@ -148,18 +150,31 @@ def _export(con: duckdb.DuckDBPyConnection, root: Path) -> None:
 
 
 def build_lake(
-    root: str | Path, label_as_of_ts: float | None = None, docs: bool = False
+    root: str | Path,
+    label_as_of_ts: float | None = None,
+    docs: bool = False,
+    bronze_root: str | Path | None = None,
+    quarantine_root: str | Path | None = None,
+    max_event_date: str | None = None,
+    check_options: dict[str, Any] | None = None,
 ) -> LakeReport:
-    """Run ``dbt build`` (models + tests) over ``root/bronze`` and export silver/gold Parquet."""
+    """Run ``dbt build`` (models + tests) over bronze and export silver/gold Parquet under ``root``.
+
+    Bronze and quarantine default to ``root/bronze`` and ``root/quarantine``; a daily run points
+    them at the shared lake and limits bronze to ``max_event_date`` (YYYY-MM-DD).
+    """
     from pipeline.checks import run_checks
 
     root = Path(root).resolve()
-    if not any((root / "bronze").glob("event_date=*/*.parquet")):
-        raise FileNotFoundError(f"no bronze Parquet under {root / 'bronze'}")
+    root.mkdir(parents=True, exist_ok=True)
+    bronze = Path(bronze_root).resolve() if bronze_root else root / "bronze"
+    quarantine = Path(quarantine_root).resolve() if quarantine_root else root / "quarantine"
+    if not any(bronze.glob("event_date=*/*.parquet")):
+        raise FileNotFoundError(f"no bronze Parquet under {bronze}")
     (root / "warehouse.duckdb").unlink(missing_ok=True)
-    dbt_vars: dict[str, Any] = {
-        "bronze_glob": f"{(root / 'bronze').as_posix()}/event_date=*/*.parquet"
-    }
+    dbt_vars: dict[str, Any] = {"bronze_glob": f"{bronze.as_posix()}/event_date=*/*.parquet"}
+    if max_event_date is not None:
+        dbt_vars["max_event_date"] = max_event_date
     if label_as_of_ts is not None:
         dbt_vars["label_as_of_ts"] = float(label_as_of_ts)
     res = _dbt(["build"], root, dbt_vars)
@@ -188,14 +203,23 @@ def build_lake(
             gold_rows=q("SELECT count(*) FROM gold_model_inputs"),
             dbt_failed=failed,
             dbt_results=results,
-            contract_quarantined=len(read_quarantine(root / "quarantine")),
-            checks=[c.as_dict() for c in run_checks(con)] if not failed else [],
+            contract_quarantined=_quarantined(quarantine, max_event_date),
+            checks=[c.as_dict() for c in run_checks(con, **(check_options or {}))]
+            if not failed
+            else [],
         )
         if not failed:
             _export(con, root)
     finally:
         con.close()
     return report
+
+
+def _quarantined(root: Path, max_event_date: str | None) -> int:
+    q = read_quarantine(root)
+    if max_event_date is None or q.empty:
+        return len(q)
+    return int((q["event_date"].astype(str) <= max_event_date).sum())
 
 
 def _overrides(items: list[str]) -> dict[str, Any]:

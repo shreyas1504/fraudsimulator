@@ -12,6 +12,7 @@ clean-targets: []
 
 vars:
   bronze_glob: "data/lake/bronze/event_date=*/*.parquet"
+  max_event_date: "9999-12-31"         # daily runs pass their partition day
   allowed_lateness_seconds: 21600      # = fraudlab.features.definitions.ALLOWED_LATENESS_SECONDS
   label_as_of_ts: 1768435200           # 2026-01-15T00:00:00Z; the pipeline passes its own
   chargeback_min_days: 2

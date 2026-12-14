@@ -20,10 +20,21 @@ DAYS = ["2026-01-01", "2026-01-02", "2026-01-03", "2026-01-04"]
 
 
 @pytest.fixture
-def lab(tmp_path):
+def make_lab(tmp_path):
+    """A fresh LabResource (Dagster rebuilds resources from their init config, so model_copy
+    updates would not reach the assets)."""
     from pipeline.orchestration import LabResource
 
-    return LabResource(lake_root=str(tmp_path / "lake"), seed=11, sim_overrides=json.dumps(SMALL))
+    def _make(**overrides):
+        base = {"lake_root": str(tmp_path / "lake"), "seed": 11, "sim_overrides": json.dumps(SMALL)}
+        return LabResource(**{**base, **overrides})
+
+    return _make
+
+
+@pytest.fixture
+def lab(make_lab):
+    return make_lab()
 
 
 @pytest.fixture(scope="module")

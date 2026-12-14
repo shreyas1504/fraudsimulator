@@ -163,16 +163,23 @@ def check_label_delay(
     )
 
 
-def run_checks(con: duckdb.DuckDBPyConnection, as_of: float | None = None) -> list[CheckResult]:
+def run_checks(
+    con: duckdb.DuckDBPyConnection,
+    as_of: float | None = None,
+    max_amount_cents: int = MAX_AMOUNT_CENTS,
+    as_of_offset_seconds: float = 0.0,
+) -> list[CheckResult]:
     """All checks on a built lake. Freshness is judged against the newest bronze event by default
-    (silver must keep up with what was ingested), so the result does not depend on the wall clock."""
+    (silver must keep up with what was ingested), so the result does not depend on the wall clock.
+    ``as_of_offset_seconds`` shifts that reference (to test or to tighten the check)."""
     from pipeline.lakehouse import CHARGEBACK
 
     if as_of is None:
         as_of = _one(con, "SELECT max(event_ts) FROM stg_bronze_events")
+    as_of = float(as_of) + as_of_offset_seconds
     return [
         check_null_rate(con, "silver_events", REQUIRED_SILVER_COLUMNS),
-        check_amount_range(con, "silver_events"),
+        check_amount_range(con, "silver_events", hi=max_amount_cents),
         check_freshness(con, "silver_events", as_of),
         check_row_count_anomaly(con, "silver_events"),
         check_label_delay(

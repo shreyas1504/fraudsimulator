@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
+
 from pipeline.orchestration import ASSET_KEYS, output_hashes
 
 
@@ -48,14 +49,49 @@ def test_a_three_day_backfill_succeeds(run, lab, days):
         assert (lake / "ml" / day / "queue.json").exists()
 
 
-def test_backfill_order_does_not_change_ingested_partitions(defs, lab, run, days, tmp_path):
+def test_backfill_order_does_not_change_ingested_partitions(defs, make_lab, run, days, tmp_path):
     import dagster as dg
 
     in_order = {d: output_hashes(run(d))["bronze_events"] for d in days[:2]}
-    other = lab.model_copy(update={"lake_root": str(tmp_path / "lake2")})
+    other = make_lab(lake_root=str(tmp_path / "lake2"))
     instance = dg.DagsterInstance.ephemeral()
     reversed_order = {}
     for d in reversed(days[:2]):
         r = dg.materialize(defs, partition_key=d, resources={"lab": other}, instance=instance)
         reversed_order[d] = output_hashes(r)["bronze_events"]
     assert reversed_order == in_order
+
+
+def test_a_day_builds_on_the_earlier_days_without_quarantining_them(run, lab, days):
+    # Regression: each daily ingest used to restart Kafka offsets at 0, so the offset-ordered
+    # watermark saw day 1 arrive "after" day 2 and quarantined almost everything as too late.
+    for day in days[:2]:
+        assert run(day).success
+    from pipeline.lakehouse import connect
+
+    con = connect(Path(lab.lake_root) / "runs" / days[1])
+    try:
+        assert con.execute("select count(*) from silver_late_quarantine").fetchone()[0] == 0
+        got = {
+            str(d)
+            for (d,) in con.execute("select distinct event_date from silver_events").fetchall()
+        }
+        assert got == set(days[:2])
+    finally:
+        con.close()
+
+
+def test_daily_offsets_keep_growing_across_days(run, lab, days):
+    import duckdb
+
+    for day in days[:2]:
+        run(day)
+    lake = Path(lab.lake_root) / "bronze"
+    lo_hi = [
+        duckdb.sql(
+            f"select min(kafka_offset), max(kafka_offset) "
+            f"from read_parquet('{(lake / f'event_date={d}').as_posix()}/*.parquet')"
+        ).fetchone()
+        for d in days[:2]
+    ]
+    assert lo_hi[0][1] < lo_hi[1][0]

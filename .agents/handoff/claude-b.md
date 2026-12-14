@@ -101,3 +101,14 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   checks, which makes per-row quarantine simple; a structural mismatch now raises.
 - next: m2b-dagster (assets over the lake, these checks as asset checks), then m2b-chaos.
 - open: PR #2 (lakehouse) is red on GitHub only because of claude-a's x2b fixture test (REQ-6).
+
+## m2b-dagster
+- done: six daily-partitioned Dagster assets (bronze_events -> lake_tables -> fraud_model -> scores ->
+  decisions -> queue_sim), five asset checks on lake_tables (null_rate, amount_range, label_delay
+  blocking; freshness, row_count_anomaly warn), identical-hash reruns, 3-day backfill, CLI backfill
+  (`make lab-backfill`) and `make lab-dagster`. 18 tests. Drafts: ADR-012, lab-notebook-m2b-dagster.md.
+- surprises: found and fixed a real bug: per-day ingest restarted Kafka offsets at 0, so silver's
+  offset-ordered watermark quarantined earlier days as too late (130,140 of 140,094 events on day 14).
+  `InMemoryBroker(offset_base)` (log start offset) + per-day base; regression test added.
+- next: m2b-chaos (depends on streaming + lakehouse), then M3 leaderboard (pre-registration merged).
+- open: decisions/queue are placeholders until M4 (policy) and M5 (queue with backlog).

@@ -36,3 +36,9 @@ lab-stream:
 .PHONY: lab-lakehouse
 lab-lakehouse: ## M2b: simulate, stream in memory, build bronze/silver/gold with dbt-duckdb (+ docs)
 	$(PY) -m pipeline.lakehouse --memory --docs
+
+.PHONY: lab-backfill lab-dagster
+lab-backfill: ## M2b: run every daily partition (ingest -> dbt -> model -> scores -> policy -> queue), no UI
+	$(PY) -m pipeline.orchestration
+lab-dagster: ## M2b: the same assets in the Dagster UI (local, http://localhost:3000)
+	$(PY) -m dagster dev -m pipeline.definitions
