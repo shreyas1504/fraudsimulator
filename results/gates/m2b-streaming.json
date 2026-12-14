@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "m2b-streaming",
   "passed": true,
-  "sha": "1a45b5cde48ea92f6a617e842194a7af8bb66aff",
+  "sha": "83bb115f8f14d7161e3f742fb9222ff954202564",
   "branch": "agent/claude-b/m2b-streaming",
-  "finished_at": 1797251629.608994,
-  "duration_seconds": 88.0,
+  "finished_at": 1797253464.406726,
+  "duration_seconds": 93.4,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -45,7 +45,7 @@
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 26.33,
+      "seconds": 31.47,
       "tail": [
         "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
         "",
@@ -61,7 +61,7 @@
         "",
         "2 files skipped due to complete coverage.",
         "Required test coverage of 80% reached. Total coverage: 97.10%",
-        "17 passed in 25.46s"
+        "17 passed in 30.48s"
       ]
     },
     {
@@ -74,11 +74,11 @@
         "tests/fraudlab"
       ],
       "returncode": 0,
-      "seconds": 60.47,
+      "seconds": 60.48,
       "tail": [
         "........................................................................ [ 74%]",
         ".........................                                                [100%]",
-        "97 passed in 59.45s"
+        "97 passed in 59.34s"
       ]
     },
     {
@@ -88,6 +88,7 @@
         "-m",
         "ruff",
         "check",
+        "--no-cache",
         "fraudlab",
         "tests/fraudlab",
         "experiments",
@@ -95,7 +96,7 @@
         "pipeline"
       ],
       "returncode": 0,
-      "seconds": 0.06,
+      "seconds": 0.07,
       "tail": [
         "All checks passed!"
       ]
@@ -108,6 +109,7 @@
         "ruff",
         "format",
         "--check",
+        "--no-cache",
         "fraudlab",
         "tests/fraudlab",
         "experiments",
@@ -117,7 +119,7 @@
       "returncode": 0,
       "seconds": 0.03,
       "tail": [
-        "50 files already formatted"
+        "52 files already formatted"
       ]
     }
   ]

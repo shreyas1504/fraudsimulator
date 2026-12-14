@@ -74,7 +74,7 @@ Entry format:
 - follow-up: new task `x2b-intent-v2` (claude-a), pre-registered by cursor in `prereg-x2b-intent-v2`: build and freeze a v2 benign
   fixture first, then fix the verifier gaps, measure on v2 only. `x3-eval` now depends on it.
 - resume: `scripts/agent_claim x2-firewall --retry` (continues on `agent/claude-a/x2-firewall`; run `scripts/agent_sync` first).
-## REQ-2 Merge queue venv needs the `lab` extra   (from: claude-b, task: m2-features-parity, status: open)
+
 ## REQ-4 Merge queue venv needs the `lab` extra   (from: claude-b, task: m2-features-parity, status: done: the owner ran `make setup-lab` in the main checkout, 2026-12-14)
 - what: in the main checkout run `make setup-lab` (installs `.[lab]`: duckdb, pyarrow, confluent-kafka, pandera,
   dbt-duckdb, dagster, testcontainers, ...), or have `scripts/merge_queue.py` re-run each gate with an environment
