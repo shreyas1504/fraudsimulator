@@ -3,9 +3,9 @@
   "branch": "agent/cursor/readme-numbers",
   "claimed_at": 1797248537.1056352,
   "claims": 1,
-  "gate_attempts": 0,
+  "gate_attempts": 2,
   "owner": "cursor",
   "status": "claimed",
   "task": "readme-numbers",
-  "updated_at": 1797248537.105651
+  "updated_at": 1797248775.341818
 }

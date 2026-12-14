@@ -735,7 +735,7 @@ task(
     ],
     gate_tests=["tests/root/readme_numbers"],
     min_tests=5,
-    cov=["scripts/gen_readme.py"],
+    cov=["gen_readme"],
 )
 task(
     id="x4-arena",

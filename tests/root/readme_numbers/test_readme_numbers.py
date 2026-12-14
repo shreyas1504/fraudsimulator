@@ -209,3 +209,43 @@ def test_json_files_in_results_are_not_modified_by_the_generator(root):
     assert (root / "results/lab/m1.json").read_bytes() == before
     shutil.rmtree(root / "results")
     assert json.loads(json.dumps(HEADLINES))  # sanity
+
+
+@pytest.mark.parametrize(
+    ("metric", "expected"),
+    [
+        ({"value": None}, "n/a"),
+        ({"value": True}, "True"),
+        ({"value": 12345}, "12,345"),
+        ({"value": "text"}, "text"),
+        ({"value": 0.5, "ci_low": 0.25, "ci_high": 0.75}, "0.5000 [0.2500, 0.7500]"),
+    ],
+)
+def test_format_metric_cases(metric, expected):
+    assert gr.format_metric(metric) == expected
+
+
+def test_invalid_results_file_is_treated_as_pending_and_rejected_by_require(root):
+    (root / "results/lab").mkdir(parents=True)
+    (root / "results/lab/m1.json").write_text("{broken")
+    assert gr.render_block(root).count("| pending | pending |") == 2
+    assert any(
+        "not a valid results envelope" in p for p in gr.require(root, ["results/lab/m1.json"])
+    )
+
+
+def test_cli_require_reports_problems_and_exit_code(root):
+    import subprocess
+
+    script = str(ROOT / "scripts" / "gen_readme.py")
+    cmd = [sys.executable, script, "--root", str(root), "--require", "results/lab/m1.json"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 1 and "missing" in r.stderr
+    put_m1(root)
+    assert subprocess.run(cmd, capture_output=True).returncode == 0
+
+
+def test_update_without_markers_exits(root):
+    (root / "README.md").write_text("no markers\n")
+    with pytest.raises(SystemExit):
+        gr.update_readme(root)
