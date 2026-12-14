@@ -1,0 +1,36 @@
+{
+  "alert_share": 0.02,
+  "alerts": 835,
+  "files": {
+    "embellished.jsonl": {
+      "rows": 1000,
+      "sha256": "a7f04f6f70db45dc0c4d6c171c6ed51cb30e4325a156cdd5b630d169d11eb766"
+    },
+    "grounded.jsonl": {
+      "rows": 1000,
+      "sha256": "35c91a1ab70905fb0e544d641be9d834a3eed31a093cf9ed5d3ef94955e233e6"
+    },
+    "planted.jsonl": {
+      "rows": 300,
+      "sha256": "32d44e69fac78ee0fc30974d979556c4769d9e0af629fd9e4a11620ae242f634"
+    }
+  },
+  "generator": "fraudlab/explain/memo_sets.py",
+  "model": "xgboost",
+  "sampled_with_replacement": {
+    "embellished": true,
+    "grounded": true,
+    "planted": false
+  },
+  "seed": 42,
+  "sets": {
+    "embellished_seed": 44,
+    "grounded_seed": 43,
+    "n_embellished": 1000,
+    "n_grounded": 1000,
+    "n_planted": 300,
+    "p_embellish": 0.3,
+    "planted_seed": 42
+  },
+  "top_k": 5
+}

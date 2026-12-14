@@ -1,1 +1,1 @@
-"""M6 memos (__init__; stub, implemented next)."""
+"""M6 memos: SHAP facts packets, grounded memo writers and a rule verifier for their claims."""
