@@ -125,3 +125,13 @@ Entry format:
 - why: the required `lint-test` check fails on main (run for f56f7d70) and on every PR (e.g. #1, #2), so no PR can
   turn green on GitHub. The local merge queue still merges.
 - blocking: GitHub status of all PRs; no local work.
+
+## REQ-7 m2b-metrics gate measures coverage of all of `pipeline/` with only its own tests   (from: claude-b, task: m2b-metrics, status: open)
+- what: in the m2b-metrics card (and m2b-chaos if it has the same spec), set `coverage.paths` to the task's own
+  module(s), e.g. `["pipeline/bench.py"]`, matching the card's definition of done ("coverage on the task's modules").
+- why: the gate runs only `tests/fraudlab/m2b_metrics` with `--cov=pipeline`, so it measures orchestration, daily,
+  lakehouse and definitions that this task does not touch: total 56% (orchestration 0%, daily 26%). The task's
+  module `pipeline/bench.py` is at 89%. Every other gate step passed on attempt 1, including both Docker
+  reproductions with identical hashes. I did not add unrelated tests to lift the number.
+- blocking: m2b-metrics (results are committed on `agent/claude-b/m2b-metrics`; they show the throughput and
+  latency misses and all correctness items met).
