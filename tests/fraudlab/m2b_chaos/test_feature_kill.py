@@ -14,7 +14,7 @@ def _run(broker, client, hook_factory=None, max_kills=10):
             broker.consumer("features", ["transactions"]),
             broker.producer(),
             OnlineFeatureStore(client),
-            batch_size=300,
+            batch_size=100,
             fail_hook=hook_factory() if hook_factory and kills < max_kills else None,
         )
         try:

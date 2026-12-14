@@ -128,3 +128,14 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: gate coverage spans all of pipeline/ with only this task's tests (56%); task module pipeline/bench.py is 89%; every other step incl. both Docker reproductions passed; REQ-7
 - work in progress is on branch `agent/claude-b/m2b-metrics` (gate attempts: 1)
 - next: take the next unblocked task
+
+## m2b-chaos
+- done: bronze sink writes files atomically (temp + rename), deletes leftovers on start, new kill
+  points (file_written_not_published, after_file, after_commit); `python -m streaming.chaos` runs the
+  sink as a process that can die for real (os._exit(137)). Tests: one kill at each stage, 16 kills in
+  one run, half-written file, feature consumer killed before commit, operator rerun into the same
+  bronze, and a real Kafka process kill + restart: silver exactly once and identical to a no-crash run.
+  12 tests. Draft: runbook-dagster-checks.md (one entry per check + crash recovery).
+- surprises: before this, a kill during `pq.write_table` would have left a truncated Parquet file
+  that breaks every later read of bronze; fixed by the atomic write.
+- next: M3 leaderboard (pre-registration merged). m2b-metrics waits on REQ-7.

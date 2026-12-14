@@ -25,7 +25,7 @@ def _assert_exactly_once(report, df, events, baseline_hash, h):
 def test_one_kill_mid_batch_gives_exactly_once_silver(
     stage, nth, stream, killer, run_until_done, silver_of, baseline, events, tmp_path
 ):
-    kills = run_until_done(stream(), tmp_path, lambda: killer(stage, nth))
+    kills = run_until_done(stream(), tmp_path, lambda: killer(stage, nth), max_restarts=1)
     assert kills == 1
     _, _, base_hash = silver_of(baseline["root"])
     report, df, h = silver_of(tmp_path)
@@ -36,7 +36,9 @@ def test_repeated_kills_at_every_stage(
     stream, killer, run_until_done, silver_of, baseline, events, tmp_path
 ):
     stages = iter(["before_write", "after_file", "before_commit", "after_commit"] * 4)
-    kills = run_until_done(stream(), tmp_path, lambda: killer(next(stages, "never"), 2), 16)
+    kills = run_until_done(
+        stream(), tmp_path, lambda: killer(next(stages, "never"), 2), 16, batch_size=100
+    )
     assert kills == 16
     _, _, base_hash = silver_of(baseline["root"])
     report, df, h = silver_of(tmp_path)
@@ -48,7 +50,9 @@ def test_redelivery_after_a_kill_shows_up_in_bronze_and_is_removed_in_silver(
 ):
     from streaming.bronze_sink import read_bronze
 
-    run_until_done(stream(), tmp_path, lambda: killer("before_commit", 2), batch_size=500)
+    run_until_done(
+        stream(), tmp_path, lambda: killer("before_commit", 2), max_restarts=1, batch_size=500
+    )
     bronze = read_bronze(tmp_path / "bronze")
     report, df, _ = silver_of(tmp_path)
     # at-least-once below silver: the killed batch was written, re-delivered and written again
@@ -63,9 +67,29 @@ def test_a_kill_while_writing_a_file_leaves_no_partial_parquet(
 ):
     import pyarrow.parquet as pq
 
-    run_until_done(stream(), tmp_path, lambda: killer("file_written_not_published", 2))
+    inner = {}
+
+    def dying_mid_write():
+        hook = killer("file_written_not_published", 2)
+
+        def h(stage):
+            if stage == "file_written_not_published":
+                # die half-way through the file: cut the newest temp file in two, then crash
+                tmp = max((tmp_path / "bronze").rglob("*.tmp"), key=lambda f: f.stat().st_mtime_ns)
+                data = tmp.read_bytes()
+                inner["cut"] = tmp
+                try:
+                    hook(stage)
+                except BaseException:
+                    tmp.write_bytes(data[: len(data) // 2])
+                    raise
+
+        return h
+
+    kills = run_until_done(stream(), tmp_path, dying_mid_write, max_restarts=1)
+    assert kills == 1 and "cut" in inner
     files = sorted((tmp_path / "bronze").rglob("*.parquet"))
     assert files
     for f in files:
         pq.read_metadata(f)  # every visible file is complete
-    assert not list((tmp_path / "bronze").rglob("*.tmp"))  # leftovers cleaned on restart
+    assert not list((tmp_path / "bronze").rglob("*.tmp"))  # the half file was cleaned on restart
