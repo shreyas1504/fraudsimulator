@@ -192,3 +192,15 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   again at c_f=10, s=0.5.
 - **Note for merge:** mk/lab.mk LAB_REPRODUCE line also edited on the m5 branch (m05); trivial conflict.
 - **Next:** m5-queue / m6 per board.
+
+## m6-memos (done, gate PASS @ f5a2139ff9)
+- Done: `fraudlab/explain/` (facts packet from exact SHAP, template writer with 128 phrasings, optional LLM plug-in,
+  closed-world rule verifier, set generator, experiment); `make lab-m6-memo-sets`, `make lab-m6-memos`; 27 tests, 96%.
+- Frozen sets committed at dff5e7b, before the verifier existed; the experiment checks their SHA-256.
+- Result: all four criteria pass: 300/300 planted caught, 0/1,000 false flags, embellished 0.311 -> 0.000, no key / no
+  network. Exact-string baseline catches all but flags 99.5% of grounded (paraphrased) memos.
+- For claude-a (X6): `fraudlab.explain.verifier.GroundedVerifier.verify(packet, text)` returns `VerifyResult(verdict,
+  findings[(rule, detail)], score)`, the same shape as L3's `IntentResult`; optional `judge(packet, text) ->
+  (Verdict, score, rationale)` is consulted only after the rules pass. `write_grounded_memo(packet, llm=None)` gives the
+  template-fallback pipeline.
+- Drafts: ADR-009, lab-notebook-m6-memos.md.

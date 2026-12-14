@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "task": "m6-memos",
+  "passed": true,
+  "sha": "f5a2139ff90574cd9fb16a90e2cbfefd1207e512",
+  "branch": "agent/claude-b/m6-memos",
+  "finished_at": 1797289892.6467462,
+  "duration_seconds": 256.3,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m6-memos"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 27, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m6_memos",
+        "--cov=fraudlab/explain",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 4.77,
+      "tail": [
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                             Stmts   Miss Branch BrPart  Cover   Missing",
+        "----------------------------------------------------------------------------",
+        "fraudlab/explain/experiment.py      81      2     10      2    96%   43, 67, 211->213",
+        "fraudlab/explain/memo_sets.py      185      3     52      8    95%   83, 177->174, 183->177, 193->196, 198->205, 210->213, 216, 252",
+        "fraudlab/explain/packet.py          67      1     12      1    97%   108",
+        "fraudlab/explain/verifier.py        99      3     40      2    96%   99, 134, 146",
+        "fraudlab/explain/writer.py          63      1     12      1    97%   99",
+        "----------------------------------------------------------------------------",
+        "TOTAL                              495     10    126     14    96%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 96.14%",
+        "27 passed in 4.25s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 245.8,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "280 passed, 117 warnings in 244.34s (0:04:04)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "130 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m06_memos.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 1.4,
+      "tail": [
+        "m6-memos: catch 300/300, false flags 0/1000, ungrounded 0.311 -> 0.000",
+        "criterion planted_catch_rate: pass=True",
+        "criterion grounded_false_flag_rate: pass=True",
+        "criterion ungrounded_after_verifier: pass=True",
+        "criterion no_key_no_network: pass=True",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m6_memos.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m06_memos.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 1.44,
+      "tail": [
+        "m6-memos: catch 300/300, false flags 0/1000, ungrounded 0.311 -> 0.000",
+        "criterion planted_catch_rate: pass=True",
+        "criterion grounded_false_flag_rate: pass=True",
+        "criterion ungrounded_after_verifier: pass=True",
+        "criterion no_key_no_network: pass=True",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m6_memos.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['faa0dd954b0e62fde1cd171beb6ca96aad6a2d97af892af93a75165201b333d6']",
+        "run2=['faa0dd954b0e62fde1cd171beb6ca96aad6a2d97af892af93a75165201b333d6']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m6_memos.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    }
+  ]
+}
