@@ -254,3 +254,20 @@ def test_cold_start_is_measured_recorded_and_under_the_budget(tmp_path):
     assert m["budget"] == pytest.approx(15.0)  # the card's budget
     assert env["metrics"]["first_decision_action"]["value"] in {a.value for a in Action}
     assert env["data_kind"] == "simulated"
+
+
+def test_keep_if_same_leaves_the_recorded_file_untouched(tmp_path):
+    out = tmp_path / "arena_coldstart.json"
+    cmd = [sys.executable, str(ROOT / "scripts" / "arena_coldstart.py"), "--out", str(out)]
+    subprocess.run([*cmd, "--runs", "1"], check=True, cwd=ROOT, timeout=180)
+    first = out.read_bytes()
+    done = subprocess.run(
+        [*cmd, "--runs", "1", "--keep-if-same"],
+        check=True,
+        cwd=ROOT,
+        timeout=180,
+        capture_output=True,
+        text=True,
+    )
+    assert "unchanged" in done.stdout
+    assert out.read_bytes() == first

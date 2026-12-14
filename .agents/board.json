@@ -1730,7 +1730,7 @@
         "results": [
           "results/arena_coldstart.json"
         ],
-        "reproduce": "{python} scripts/arena_coldstart.py"
+        "reproduce": "{python} scripts/arena_coldstart.py --keep-if-same"
       }
     },
     {

@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from contracts.results import build_envelope, write_results  # noqa: E402
+from contracts.results import build_envelope, results_hash, write_results  # noqa: E402
 
 BUDGET_SECONDS = 15.0
 CHILD = """
@@ -53,6 +53,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "results" / "arena_coldstart.json"))
     ap.add_argument("--runs", type=int, default=3)
+    ap.add_argument(
+        "--keep-if-same",
+        action="store_true",
+        help="do not rewrite the file when its results hash is unchanged (timings differ run to run)",
+    )
     args = ap.parse_args(argv)
 
     t0 = time.time()
@@ -88,7 +93,15 @@ def main(argv: list[str] | None = None) -> int:
         ],
         runtime_seconds=time.time() - t0,
     )
-    write_results(Path(args.out), env)
+    out = Path(args.out)
+    if (
+        args.keep_if_same
+        and out.exists()
+        and results_hash(json.loads(out.read_text())) == results_hash(env)
+    ):
+        print("arena cold start: results hash unchanged, file kept")
+    else:
+        write_results(out, env)
     print(f"arena cold start: median {statistics.median(seconds):.2f}s over {args.runs} runs")
     return 0
 

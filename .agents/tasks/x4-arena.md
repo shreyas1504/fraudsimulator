@@ -40,7 +40,7 @@ Not required.
 - none for this task
 
 ## Results files
-- `results/arena_coldstart.json` (contracts results envelope, with provenance; produced by `python scripts/arena_coldstart.py`)
+- `results/arena_coldstart.json` (contracts results envelope, with provenance; produced by `python scripts/arena_coldstart.py --keep-if-same`)
 
 ## Gate (`make gate TASK=x4-arena`)
 ```json
@@ -68,7 +68,7 @@ Not required.
   "results": [
     "results/arena_coldstart.json"
   ],
-  "reproduce": "{python} scripts/arena_coldstart.py"
+  "reproduce": "{python} scripts/arena_coldstart.py --keep-if-same"
 }
 ```
 

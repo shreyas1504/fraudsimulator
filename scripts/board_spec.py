@@ -835,7 +835,7 @@ task(
     min_tests=10,
     cov=["shell.arena"],
     results=["results/arena_coldstart.json"],
-    reproduce="{python} scripts/arena_coldstart.py",
+    reproduce="{python} scripts/arena_coldstart.py --keep-if-same",
 )
 task(
     id="x4-bench-release",

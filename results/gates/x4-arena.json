@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "x4-arena",
   "passed": true,
-  "sha": "ff9d5ead6bcc648e491c026e0aeb5ad9413156b3",
+  "sha": "c5fe89f2b3125bc5e2c85097514f0348f26038c8",
   "branch": "agent/cursor/x4-arena",
-  "finished_at": 1797273354.149496,
-  "duration_seconds": 57.1,
+  "finished_at": 1797273443.116179,
+  "duration_seconds": 58.5,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -20,7 +20,7 @@
         "agent/cursor/x4-arena"
       ],
       "returncode": 0,
-      "seconds": 0.08,
+      "seconds": 0.04,
       "tail": []
     },
     {
@@ -45,7 +45,7 @@
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 11.09,
+      "seconds": 10.75,
       "tail": [
         "......................................................                   [100%]",
         "================================ tests coverage ================================",
@@ -57,7 +57,7 @@
         "----------------------------------------------------------------",
         "TOTAL                  138      2     14      1    98%",
         "Required test coverage of 80% reached. Total coverage: 98.03%",
-        "54 passed in 10.74s"
+        "54 passed in 10.34s"
       ]
     },
     {
@@ -70,13 +70,13 @@
         "tests/root"
       ],
       "returncode": 0,
-      "seconds": 44.76,
+      "seconds": 45.33,
       "tail": [
         "........................................................................ [ 27%]",
         "........................................................................ [ 54%]",
         "........................................................................ [ 81%]",
         "..................................................                       [100%]",
-        "266 passed in 44.39s"
+        "266 passed in 44.94s"
       ]
     },
     {
@@ -119,6 +119,53 @@
       "tail": [
         "37 files already formatted"
       ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python scripts/arena_coldstart.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.57,
+      "tail": [
+        "arena cold start: median 0.13s over 3 runs"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python scripts/arena_coldstart.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.7,
+      "tail": [
+        "arena cold start: median 0.15s over 3 runs"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['e18c92a84322467e5bcedc3748e8232a22526f99ff9cf1c8f2b0dc54bad0fb13']",
+        "run2=['e18c92a84322467e5bcedc3748e8232a22526f99ff9cf1c8f2b0dc54bad0fb13']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/arena_coldstart.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.14,
+      "tail": []
     }
   ]
 }
