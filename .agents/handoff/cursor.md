@@ -99,3 +99,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - caught by a test: my first card generator read the thresholds-met metric one level too shallow and would have printed "every threshold met"; the test failed, fixed, now strict key access.
 - publishing needs accounts: D-9.
 - for README: the benchmark section can link `docs/bench/` and `make bench-release`.
+
+## adrs-launch1
+- done: `docs/decisions/` with TEMPLATE, index and ADR-000, 001, 002, 021-028 finalised from the worker drafts (ADR-000 and ADR-028 written here). `tests/root/adrs` checks the template sections, that every `results/...json#key` and every `metrics.<key>` named resolves, and that quoted decimals cite a results file.
+- honest notes carried into the ADRs: X2 intent false-mismatch missed (0.0922 vs one percent), X2b v2 improved it but still missed, X3 north star and false-block missed, hijacked credentials are the open problem.
+- ADR-003..020 are intentionally absent until their launches produce evidence.
