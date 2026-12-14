@@ -116,7 +116,7 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 ## m2b-agent-routing
 - done: X1 agent sessions (source=agent) through the same stream, bronze, silver and gold as card
   events; all 7 attack types reach gold with ground truth intact; shared tables distinguished by
-  `source`; card features unchanged; daily Dagster pipeline takes `agent_sessions`. 10 tests.
+  `source`; card features unchanged; daily Dagster pipeline takes `agent_sessions`. 13 tests.
   Draft: lab-notebook-m2b-agent-routing.md (no ADR for this card).
 - surprises: X1's 4 s inter-arrival piles sessions into the first hours; spread over the period
   (seeded, step gaps kept). Contract rules amount_positive / mcc_format made source-aware.
