@@ -3,9 +3,11 @@
   "branch": "agent/cursor/prereg-x2-firewall",
   "claimed_at": 1797240812.173314,
   "claims": 1,
+  "done_at": 1797240831.961638,
   "gate_attempts": 0,
+  "gate_sha": "63f29f6636855eba2213c15199685d6c42e244e8",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "prereg-x2-firewall",
-  "updated_at": 1797240812.1733289
+  "updated_at": 1797240831.96167
 }
