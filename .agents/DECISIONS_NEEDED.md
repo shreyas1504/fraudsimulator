@@ -1,0 +1,38 @@
+# Decisions only the owner can make
+
+Append-only. Everyone keeps working on other tasks; nothing here blocks the build unless marked BLOCKING.
+Entry format: `## D-<n> <title>  (from: <who>, status: open|answered)` then context, options, recommended default.
+
+## D-1 Rename the GitHub repository  (from: cursor, status: open)
+The local project is renamed. The remote rename is yours to run (it was deliberately not executed):
+
+    gh repo rename agentguard --repo shreyas1504/fraudsimulator --yes
+    git remote set-url origin https://github.com/shreyas1504/agentguard.git
+
+Details and the optional local-folder rename: `docs/RENAME.md`. Default: do it before launch 1.
+
+## D-2 Message broker licence: Apache Kafka instead of Redpanda  (from: cursor, status: open)
+The plan names Redpanda (ADR-011). Redpanda Community is Business Source Licensed (source-available, not OSI-free),
+and your hard rule says `make doctor` must fail on any non-free dependency, so `make doctor` rejects the
+`redpandadata/redpanda` image. Task `m2b-streaming` therefore uses the Apache-2.0 `apache/kafka` image (KRaft, single node,
+same Kafka API, no ZooKeeper), and ADR-011 will record Redpanda as the drop-in alternative.
+Options: (a) keep Apache Kafka (recommended, default in the task card); (b) allow Redpanda by adding an explicit,
+documented exception to `scripts/doctor.py`. Also: Redis server images above 7.2 are non-free; `doctor` allows only
+`redis:<=7.2` and `valkey/valkey`.
+
+## D-3 Pin the Kaggle dataset checksums  (from: cursor, status: open)
+ULB creditcard and PaySim need a Kaggle login (free) and are not redistributable, so no agent can download them and no
+credentials are used anywhere. Download both by hand, then: `python scripts/download_data.py pin ulb paysim` and commit
+`data/manifest.json`. Until then M1/M3 run on the labelled synthetic stand-in in CI and the real-data parts skip with a message.
+
+## D-4 Publishing steps that need your accounts  (from: cursor, status: open)
+Free, but only you can do them (tokens are typed by you at publish time, never stored in the repo):
+Hugging Face Datasets upload and Space mirror, Zenodo DOI, PyPI upload of `agentguard`, Streamlit Community Cloud app
+creation, GitHub Pages enable. Exact commands will be written into `docs/launch/launch*.md` by the launch-gate tasks.
+
+## D-5 Run the Claude workers in a sandbox  (from: cursor, status: open)
+`scripts/run_agent.sh` starts Claude Code with `--dangerously-skip-permissions`. Run it inside a devcontainer or a
+throwaway VM without access to your home directory or credentials (plan: "Making it run back to back").
+
+## D-6 Branch protection / auto-merge result  (from: cursor, status: open)
+See the end of the P0b report in `.agents/handoff/cursor.md` for what was configured on GitHub and what, if anything, you must do by hand.

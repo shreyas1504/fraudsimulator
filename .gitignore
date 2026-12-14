@@ -41,3 +41,4 @@ dbt/logs/
 .agents/STOP
 .agents/workers/
 .agents/logs/
+.pytest_tmp/

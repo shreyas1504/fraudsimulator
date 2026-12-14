@@ -1,0 +1,4 @@
+# Append-only coordination files: concurrent appends from different branches merge cleanly.
+.agents/requests.md merge=union
+.agents/DECISIONS_NEEDED.md merge=union
+.agents/handoff/*.md merge=union
