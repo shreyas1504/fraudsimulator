@@ -182,6 +182,12 @@ def build_and_run(
         add("ruff-format", [py, "-m", "ruff", "format", "--check", "--no-cache", *lint])
     for argv in spec.get("commands", []):
         add(" ".join(argv[:3]), [py if a == "{python}" else a for a in argv])
+    if spec.get("results"):
+        # the committed files, before reproduce overwrites them: results come from a clean commit
+        add(
+            "results-clean-commit",
+            [py, "scripts/check_results.py", "--require-clean", *spec["results"]],
+        )
     if spec.get("reproduce"):
         cmd = spec["reproduce"].replace("{python}", py)
         files = spec.get("results", [])

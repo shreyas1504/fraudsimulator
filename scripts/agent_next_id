@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""agent_next_id REQ|D [worker]: print the next free worker-prefixed ID (REQ-B-4, D-C-2, ...).
+
+IDs carry the worker letter (claude-a: A, claude-b: B, cursor: C), so two workers never take the
+same number. The number is one more than the highest this worker has used in either main's copy or
+this checkout's copy of .agents/requests.md (REQ) or .agents/DECISIONS_NEEDED.md (D)."""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agentlib as al
+
+LETTER = {"claude-a": "A", "claude-b": "B", "cursor": "C"}
+FILES = {"REQ": ".agents/requests.md", "D": ".agents/DECISIONS_NEEDED.md"}
+
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument("kind", choices=sorted(FILES))
+ap.add_argument("worker", nargs="?", default=os.environ.get("AGENT_ROLE"))
+a = ap.parse_args()
+if a.worker not in LETTER:
+    sys.exit(f"agent_next_id: unknown worker {a.worker!r}; pass one of {sorted(LETTER)}")
+rel = FILES[a.kind]
+al.fetch_main()
+on_main = subprocess.run(
+    ["git", "show", f"{al.main_ref()}:{rel}"], cwd=al.ROOT, capture_output=True, text=True
+).stdout
+local = (al.ROOT / rel).read_text() if (al.ROOT / rel).exists() else ""
+prefix = f"{a.kind}-{LETTER[a.worker]}-"
+used = [
+    int(n) for n in re.findall(rf"^##\s+{re.escape(prefix)}(\d+)\b", on_main + "\n" + local, re.M)
+]
+print(f"{prefix}{max(used, default=0) + 1}")

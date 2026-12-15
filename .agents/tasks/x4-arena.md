@@ -61,7 +61,7 @@ Not required.
   ],
   "coverage": {
     "paths": [
-      "shell.arena"
+      "app/shell/arena.py"
     ],
     "min": 80
   },

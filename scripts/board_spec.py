@@ -243,6 +243,44 @@ task(
     min_tests=15,
 )
 task(
+    id="parallel-safe-workflow",
+    title="REQ-13: working in parallel without hiccups (plan section, prompt rules, tooling)",
+    owner="cursor",
+    launch=2,
+    depends_on=["agent-ops"],
+    goal="Add the 'Working in parallel without hiccups' section to docs/PLAN.md, the PARALLEL RULES to the three prompts, and the tooling: agent_done currency and gate-SHA check, merge queue pushes main after each merge, merge-aware ownership hook, agent_sync merges main into pushed branches and resolves status-file conflicts, worker-prefixed REQ/D IDs with scripts/agent_next_id, coverage-path validation in build_board, results from a clean commit.",
+    files=[
+        "docs/PLAN.md",
+        "scripts/agentcli.py",
+        "scripts/agent_done",
+        "scripts/agent_sync",
+        "scripts/agent_next_id",
+        "scripts/merge_queue.py",
+        "scripts/check_ownership.py",
+        "scripts/check_results.py",
+        "scripts/run_gate.py",
+        "scripts/build_board.py",
+        "scripts/board_spec.py",
+        "scripts/sync_remote.sh",
+        ".agents/PROMPT_*.md",
+        ".agents/requests.md",
+        ".agents/DECISIONS_NEEDED.md",
+        "tests/root/test_parallel_workflow.py",
+    ],
+    acceptance=[
+        "agent_done refuses a branch that is behind main or whose gate predates the sync, and never enables auto-merge.",
+        "The merge queue pushes main after each merge (never forced); --no-push and a failed push leave the local merge in place.",
+        "In a merge commit the ownership hook checks only files that differ from MERGE_HEAD, and still catches a worker edit inside the merge.",
+        "agent_sync rebases an unpushed branch, merges main into a pushed one without rewriting it, resolves status-file-only conflicts to the branch copy, and stops on real conflicts.",
+        "scripts/agent_next_id prints the next worker-prefixed ID from main and the local copy; the templates ask for prefixed IDs.",
+        "build_board refuses coverage paths outside the task's files or written as module names; the real board passes.",
+        "The gate checks committed results with check_results --require-clean before reproducing them.",
+        "docs/PLAN.md has the section right after the worker loop; every prompt carries the PARALLEL RULES verbatim.",
+    ],
+    gate_tests=["tests/root/test_parallel_workflow.py", "tests/root/test_agent_ops.py"],
+    min_tests=30,
+)
+task(
     id="x2b-portable-fixture-hash",
     title="Make the x2b v2 fixture hash platform independent (CI on Linux is red)",
     owner="claude-a",
@@ -729,7 +767,11 @@ task(
     depends_on=["m2b-agent-routing"],
     prereg=True,
     goal="Measure sustained events/sec, end-to-end latency p50/p99 (event produced to feature visible in Redis), duplicates removed, late events recovered, records quarantined, backfill hash match.",
-    files=["experiments/m02b_pipeline_bench.py", "results/lab/m2b_pipeline.json"],
+    files=[
+        "pipeline/bench.py",
+        "experiments/m02b_pipeline_bench.py",
+        "results/lab/m2b_pipeline.json",
+    ],
     acceptance=[
         "Results JSON with every metric above and provenance.",
         "Backfill hash match is true.",
@@ -1073,7 +1115,7 @@ task(
     ],
     gate_tests=["tests/root/readme_numbers"],
     min_tests=5,
-    cov=["gen_readme"],
+    cov=["scripts/gen_readme.py"],
 )
 task(
     id="x4-arena",
@@ -1097,7 +1139,7 @@ task(
     ],
     gate_tests=["tests/root/x4_arena"],
     min_tests=10,
-    cov=["shell.arena"],
+    cov=["app/shell/arena.py"],
     results=["results/arena_coldstart.json"],
     reproduce="{python} scripts/arena_coldstart.py --keep-if-same",
 )

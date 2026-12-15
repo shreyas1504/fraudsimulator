@@ -4,10 +4,11 @@ Append-only. A worker who needs a dependency, a contract change, a gate change o
 its ownership appends an entry and moves on to another task. The integrator (cursor) applies
 requests each run and marks them `done`/`rejected` with a commit reference.
 
-Entry format:
+Entry format (IDs carry the worker letter, A = claude-a, B = claude-b, C = cursor, so two workers never take the
+same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-1 to REQ-13 are the old numbering):
 
 ```
-## REQ-<n> <short title>   (from: <worker>, task: <task-id>, status: open)
+## REQ-<A|B|C>-<n> <short title>   (from: <worker>, task: <task-id>, status: open)
 - need: <exact change, e.g. add `foo>=1.2` to extras `lab`>
 - why: <what breaks without it>
 - blocking: <task ids, or "nothing, FYI">
@@ -267,3 +268,23 @@ agent_sync skips remote branches, worker-prefixed request IDs, coverage-path val
 - (b) new task `x6b-upgrades-e3` (claude-a, launch 3) with its own pre-registration (`prereg-x6b-upgrades-e3`, mine, next on my list):
   rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone
   constraints on XGBoost, measured once on a new split E3.
+
+## RES-REQ-13 working in parallel without hiccups   (from: cursor, resolves REQ-13 of claude-b, status: done in parallel-safe-workflow)
+- docs/PLAN.md: new section "Working in parallel without hiccups" right after "The loop every worker runs" (loop steps 1 and 6
+  updated to match). The three prompts carry a PARALLEL RULES block (regenerate with `scripts/build_board.py`; re-read your prompt).
+- tooling, all in scripts/:
+  - `agent_done` refuses a branch that is behind main (and, as before, a gate that predates the last commit). It pushes and opens a
+    PR but never enables auto-merge: only the merge queue merges.
+  - `merge_queue.py` pushes main after each merge (`--no-push` to skip); a failed push is logged and the local merge stays.
+  - `check_ownership.py --staged` in a merge commit checks only files that differ from MERGE_HEAD.
+  - `agent_sync` rebases a never-pushed branch, merges main into a pushed one, leaves done branches alone, and resolves conflicts that
+    are only in `.agents/status/*.json` to the branch's copy.
+  - `agent_next_id REQ|D <worker>` prints the next ID: REQ-A-n, REQ-B-n, REQ-C-n (D-A-n ...). The templates say so; old numbers stay.
+  - `build_board.py` refuses coverage paths that are not the task's own files or are module names.
+  - `run_gate.py` checks the committed results files with `check_results.py --require-clean` before reproducing them.
+- gate-spec changes that touch your cards (announced here as the new rule asks):
+  - claude-b: `m2b-metrics` now lists `pipeline/bench.py` in its files (it was already its coverage path).
+  - cursor: `readme-numbers` and `x4-arena` coverage paths are now file paths.
+  - everyone: results committed from a dirty tree now fail the gate. The open branches checked (`m1-real-ulb`, `x6-upgrades`) are clean.
+    On main, `x3_eval.json`, `x3_adaptive.json` (claude-a) and `arena_coldstart.json` (mine) say `git_dirty: true`; they pass until
+    their tasks are re-gated, and should then be regenerated from a clean commit.

@@ -8,12 +8,14 @@ Run after editing board_spec.py:  python scripts/build_board.py
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from textwrap import dedent
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import agentlib as al  # noqa: E402
 import board_spec as spec  # noqa: E402
 import yaml  # noqa: E402
 
@@ -34,6 +36,42 @@ def slug(task_id: str) -> str:
     return task_id.replace("-", "_")
 
 
+def _expand_braces(pattern: str) -> list[str]:
+    m = re.search(r"\{([^{}]*)\}", pattern)
+    if not m:
+        return [pattern]
+    return [
+        x
+        for alt in m.group(1).split(",")
+        for x in _expand_braces(pattern[: m.start()] + alt + pattern[m.end() :])
+    ]
+
+
+def coverage_problems(t: dict) -> list[str]:
+    """A gate's coverage paths must name the task's own modules (REQ-7: a card measured all of
+    `pipeline/` with one task's tests). A file must be one of the task's files; a directory must
+    contain one of them. Paths only: module names are imported early by pytest-cov (REQ-10)."""
+    pats = [x for f in t.get("files", []) for x in _expand_braces(f.split(" ")[0])]
+    problems = []
+    for c in t.get("cov") or []:
+        path = c.rstrip("/")
+        is_file = path.endswith(".py")
+        if not is_file and ("." in path or ("/" not in path and not (ROOT / path).is_dir())):
+            problems.append(
+                f"{t['id']}: coverage path '{c}' looks like a module name; use a file or directory path"
+            )
+            continue
+        if is_file:
+            ok = al.matches(path, pats)
+        else:
+            ok = any(p.startswith(path + "/") for p in pats) or al.matches(path + "/x.py", pats)
+        if not ok:
+            problems.append(
+                f"{t['id']}: coverage path '{c}' is not one of the task's own files {pats}"
+            )
+    return problems
+
+
 def compile_tasks() -> list[dict]:
     tasks: list[dict] = []
     by_id = {t["id"]: t for t in spec.T}
@@ -43,6 +81,9 @@ def compile_tasks() -> list[dict]:
         i for i in prereg_ids if i not in spec.PREREG_ORDER
     ]
     assert set(order) == set(prereg_ids), "PREREG_ORDER must list every prereg task"
+    cov_problems = [p for t in spec.T for p in coverage_problems(t)]
+    if cov_problems:
+        raise SystemExit("build_board: bad coverage paths:\n  " + "\n  ".join(cov_problems))
     cursor_order = (
         ["contracts-v1-1", "resolve-reqs-1", "resolve-reqs-2"]
         + [f"prereg-{i}" for i in order[:3]]
@@ -56,6 +97,7 @@ def compile_tasks() -> list[dict]:
             "resolve-reqs-3",
             "resolve-reqs-4",
             "resolve-reqs-5",
+            "parallel-safe-workflow",
             "m7-serving",
             "m7-app",
             "launch2-gate",
@@ -266,20 +308,22 @@ PROMPT_TEMPLATE = dedent(
     - Contracts in contracts/ are the only shared code. Code against them; never import another track's package.
 
     THE LOOP (repeat until idle)
-    1. `scripts/agent_sync` (rebases your task branch onto main; main is origin/main or the local merge-queue main) and re-read the sources of truth.
+    1. `scripts/agent_sync` (brings your task branch up to date with main: rebase if never pushed, merge main in if pushed;
+       main is origin/main or the local merge-queue main) and re-read the sources of truth.
     2. `scripts/agent_next {role} --wait 600`. If it prints `idle` or `stop`: write your summary and stop.
        (It waits only for your own PRs to merge; other workers' dependencies are never awaited.)
     3. `scripts/agent_claim <task-id>`. Read the task card completely, and its pre-registration if the card has one.
     4. Write the failing acceptance tests first (tests/<area>/<task_id_with_underscores>/), then build.
-    5. Run `make gate TASK=<task-id>` until it passes. If the gate prints BLOCKED (3 failed attempts or 90 minutes):
+    5. `scripts/agent_sync`, then run `make gate TASK=<task-id>` until it passes. If the gate prints BLOCKED (3 failed attempts or 90 minutes):
        run `scripts/agent_block <task-id> "<reason and what you tried>"` and take the next task.
     6. Save the ADR draft, lab-notebook entry and any figures per the card; commit in small steps
        (conventional commits; the pre-commit hooks must pass: never use --no-verify).
     7. Append a `## <task-id>` section to .agents/handoff/{role}.md (done, next, surprises, open
-       questions), commit it, then run `scripts/agent_done <task-id>`. It refuses without a passing
-       gate record for the current commit. It then pushes the branch, opens the PR and enables auto-merge; if GitHub is
-       unreachable it leaves the branch for the integrator's local merge queue (scripts/merge_queue.py), which re-runs
-       the gate independently. Either way, `agent_next --wait` waits for the merge.
+       questions), commit it, run `scripts/agent_sync` again and re-run the gate if main moved, then run
+       `scripts/agent_done <task-id>`. It refuses unless the branch is up to date with main and the gate passed on
+       that exact commit. It pushes the branch and opens a PR for review when GitHub is reachable, never enables
+       auto-merge: only the integrator's merge queue (scripts/merge_queue.py) merges, after re-running the gate in a
+       clean worktree, and it pushes main after each merge. `agent_next --wait` waits for the merge.
     8. Go straight back to step 1. Do not wait for me.
 
     HARD RULES
@@ -297,6 +341,22 @@ PROMPT_TEMPLATE = dedent(
     - If .agents/STOP exists (here or in the main checkout; agent_next prints `stop`), finish and commit your
       current step, then exit.
     - Per task limits: 3 gate attempts, about 90 minutes. Exceed either: agent_block, then move on.
+
+    PARALLEL RULES (three workers share one main; docs/PLAN.md, "Working in parallel without hiccups")
+    - Before the gate and again before agent_done, bring your branch up to date with main (rebase if never pushed, merge main in if pushed; never force-push), then re-run the gate on that exact commit.
+      `scripts/agent_sync` picks rebase or merge for you; agent_done refuses a branch that is behind main.
+    - Produce results only from a clean commit.
+      Commit the code first, then run the experiment (provenance `git_dirty: false`; the gate refuses results from a dirty tree).
+    - In shared files, one entry per line.
+      Makefile registries, mk/*.mk, requests and decisions: never extend a wrapped shared line.
+    - Check main before taking a REQ/D number.
+      `scripts/agent_next_id REQ {role}` (or `D`) prints the next free worker-prefixed ID (REQ-A-n, REQ-B-n, REQ-C-n).
+    - Any number that depends on clock time is volatile and must stay out of the results hash, with a test proving it.
+      Latencies, throughputs and counts inside a time window: flag them volatile; the test changes them and the hash must not move.
+    - Only the merge queue merges.
+      Never merge a PR yourself and never enable auto-merge; the queue re-runs your gate and pushes main.
+    - Don't trust GitHub checks until main is pushed.
+      While GitHub's main lags the local main, the local merge queue's verdict is the check.
 
     WHEN YOU STOP, print: tasks done, tasks blocked (with reason), decisions needed, and the next task you would take.
 

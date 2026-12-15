@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local merge queue: the offline stand-in for "CI + auto-merge".
+"""Local merge queue: the only thing that merges into main.
 
 Merges finished task branches into local `main` after verifying, independently of the worker:
   1. the branch name is agent/<worker>/<task> and the task is on main's board
@@ -14,8 +14,9 @@ Rejections are logged to .agents/logs/merge_queue.log and printed; nothing is ev
   scripts/merge_queue.py --watch 30        keep running, one pass every 30 s (leave in a terminal)
 
 `main` must not be checked out in any worktree (the queue moves the ref directly). Use
-`git switch --detach main` in the main checkout. When GitHub pushes work (see
-scripts/sync_remote.sh) PRs auto-merge there instead and this queue is unnecessary.
+`git switch --detach main` in the main checkout. This queue is the only thing that merges: after
+each merge it pushes main to origin (unless --no-push), so GitHub's checks run on the real main.
+Until a push succeeds (see scripts/sync_remote.sh), GitHub checks are informational only.
 """
 
 from __future__ import annotations
@@ -194,8 +195,26 @@ def merge_branch(root: Path, branch: str, main: str) -> str | None:
     return None if r2.returncode == 0 else f"main moved concurrently: {r2.stderr.strip()}"
 
 
+def push_main(root: Path) -> str | None:
+    """Push main after a merge so GitHub sees the same main (one source of truth). Never forced; a
+    failure (no remote, no access, origin moved) leaves the local merge in place and is reported."""
+    if not al.has_remote(root):
+        return "no origin remote"
+    try:
+        r = subprocess.run(
+            ["git", "push", "--quiet", "origin", "main:main"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return "push timed out"
+    return None if r.returncode == 0 else (r.stderr.strip().splitlines() or ["push failed"])[-1]
+
+
 def one_pass(
-    root: Path, rerun: bool = True, integrator_board: bool = False
+    root: Path, rerun: bool = True, integrator_board: bool = False, push: bool = True
 ) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {"merged": [], "rejected": [], "skipped": []}
     holder = main_checked_out(root)
@@ -242,6 +261,13 @@ def one_pass(
                 root, f"MERGED {branch} -> main ({al.git('rev-parse', '--short', main, root=root)})"
             )
             out["merged"].append(branch)
+            if push:
+                perr = push_main(root)
+                if perr:
+                    log(
+                        root,
+                        f"main not pushed ({perr}); GitHub checks are informational until it is",
+                    )
     return out
 
 
@@ -258,14 +284,25 @@ def main(argv: list[str] | None = None) -> int:
         help="let agent/cursor/* branches introduce their own task on the board (integrator use only)",
     )
     ap.add_argument("--no-rerun", action="store_true", help="skip the independent gate re-run")
+    ap.add_argument("--no-push", action="store_true", help="do not push main after a merge")
     args = ap.parse_args(argv)
     root = al.ROOT
     if args.once:
-        res = one_pass(root, rerun=not args.no_rerun, integrator_board=args.integrator_board)
+        res = one_pass(
+            root,
+            rerun=not args.no_rerun,
+            integrator_board=args.integrator_board,
+            push=not args.no_push,
+        )
         print(json.dumps(res))
         return 0
     while not al.stop_requested(root):
-        one_pass(root, rerun=not args.no_rerun, integrator_board=args.integrator_board)
+        one_pass(
+            root,
+            rerun=not args.no_rerun,
+            integrator_board=args.integrator_board,
+            push=not args.no_push,
+        )
         time.sleep(args.watch)
     return 0
 

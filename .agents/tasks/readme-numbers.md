@@ -55,7 +55,7 @@ Not required.
   ],
   "coverage": {
     "paths": [
-      "gen_readme"
+      "scripts/gen_readme.py"
     ],
     "min": 80
   }

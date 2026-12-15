@@ -70,6 +70,12 @@ def check(files: list[str], branch: str, board: dict, enforce_agent_branch: bool
 
 
 def staged_files() -> list[str]:
+    """Files this commit changes. In a merge commit (main merged into a pushed task branch) only the
+    files that differ from the merged-in commit count: what main brings is main's, not the worker's."""
+    merging = al.git("rev-parse", "--verify", "--quiet", "MERGE_HEAD", check=False)
+    if merging:
+        out = al.git("diff", "--cached", "--name-only", "--no-renames", "MERGE_HEAD")
+        return [line for line in out.splitlines() if line]
     out = al.git("diff", "--cached", "--name-only", "--no-renames")
     return [line for line in out.splitlines() if line]
 
