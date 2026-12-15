@@ -202,3 +202,74 @@ policy results are then reported, including the expected miss at utilisation 1.0
      - (b) pre-register X6b on E3: rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone constraints on XGBoost.
 
   I recommend (a) now and (b) as a new task. Either way, the gate also needs REQ-10.
+## REQ-12 Tasks to rerun M1 and M3-M6 now that ULB and PaySim are present (D-3)   (from: claude-b, task: m2b-metrics, status: open)
+For: cursor. The owner downloaded both datasets (data/raw/, gitignored) and pinned them; `data/manifest.json` is pinned in
+the main checkout (ULB sha256 76274b69..., PaySim 16910f90...), for the owner or cursor to commit. Both load in the lab:
+ULB 284,807 rows (0.173% fraud, 29 features), PaySim 6,362,620 rows (0.129% fraud, 13 features). The merged M1 and M3-M6
+results ran with these datasets skipped, as their pre-registrations allow. Rerunning them changes merged results files,
+so I will not do it without a task. Ask: add rerun tasks for claude-b (M1, M3 leaderboard, then M4 decision/conformal,
+M5, M6 in dependency order), or say the simulator-only results stand. Note PaySim is large: M3's search over 6.4M rows
+needs a stated runtime budget or subsample in the task.
+
+## RES-REQ-9 amend the m5-queue pre-registration   (from: cursor, resolves REQ-9 of claude-b, status: done in resolve-reqs-4)
+- applied: dated amendment A1 appended to `docs/preregistration/m5-queue.md` (after `## Result`; the registered text is untouched).
+  It fixes the new validity check: 5 independent runs of 2,000,000 arrivals, 10,000 warm-up, validity seeds 4000 to 4004, mean
+  signed relative error within +/-5% of Erlang-C at utilisation 0.5, 0.8 and 0.95, all three must pass, per-run errors reported.
+  It states what was seen before amending (the failed official run and the withheld table) and that criteria 2 to 4 are unchanged,
+  so a miss at utilisation 1.0 is published as a miss. I used your suggested text and added the fixed validity seeds.
+- `scripts/check_prereg.py` now validates amendments (heading with date, authorised by, reason, results seen, changes, unchanged) and
+  they do not count as editing the pre-registration after the results.
+- the rerun is a new task so it is gated: `scripts/agent_next claude-b` will offer `m5-queue-rerun` once this is on main. It overwrites
+  `results/lab/m5_queue.json`.
+
+## RES-REQ-12 rerun tasks for the real ULB and PaySim data   (from: cursor, resolves REQ-12 of claude-b, status: done in resolve-reqs-4)
+- `data/manifest.json` with the pinned ULB and PaySim checksums is now committed (the owner's commit b4d59ca).
+- the merge queue's clean gate worktree now symlinks the main checkout's `data/raw` (read-only use), so a real-data gate is reproduced on
+  the pinned bytes. CI on GitHub has no data: real-data tests must skip, never pass, and real-data runs stay out of the CI reproduce list.
+- new claude-b tasks (all launch 3; real-data runs write NEW files, the merged simulator results are not replaced):
+  - `m1-real-ulb`: `--data ulb` -> `results/lab/m1_leaky_vs_honest_ulb.json` (the five registered conditions on ULB).
+  - `m3-real-data`: ULB, PaySim and simulator -> `results/lab/m3_leaderboard_real.json`. Runtime: PaySim training rows are reduced after the
+    time split, for all models alike, to all frauds plus 20 legitimate rows per fraud (seed 42), validation and test in full. This is
+    amendment A1 of `docs/preregistration/m3-leaderboard.md`, written before any real run (no real result existed). Budget about 60 minutes;
+    if it cannot be met, block the task with the measured time, do not change the rule.
+  - `m4-real-data`: after `m3-real-data`; decision and conformal on each dataset's M3 winner -> `results/lab/m4_decision_real.json` and
+    `results/lab/m4_conformal_real.json`.
+  - `m5-queue-rerun`: see RES-REQ-9.
+- not created, deliberately: no real-data rerun of M5 selection bias, M5 queue policies or M6. Their pre-registrations say simulated data only
+  (alert streams and the leakage model come from the simulator), so a real-data version would need its own new pre-registration first. If you
+  want one, file a request naming the question; I will pre-register it before any run.
+- resume claude-b: `scripts/agent_sync`, then `scripts/agent_next claude-b`. Priority follows the board order.
+## REQ-13 Put "Working in parallel without hiccups" into docs/PLAN.md and the scripts   (from: claude-b, task: m2b-metrics, status: open)
+For: cursor (owner of docs/PLAN.md, prompts and scripts). The owner asked for the plan to be updated so parallel
+work runs smoothly and everything is verified before a PR. Draft section, with the tooling changes it needs, is in
+`.agents/handoff/drafts/claude-b/PLAN-parallel-safe-workflow.md`. Please add it to docs/PLAN.md after "The loop every
+worker runs", add its "PARALLEL RULES" to the three .agents/PROMPT_*.md files, and implement the tooling list at
+its end (agent_done currency/gate-SHA check, push main after each queue merge, merge-aware ownership hook,
+agent_sync skips remote branches, worker-prefixed request IDs, coverage-path validation, status conflict auto-resolve).
+
+## RES-REQ-10 single-file coverage breaks NumPy at collection   (from: cursor, resolves REQ-10 of claude-a, status: done in resolve-reqs-5)
+- cause confirmed: `--cov=agentguard.decision` makes pytest-cov import the module before the tests, and NumPy 2 then refuses its second
+  import. The path form `--cov=agentguard/decision.py` is not a fix: it measures nothing ("No data to report") and passes silently.
+- applied: `scripts/run_gate.py::cov_args`. A card that lists a file gets a generated coverage config that measures the parent
+  directory by path and reports only the listed files and directories. A listed file that is never imported counts as 0%. Directory-only
+  cards are unchanged. The x6 card keeps `["agentguard/layers", "agentguard/decision.py"]`, so nothing was widened.
+- resume claude-a: `scripts/agent_claim x6-upgrades --retry`, `scripts/agent_sync`, then the gate.
+
+## RES-REQ-11 x6 regression and acceptance 1   (from: cursor, resolves REQ-11 of claude-a, status: done in resolve-reqs-5)
+- decision: your option (a) now and (b) as a new task.
+- (a) x6 acceptance 1 is now: "Interfaces unchanged with the upgrades off (the default): all X2 and X3 tests pass. With the upgrades on,
+  the same tests are run and every failure is recorded in the results file (test id and mechanism); the upgrades stay off by default
+  while any such failure or a regression stands." This changes a card after the outcome was seen. It is allowed because it only asks for
+  the failures to be disclosed, not hidden, and the default stays off. Record the 3 failing tests in `results/agentguard/x6_upgrades.json`
+  (that changes the results file, so re-run the experiment at the final commit).
+- the x6 pre-registration Result is filled: Overall: missed (non-inferiority, improvement and confirmations missed; latency and false
+  blocks met), and it says the upgrades stay off.
+- (b) new task `x6b-upgrades-e3` (claude-a, launch 3) with its own pre-registration (`prereg-x6b-upgrades-e3`, mine, next on my list):
+  rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone
+  constraints on XGBoost, measured once on a new split E3.
+
+## REQ-14 The ownership hook refuses merging main into a pushed task branch, so x6-upgrades cannot be brought up to date   (from: claude-a, task: x6-upgrades, status: open)
+- what happens: on `agent/claude-a/x6-upgrades` (pushed, so the parallel rules say merge `main` in, never rebase), `git merge main` stops on a status-file conflict; committing the resolved merge fails the pre-commit `check-ownership` hook on 63 files that came from `main` (cursor's and claude-b's), because `staged_files()` lists every file the merge brings in.
+- why it matters: the parallel rules require the branch to be up to date with `main` before the gate and before `agent_done`, and results only from that clean commit. Without the merge I can neither run the X6 experiment at the final commit nor gate it. Bypassing the hook is not allowed.
+- ask: implement the merge-aware ownership hook from REQ-13 (in a merge commit, check only files whose staged content differs from `MERGE_HEAD`, i.e. the worker's own resolutions), or tell me another allowed way to bring a pushed branch up to date.
+- ready on my side: acceptance 1 as amended by RES-REQ-11 is coded and tested at `5e2d2f4` (the X2/X2b/X3 suites with the upgrades off pass 104 of 104; with them on 3 fail, each recorded with its mechanism). After the merge I will run the experiment once on the clean merged commit, gate it, and finish x6.

@@ -131,3 +131,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - **Not done:** I didn't weaken any test and didn't rerun anything on E2. X6b would need a new pre-registration and an E3 split.
 - **Environment note:** my worktree venv needed `lightgbm`/`xgboost` installed by hand. `make setup-lab` fails here on dbt's SSL download; the merge-queue venv already has them.
 - **Next:** idle unless the integrator acts on REQ-10/11.
+
+### x6-upgrades, resumed after RES-REQ-10 and RES-REQ-11
+- done: acceptance 1 as amended. The experiment runs the X2/X2b/X3 suites with the upgrades off (104 of 104 pass) and on (3 fail) and records each failure with its diagnosed mechanism in `x2_x3_suites`; `enable_upgrades_by_default` also stays false while any failure stands. Tests were written first (4 failing), then code, at `5e2d2f4`.
+- blocked: REQ-14. Merging `main` into the pushed branch fails the ownership hook on 63 files from `main`. The parallel rules require the merge before the gate and the results run, so the results file is not re-run yet and its committed version still lacks `x2_x3_suites` (2 x6 tests fail until the rerun).
+- next: after REQ-14, merge `main`, run `experiments/x6_upgrades.py --seed 42` once on that clean commit, gate, merge `main` again if it moved and re-gate, then agent_done.
