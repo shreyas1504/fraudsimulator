@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "m3-real-data",
   "passed": true,
-  "sha": "4eaa82a2998a48a8b320476252c9f9f424ad9ea7",
+  "sha": "3327a1515fbb51b1037ddb71531ed317a1e7280b",
   "branch": "agent/claude-b/m3-real-data",
-  "finished_at": 1797318952.6411111,
-  "duration_seconds": 2571.5,
+  "finished_at": 1797324792.2830799,
+  "duration_seconds": 2143.8,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -20,7 +20,7 @@
         "agent/claude-b/m3-real-data"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.05,
       "tail": []
     },
     {
@@ -41,12 +41,12 @@
         "-q",
         "tests/fraudlab/m3_real_data",
         "--cov=fraudlab/data",
-        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-kbiqgoo9/gate-coverage.rc",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-2n8b4mcd/gate-coverage.rc",
         "--cov-report=term-missing:skip-covered",
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 21.22,
+      "seconds": 21.49,
       "tail": [
         "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
         "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (228). max_samples will be set to n_samples for estimation.",
@@ -62,7 +62,7 @@
         "",
         "1 file skipped due to complete coverage.",
         "Required test coverage of 80% reached. Total coverage: 100.00%",
-        "12 passed, 10 warnings in 20.78s"
+        "12 passed, 10 warnings in 21.09s"
       ]
     },
     {
@@ -75,7 +75,7 @@
         "tests/fraudlab"
       ],
       "returncode": 0,
-      "seconds": 369.41,
+      "seconds": 277.92,
       "tail": [
         "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
         "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
@@ -91,7 +91,7 @@
         "    warn(",
         "",
         "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
-        "369 passed, 127 warnings in 367.80s (0:06:07)"
+        "369 passed, 127 warnings in 276.47s (0:04:36)"
       ]
     },
     {
@@ -109,7 +109,7 @@
         "pipeline"
       ],
       "returncode": 0,
-      "seconds": 0.12,
+      "seconds": 0.07,
       "tail": [
         "All checks passed!"
       ]
@@ -130,9 +130,9 @@
         "pipeline"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.03,
       "tail": [
-        "154 files already formatted"
+        "157 files already formatted"
       ]
     },
     {
@@ -144,7 +144,7 @@
         "results/lab/m3_leaderboard_real.json"
       ],
       "returncode": 0,
-      "seconds": 0.12,
+      "seconds": 0.09,
       "tail": []
     },
     {
@@ -155,7 +155,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m03_leaderboard.py --seed 42 --config configs/lab/m3_real.yaml --out results/lab/m3_leaderboard_real.json --figure results/lab/figures/m3_leaderboard_real.png"
       ],
       "returncode": 0,
-      "seconds": 1166.03,
+      "seconds": 938.04,
       "tail": [
         "simulator: 208836 rows, 1616 frauds",
         "ulb: 284807 rows, 492 frauds",
@@ -174,7 +174,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m03_leaderboard.py --seed 42 --config configs/lab/m3_real.yaml --out results/lab/m3_leaderboard_real.json --figure results/lab/figures/m3_leaderboard_real.png"
       ],
       "returncode": 0,
-      "seconds": 1011.95,
+      "seconds": 903.65,
       "tail": [
         "simulator: 208836 rows, 1616 frauds",
         "ulb: 284807 rows, 492 frauds",
@@ -203,7 +203,7 @@
         "results/lab/m3_leaderboard_real.json"
       ],
       "returncode": 0,
-      "seconds": 0.1,
+      "seconds": 0.09,
       "tail": []
     }
   ]
