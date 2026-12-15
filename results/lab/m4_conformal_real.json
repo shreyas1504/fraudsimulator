@@ -1,0 +1,615 @@
+{
+  "artifacts": [
+    "results/lab/figures/m4_conformal_real.png"
+  ],
+  "created_at": 1797327861.0870578,
+  "data_kind": "public_third_party",
+  "experiment": "m4_conformal_real",
+  "limitations": [
+    "The guarantee needs exchangeability between calibration and test rows; the coverage experiment pools and shuffles rows, which real transaction streams over time do not allow (the drift demonstration and the time-ordered diagnostic show what happens without it).",
+    "The guarantee is marginal over legitimate rows, not conditional on any subgroup.",
+    "Drift is simulated as a shift of legitimate scores on the logit scale; real drift can change the shape of the distribution as well as its location.",
+    "Simulator results do not transfer to real fraud rates or amounts."
+  ],
+  "metrics": {
+    "datasets": {
+      "value": {
+        "paysim": {
+          "alphas": {
+            "0.01": {
+              "conformal": {
+                "binomial_bound": 0.010264871322373522,
+                "mean": 0.009822167822036328,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.009928252646431688,
+                "se": 3.724660563601258e-06,
+                "share_within_binomial_bound": 1.0
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 0.03511993744940993,
+                  "ratio_to_alpha": 3.511993744940993,
+                  "se": 3.803787428911765e-06
+                },
+                "1.0": {
+                  "mean": 0.03511993744940993,
+                  "ratio_to_alpha": 3.511993744940993,
+                  "se": 3.803787428911765e-06
+                },
+                "2.0": {
+                  "mean": 0.03511993744940993,
+                  "ratio_to_alpha": 3.511993744940993,
+                  "se": 3.803787428911765e-06
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.010264871322373522,
+                "mean": 0.00982516306932533,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.009928252646431688,
+                "se": 1.96050938446769e-06,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.010264871322373522,
+                "mean": 0.009822167822036328,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.009928252646431688,
+                "se": 3.724660563601258e-06,
+                "share_within_binomial_bound": 1.0
+              }
+            },
+            "0.05": {
+              "conformal": {
+                "binomial_bound": 0.05058018186170549,
+                "mean": 0.03511993744940993,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.03531777652494622,
+                "se": 3.803787428911765e-06,
+                "share_within_binomial_bound": 1.0
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 1.0,
+                  "ratio_to_alpha": 20.0,
+                  "se": 0.0
+                },
+                "1.0": {
+                  "mean": 1.0,
+                  "ratio_to_alpha": 20.0,
+                  "se": 0.0
+                },
+                "2.0": {
+                  "mean": 1.0,
+                  "ratio_to_alpha": 20.0,
+                  "se": 0.0
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.05058018186170549,
+                "mean": 0.03511993744940993,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.03531777652494622,
+                "se": 3.803787428911765e-06,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.05058018186170549,
+                "mean": 0.03511993744940993,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.03531777652494622,
+                "se": 3.803787428911765e-06,
+                "share_within_binomial_bound": 1.0
+              }
+            },
+            "0.1": {
+              "conformal": {
+                "binomial_bound": 0.10079861708548932,
+                "mean": 0.03511993744940993,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.03531777652494622,
+                "se": 3.803787428911765e-06,
+                "share_within_binomial_bound": 1.0
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 1.0,
+                  "ratio_to_alpha": 10.0,
+                  "se": 0.0
+                },
+                "1.0": {
+                  "mean": 1.0,
+                  "ratio_to_alpha": 10.0,
+                  "se": 0.0
+                },
+                "2.0": {
+                  "mean": 1.0,
+                  "ratio_to_alpha": 10.0,
+                  "se": 0.0
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.10079861708548932,
+                "mean": 0.03511993744940993,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.03531777652494622,
+                "se": 3.803787428911765e-06,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.10079861708548932,
+                "mean": 0.03511993744940993,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.03531777652494622,
+                "se": 3.803787428911765e-06,
+                "share_within_binomial_bound": 1.0
+              }
+            }
+          },
+          "criteria": {
+            "drift_breaks": {
+              "alpha": 0.05,
+              "delta": 2.0,
+              "false_alert_rate": 1.0,
+              "pass": true,
+              "ratio_to_alpha": 20.0
+            },
+            "mean_within_2se": {
+              "0.01": true,
+              "0.05": true,
+              "0.1": true
+            },
+            "share_within_binomial": {
+              "0.01": true,
+              "0.05": true,
+              "0.1": true
+            }
+          },
+          "data_kind": "public_third_party",
+          "input_file": {
+            "matches_manifest": true,
+            "name": "paysim",
+            "path": "data/raw/PS_20174392719_1491204439457_log.csv",
+            "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b"
+          },
+          "legit_rows": 2540024,
+          "model": "random_forest",
+          "model_config": {
+            "class_weight": "balanced_subsample",
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 1,
+            "n_estimators": 200
+          },
+          "model_source": "results/lab/m3_leaderboard_real.json",
+          "n_cal": 1270012,
+          "n_splits": 1000,
+          "n_test": 1270012,
+          "split_seeds": [
+            3000,
+            3999
+          ],
+          "status": "ok",
+          "time_ordered": {
+            "0.01": {
+              "false_alert_rate": 0.005746410464648695,
+              "n_cal": 1271754,
+              "n_test": 1268270,
+              "shifted": {
+                "0.5": 0.033137265724175455,
+                "1.0": 0.033137265724175455,
+                "2.0": 0.033137265724175455
+              }
+            },
+            "0.05": {
+              "false_alert_rate": 0.033137265724175455,
+              "n_cal": 1271754,
+              "n_test": 1268270,
+              "shifted": {
+                "0.5": 1.0,
+                "1.0": 1.0,
+                "2.0": 1.0
+              }
+            },
+            "0.1": {
+              "false_alert_rate": 0.033137265724175455,
+              "n_cal": 1271754,
+              "n_test": 1268270,
+              "shifted": {
+                "0.5": 1.0,
+                "1.0": 1.0,
+                "2.0": 1.0
+              }
+            }
+          },
+          "train_rows": 66969,
+          "train_subsample_rule": {
+            "legit_per_fraud": 20,
+            "seed": 42
+          },
+          "val_pr_auc": 1.0,
+          "val_pr_auc_matches_m3": true
+        },
+        "ulb": {
+          "alphas": {
+            "0.01": {
+              "conformal": {
+                "binomial_bound": 0.011251405284311122,
+                "mean": 0.009964109955005624,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.010897075365579302,
+                "se": 1.8299024913173028e-05,
+                "share_within_binomial_bound": 0.985
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 0.02425599339145107,
+                  "ratio_to_alpha": 2.4255993391451067,
+                  "se": 3.1203337000454106e-05
+                },
+                "1.0": {
+                  "mean": 0.05867964356017997,
+                  "ratio_to_alpha": 5.867964356017997,
+                  "se": 6.163891317195753e-05
+                },
+                "2.0": {
+                  "mean": 0.24953552095050616,
+                  "ratio_to_alpha": 24.953552095050615,
+                  "se": 0.00017425101914868123
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.011251405284311122,
+                "mean": 0.009979207677165355,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.010457677165354331,
+                "se": 9.147120222854469e-06,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.011251405284311122,
+                "mean": 0.009980297384701912,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.010897075365579302,
+                "se": 1.8308078499439288e-05,
+                "share_within_binomial_bound": 0.985
+              }
+            },
+            "0.05": {
+              "conformal": {
+                "binomial_bound": 0.05274111459516873,
+                "mean": 0.0499379042463442,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.05197289791901012,
+                "se": 3.876181737056155e-05,
+                "share_within_binomial_bound": 0.989
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 0.1115031460911136,
+                  "ratio_to_alpha": 2.230062921822272,
+                  "se": 6.21343677208444e-05
+                },
+                "1.0": {
+                  "mean": 0.22058541901012374,
+                  "ratio_to_alpha": 4.411708380202475,
+                  "se": 7.804797373019692e-05
+                },
+                "2.0": {
+                  "mean": 0.6044437746062993,
+                  "ratio_to_alpha": 12.088875492125984,
+                  "se": 0.00010303925033040765
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.05274111459516873,
+                "mean": 0.04997112275028121,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.05095349409448819,
+                "se": 1.934318164586767e-05,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.05274111459516873,
+                "mean": 0.04995491774465692,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.05200717097862767,
+                "se": 3.8785718829632e-05,
+                "share_within_binomial_bound": 0.989
+              }
+            },
+            "0.1": {
+              "conformal": {
+                "binomial_bound": 0.10377312889884366,
+                "mean": 0.09996558633295838,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.10287190663667041,
+                "se": 5.645137965786094e-05,
+                "share_within_binomial_bound": 0.983
+              },
+              "drift": {
+                "0.5": {
+                  "mean": 0.20068196358267715,
+                  "ratio_to_alpha": 2.0068196358267714,
+                  "se": 7.646426001765658e-05
+                },
+                "1.0": {
+                  "mean": 0.3704089566929134,
+                  "ratio_to_alpha": 3.704089566929134,
+                  "se": 9.345478368952563e-05
+                },
+                "2.0": {
+                  "mean": 0.7694456025028121,
+                  "ratio_to_alpha": 7.694456025028121,
+                  "se": 8.128950486171958e-05
+                }
+              },
+              "full_set": {
+                "binomial_bound": 0.10377312889884366,
+                "mean": 0.09998307438132732,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.10139552868391451,
+                "se": 2.8117774706242725e-05,
+                "share_within_binomial_bound": 1.0
+              },
+              "naive": {
+                "binomial_bound": 0.10377312889884366,
+                "mean": 0.0999820198256468,
+                "mean_within_alpha_plus_2se": true,
+                "n_splits": 1000,
+                "p95": 0.10289036136107987,
+                "se": 5.6449446648137646e-05,
+                "share_within_binomial_bound": 0.983
+              }
+            }
+          },
+          "criteria": {
+            "drift_breaks": {
+              "alpha": 0.05,
+              "delta": 2.0,
+              "false_alert_rate": 0.6044437746062993,
+              "pass": true,
+              "ratio_to_alpha": 12.088875492125984
+            },
+            "mean_within_2se": {
+              "0.01": true,
+              "0.05": true,
+              "0.1": true
+            },
+            "share_within_binomial": {
+              "0.01": true,
+              "0.05": true,
+              "0.1": true
+            }
+          },
+          "data_kind": "public_third_party",
+          "input_file": {
+            "matches_manifest": true,
+            "name": "ulb",
+            "path": "data/raw/creditcard.csv",
+            "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+          },
+          "legit_rows": 113791,
+          "model": "xgboost",
+          "model_config": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.05,
+            "max_depth": 5,
+            "min_child_weight": 5,
+            "n_estimators": 400,
+            "scale_pos_weight": 1.0,
+            "subsample": 0.8
+          },
+          "model_source": "results/lab/m3_leaderboard_real.json",
+          "n_cal": 56895,
+          "n_splits": 1000,
+          "n_test": 56896,
+          "split_seeds": [
+            3000,
+            3999
+          ],
+          "status": "ok",
+          "time_ordered": {
+            "0.01": {
+              "false_alert_rate": 0.008103927152550715,
+              "n_cal": 56905,
+              "n_test": 56886,
+              "shifted": {
+                "0.5": 0.01923144534683402,
+                "1.0": 0.04542418169672679,
+                "2.0": 0.2070632493056288
+              }
+            },
+            "0.05": {
+              "false_alert_rate": 0.038744154976619906,
+              "n_cal": 56905,
+              "n_test": 56886,
+              "shifted": {
+                "0.5": 0.08817635270541083,
+                "1.0": 0.18231199240586435,
+                "2.0": 0.5452483915198819
+              }
+            },
+            "0.1": {
+              "false_alert_rate": 0.0788067362795767,
+              "n_cal": 56905,
+              "n_test": 56886,
+              "shifted": {
+                "0.5": 0.16494392293358648,
+                "1.0": 0.31638716028548325,
+                "2.0": 0.7139542242379496
+              }
+            }
+          },
+          "train_rows": 170884,
+          "train_subsample_rule": null,
+          "val_pr_auc": 0.7869294862938095,
+          "val_pr_auc_matches_m3": true
+        }
+      }
+    },
+    "paysim_drift_far_alpha_0.05_delta_2.0": {
+      "n": 1000,
+      "value": 1.0
+    },
+    "paysim_far_conformal_alpha_0.01": {
+      "n": 1000,
+      "p95": 0.009928252646431688,
+      "se": 3.724660563601258e-06,
+      "value": 0.009822167822036328
+    },
+    "paysim_far_conformal_alpha_0.05": {
+      "n": 1000,
+      "p95": 0.03531777652494622,
+      "se": 3.803787428911765e-06,
+      "value": 0.03511993744940993
+    },
+    "paysim_far_conformal_alpha_0.1": {
+      "n": 1000,
+      "p95": 0.03531777652494622,
+      "se": 3.803787428911765e-06,
+      "value": 0.03511993744940993
+    },
+    "paysim_far_full_set_alpha_0.01": {
+      "n": 1000,
+      "value": 0.00982516306932533
+    },
+    "paysim_far_full_set_alpha_0.05": {
+      "n": 1000,
+      "value": 0.03511993744940993
+    },
+    "paysim_far_full_set_alpha_0.1": {
+      "n": 1000,
+      "value": 0.03511993744940993
+    },
+    "paysim_far_naive_alpha_0.01": {
+      "n": 1000,
+      "value": 0.009822167822036328
+    },
+    "paysim_far_naive_alpha_0.05": {
+      "n": 1000,
+      "value": 0.03511993744940993
+    },
+    "paysim_far_naive_alpha_0.1": {
+      "n": 1000,
+      "value": 0.03511993744940993
+    },
+    "preregistered_criteria": {
+      "value": {
+        "paysim": {
+          "drift_breaks": {
+            "alpha": 0.05,
+            "delta": 2.0,
+            "false_alert_rate": 1.0,
+            "pass": true,
+            "ratio_to_alpha": 20.0
+          },
+          "mean_within_2se": {
+            "0.01": true,
+            "0.05": true,
+            "0.1": true
+          },
+          "share_within_binomial": {
+            "0.01": true,
+            "0.05": true,
+            "0.1": true
+          }
+        },
+        "ulb": {
+          "drift_breaks": {
+            "alpha": 0.05,
+            "delta": 2.0,
+            "false_alert_rate": 0.6044437746062993,
+            "pass": true,
+            "ratio_to_alpha": 12.088875492125984
+          },
+          "mean_within_2se": {
+            "0.01": true,
+            "0.05": true,
+            "0.1": true
+          },
+          "share_within_binomial": {
+            "0.01": true,
+            "0.05": true,
+            "0.1": true
+          }
+        }
+      }
+    },
+    "ulb_drift_far_alpha_0.05_delta_2.0": {
+      "n": 1000,
+      "value": 0.6044437746062993
+    },
+    "ulb_far_conformal_alpha_0.01": {
+      "n": 1000,
+      "p95": 0.010897075365579302,
+      "se": 1.8299024913173028e-05,
+      "value": 0.009964109955005624
+    },
+    "ulb_far_conformal_alpha_0.05": {
+      "n": 1000,
+      "p95": 0.05197289791901012,
+      "se": 3.876181737056155e-05,
+      "value": 0.0499379042463442
+    },
+    "ulb_far_conformal_alpha_0.1": {
+      "n": 1000,
+      "p95": 0.10287190663667041,
+      "se": 5.645137965786094e-05,
+      "value": 0.09996558633295838
+    },
+    "ulb_far_full_set_alpha_0.01": {
+      "n": 1000,
+      "value": 0.009979207677165355
+    },
+    "ulb_far_full_set_alpha_0.05": {
+      "n": 1000,
+      "value": 0.04997112275028121
+    },
+    "ulb_far_full_set_alpha_0.1": {
+      "n": 1000,
+      "value": 0.09998307438132732
+    },
+    "ulb_far_naive_alpha_0.01": {
+      "n": 1000,
+      "value": 0.009980297384701912
+    },
+    "ulb_far_naive_alpha_0.05": {
+      "n": 1000,
+      "value": 0.04995491774465692
+    },
+    "ulb_far_naive_alpha_0.1": {
+      "n": 1000,
+      "value": 0.0999820198256468
+    }
+  },
+  "preregistration": "docs/preregistration/m4-conformal.md",
+  "provenance": {
+    "config_hash": "aebec3f4d3057df32b933e8395c2dd54712790082730feddd7c3d067baa95a4a",
+    "data_hash": "81ec06ffbca31807b0f64b71edc4ae509334a08c4ba1f3736024d8e4fd191686",
+    "git_dirty": false,
+    "git_sha": "aefc6e8aed7397715689653174e05c14f2aab143",
+    "python": "3.13.1",
+    "runtime_seconds": 107.37060928344727,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m4-real-data"
+}
