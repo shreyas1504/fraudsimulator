@@ -1,7 +1,7 @@
 # resolve-reqs-3: Resolve REQ-6, REQ-7, REQ-8: portable fixture hash task, task-scoped coverage, agent_sync leaves done branches alone
 
 ## Owner
-cursor  (launch 2, priority 23)
+cursor  (launch 2, priority 24)
 
 ## Depends on
 - agent-ops

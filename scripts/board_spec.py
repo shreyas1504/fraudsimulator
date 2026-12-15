@@ -219,6 +219,30 @@ task(
     min_tests=30,
 )
 task(
+    id="resolve-reqs-5",
+    title="Resolve REQ-10 and REQ-11: single-file coverage by path, x6 acceptance with the upgrades on, X6b",
+    owner="cursor",
+    launch=2,
+    depends_on=["agent-ops"],
+    goal="REQ-10 (the gate measures a single-file coverage path through a generated coverage config, never by importing the module), REQ-11 (x6 acceptance 1 records failures with the upgrades on, x6 pre-registration Result filled with the regression, new pre-registered task x6b-upgrades-e3).",
+    files=[
+        "scripts/run_gate.py",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+        "docs/preregistration/x6-upgrades.md",
+        ".gitignore",
+        "tests/root/test_resolve_reqs_5.py",
+    ],
+    acceptance=[
+        "A card listing a file measures that file by path: covered passes, barely covered fails, never imported counts as 0% (not 'no data'), siblings are not counted, and NumPy tests collect (the REQ-10 reproduction).",
+        "Directory-only cards get the same flags as before.",
+        "The data/raw symlink the merge queue puts in its clean worktree is ignored by git, so the clean-tree check passes.",
+        "The x6 card's acceptance 1 is 'unchanged with the upgrades off; failures with them on recorded', the x6 Result says missed with the regression, and x6b-upgrades-e3 exists with its own pre-registration task.",
+    ],
+    gate_tests=["tests/root/test_resolve_reqs_5.py", "tests/root/test_run_gate_cov.py"],
+    min_tests=15,
+)
+task(
     id="x2b-portable-fixture-hash",
     title="Make the x2b v2 fixture hash platform independent (CI on Linux is red)",
     owner="claude-a",
@@ -265,6 +289,7 @@ PREREG_ORDER = [
     "m6-memos",
     "m2b-metrics",
     "x6-upgrades",
+    "x6b-upgrades-e3",
 ]
 
 # ------------------------------------------------------------------ claude-a: product engine
@@ -470,13 +495,45 @@ task(
         "experiments/x6_upgrades.py",
     ],
     acceptance=[
-        "Interfaces unchanged: all X2 and X3 tests still pass with the upgrades enabled and disabled (feature flags).",
+        "Interfaces unchanged with the upgrades off (the default): all X2 and X3 tests pass. With the upgrades on, the same X2 and X3 tests are run and every failure is recorded in the results file (test id and mechanism); the upgrades stay off by default while any such failure or a regression stands (REQ-11).",
         "Improvement vs launch 1 (north-star catch rate at the same friction budget, latency, false blocks) is a results JSON with CIs; a null or negative result is reported as such.",
         "p99 latency still under 50 ms with the upgrades on.",
     ],
     results=["results/agentguard/x6_upgrades.json"],
     reproduce="{python} experiments/x6_upgrades.py --seed 42",
     cov=["agentguard/layers", "agentguard/decision.py"],
+    min_tests=10,
+)
+
+task(
+    id="x6b-upgrades-e3",
+    title="X6b upgrades re-tested on a fresh split E3 with the three pre-registered fixes",
+    owner="claude-a",
+    launch=3,
+    depends_on=["x6-upgrades"],
+    prereg=True,
+    goal=(
+        "X6 was a pre-registered regression on E2 (REQ-11), so its upgrades stay off. Fix the three mechanisms found in the X6 lab "
+        "notebook, each fixed in the X6b pre-registration before any run: rule-floor step-ups counted separately in the friction "
+        "budget, the isotonic calibrator fitted at a stated deployment base rate instead of the 77%-fraud calibration split, and "
+        "monotone constraints on the XGBoost risk features. Evaluate once on a new split E3 with new seeds; E2 is never reused."
+    ),
+    files=[
+        "agentguard/layers/behavior.py",
+        "agentguard/decision.py",
+        "agentguard/layers/intent.py",
+        "experiments/x6b_upgrades_e3.py",
+        "results/agentguard/x6b_upgrades_e3.json",
+    ],
+    acceptance=[
+        "The E3 split is generated with seeds not used by X3 or X6 and is committed (manifest with hashes) before any upgrade code changes.",
+        "Each of the three fixes is a unit-tested rule fixed by the pre-registration; nothing is chosen on E3.",
+        "With the upgrades off every X2 and X3 test passes; with them on, the X2 and X3 tests pass or each failure is recorded.",
+        "The results file reports non-inferiority, improvement, confirmations, false blocks and p99 latency against launch 1 on E3, with CIs; a regression is reported as one.",
+    ],
+    results=["results/agentguard/x6b_upgrades_e3.json"],
+    reproduce="{python} experiments/x6b_upgrades_e3.py --seed 42",
+    cov=["agentguard/decision.py"],
     min_tests=10,
 )
 
