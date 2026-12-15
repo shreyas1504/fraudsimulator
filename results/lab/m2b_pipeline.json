@@ -1,5 +1,5 @@
 {
-  "created_at": 1797293071.697152,
+  "created_at": 1797296150.648347,
   "data_kind": "simulated",
   "experiment": "m2b_pipeline_bench",
   "limitations": [
@@ -19,20 +19,20 @@
       "baseline": "online store, no broker",
       "n": 20000,
       "unit": "ms",
-      "value": 0.368,
+      "value": 0.354,
       "volatile": true
     },
     "baseline_inprocess_latency_p99_ms": {
       "baseline": "online store, no broker",
       "n": 20000,
       "unit": "ms",
-      "value": 1.378,
+      "value": 1.061,
       "volatile": true
     },
     "bronze_throughput_events_per_second": {
       "n": 210364,
       "unit": "records/s",
-      "value": 2501.1,
+      "value": 2508.6,
       "volatile": true
     },
     "card_events": {
@@ -78,19 +78,24 @@
       "value": 3977
     },
     "latency_p50_ms": {
-      "n": 118256,
+      "samples": "latency_window_samples",
       "unit": "ms",
-      "value": 33515.149,
+      "value": 124758.771,
       "volatile": true
     },
     "latency_p99_ms": {
-      "n": 118256,
+      "samples": "latency_window_samples",
       "unit": "ms",
-      "value": 49537.609,
+      "value": 168918.786,
       "volatile": true
     },
     "latency_thresholds_met": {
       "value": false,
+      "volatile": true
+    },
+    "latency_window_samples": {
+      "unit": "records",
+      "value": 118233,
       "volatile": true
     },
     "malformed_injected": {
@@ -120,13 +125,13 @@
       "baseline": "producer alone, unpaced",
       "n": 210364,
       "unit": "messages/s",
-      "value": 60515.0,
+      "value": 54741.0,
       "volatile": true
     },
     "throughput_events_per_second": {
       "n": 210364,
       "unit": "records/s",
-      "value": 1496.7,
+      "value": 603.3,
       "volatile": true
     },
     "throughput_latency_misses": {
@@ -150,9 +155,9 @@
     "config_hash": "b338447f453ecae58de8c976f7a52be0e1bf786a464493f723d0aff5f760ead6",
     "data_hash": "1c63cdd2222016a0acf99f9f4bdd694d31c42494b0f4109b88ae2906428c42e8",
     "git_dirty": false,
-    "git_sha": "3cae8b274e7078bbc98ae7b9e075ea4e1f9fdeba",
+    "git_sha": "12d4fd01bd4597cd0b31c8dd4b3766ac891c8f31",
     "python": "3.13.1",
-    "runtime_seconds": 192.82,
+    "runtime_seconds": 331.325,
     "seed": 42
   },
   "schema_version": "1.0",
