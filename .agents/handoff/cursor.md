@@ -155,3 +155,12 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   at the frozen simulator's 30% session attack rate; monotone +1 on all 12 L4 features (sign of launch 1's prior weights).
 - Paired difference is against launch 1 calibrated with the same rule; launch 1 with X3's original rule is reported alongside.
 - Also corrected the x6b card's file list (l4_behavior.py, l3_intent.py; the old names did not exist).
+
+## launch2-gate
+- `scripts/launch_gate.py --launch 2`: GO. docs/launch/launch2.md, CHANGELOG [2.0.0], m2b-metrics Result (Overall: partly met;
+  correctness met, throughput and latency missed), ADR-011 to 018 finalized from claude-b's drafts, and
+  docs/runbooks/dagster-checks.md from the runbook draft.
+- launch_gate fix: misses are now read from every `*_met` metric (bool or dict), not only two key names; m2b_pipeline reports
+  its timing misses as `throughput_thresholds_met` / `latency_thresholds_met`, which the old check could not see. Launch 1
+  finds no new misses. ADR_IDS[2] = 011-018, and tests/root/adrs covers them.
+- gen_readme reads `124,758.771` as `758.771`; numbers with decimals are written without thousands separators in docs/launch.
