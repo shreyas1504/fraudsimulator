@@ -1,0 +1,2687 @@
+{
+  "artifacts": [
+    "results/lab/figures/m3_leaderboard_real.png"
+  ],
+  "created_at": 1797311134.929625,
+  "data_kind": "mixed",
+  "experiment": "m3_leaderboard_real",
+  "limitations": [
+    "The simulator ranking says little about real fraud: its attacks and features are modelling assumptions (see the simulator datasheet), so a model that fits them well need not transfer.",
+    "Hyperparameter search is small (8 configurations per model) and equal across models; it favours models that are robust at their defaults.",
+    "The chosen configuration is fitted on the training split only (not refitted on train plus validation), so validation can pick the threshold for the cost metric without leakage.",
+    "Dollar cost uses the single approve/decline threshold chosen on validation with the assumed costs in configs/lab/costs.yaml; review and friction costs enter only in M4.",
+    "Rank stability uses the first 200 of the 1,000 paired bootstrap resamples of the test rows; it measures sampling noise on a fixed test period, not stability across time periods.",
+    "Isolation Forest is unsupervised and sees no labels except through configuration choice on validation PR-AUC.",
+    "ULB covers two days with 492 frauds, so its test split holds few frauds and wide intervals.",
+    "PaySim is itself synthetic; its frauds empty the origin account, an artefact the balance features pick up, so PaySim scores overstate real-world separability."
+  ],
+  "metrics": {
+    "bootstrap_ci_coverage": {
+      "n": 100,
+      "unit": "trials covering the known PR-AUC",
+      "value": 93
+    },
+    "leaderboard": {
+      "value": {
+        "paysim": {
+          "criteria": {
+            "boost_beats_logreg": {
+              "best_boosted": "lightgbm",
+              "gap_pr_auc": 0.2391079329154543,
+              "p_holm": 0.01998001998001998,
+              "pass": true
+            },
+            "contract_pass": true,
+            "isolation_forest_last": {
+              "last": "isolation_forest",
+              "pass": true
+            },
+            "rank_stable": {
+              "mean_tau": 0.9209209978830307,
+              "p5_tau": 0.7999999999999999,
+              "pass": true
+            }
+          },
+          "data_kind": "public_third_party",
+          "events_hash": null,
+          "feature_names": [
+            "log_amount",
+            "oldbalanceOrg",
+            "newbalanceOrig",
+            "oldbalanceDest",
+            "newbalanceDest",
+            "error_balance_orig",
+            "error_balance_dest",
+            "dest_is_merchant",
+            "type_CASH_IN",
+            "type_CASH_OUT",
+            "type_DEBIT",
+            "type_PAYMENT",
+            "type_TRANSFER"
+          ],
+          "frauds": 8213,
+          "input_file": {
+            "matches_manifest": true,
+            "name": "paysim",
+            "path": "data/raw/PS_20174392719_1491204439457_log.csv",
+            "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b"
+          },
+          "pairwise": [
+            {
+              "a": "logreg",
+              "b": "random_forest",
+              "ci_high": -0.22901808135802354,
+              "ci_low": -0.25072052208334655,
+              "diff_pr_auc": -0.23931208407993387,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "xgboost",
+              "ci_high": -0.22874873401426413,
+              "ci_low": -0.2503274384474819,
+              "diff_pr_auc": -0.23900316253854081,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "lightgbm",
+              "ci_high": -0.22880865096198583,
+              "ci_low": -0.25051602501399056,
+              "diff_pr_auc": -0.2391079329154543,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "isolation_forest",
+              "ci_high": 0.762816844182337,
+              "ci_low": 0.7408839804276459,
+              "diff_pr_auc": 0.7524179664947628,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "xgboost",
+              "ci_high": 0.0005328393173409689,
+              "ci_low": 0.00011522440683866819,
+              "diff_pr_auc": 0.00030892154139305905,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "lightgbm",
+              "ci_high": 0.0006147201312474871,
+              "ci_low": -1.1049253700878836e-07,
+              "diff_pr_auc": 0.00020415116447958237,
+              "p_holm": 0.5834165834165834,
+              "p_raw": 0.2917082917082917
+            },
+            {
+              "a": "random_forest",
+              "b": "isolation_forest",
+              "ci_high": 0.9924052065888266,
+              "ci_low": 0.9907889746927175,
+              "diff_pr_auc": 0.9917300505746967,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "xgboost",
+              "b": "lightgbm",
+              "ci_high": 0.00040149562372653595,
+              "ci_low": -0.0004629296648232806,
+              "diff_pr_auc": -0.00010477037691347668,
+              "p_holm": 0.5954045954045954,
+              "p_raw": 0.5954045954045954
+            },
+            {
+              "a": "xgboost",
+              "b": "isolation_forest",
+              "ci_high": 0.9921413896290221,
+              "ci_low": 0.9904495886814889,
+              "diff_pr_auc": 0.9914211290333036,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "lightgbm",
+              "b": "isolation_forest",
+              "ci_high": 0.9922628666357882,
+              "ci_low": 0.9903706182609345,
+              "diff_pr_auc": 0.9915258994102171,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            }
+          ],
+          "prior_floor_pr_auc": 0.0033429624902948786,
+          "rank_stability": {
+            "mean_tau": 0.9209209978830307,
+            "n_resamples": 200,
+            "p5_tau": 0.7999999999999999
+          },
+          "ranking": [
+            {
+              "config": {
+                "class_weight": "balanced_subsample",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "min_samples_leaf": 1,
+                "n_estimators": 200
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 212512.087249435,
+                "ci_low": 23048.46050840692,
+                "n": 1272524,
+                "unit": "USD",
+                "value": 106157.38155036763
+              },
+              "cost_threshold": 0.865,
+              "model": "random_forest",
+              "pr_auc": {
+                "ci_high": 1.0,
+                "ci_low": 0.9999333789101874,
+                "n": 1272524,
+                "unit": "PR-AUC",
+                "value": 0.9999778737785271
+              },
+              "rank": 1,
+              "recall_at_1pct_fpr": {
+                "ci_high": 1.0,
+                "ci_low": 1.0,
+                "n": 1272524,
+                "unit": "recall",
+                "value": 1.0
+              },
+              "search": [
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": null,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 1.0
+                }
+              ]
+            },
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "min_child_samples": 20,
+                "n_estimators": 400,
+                "num_leaves": 63,
+                "scale_pos_weight": 10.0,
+                "subsample": 1.0
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 1055953.8429589537,
+                "ci_low": 292448.5839107946,
+                "n": 1272524,
+                "unit": "USD",
+                "value": 636153.3780109452
+              },
+              "cost_threshold": 0.9999972028809628,
+              "model": "lightgbm",
+              "pr_auc": {
+                "ci_high": 1.0,
+                "ci_low": 0.9993213532228947,
+                "n": 1272524,
+                "unit": "PR-AUC",
+                "value": 0.9997737226140475
+              },
+              "rank": 2,
+              "recall_at_1pct_fpr": {
+                "ci_high": 1.0,
+                "ci_low": 0.9992947813822285,
+                "n": 1272524,
+                "unit": "recall",
+                "value": 0.9997649271274095
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 31,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 1.0
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.9999999999999999
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 1.0
+                }
+              ]
+            },
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "max_depth": 5,
+                "min_child_weight": 5,
+                "n_estimators": 400,
+                "scale_pos_weight": 1.0,
+                "subsample": 0.8
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 943409.9592483127,
+                "ci_low": 244805.60397682086,
+                "n": 1272524,
+                "unit": "USD",
+                "value": 557573.52411428
+              },
+              "cost_threshold": 0.6520915031433105,
+              "model": "xgboost",
+              "pr_auc": {
+                "ci_high": 0.9998687633083945,
+                "ci_low": 0.9994301991106783,
+                "n": 1272524,
+                "unit": "PR-AUC",
+                "value": 0.999668952237134
+              },
+              "rank": 3,
+              "recall_at_1pct_fpr": {
+                "ci_high": 1.0,
+                "ci_low": 1.0,
+                "n": 1272524,
+                "unit": "recall",
+                "value": 1.0
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.9978942307404781
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 1,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.9938355743075941
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.9972363184996336
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.9985414159456703
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.997523186918643
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.9967363647058081
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.9966579006718581
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.9974016548106331
+                }
+              ]
+            },
+            {
+              "config": {
+                "C": 10.0,
+                "class_weight": null
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 2247614.6815030603,
+                "ci_low": 947365.9761132207,
+                "n": 1272524,
+                "unit": "USD",
+                "value": 1585900.3854544198
+              },
+              "cost_threshold": 0.11541303881696126,
+              "model": "logreg",
+              "pr_auc": {
+                "ci_high": 0.7709574763532946,
+                "ci_low": 0.74925777631887,
+                "n": 1272524,
+                "unit": "PR-AUC",
+                "value": 0.7606657896985932
+              },
+              "rank": 4,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.8707099200752233,
+                "ci_low": 0.8507287259050306,
+                "n": 1272524,
+                "unit": "recall",
+                "value": 0.8608368594264222
+              },
+              "search": [
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.6103617123847442
+                },
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.5075684633904479
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.46935414352353505
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.5275305704342984
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.5329785887535228
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.6035060983727033
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.4719617131442035
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.5196487500837046
+                }
+              ]
+            },
+            {
+              "config": {
+                "bootstrap": false,
+                "max_features": 0.5,
+                "max_samples": 256,
+                "n_estimators": 200
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 246222.1263469294,
+                "ci_low": 236051.88379747653,
+                "n": 1272524,
+                "unit": "USD",
+                "value": 240813.42717308277
+              },
+              "cost_threshold": 0.3248244596892644,
+              "model": "isolation_forest",
+              "pr_auc": {
+                "ci_high": 0.009188444181478421,
+                "ci_low": 0.0075855016333041874,
+                "n": 1272524,
+                "unit": "PR-AUC",
+                "value": 0.008247823203830487
+              },
+              "rank": 5,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.05783380347907851,
+                "ci_low": 0.04489304184297132,
+                "n": 1272524,
+                "unit": "recall",
+                "value": 0.05195110484250118
+              },
+              "search": [
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.000989236616554584
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.0009350214883729066
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.0009177953191338978
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.0009177953191338978
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.0008902637338856264
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.0009097815729736819
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.0008686244468950072
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.0009873460584132678
+                }
+              ]
+            }
+          ],
+          "rows": 6362620,
+          "split_rows": {
+            "test": 1272524,
+            "train": 3817572,
+            "validation": 1272524
+          },
+          "status": "ok",
+          "test_frauds": 4254,
+          "train_rows": 66969,
+          "train_rows_before_subsample": 3817572,
+          "train_subsample_rule": {
+            "legit_per_fraud": 20,
+            "seed": 42
+          },
+          "trained_on_subsample": true
+        },
+        "simulator": {
+          "criteria": {
+            "boost_beats_logreg": {
+              "best_boosted": "xgboost",
+              "gap_pr_auc": 0.13983957211951192,
+              "p_holm": 0.01998001998001998,
+              "pass": true
+            },
+            "contract_pass": true,
+            "isolation_forest_last": {
+              "last": "isolation_forest",
+              "pass": true
+            },
+            "rank_stable": {
+              "mean_tau": 0.9969999999999999,
+              "p5_tau": 0.9999999999999999,
+              "pass": true
+            }
+          },
+          "data_kind": "simulated",
+          "events_hash": "72506f2d6c58b053cfd7f005ea3b5ce0becfce5fe7b0e8c113f435ca0b6d016a",
+          "feature_names": [
+            "log_amount",
+            "is_ecom",
+            "is_refund",
+            "hour_sin",
+            "hour_cos",
+            "card_seen_before",
+            "new_country_for_card",
+            "new_device_for_card",
+            "new_ip_for_card",
+            "card_tx_count_1h",
+            "card_tx_count_24h",
+            "card_distinct_devices_24h",
+            "amount_vs_card_median_30d",
+            "has_card_history",
+            "mcc_4121",
+            "mcc_5411",
+            "mcc_5541",
+            "mcc_5732",
+            "mcc_5812",
+            "mcc_5999",
+            "mcc_6051"
+          ],
+          "frauds": 1616,
+          "pairwise": [
+            {
+              "a": "logreg",
+              "b": "random_forest",
+              "ci_high": -0.06547157788610669,
+              "ci_low": -0.13821244629473908,
+              "diff_pr_auc": -0.10184159612584598,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "xgboost",
+              "ci_high": -0.10287657523142649,
+              "ci_low": -0.17565104227071082,
+              "diff_pr_auc": -0.13983957211951192,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "lightgbm",
+              "ci_high": -0.0924699216288317,
+              "ci_low": -0.16552394326319647,
+              "diff_pr_auc": -0.12884561710358144,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "isolation_forest",
+              "ci_high": 0.3455191444528319,
+              "ci_low": 0.24024662751003853,
+              "diff_pr_auc": 0.2930960478441203,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "xgboost",
+              "ci_high": -0.023239795527773666,
+              "ci_low": -0.054673710676303076,
+              "diff_pr_auc": -0.037997975993665944,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "lightgbm",
+              "ci_high": -0.013415428512216322,
+              "ci_low": -0.04148867721691149,
+              "diff_pr_auc": -0.027004020977735466,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "isolation_forest",
+              "ci_high": 0.4539455439177615,
+              "ci_low": 0.335124234845026,
+              "diff_pr_auc": 0.3949376439699663,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "xgboost",
+              "b": "lightgbm",
+              "ci_high": 0.022859801713980145,
+              "ci_low": -0.0008757296749384441,
+              "diff_pr_auc": 0.010993955015930479,
+              "p_holm": 0.07592407592407592,
+              "p_raw": 0.07592407592407592
+            },
+            {
+              "a": "xgboost",
+              "b": "isolation_forest",
+              "ci_high": 0.492587086534899,
+              "ci_low": 0.3718770005813261,
+              "diff_pr_auc": 0.4329356199636322,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "lightgbm",
+              "b": "isolation_forest",
+              "ci_high": 0.48276831262704406,
+              "ci_low": 0.3597456131796368,
+              "diff_pr_auc": 0.42194166494770174,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            }
+          ],
+          "prior_floor_pr_auc": 0.0063926066032992555,
+          "rank_stability": {
+            "mean_tau": 0.9969999999999999,
+            "n_resamples": 200,
+            "p5_tau": 0.9999999999999999
+          },
+          "ranking": [
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "max_depth": 5,
+                "min_child_weight": 5,
+                "n_estimators": 400,
+                "scale_pos_weight": 1.0,
+                "subsample": 0.8
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 9308.842447386693,
+                "ci_low": 3568.8056360284436,
+                "n": 41767,
+                "unit": "USD",
+                "value": 6305.8922115545765
+              },
+              "cost_threshold": 0.05579696223139763,
+              "model": "xgboost",
+              "pr_auc": {
+                "ci_high": 0.9186738521032718,
+                "ci_low": 0.8572272724531114,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.8891240728665338
+              },
+              "rank": 1,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.947565543071161,
+                "ci_low": 0.8838951310861424,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.9176029962546817
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.872140276712478
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 1,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.872403701121056
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8719118439868262
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8773965666515634
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8702356779106871
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8547536371410999
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8674518094765113
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8760161722943912
+                }
+              ]
+            },
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "min_child_samples": 20,
+                "n_estimators": 400,
+                "num_leaves": 63,
+                "scale_pos_weight": 1.0,
+                "subsample": 0.8
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 9858.136267866976,
+                "ci_low": 3995.546424210502,
+                "n": 41767,
+                "unit": "USD",
+                "value": 6768.451169583643
+              },
+              "cost_threshold": 0.010752476950841361,
+              "model": "lightgbm",
+              "pr_auc": {
+                "ci_high": 0.9103198989965386,
+                "ci_low": 0.8436626483954933,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.8781301178506034
+              },
+              "rank": 2,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.9438202247191011,
+                "ci_low": 0.8764044943820225,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.9101123595505618
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8594818934640616
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8673058779889293
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.840746160515037
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 31,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8680154752849165
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.858298498837914
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.5709712914712143
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.8501340566795261
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.8730004769573253
+                }
+              ]
+            },
+            {
+              "config": {
+                "class_weight": "balanced_subsample",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "min_samples_leaf": 1,
+                "n_estimators": 200
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 11512.373165417672,
+                "ci_low": 5540.460890176455,
+                "n": 41767,
+                "unit": "USD",
+                "value": 8295.723896856369
+              },
+              "cost_threshold": 0.045,
+              "model": "random_forest",
+              "pr_auc": {
+                "ci_high": 0.8868382431682964,
+                "ci_low": 0.8133481286862455,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.8511260968728679
+              },
+              "rank": 3,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.9213483146067416,
+                "ci_low": 0.8389513108614233,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.8764044943820225
+              },
+              "search": [
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": null,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8516005896758112
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.7885190589993144
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8000522003768731
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8194871012721802
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.8024093233615118
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.7869678815271177
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.77516611374112
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.7880852146214343
+                }
+              ]
+            },
+            {
+              "config": {
+                "C": 1.0,
+                "class_weight": null
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 11777.316661479157,
+                "ci_low": 5918.023140278211,
+                "n": 41767,
+                "unit": "USD",
+                "value": 8737.833696458927
+              },
+              "cost_threshold": 0.06647290268197525,
+              "model": "logreg",
+              "pr_auc": {
+                "ci_high": 0.7926636417612013,
+                "ci_low": 0.7020038174789177,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.7492845007470219
+              },
+              "rank": 4,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.8352059925093633,
+                "ci_low": 0.7378277153558053,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.7827715355805244
+              },
+              "search": [
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.7490814291758885
+                },
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7485311651679193
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7457752895631358
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7485913994392406
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.7475855458488516
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.749108913704998
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.7375187989076065
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7481114795800835
+                }
+              ]
+            },
+            {
+              "config": {
+                "bootstrap": false,
+                "max_features": 0.5,
+                "max_samples": 1024,
+                "n_estimators": 100
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 14103.412921684585,
+                "ci_low": 7837.602772523763,
+                "n": 41767,
+                "unit": "USD",
+                "value": 10813.814734120237
+              },
+              "cost_threshold": 0.940043698225428,
+              "model": "isolation_forest",
+              "pr_auc": {
+                "ci_high": 0.5171898415794652,
+                "ci_low": 0.39192075474032684,
+                "n": 41767,
+                "unit": "PR-AUC",
+                "value": 0.4561884529029016
+              },
+              "rank": 5,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.700374531835206,
+                "ci_low": 0.5805243445692884,
+                "n": 41767,
+                "unit": "recall",
+                "value": 0.6404494382022472
+              },
+              "search": [
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.388182969694227
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.4638981064316953
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.29393353219750795
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.29393353219750795
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.23822264957712166
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.479076108522701
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.5392729457360195
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.38417712853273195
+                }
+              ]
+            }
+          ],
+          "rows": 208836,
+          "split_rows": {
+            "test": 41767,
+            "train": 125302,
+            "validation": 41767
+          },
+          "status": "ok",
+          "test_frauds": 267,
+          "train_rows": 125302,
+          "train_rows_before_subsample": 125302,
+          "train_subsample_rule": null,
+          "trained_on_subsample": false
+        },
+        "ulb": {
+          "criteria": {
+            "boost_beats_logreg": {
+              "best_boosted": "xgboost",
+              "gap_pr_auc": 0.04688780459993336,
+              "p_holm": 1.0,
+              "pass": false
+            },
+            "contract_pass": true,
+            "isolation_forest_last": {
+              "last": "isolation_forest",
+              "pass": true
+            },
+            "rank_stable": {
+              "mean_tau": 0.821,
+              "p5_tau": 0.5900000000000002,
+              "pass": true
+            }
+          },
+          "data_kind": "public_third_party",
+          "events_hash": null,
+          "feature_names": [
+            "V1",
+            "V2",
+            "V3",
+            "V4",
+            "V5",
+            "V6",
+            "V7",
+            "V8",
+            "V9",
+            "V10",
+            "V11",
+            "V12",
+            "V13",
+            "V14",
+            "V15",
+            "V16",
+            "V17",
+            "V18",
+            "V19",
+            "V20",
+            "V21",
+            "V22",
+            "V23",
+            "V24",
+            "V25",
+            "V26",
+            "V27",
+            "V28",
+            "Amount"
+          ],
+          "frauds": 492,
+          "input_file": {
+            "matches_manifest": true,
+            "name": "ulb",
+            "path": "data/raw/creditcard.csv",
+            "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+          },
+          "pairwise": [
+            {
+              "a": "logreg",
+              "b": "random_forest",
+              "ci_high": 0.023117150508548935,
+              "ci_low": -0.12120064250186398,
+              "diff_pr_auc": -0.0460738443298101,
+              "p_holm": 1.0,
+              "p_raw": 0.4155844155844156
+            },
+            {
+              "a": "logreg",
+              "b": "xgboost",
+              "ci_high": 0.014983572503125077,
+              "ci_low": -0.11286331735693578,
+              "diff_pr_auc": -0.04688780459993336,
+              "p_holm": 1.0,
+              "p_raw": 0.33966033966033965
+            },
+            {
+              "a": "logreg",
+              "b": "lightgbm",
+              "ci_high": 0.450172779698815,
+              "ci_low": 0.2693935637425879,
+              "diff_pr_auc": 0.35423703749882757,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "logreg",
+              "b": "isolation_forest",
+              "ci_high": 0.7971727077813822,
+              "ci_low": 0.6022983526630111,
+              "diff_pr_auc": 0.6958891602846631,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "xgboost",
+              "ci_high": 0.0288472824954744,
+              "ci_low": -0.031095570172414277,
+              "diff_pr_auc": -0.0008139602701232596,
+              "p_holm": 1.0,
+              "p_raw": 0.9230769230769231
+            },
+            {
+              "a": "random_forest",
+              "b": "lightgbm",
+              "ci_high": 0.46848125620429254,
+              "ci_low": 0.32992246146537735,
+              "diff_pr_auc": 0.40031088182863767,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "random_forest",
+              "b": "isolation_forest",
+              "ci_high": 0.8124995210082772,
+              "ci_low": 0.6576755787450761,
+              "diff_pr_auc": 0.7419630046144732,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "xgboost",
+              "b": "lightgbm",
+              "ci_high": 0.4681070800281154,
+              "ci_low": 0.3318228215719344,
+              "diff_pr_auc": 0.4011248420987609,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "xgboost",
+              "b": "isolation_forest",
+              "ci_high": 0.815712798572644,
+              "ci_low": 0.6616368922518366,
+              "diff_pr_auc": 0.7427769648845964,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            },
+            {
+              "a": "lightgbm",
+              "b": "isolation_forest",
+              "ci_high": 0.4235641598358407,
+              "ci_low": 0.25829916016987586,
+              "diff_pr_auc": 0.3416521227858355,
+              "p_holm": 0.01998001998001998,
+              "p_raw": 0.001998001998001998
+            }
+          ],
+          "prior_floor_pr_auc": 0.0013166903670932743,
+          "rank_stability": {
+            "mean_tau": 0.821,
+            "n_resamples": 200,
+            "p5_tau": 0.5900000000000002
+          },
+          "ranking": [
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "max_depth": 5,
+                "min_child_weight": 5,
+                "n_estimators": 400,
+                "scale_pos_weight": 1.0,
+                "subsample": 0.8
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 1264.8211934481485,
+                "ci_low": 195.22322290690124,
+                "n": 56961,
+                "unit": "USD",
+                "value": 671.6191780340934
+              },
+              "cost_threshold": 0.6270219683647156,
+              "model": "xgboost",
+              "pr_auc": {
+                "ci_high": 0.8705648525879849,
+                "ci_low": 0.7035758039620147,
+                "n": 56961,
+                "unit": "PR-AUC",
+                "value": 0.7916672646725488
+              },
+              "rank": 1,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.9333333333333333,
+                "ci_low": 0.7866666666666666,
+                "n": 56961,
+                "unit": "recall",
+                "value": 0.8666666666666667
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.7655864195324346
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 1,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.725412205947737
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.7771502954887214
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 5,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.7869294862938095
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.7766315019970172
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 3,
+                    "min_child_weight": 5,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.771944743944042
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.1,
+                    "max_depth": 7,
+                    "min_child_weight": 5,
+                    "n_estimators": 400,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.7792963880738548
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "max_depth": 7,
+                    "min_child_weight": 1,
+                    "n_estimators": 200,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.7816157952781154
+                }
+              ]
+            },
+            {
+              "config": {
+                "class_weight": "balanced_subsample",
+                "max_depth": 8,
+                "max_features": 0.5,
+                "min_samples_leaf": 20,
+                "n_estimators": 100
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 1373.0681957830795,
+                "ci_low": 282.36345920893245,
+                "n": 56961,
+                "unit": "USD",
+                "value": 765.1375502536822
+              },
+              "cost_threshold": 0.703550004643384,
+              "model": "random_forest",
+              "pr_auc": {
+                "ci_high": 0.8675718905390835,
+                "ci_low": 0.7039812118552167,
+                "n": 56961,
+                "unit": "PR-AUC",
+                "value": 0.7908533044024255
+              },
+              "rank": 2,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.9466666666666667,
+                "ci_low": 0.8,
+                "n": 56961,
+                "unit": "recall",
+                "value": 0.88
+              },
+              "search": [
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": null,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.7612849257723769
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.7629972921370194
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.7200253090743937
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 20,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.7647615710694148
+                },
+                {
+                  "config": {
+                    "class_weight": null,
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.7621223293488603
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 5,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.7536062438375201
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 8,
+                    "max_features": 0.5,
+                    "min_samples_leaf": 20,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.7654158839487566
+                },
+                {
+                  "config": {
+                    "class_weight": "balanced_subsample",
+                    "max_depth": 16,
+                    "max_features": "sqrt",
+                    "min_samples_leaf": 1,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.7642667559052365
+                }
+              ]
+            },
+            {
+              "config": {
+                "C": 10.0,
+                "class_weight": "balanced"
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 1183.6655782026296,
+                "ci_low": 202.31882340548796,
+                "n": 56961,
+                "unit": "USD",
+                "value": 598.9501588806377
+              },
+              "cost_threshold": 0.9999875045139692,
+              "model": "logreg",
+              "pr_auc": {
+                "ci_high": 0.8559013959274516,
+                "ci_low": 0.6456718121640135,
+                "n": 56961,
+                "unit": "PR-AUC",
+                "value": 0.7447794600726154
+              },
+              "rank": 3,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.9333333333333333,
+                "ci_low": 0.7866666666666666,
+                "n": 56961,
+                "unit": "recall",
+                "value": 0.8666666666666667
+              },
+              "search": [
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.6505336663766258
+                },
+                {
+                  "config": {
+                    "C": 10.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7724889240751002
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7457021362883283
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7724831909743405
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.6366862190985358
+                },
+                {
+                  "config": {
+                    "C": 1.0,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.6507160655709524
+                },
+                {
+                  "config": {
+                    "C": 0.01,
+                    "class_weight": null
+                  },
+                  "val_pr_auc": 0.674024814329123
+                },
+                {
+                  "config": {
+                    "C": 0.1,
+                    "class_weight": "balanced"
+                  },
+                  "val_pr_auc": 0.7691381700361015
+                }
+              ]
+            },
+            {
+              "config": {
+                "colsample_bytree": 0.8,
+                "learning_rate": 0.05,
+                "min_child_samples": 20,
+                "n_estimators": 400,
+                "num_leaves": 63,
+                "scale_pos_weight": 1.0,
+                "subsample": 0.8
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 1211.895946349256,
+                "ci_low": 303.53535752532434,
+                "n": 56961,
+                "unit": "USD",
+                "value": 673.8751075297133
+              },
+              "cost_threshold": 1.0,
+              "model": "lightgbm",
+              "pr_auc": {
+                "ci_high": 0.4828454330303732,
+                "ci_low": 0.3010154568624479,
+                "n": 56961,
+                "unit": "PR-AUC",
+                "value": 0.39054242257378785
+              },
+              "rank": 4,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.8266666666666667,
+                "ci_low": 0.6266666666666667,
+                "n": 56961,
+                "unit": "recall",
+                "value": 0.7333333333333333
+              },
+              "search": [
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.06185304785465935
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.1920433664973885
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.10720481203285054
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 31,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.0076605276212031595
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 1.0,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 50,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.15437463224546136
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 20,
+                    "n_estimators": 200,
+                    "num_leaves": 15,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.05528857529733781
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.1,
+                    "min_child_samples": 50,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 10.0,
+                    "subsample": 1.0
+                  },
+                  "val_pr_auc": 0.10720481203285054
+                },
+                {
+                  "config": {
+                    "colsample_bytree": 0.8,
+                    "learning_rate": 0.05,
+                    "min_child_samples": 20,
+                    "n_estimators": 400,
+                    "num_leaves": 63,
+                    "scale_pos_weight": 1.0,
+                    "subsample": 0.8
+                  },
+                  "val_pr_auc": 0.2908083943694225
+                }
+              ]
+            },
+            {
+              "config": {
+                "bootstrap": true,
+                "max_features": 1.0,
+                "max_samples": 1024,
+                "n_estimators": 100
+              },
+              "contract_ok": true,
+              "cost_per_10k": {
+                "ci_high": 2207.300038622917,
+                "ci_low": 666.4302768560946,
+                "n": 56961,
+                "unit": "USD",
+                "value": 1356.9389582345814
+              },
+              "cost_threshold": "inf",
+              "model": "isolation_forest",
+              "pr_auc": {
+                "ci_high": 0.06424021999591373,
+                "ci_low": 0.03864706731639476,
+                "n": 56961,
+                "unit": "PR-AUC",
+                "value": 0.048890299787952354
+              },
+              "rank": 5,
+              "recall_at_1pct_fpr": {
+                "ci_high": 0.64,
+                "ci_low": 0.41333333333333333,
+                "n": 56961,
+                "unit": "recall",
+                "value": 0.52
+              },
+              "search": [
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.02372191809970292
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.026778689995941567
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.025492697187458703
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.025492697187458703
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": "auto",
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.023552941518990837
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 1.0,
+                    "max_samples": 1024,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.026651846913728357
+                },
+                {
+                  "config": {
+                    "bootstrap": false,
+                    "max_features": 0.5,
+                    "max_samples": 1024,
+                    "n_estimators": 100
+                  },
+                  "val_pr_auc": 0.018158698172145295
+                },
+                {
+                  "config": {
+                    "bootstrap": true,
+                    "max_features": 0.5,
+                    "max_samples": 256,
+                    "n_estimators": 200
+                  },
+                  "val_pr_auc": 0.023686929941690523
+                }
+              ]
+            }
+          ],
+          "rows": 284807,
+          "split_rows": {
+            "test": 56961,
+            "train": 170884,
+            "validation": 56962
+          },
+          "status": "ok",
+          "test_frauds": 75,
+          "train_rows": 170884,
+          "train_rows_before_subsample": 170884,
+          "train_subsample_rule": null,
+          "trained_on_subsample": false
+        }
+      }
+    },
+    "paysim_isolation_forest_cost_per_10k": {
+      "ci_high": 246222.1263469294,
+      "ci_low": 236051.88379747653,
+      "n": 1272524,
+      "unit": "USD",
+      "value": 240813.42717308277
+    },
+    "paysim_isolation_forest_pr_auc": {
+      "ci_high": 0.009188444181478421,
+      "ci_low": 0.0075855016333041874,
+      "n": 1272524,
+      "unit": "PR-AUC",
+      "value": 0.008247823203830487
+    },
+    "paysim_isolation_forest_recall_at_1pct_fpr": {
+      "ci_high": 0.05783380347907851,
+      "ci_low": 0.04489304184297132,
+      "n": 1272524,
+      "unit": "recall",
+      "value": 0.05195110484250118
+    },
+    "paysim_lightgbm_cost_per_10k": {
+      "ci_high": 1055953.8429589537,
+      "ci_low": 292448.5839107946,
+      "n": 1272524,
+      "unit": "USD",
+      "value": 636153.3780109452
+    },
+    "paysim_lightgbm_pr_auc": {
+      "ci_high": 1.0,
+      "ci_low": 0.9993213532228947,
+      "n": 1272524,
+      "unit": "PR-AUC",
+      "value": 0.9997737226140475
+    },
+    "paysim_lightgbm_recall_at_1pct_fpr": {
+      "ci_high": 1.0,
+      "ci_low": 0.9992947813822285,
+      "n": 1272524,
+      "unit": "recall",
+      "value": 0.9997649271274095
+    },
+    "paysim_logreg_cost_per_10k": {
+      "ci_high": 2247614.6815030603,
+      "ci_low": 947365.9761132207,
+      "n": 1272524,
+      "unit": "USD",
+      "value": 1585900.3854544198
+    },
+    "paysim_logreg_pr_auc": {
+      "ci_high": 0.7709574763532946,
+      "ci_low": 0.74925777631887,
+      "n": 1272524,
+      "unit": "PR-AUC",
+      "value": 0.7606657896985932
+    },
+    "paysim_logreg_recall_at_1pct_fpr": {
+      "ci_high": 0.8707099200752233,
+      "ci_low": 0.8507287259050306,
+      "n": 1272524,
+      "unit": "recall",
+      "value": 0.8608368594264222
+    },
+    "paysim_prior_floor_pr_auc": {
+      "n": 1272524,
+      "unit": "PR-AUC",
+      "value": 0.0033429624902948786
+    },
+    "paysim_random_forest_cost_per_10k": {
+      "ci_high": 212512.087249435,
+      "ci_low": 23048.46050840692,
+      "n": 1272524,
+      "unit": "USD",
+      "value": 106157.38155036763
+    },
+    "paysim_random_forest_pr_auc": {
+      "ci_high": 1.0,
+      "ci_low": 0.9999333789101874,
+      "n": 1272524,
+      "unit": "PR-AUC",
+      "value": 0.9999778737785271
+    },
+    "paysim_random_forest_recall_at_1pct_fpr": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n": 1272524,
+      "unit": "recall",
+      "value": 1.0
+    },
+    "paysim_rank_stability_mean_tau": {
+      "n": 200,
+      "value": 0.9209209978830307
+    },
+    "paysim_winner": {
+      "value": "random_forest"
+    },
+    "paysim_xgboost_cost_per_10k": {
+      "ci_high": 943409.9592483127,
+      "ci_low": 244805.60397682086,
+      "n": 1272524,
+      "unit": "USD",
+      "value": 557573.52411428
+    },
+    "paysim_xgboost_pr_auc": {
+      "ci_high": 0.9998687633083945,
+      "ci_low": 0.9994301991106783,
+      "n": 1272524,
+      "unit": "PR-AUC",
+      "value": 0.999668952237134
+    },
+    "paysim_xgboost_recall_at_1pct_fpr": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n": 1272524,
+      "unit": "recall",
+      "value": 1.0
+    },
+    "preregistered_criteria": {
+      "value": {
+        "global": {
+          "coverage": {
+            "covered": 93,
+            "pass": true,
+            "trials": 100
+          },
+          "holm_hand_example": true
+        },
+        "paysim": {
+          "boost_beats_logreg": {
+            "best_boosted": "lightgbm",
+            "gap_pr_auc": 0.2391079329154543,
+            "p_holm": 0.01998001998001998,
+            "pass": true
+          },
+          "contract_pass": true,
+          "isolation_forest_last": {
+            "last": "isolation_forest",
+            "pass": true
+          },
+          "rank_stable": {
+            "mean_tau": 0.9209209978830307,
+            "p5_tau": 0.7999999999999999,
+            "pass": true
+          }
+        },
+        "simulator": {
+          "boost_beats_logreg": {
+            "best_boosted": "xgboost",
+            "gap_pr_auc": 0.13983957211951192,
+            "p_holm": 0.01998001998001998,
+            "pass": true
+          },
+          "contract_pass": true,
+          "isolation_forest_last": {
+            "last": "isolation_forest",
+            "pass": true
+          },
+          "rank_stable": {
+            "mean_tau": 0.9969999999999999,
+            "p5_tau": 0.9999999999999999,
+            "pass": true
+          }
+        },
+        "ulb": {
+          "boost_beats_logreg": {
+            "best_boosted": "xgboost",
+            "gap_pr_auc": 0.04688780459993336,
+            "p_holm": 1.0,
+            "pass": false
+          },
+          "contract_pass": true,
+          "isolation_forest_last": {
+            "last": "isolation_forest",
+            "pass": true
+          },
+          "rank_stable": {
+            "mean_tau": 0.821,
+            "p5_tau": 0.5900000000000002,
+            "pass": true
+          }
+        }
+      }
+    },
+    "simulator_isolation_forest_cost_per_10k": {
+      "ci_high": 14103.412921684585,
+      "ci_low": 7837.602772523763,
+      "n": 41767,
+      "unit": "USD",
+      "value": 10813.814734120237
+    },
+    "simulator_isolation_forest_pr_auc": {
+      "ci_high": 0.5171898415794652,
+      "ci_low": 0.39192075474032684,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.4561884529029016
+    },
+    "simulator_isolation_forest_recall_at_1pct_fpr": {
+      "ci_high": 0.700374531835206,
+      "ci_low": 0.5805243445692884,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.6404494382022472
+    },
+    "simulator_lightgbm_cost_per_10k": {
+      "ci_high": 9858.136267866976,
+      "ci_low": 3995.546424210502,
+      "n": 41767,
+      "unit": "USD",
+      "value": 6768.451169583643
+    },
+    "simulator_lightgbm_pr_auc": {
+      "ci_high": 0.9103198989965386,
+      "ci_low": 0.8436626483954933,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.8781301178506034
+    },
+    "simulator_lightgbm_recall_at_1pct_fpr": {
+      "ci_high": 0.9438202247191011,
+      "ci_low": 0.8764044943820225,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.9101123595505618
+    },
+    "simulator_logreg_cost_per_10k": {
+      "ci_high": 11777.316661479157,
+      "ci_low": 5918.023140278211,
+      "n": 41767,
+      "unit": "USD",
+      "value": 8737.833696458927
+    },
+    "simulator_logreg_pr_auc": {
+      "ci_high": 0.7926636417612013,
+      "ci_low": 0.7020038174789177,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.7492845007470219
+    },
+    "simulator_logreg_recall_at_1pct_fpr": {
+      "ci_high": 0.8352059925093633,
+      "ci_low": 0.7378277153558053,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.7827715355805244
+    },
+    "simulator_prior_floor_pr_auc": {
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.0063926066032992555
+    },
+    "simulator_random_forest_cost_per_10k": {
+      "ci_high": 11512.373165417672,
+      "ci_low": 5540.460890176455,
+      "n": 41767,
+      "unit": "USD",
+      "value": 8295.723896856369
+    },
+    "simulator_random_forest_pr_auc": {
+      "ci_high": 0.8868382431682964,
+      "ci_low": 0.8133481286862455,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.8511260968728679
+    },
+    "simulator_random_forest_recall_at_1pct_fpr": {
+      "ci_high": 0.9213483146067416,
+      "ci_low": 0.8389513108614233,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.8764044943820225
+    },
+    "simulator_rank_stability_mean_tau": {
+      "n": 200,
+      "value": 0.9969999999999999
+    },
+    "simulator_winner": {
+      "value": "xgboost"
+    },
+    "simulator_xgboost_cost_per_10k": {
+      "ci_high": 9308.842447386693,
+      "ci_low": 3568.8056360284436,
+      "n": 41767,
+      "unit": "USD",
+      "value": 6305.8922115545765
+    },
+    "simulator_xgboost_pr_auc": {
+      "ci_high": 0.9186738521032718,
+      "ci_low": 0.8572272724531114,
+      "n": 41767,
+      "unit": "PR-AUC",
+      "value": 0.8891240728665338
+    },
+    "simulator_xgboost_recall_at_1pct_fpr": {
+      "ci_high": 0.947565543071161,
+      "ci_low": 0.8838951310861424,
+      "n": 41767,
+      "unit": "recall",
+      "value": 0.9176029962546817
+    },
+    "ulb_isolation_forest_cost_per_10k": {
+      "ci_high": 2207.300038622917,
+      "ci_low": 666.4302768560946,
+      "n": 56961,
+      "unit": "USD",
+      "value": 1356.9389582345814
+    },
+    "ulb_isolation_forest_pr_auc": {
+      "ci_high": 0.06424021999591373,
+      "ci_low": 0.03864706731639476,
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.048890299787952354
+    },
+    "ulb_isolation_forest_recall_at_1pct_fpr": {
+      "ci_high": 0.64,
+      "ci_low": 0.41333333333333333,
+      "n": 56961,
+      "unit": "recall",
+      "value": 0.52
+    },
+    "ulb_lightgbm_cost_per_10k": {
+      "ci_high": 1211.895946349256,
+      "ci_low": 303.53535752532434,
+      "n": 56961,
+      "unit": "USD",
+      "value": 673.8751075297133
+    },
+    "ulb_lightgbm_pr_auc": {
+      "ci_high": 0.4828454330303732,
+      "ci_low": 0.3010154568624479,
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.39054242257378785
+    },
+    "ulb_lightgbm_recall_at_1pct_fpr": {
+      "ci_high": 0.8266666666666667,
+      "ci_low": 0.6266666666666667,
+      "n": 56961,
+      "unit": "recall",
+      "value": 0.7333333333333333
+    },
+    "ulb_logreg_cost_per_10k": {
+      "ci_high": 1183.6655782026296,
+      "ci_low": 202.31882340548796,
+      "n": 56961,
+      "unit": "USD",
+      "value": 598.9501588806377
+    },
+    "ulb_logreg_pr_auc": {
+      "ci_high": 0.8559013959274516,
+      "ci_low": 0.6456718121640135,
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.7447794600726154
+    },
+    "ulb_logreg_recall_at_1pct_fpr": {
+      "ci_high": 0.9333333333333333,
+      "ci_low": 0.7866666666666666,
+      "n": 56961,
+      "unit": "recall",
+      "value": 0.8666666666666667
+    },
+    "ulb_prior_floor_pr_auc": {
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.0013166903670932743
+    },
+    "ulb_random_forest_cost_per_10k": {
+      "ci_high": 1373.0681957830795,
+      "ci_low": 282.36345920893245,
+      "n": 56961,
+      "unit": "USD",
+      "value": 765.1375502536822
+    },
+    "ulb_random_forest_pr_auc": {
+      "ci_high": 0.8675718905390835,
+      "ci_low": 0.7039812118552167,
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.7908533044024255
+    },
+    "ulb_random_forest_recall_at_1pct_fpr": {
+      "ci_high": 0.9466666666666667,
+      "ci_low": 0.8,
+      "n": 56961,
+      "unit": "recall",
+      "value": 0.88
+    },
+    "ulb_rank_stability_mean_tau": {
+      "n": 200,
+      "value": 0.821
+    },
+    "ulb_winner": {
+      "value": "xgboost"
+    },
+    "ulb_xgboost_cost_per_10k": {
+      "ci_high": 1264.8211934481485,
+      "ci_low": 195.22322290690124,
+      "n": 56961,
+      "unit": "USD",
+      "value": 671.6191780340934
+    },
+    "ulb_xgboost_pr_auc": {
+      "ci_high": 0.8705648525879849,
+      "ci_low": 0.7035758039620147,
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.7916672646725488
+    },
+    "ulb_xgboost_recall_at_1pct_fpr": {
+      "ci_high": 0.9333333333333333,
+      "ci_low": 0.7866666666666666,
+      "n": 56961,
+      "unit": "recall",
+      "value": 0.8666666666666667
+    }
+  },
+  "preregistration": "docs/preregistration/m3-leaderboard.md",
+  "provenance": {
+    "config_hash": "47f4bdd60ee8d6f3748bc4374e7a691be3d64a479fe3ebdfbdd3ec55d8320f78",
+    "data_hash": "5b755ee63e97d6c2ad587d71e83311c5d64989bb40b24585f60dac77a91153be",
+    "git_dirty": false,
+    "git_sha": "a92528cae2e66ebe10f16b83ea7a293aaa117932",
+    "python": "3.13.1",
+    "runtime_seconds": 1138.2389028072357,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m3-real-data"
+}
