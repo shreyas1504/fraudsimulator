@@ -8,7 +8,7 @@ time-ordered training split; the top ``alert_share`` of the remaining (validatio
 by probability are the alerts. Each simulation seed draws a non-homogeneous Poisson arrival
 stream (hourly rates follow the simulator's hour-of-day profile), samples alerts from the pool
 and draws exponential review times; every policy then runs on those identical arrivals.
-If the pre-registered validity check fails, policy results are withheld (pre-registration).
+If the validity check (amendment A1 of the pre-registration) fails, policy results are withheld.
 """
 
 from __future__ import annotations
@@ -182,67 +182,73 @@ def _gain(a: np.ndarray, b: np.ndarray, idx: np.ndarray, alpha: float) -> dict[s
     return {"value": float(point), "ci_low": lo, "ci_high": hi}
 
 
-def _validity(cfg: dict[str, Any], seed: int) -> dict[str, Any]:
-    v = cfg["validity"]
-    rows = [
-        mmc_check(rho, v["mu"], v["c"], v["n_arrivals"], v["warmup"], derived_seed(seed, 3000 + i))
-        for i, rho in enumerate(v["rho"])
-    ]
-    for r in rows:
-        r["pass"] = bool(r["rel_error"] <= v["tolerance"])
-    sv = cfg["supplementary_validity"]
-    supp = []
-    for i, rho in enumerate(v["rho"]):
-        errs = [
-            mmc_check(
-                rho,
-                v["mu"],
-                v["c"],
-                sv["n_arrivals"],
-                v["warmup"],
-                derived_seed(seed, 4000 + 10 * i + s),
+def amended_validity(v: dict[str, Any]) -> dict[str, Any]:
+    """Criterion 1 as amended (A1 in docs/preregistration/m5-queue.md).
+
+    Per setting, ``runs`` independent M/M/c runs (random order) on the fixed validity seeds; the
+    setting passes when the mean signed relative error of the simulated mean wait against Erlang C
+    is within +/- ``tolerance``. Every run's signed error, the mean and its standard error are kept.
+    """
+    seeds = [int(s) for s in v["seeds"]]
+    if len(seeds) != int(v["runs"]):
+        raise ValueError(f"validity: {len(seeds)} seeds for {v['runs']} runs (amendment A1)")
+    settings = []
+    for rho in v["rho"]:
+        errs = []
+        for s in seeds:
+            r = mmc_check(rho, v["mu"], v["c"], v["n_arrivals"], v["warmup"], s)
+            errs.append(
+                (r["simulated_wait_hours"] - r["erlang_c_wait_hours"]) / r["erlang_c_wait_hours"]
             )
-            for s in range(sv["seeds"])
-        ]
-        supp.append(
+        e = np.array(errs)
+        mean = float(e.mean())
+        se = float(e.std(ddof=1) / np.sqrt(len(e))) if len(e) > 1 else float("nan")
+        settings.append(
             {
                 "rho": rho,
-                "n_arrivals": sv["n_arrivals"],
-                "signed_rel_errors": [
-                    (e["simulated_wait_hours"] - e["erlang_c_wait_hours"])
-                    / e["erlang_c_wait_hours"]
-                    for e in errs
-                ],
-            }
-        )
-    # Power of the pre-registered check itself: how often a 100,000-arrival run lands within the
-    # tolerance across independent seeds (a correct engine should pass most of the time).
-    power = []
-    for i, rho in enumerate(v["rho"]):
-        errs = [
-            mmc_check(
-                rho,
-                v["mu"],
-                v["c"],
-                v["n_arrivals"],
-                v["warmup"],
-                derived_seed(seed, 6000 + 100 * i + s),
-            )["rel_error"]
-            for s in range(int(sv["power_seeds"]))
-        ]
-        power.append(
-            {
-                "rho": rho,
-                "seeds": len(errs),
-                "pass_rate": float(np.mean(np.array(errs) <= v["tolerance"])),
+                "c": v["c"],
+                "mu": v["mu"],
+                "n_arrivals": v["n_arrivals"],
+                "warmup": v["warmup"],
+                "seeds": seeds,
+                "signed_rel_errors": [float(x) for x in e],
+                "mean_signed_rel_error": mean,
+                "standard_error": se,
+                "pass": bool(abs(mean) <= v["tolerance"]),
             }
         )
     return {
+        "amendment": v["amendment"],
+        "rule": f"mean signed relative error over {len(seeds)} runs within "
+        f"+/-{v['tolerance']:g} of Erlang C, every setting",
+        "settings": settings,
+        "all_pass": all(r["pass"] for r in settings),
+    }
+
+
+def registered_check(cfg: dict[str, Any], seed: int) -> dict[str, Any]:
+    """The check as first registered (one run per setting), kept for the record; not a criterion."""
+    v, reg = cfg["validity"], cfg["registered_check"]
+    rows = [
+        mmc_check(
+            rho, v["mu"], v["c"], reg["n_arrivals"], v["warmup"], derived_seed(seed, 3000 + i)
+        )
+        for i, rho in enumerate(v["rho"])
+    ]
+    for r in rows:
+        r["pass"] = bool(r["rel_error"] <= reg["tolerance"])
+    return {
+        "status": f"superseded by amendment {v['amendment']}; reported for the record, "
+        "not a criterion",
         "checks": rows,
         "all_pass": all(r["pass"] for r in rows),
-        "supplementary": supp,
-        "power_of_preregistered_check": power,
     }
+
+
+def _validity(cfg: dict[str, Any], seed: int) -> dict[str, Any]:
+    out = amended_validity(cfg["validity"])
+    out["registered_check_superseded"] = registered_check(cfg, seed)
+    return out
 
 
 def run_queue(
@@ -322,8 +328,9 @@ def run_queue(
     }
     criteria = {
         "validity": {
+            "amendment": validity["amendment"],
             "all_pass": validity["all_pass"],
-            "rel_errors": [r["rel_error"] for r in validity["checks"]],
+            "mean_signed_rel_errors": [r["mean_signed_rel_error"] for r in validity["settings"]],
         },
         "overload_gain": {
             "by_utilisation": over,
@@ -340,7 +347,7 @@ def run_queue(
     }
     withheld = not validity["all_pass"]
     if withheld:
-        note = "withheld: the pre-registered validity check failed (see validity); not reported"
+        note = "withheld: the validity check (amendment A1) failed (see validity); not reported"
         criteria["overload_gain"] = {"status": note}
         criteria["ample_capacity_equal"] = {"status": note}
     metrics: dict[str, dict[str, Any]] = {
