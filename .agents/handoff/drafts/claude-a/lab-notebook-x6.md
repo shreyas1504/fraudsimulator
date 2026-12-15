@@ -52,3 +52,15 @@ These are hypotheses only. None was tried on E2.
 
 ## Dry run
 One dry run on throwaway seeds (7001/7002, 600 benign and 60 attacks per type) checked the pipeline. Its numbers are not results and are not reported.
+
+## Acceptance 1 as amended (RES-REQ-11), recorded at 73e5220
+Source: `results/agentguard/x6_upgrades.json`, metric `x2_x3_suites` (experiment rerun once on the clean commit
+5cd7727 after merging main; seed 42; every E2 number identical to the first run, only the volatile latencies moved).
+- Upgrades off (the default): the X2, X2b and X3 suites pass 105 of 105.
+- Upgrades on: 102 pass, 3 fail, each recorded with its mechanism:
+  1. `test_l4_behavior::test_default_model_scores_new_device_abroad_above_a_familiar_session`: XGBoost is not monotone in the risk features.
+  2. `test_latency_and_sdk::test_sdk_example_in_the_package_docstring_runs` and
+  3. `test_state_store::test_firewall_decisions_are_identical_on_both_stores`: the calibrated three-way decision never approves, because the isotonic calibrator carries C2's 77% fraud base rate.
+- `enable_upgrades_by_default` is false, for two reasons: the pre-registered regression, and these failures.
+- A test re-runs the suites live with the upgrades on and checks the failures are exactly the recorded ones; an undiagnosed failure fails the results test.
+- Fixes (monotone constraints, a deployment base rate for the calibrator, rule-floor step-ups counted separately) belong to X6b on E3.

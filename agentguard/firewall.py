@@ -17,7 +17,7 @@ import time
 from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
-from agentguard.decision import CostPolicy, stricter
+from agentguard.decision import CostPolicy, policy_from_doc, stricter
 from agentguard.decision_log import DecisionLog
 from agentguard.layers.base import CheckContext, LayerResult
 from agentguard.layers.l1_crypto import CryptoLayer
@@ -127,18 +127,7 @@ class Firewall:
                 built.append(IntentLayer.from_policy(doc, judge))
             else:
                 built.append(BehaviorLayer.from_policy(doc))
-        c = doc["cost"]
-        policy_obj = CostPolicy(
-            CostConfig(
-                c["review_cost"],
-                c["friction_cost"],
-                c["decline_cost"],
-                c["step_up_catch_rate"],
-                c.get("currency", "USD"),
-            ),
-            min_step_up_probability=doc.get("decision", {}).get("min_step_up_probability", 0.0),
-            version=doc["policy_version"],
-        )
+        policy_obj = policy_from_doc(doc)
         return cls(built, policy_obj, state, log)
 
     @classmethod

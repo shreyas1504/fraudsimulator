@@ -12,7 +12,9 @@ payments, so a stepped-up or declined attacker does not teach the model their de
 
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -95,6 +97,76 @@ class BehaviorModel:
         return dict(zip(FEATURES, map(float, self.coef_), strict=True))
 
 
+class XGBoostBehaviorModel:
+    """X6: the M3 leaderboard winner on the simulator (XGBoost, its selected configuration read
+    from ``results/lab/m3_leaderboard.json``) over the same L4 features, behind the same
+    ``Detector`` interface. Fitted with the lab's ``XGBoostDetector``; stored as XGBoost's JSON
+    model; scored single-threaded so a decision does not wait on a thread pool."""
+
+    name = "agentguard-l4-xgboost"
+    contract_version = CONTRACT_VERSION
+
+    def __init__(self, booster: Any = None, *, params: dict[str, Any] | None = None, seed: int = 0):
+        self.booster = booster
+        self.params = dict(params if params is not None else m3_winner_config())
+        self.seed = int(seed)
+
+    @classmethod
+    def unfitted(cls, seed: int = 0) -> XGBoostBehaviorModel:
+        return cls(None, seed=seed)
+
+    @classmethod
+    def fit_new(
+        cls, X: Any, y: Any, seed: int = 0, sample_weight: Any = None
+    ) -> XGBoostBehaviorModel:
+        return cls.unfitted(seed).fit(X, y, sample_weight)
+
+    def fit(self, X: Any, y: Any, sample_weight: Any = None) -> XGBoostBehaviorModel:
+        from fraudlab.models.zoo import XGBoostDetector
+
+        det = XGBoostDetector(self.params, seed=self.seed).fit(X, y, sample_weight)
+        self.booster = det.model.get_booster()
+        self.booster.set_param({"nthread": 1})
+        return self
+
+    def save(self, path: str | Path) -> Path:
+        p = Path(path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        self.booster.save_model(str(p))
+        return p
+
+    @classmethod
+    def load(cls, path: str | Path) -> XGBoostBehaviorModel:
+        import xgboost as xgb
+
+        b = xgb.Booster(params={"nthread": 1})
+        b.load_model(str(path))
+        return cls(b)
+
+    def _p(self, X: np.ndarray) -> np.ndarray:
+        if self.booster is None:
+            raise RuntimeError("XGBoostBehaviorModel is not fitted")
+        p = self.booster.inplace_predict(np.asarray(X, dtype=float), predict_type="value")
+        return np.clip(np.asarray(p, dtype=float).reshape(-1), 0.0, 1.0)
+
+    def score(self, x: np.ndarray) -> float:
+        return float(self._p(np.asarray(x, dtype=float).reshape(1, -1))[0])
+
+    def predict_proba(self, X: Any) -> np.ndarray:
+        p = self._p(np.asarray(X, dtype=float))
+        return np.column_stack([1.0 - p, p])
+
+
+def m3_winner_config() -> dict[str, Any]:
+    """The configuration M3 selected for XGBoost on the simulator (rank 1 there)."""
+    path = Path(__file__).resolve().parents[2] / "results" / "lab" / "m3_leaderboard.json"
+    lb = json.loads(path.read_text())["metrics"]["leaderboard"]["value"]["simulator"]
+    top = lb["ranking"][0]
+    if top["model"] != "xgboost":
+        raise ValueError(f"M3 simulator winner is {top['model']!r}, not xgboost")
+    return dict(top["config"])
+
+
 def _k(user: str, what: str) -> str:
     return f"l4:{user}:{what}"
 
@@ -147,7 +219,7 @@ class BehaviorLayer:
 
     def __init__(
         self,
-        model: BehaviorModel | None = None,
+        model: BehaviorModel | XGBoostBehaviorModel | None = None,
         *,
         history_len: int = 50,
         velocity_window_s: float = 60.0,
@@ -159,7 +231,10 @@ class BehaviorLayer:
     @classmethod
     def from_policy(cls, policy: dict[str, Any]) -> BehaviorLayer:
         c = policy.get("l4", {})
-        model = BehaviorModel(c.get("weights"), c.get("bias"))
+        if (policy.get("upgrades") or {}).get("behavior"):
+            model: Any = XGBoostBehaviorModel.load(c["model_path"])
+        else:
+            model = BehaviorModel(c.get("weights"), c.get("bias"))
         return cls(
             model,
             history_len=c.get("history_len", 50),

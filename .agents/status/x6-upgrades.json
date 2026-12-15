@@ -1,9 +1,13 @@
 {
-  "blocked_reason": "REQ-14: ownership hook refuses merging main into the pushed branch, so the parallel rules' merge-before-gate and clean-commit results run cannot happen; acceptance 1 (amended) coded and tested at 5e2d2f4",
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x6-upgrades",
+  "claimed_at": 1797294341.381831,
+  "claims": 1,
+  "done_at": 1797317139.053765,
   "gate_attempts": 0,
+  "gate_sha": "73e52202c65666c6852b11b82887ef3474ec5069",
   "owner": "claude-a",
-  "status": "blocked",
+  "status": "done",
   "task": "x6-upgrades",
-  "updated_at": 1797310794.119381,
-  "wip_branch": "agent/claude-a/x6-upgrades"
+  "updated_at": 1797317139.0538292
 }

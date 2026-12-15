@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "task": "x6-upgrades",
+  "passed": true,
+  "sha": "73e52202c65666c6852b11b82887ef3474ec5069",
+  "branch": "agent/claude-a/x6-upgrades",
+  "finished_at": 1797317117.410468,
+  "duration_seconds": 697.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x6-upgrades"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 29, need >= 10"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x6_upgrades",
+        "--cov=agentguard/layers",
+        "--cov=agentguard",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-p0m2tjn9/gate-coverage.rc",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 30.85,
+      "tail": [
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                               Stmts   Miss Branch BrPart  Cover   Missing",
+        "------------------------------------------------------------------------------",
+        "agentguard/decision.py                87      7     14      3    90%   59-60, 103, 105, 122, 153, 180",
+        "agentguard/layers/l1_crypto.py        59     13     20      5    75%   32-34, 40-41, 44-49, 60-63, 71-72, 74-79",
+        "agentguard/layers/l2_policy.py       115     12     28      3    88%   51-53, 71-73, 110, 139-140, 144-146",
+        "agentguard/layers/l3_intent.py       173     27     72     11    80%   60-64, 73, 75, 94, 96, 106, 111, 143, 163, 171-176, 192-195, 225, 276-278",
+        "agentguard/layers/l4_behavior.py     148     16     14      3    88%   79-85, 88-89, 92-94, 97, 148, 166, 195-196",
+        "------------------------------------------------------------------------------",
+        "TOTAL                                619     75    148     25    85%",
+        "",
+        "2 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 84.88%",
+        "29 passed in 30.52s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 70.15,
+      "tail": [
+        "........................................................................ [ 33%]",
+        "........................................................................ [ 67%]",
+        "......................................................................   [100%]",
+        "214 passed in 69.82s (0:01:09)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.1,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "100 files already formatted"
+      ]
+    },
+    {
+      "name": "results-clean-commit",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "--require-clean",
+        "results/agentguard/x6_upgrades.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.11,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6_upgrades.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 242.64,
+      "tail": [
+        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 3.021 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6_upgrades.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 352.51,
+      "tail": [
+        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 3.391 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['5629d724b51959aad316491e71b8013ba58454e45cae0b354c3e98165f098ab6']",
+        "run2=['5629d724b51959aad316491e71b8013ba58454e45cae0b354c3e98165f098ab6']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/agentguard/x6_upgrades.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.11,
+      "tail": []
+    }
+  ]
+}
