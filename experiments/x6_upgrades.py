@@ -12,7 +12,9 @@ Protocol (docs/preregistration/x6-upgrades.md, constants in configs/agentguard/x
 3. E2 once (fresh evaluation split, seed >= 9000, variants 4-5 held out of everything before):
    every system, plus the approve-all and amount-rule baselines; paired bootstrap of the
    macro catch-rate difference (upgraded - launch1);
-4. write results/agentguard/x6_upgrades.json and, next to it, x6_upgrades/ with the fitted
+4. run the X2 and X3 test suites with the upgrades off and on (card acceptance 1, amended by
+   REQ-11) and record every failure with the upgrades on, by test id and diagnosed mechanism;
+5. write results/agentguard/x6_upgrades.json and, next to it, x6_upgrades/ with the fitted
    XGBoost model and the overlay that switches every upgrade on (AGENTGUARD_UPGRADES).
 """
 
@@ -24,6 +26,8 @@ import hashlib
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -66,6 +70,35 @@ MODEL = "l4_xgboost.json"
 OVERLAY = "upgrades.json"
 PAIR = ("launch1", "upgraded")
 NEVER = 2.0  # a cut-off above every probability: "never" (JSON has no infinity)
+SUITES = [
+    "tests/agentguard/x2_firewall",
+    "tests/agentguard/x2b_intent_v2",
+    "tests/agentguard/x3_eval",
+]
+# Why each X2/X3 test fails with every upgrade on. Diagnosed on C2 and the tests themselves, never
+# on E2 (lab notebook x6). A failure not listed here is recorded as "undiagnosed", which the
+# results test refuses: a new failure must be looked at before the results can pass.
+MECHANISMS = {
+    "tests/agentguard/x2_firewall/test_l4_behavior.py::"
+    "test_default_model_scores_new_device_abroad_above_a_familiar_session": (
+        "The dev-fitted XGBoost L4 is not monotone in the risk features: it scores a new-device, "
+        "abroad, new-agent payment below a familiar one, because the development split's attacks "
+        "do not teach that ordering."
+    ),
+    "tests/agentguard/x2_firewall/test_latency_and_sdk.py::"
+    "test_sdk_example_in_the_package_docstring_runs": (
+        "The calibrated three-way decision never approves at threshold 0: the isotonic calibrator "
+        "was fitted on all C2 payments, 77% of them fraud, so its probabilities carry the "
+        "benchmark base rate, not a deployment one."
+    ),
+    "tests/agentguard/x2_firewall/test_state_store.py::"
+    "test_firewall_decisions_are_identical_on_both_stores": (
+        "The test needs all three actions, and the calibrated three-way decision never approves: "
+        "the isotonic calibrator was fitted on C2 payments that are 77% fraud (benchmark base "
+        "rate, not a deployment one)."
+    ),
+}
+_RESULT_LINE = re.compile(r"^(FAILED|ERROR) (\S+)")
 
 
 def load_config(path: Path = CONFIG) -> dict[str, Any]:
@@ -222,6 +255,49 @@ def _system_scores(s: dict) -> dict:
     return {k: s[k] for k in keep}
 
 
+def run_suites(root: Path, suites: list[str], overlay: Path | None) -> dict[str, Any]:
+    """Run pytest on `suites` (relative to `root`), with every upgrade on when `overlay` is given
+    and with no overlay otherwise. Returns the number passed and the sorted failing test ids
+    (collection errors count as failures)."""
+    env = {k: v for k, v in os.environ.items() if k != upgrades.ENV}
+    if overlay is not None:
+        env[upgrades.ENV] = str(overlay)
+    r = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *suites],
+        cwd=root,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=1800,
+    )
+    lines = r.stdout.splitlines()
+    failures = sorted({m.group(2) for line in lines if (m := _RESULT_LINE.match(line))})
+    summary = next(
+        (line for line in reversed(lines) if re.search(r"\d+ (passed|failed)", line)), ""
+    )
+    passed = re.search(r"(\d+) passed", summary)
+    if r.returncode not in (0, 1) or (r.returncode == 1 and not failures):
+        raise RuntimeError(f"pytest exited {r.returncode} on {suites}:\n{r.stdout[-2000:]}")
+    return {"passed": int(passed.group(1)) if passed else 0, "failures": failures}
+
+
+def suite_outcomes(overlay: Path) -> dict[str, Any]:
+    """Card acceptance 1 (REQ-11): the X2 and X3 suites with the upgrades off and on."""
+    off = run_suites(ROOT, SUITES, None)
+    on = run_suites(ROOT, SUITES, overlay)
+    return {
+        "suites": SUITES,
+        "upgrades_off": off,
+        "upgrades_on": {
+            "passed": on["passed"],
+            "failures": [
+                {"test_id": t, "mechanism": MECHANISMS.get(t, "undiagnosed")}
+                for t in on["failures"]
+            ],
+        },
+    }
+
+
 def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -256,6 +332,8 @@ def main(argv: list[str] | None = None) -> int:
         },
     }
     (art / OVERLAY).write_text(json.dumps(overlay, indent=1, sort_keys=True) + "\n")
+
+    suites = suite_outcomes(art / OVERLAY)
 
     names = list(systems)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
@@ -351,9 +429,11 @@ def main(argv: list[str] | None = None) -> int:
         "preregistered_thresholds_met": {"value": met},
         "verdict": {"value": verdict},
         "enable_upgrades_by_default": {
-            "value": met["non_inferiority"],
-            "rule": "pre-registration: upgrades stay off by default if non-inferiority fails",
+            "value": met["non_inferiority"] and not suites["upgrades_on"]["failures"],
+            "rule": "pre-registration: upgrades stay off by default if non-inferiority fails; "
+            "card acceptance 1 (REQ-11): and while any X2/X3 test fails with them on",
         },
+        "x2_x3_suites": {"value": suites},
         "baselines": {"value": base, "split": "E2"},
         "exploratory_single_upgrades": {"value": exploratory, "split": "E2", "exploratory": True},
         "calibration": {

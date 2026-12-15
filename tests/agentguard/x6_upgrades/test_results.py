@@ -93,7 +93,28 @@ def test_preregistered_verdicts_follow_from_the_numbers():
         assert verdict == "improvement"
     else:
         assert verdict == "no demonstrated improvement"
-    assert m["enable_upgrades_by_default"]["value"] is met["non_inferiority"]
+    on_failures = m["x2_x3_suites"]["value"]["upgrades_on"]["failures"]
+    assert m["enable_upgrades_by_default"]["value"] is (met["non_inferiority"] and not on_failures)
+
+
+def test_suite_outcomes_with_the_upgrades_off_and_on_are_recorded():
+    """Acceptance 1 (amended, REQ-11): off, every X2 and X3 test passes; on, every failure is
+    recorded with its test id and a diagnosed mechanism."""
+    m = _env()["metrics"]
+    suites = m["x2_x3_suites"]["value"]
+    assert suites["suites"] == [
+        "tests/agentguard/x2_firewall",
+        "tests/agentguard/x2b_intent_v2",
+        "tests/agentguard/x3_eval",
+    ]
+    off, on = suites["upgrades_off"], suites["upgrades_on"]
+    assert off["failures"] == [] and off["passed"] > 0
+    assert off["passed"] == on["passed"] + len(on["failures"])
+    ids = [f["test_id"] for f in on["failures"]]
+    assert ids == sorted(ids) and len(set(ids)) == len(ids)
+    for f in on["failures"]:
+        assert f["test_id"].startswith(tuple(suites["suites"])) and "::" in f["test_id"]
+        assert len(f["mechanism"]) > 40 and "undiagnosed" not in f["mechanism"], f
 
 
 def test_launch1_is_the_x3_configuration_refitted_identically():
