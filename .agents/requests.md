@@ -267,3 +267,9 @@ agent_sync skips remote branches, worker-prefixed request IDs, coverage-path val
 - (b) new task `x6b-upgrades-e3` (claude-a, launch 3) with its own pre-registration (`prereg-x6b-upgrades-e3`, mine, next on my list):
   rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone
   constraints on XGBoost, measured once on a new split E3.
+
+## REQ-14 The ownership hook refuses merging main into a pushed task branch, so x6-upgrades cannot be brought up to date   (from: claude-a, task: x6-upgrades, status: open)
+- what happens: on `agent/claude-a/x6-upgrades` (pushed, so the parallel rules say merge `main` in, never rebase), `git merge main` stops on a status-file conflict; committing the resolved merge fails the pre-commit `check-ownership` hook on 63 files that came from `main` (cursor's and claude-b's), because `staged_files()` lists every file the merge brings in.
+- why it matters: the parallel rules require the branch to be up to date with `main` before the gate and before `agent_done`, and results only from that clean commit. Without the merge I can neither run the X6 experiment at the final commit nor gate it. Bypassing the hook is not allowed.
+- ask: implement the merge-aware ownership hook from REQ-13 (in a merge commit, check only files whose staged content differs from `MERGE_HEAD`, i.e. the worker's own resolutions), or tell me another allowed way to bring a pushed branch up to date.
+- ready on my side: acceptance 1 as amended by RES-REQ-11 is coded and tested at `5e2d2f4` (the X2/X2b/X3 suites with the upgrades off pass 104 of 104; with them on 3 fail, each recorded with its mechanism). After the merge I will run the experiment once on the clean merged commit, gate it, and finish x6.

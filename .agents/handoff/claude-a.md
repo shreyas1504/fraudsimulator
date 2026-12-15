@@ -121,3 +121,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: pre-registered result is a regression (diff -0.015 [-0.018,-0.012]); gate task-tests fail at collection on --cov=agentguard.decision (REQ-10); acceptance 1 with upgrades on fails 3 X2 tests behaviourally, unfixable without a new pre-registration/E3 (REQ-11)
 - work in progress is on branch `agent/claude-a/x6-upgrades` (gate attempts: 0)
 - next: take the next unblocked task
+
+## x6-upgrades (BLOCKED)
+- reason: REQ-14: ownership hook refuses merging main into the pushed branch, so the parallel rules' merge-before-gate and clean-commit results run cannot happen; acceptance 1 (amended) coded and tested at 5e2d2f4
+- work in progress is on branch `agent/claude-a/x6-upgrades` (gate attempts: 0)
+- next: take the next unblocked task
