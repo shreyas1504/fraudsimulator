@@ -167,3 +167,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - surprises: the lab XGBoostDetector rejects monotone_constraints (it allows only the M3 search space), so a subclass in agentguard adds it. My own results test had the paired difference reversed (test bug, fixed in c9bf1cb; results unchanged).
 - open for cursor: fill the x6b Result (tables in lab-notebook-x6b.md). The overall verdict leaves out criterion 4 (latency) because wall-clock values must stay out of the results hash; it is met at 1.2 ms. A next step would need a new pre-registration: the L2 rule floor, or a three-way search weighted at the deployment base rate.
 - next: none on my track after this.
+
+## x6-upgrades follow-up: spawn pools (Linux CI hang)
+- done: GitHub CI's `gate` and `doctor-reproduce` hung 6 h on the X6 experiment. Linux pools fork, and a worker forked after XGBoost ran in the parent deadlocks (reproduced in a python:3.12 container: fork hangs, spawn finishes). All product-experiment pools now use `agentguard.bench.pool.process_pool` (spawn), with 3 tests. Gate PASS @ f580702; the reproduced x6 results hash equals the committed one, so no result changed.
+- Linux replay of CI at 5eadb91 (full-history clone): lint ok, all tests pass, the x6-upgrades gate passes with no hang.
+- open for cursor: REQ-A-2. `ci.yml` needs `fetch-depth: 0` on lint-test and doctor-reproduce (the shallow clone makes check_results report "goalposts moved"). The merge-queue watcher predates push_main, so GitHub main is 106 commits behind and needs a restart. Stale PRs #18-#25 should be closed.
