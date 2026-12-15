@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m1-real-ulb",
+  "claimed_at": 1797309024.0268102,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m1-real-ulb",
+  "updated_at": 1797309024.026827
+}
