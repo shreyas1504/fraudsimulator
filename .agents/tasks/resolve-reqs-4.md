@@ -1,7 +1,7 @@
 # resolve-reqs-4: Resolve REQ-9 and REQ-12: dated pre-registration amendments, pinned data, real-data rerun tasks
 
 ## Owner
-cursor  (launch 2, priority 24)
+cursor  (launch 2, priority 25)
 
 ## Depends on
 - agent-ops

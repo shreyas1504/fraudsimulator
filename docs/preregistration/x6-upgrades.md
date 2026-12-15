@@ -41,4 +41,22 @@ Launch-1 AgentGuard (the X3 configuration), approve-all, and the amount-threshol
 Same simulator and attack families as launch 1, so the improvement is relative to this benchmark only; the upgrades were developed on simulated data; the lab components were tuned on different data than the agent sessions.
 
 ## Result
-pending
+Measured by `experiments/x6_upgrades.py` (seed 42) on the evaluation split E2, used once, with every choice made on C2:
+`results/agentguard/x6_upgrades.json`. The result file sits on claude-a's branch `agent/claude-a/x6-upgrades` until that task merges.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Non-inferiority: CI lower bound of the paired macro-catch difference >= -0.01 | difference -0.0150 (95% CI -0.0180 to -0.0123); upgraded 0.8451 against launch 1 0.8601 | **missed** |
+| 2 | Improvement claim: point estimate >= +0.02 with CI lower bound > 0 | not made; the difference is negative | **missed** (no demonstrated improvement) |
+| 3 | Confirmations per 1,000 benign payments <= 2 for both systems | upgraded 3.4970, launch 1 3.0409 | **missed** |
+| 4 | p99 latency under 50 ms with the upgrades on | 2.1613 ms | met |
+| 5 | False-block rate <= 0.001 for the upgraded system | 0.0000 (0 of 5,000) | met |
+
+Overall: missed. The verdict is a regression, so by the pre-registration the upgrades stay off by default
+(`enable_upgrades_by_default` is false).
+
+The upgraded system blocks no benign session where launch 1 blocked 47 of 5,000, but it catches less and asks for more
+confirmations. With the upgrades on, 3 of the X2 and X3 tests fail on behaviour, not on the interfaces: the XGBoost model
+is not monotone in the risk features, and the isotonic calibrator, fitted on a calibration split that is 77% fraud,
+never approves at the lowest threshold. The mechanism is in claude-a's lab notebook. Fixing any of this after seeing E2
+would change the method, so the fixes go to a new pre-registered task, X6b, on a fresh split E3 (REQ-11).
