@@ -124,7 +124,7 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - note for claude-a: I only call `agentguard.sim.Simulator`; event timestamps are shifted per session
   in the lab copy, never in X1 itself.
 
-## m2b-metrics (BLOCKED)
+## m2b-metrics (BLOCKED, resolved by REQ-7; resumed below)
 - reason: gate coverage spans all of pipeline/ with only this task's tests (56%); task module pipeline/bench.py is 89%; every other step incl. both Docker reproductions passed; REQ-7
 - work in progress is on branch `agent/claude-b/m2b-metrics` (gate attempts: 1)
 - next: take the next unblocked task

@@ -1,5 +1,5 @@
 {
-  "created_at": 1797279563.673756,
+  "created_at": 1797293071.697152,
   "data_kind": "simulated",
   "experiment": "m2b_pipeline_bench",
   "limitations": [
@@ -19,20 +19,20 @@
       "baseline": "online store, no broker",
       "n": 20000,
       "unit": "ms",
-      "value": 0.364,
+      "value": 0.368,
       "volatile": true
     },
     "baseline_inprocess_latency_p99_ms": {
       "baseline": "online store, no broker",
       "n": 20000,
       "unit": "ms",
-      "value": 0.639,
+      "value": 1.378,
       "volatile": true
     },
     "bronze_throughput_events_per_second": {
       "n": 210364,
       "unit": "records/s",
-      "value": 2501.3,
+      "value": 2501.1,
       "volatile": true
     },
     "card_events": {
@@ -78,15 +78,15 @@
       "value": 3977
     },
     "latency_p50_ms": {
-      "n": 118237,
+      "n": 118256,
       "unit": "ms",
-      "value": 23993.274,
+      "value": 33515.149,
       "volatile": true
     },
     "latency_p99_ms": {
-      "n": 118237,
+      "n": 118256,
       "unit": "ms",
-      "value": 30965.722,
+      "value": 49537.609,
       "volatile": true
     },
     "latency_thresholds_met": {
@@ -120,13 +120,13 @@
       "baseline": "producer alone, unpaced",
       "n": 210364,
       "unit": "messages/s",
-      "value": 39926.9,
+      "value": 60515.0,
       "volatile": true
     },
     "throughput_events_per_second": {
       "n": 210364,
       "unit": "records/s",
-      "value": 1733.3,
+      "value": 1496.7,
       "volatile": true
     },
     "throughput_latency_misses": {
@@ -150,9 +150,9 @@
     "config_hash": "b338447f453ecae58de8c976f7a52be0e1bf786a464493f723d0aff5f760ead6",
     "data_hash": "1c63cdd2222016a0acf99f9f4bdd694d31c42494b0f4109b88ae2906428c42e8",
     "git_dirty": false,
-    "git_sha": "944996fdd13036437951590268d09500258bae6b",
+    "git_sha": "3cae8b274e7078bbc98ae7b9e075ea4e1f9fdeba",
     "python": "3.13.1",
-    "runtime_seconds": 166.66,
+    "runtime_seconds": 192.82,
     "seed": 42
   },
   "schema_version": "1.0",
