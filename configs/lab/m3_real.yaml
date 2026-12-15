@@ -1,0 +1,39 @@
+# M3 on ULB and PaySim as well as the simulator (task m3-real-data). Pre-registration:
+# docs/preregistration/m3-leaderboard.md, with amendment A1 (PaySim training subsample).
+# Identical to m3_leaderboard.yaml except task, experiment, manifest_path and train_subsample.
+# Every value here is fixed before the run and not tuned toward the pre-registered thresholds.
+task: m3-real-data
+experiment: m3_leaderboard_real
+manifest_path: data/manifest.json   # every public file must match its pinned sha256 (D-3)
+datasets: [simulator, ulb, paysim]
+simulator:
+  overrides: {days: 21}     # frozen simulator, seed 42; 21 days gives >= 200,000 events
+  min_events: 200000
+ulb_path: data/raw/creditcard.csv
+paysim_path: data/raw/PS_20174392719_1491204439457_log.csv
+split: [0.6, 0.2, 0.2]      # time-ordered train / validation / test
+train_subsample:            # amendment A1: after the time split, PaySim train = all frauds +
+  paysim: {legit_per_fraud: 20, seed: 42}   # 20 random legit rows per fraud; same for every model
+search:
+  n_configs: 8              # same budget for every model, chosen on validation PR-AUC
+bootstrap:
+  n_resamples: 1000
+  alpha: 0.05
+  stratified: true
+rank_stability:
+  n_resamples: 200          # the first 200 of the 1,000 paired test resamples
+recall_fpr: 0.01
+costs_path: configs/lab/costs.yaml
+coverage_check:             # known-answer check of the percentile bootstrap (criterion 5)
+  trials: 100
+  n: 5000
+  prevalence: 0.2
+  shift: 1.5
+  n_resamples: 1000
+  population: 4000000
+contract_check_rows: 5000   # rows of train used to run check_detector_contract per model
+thresholds:
+  boost_margin: 0.02
+  alpha: 0.05
+  mean_tau: 0.70
+  coverage_min: 93

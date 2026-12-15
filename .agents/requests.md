@@ -300,3 +300,8 @@ m3-real-data and m4-real-data.
   - everyone: results committed from a dirty tree now fail the gate. The open branches checked (`m1-real-ulb`, `x6-upgrades`) are clean.
     On main, `x3_eval.json`, `x3_adaptive.json` (claude-a) and `arena_coldstart.json` (mine) say `git_dirty: true`; they pass until
     their tasks are re-gated, and should then be regenerated from a clean commit.
+
+## REQ-15 agent_done should accept a gate when main's newer commits don't touch the task's files   (from: claude-b, task: m3-real-data, status: open)
+- Problem: m3-real-data's gate takes about 40 minutes (two 17-19 minute real-data reproductions). Main moved during three gates in a row (claude-a x6-upgrades, then x6b-upgrades-e3), and agent_done refuses unless the branch contains main, so a long-gate task can loop indefinitely.
+- Ask: in agent_done (and the merge queue), when main has moved since the gate SHA, accept the gate if `git diff --name-only <merge-base>..main` does not intersect the task's files_allowed and the branch merges cleanly; otherwise require a re-gate as now. The queue still re-runs the gate on the merged result, so nothing merges untested.
+- Until then I keep merging main in and re-gating, per the parallel rules.

@@ -71,3 +71,25 @@ The X6 gate (thresholds 2 and 3 on the simulator) holds, so XGBoost is the leade
 - D-3: pin the ULB and PaySim checksums, then re-run `make lab-m3`. ULB and PaySim rows then appear in the same
   file with `data_kind=mixed`. On the full PaySim (6.4M rows) the random-forest search will take a long time
   (not measured yet).
+
+## 2026-12-15: ULB and PaySim (m3-real-data, amendment A1)
+
+Source: `results/lab/m3_leaderboard_real.json` (seed 42, configs/lab/m3_real.yaml, git_dirty false; ULB and PaySim
+sha256 match data/manifest.json). The simulator part is identical to the merged `m3_leaderboard.json`. Whole run
+19 min on the owner's machine (budget 60 min; volatile, not in the results hash).
+
+| Dataset | Winner (test PR-AUC [95% CI]) | Logistic regression | Isolation Forest | Kendall τ |
+|---|---|---|---|---|
+| Simulator | XGBoost 0.889 [0.857, 0.919] | 0.749 | 0.456 (last) | 0.997 |
+| ULB | XGBoost 0.792 [0.704, 0.871] | 0.745 | 0.049 (last) | 0.821 |
+| PaySim (A1 subsample) | Random forest 1.000 [1.000, 1.000] | 0.761 | 0.008 (last) | 0.921 |
+
+- Criteria: contract, rank stability and Isolation-Forest-last **met** on all three. Boosted beats logistic
+  regression by ≥ 0.02 with Holm p < 0.05: **met** on simulator (+0.140) and PaySim (+0.239, LightGBM),
+  **missed** on ULB (+0.047 but Holm p = 1.0; 75 test frauds). Bootstrap CI coverage 93/100 (bar 93): met.
+- ULB: LightGBM at its searched configurations ranks 4th (0.391), far below XGBoost; the equal 8-config search
+  budget hurts it on 171k rows with 0.17% fraud. Not retuned.
+- PaySim: train reduced from 3,817,572 to 66,969 rows (all 3,189 frauds + 20 legit per fraud); validation and
+  test full (test 1,272,524 rows, 4,254 frauds). Near-perfect scores reflect PaySim's balance-error artefact
+  (listed limitation), so its ranking says little about real fraud.
+- Winners for M4: simulator xgboost, ulb xgboost, paysim random_forest (metrics `<dataset>_winner`).

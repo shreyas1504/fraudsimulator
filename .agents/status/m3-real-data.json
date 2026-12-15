@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m3-real-data",
+  "claimed_at": 1797309767.6477041,
+  "claims": 1,
+  "done_at": 1797324801.963059,
+  "gate_attempts": 0,
+  "gate_sha": "3327a1515fbb51b1037ddb71531ed317a1e7280b",
+  "owner": "claude-b",
+  "status": "done",
+  "task": "m3-real-data",
+  "updated_at": 1797324801.9631
+}

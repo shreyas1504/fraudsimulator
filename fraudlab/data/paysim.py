@@ -67,3 +67,18 @@ def paysim_features(frame: pd.DataFrame) -> tuple[np.ndarray, list[str]]:
         cols[f"type_{t}"] = (frame["type"] == t).to_numpy(float)
     names = list(cols)
     return np.column_stack([cols[n] for n in names]), names
+
+
+def subsample_train(
+    train_idx: np.ndarray, y: np.ndarray, legit_per_fraud: int, seed: int
+) -> np.ndarray:
+    """Amendment A1 of the M3 pre-registration: every training fraud plus ``legit_per_fraud``
+    random legitimate training rows per fraud (all of them if there are fewer). Applied to the
+    training part only, after the time split; the original row order is kept."""
+    tr = np.asarray(train_idx)
+    legit_pos = np.flatnonzero(y[tr] == 0)
+    n_fraud = len(tr) - len(legit_pos)
+    k = min(len(legit_pos), int(legit_per_fraud) * n_fraud)
+    keep = y[tr] == 1
+    keep[np.random.default_rng(seed).choice(legit_pos, size=k, replace=False)] = True
+    return tr[keep]
