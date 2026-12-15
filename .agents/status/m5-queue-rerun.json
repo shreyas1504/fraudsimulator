@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m5-queue-rerun",
+  "claimed_at": 1797307904.1529238,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m5-queue-rerun",
+  "updated_at": 1797307904.152949
+}
