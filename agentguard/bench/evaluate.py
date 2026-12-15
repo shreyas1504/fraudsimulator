@@ -164,10 +164,32 @@ def threshold_candidates(p: np.ndarray, is_benign: np.ndarray) -> list[float]:
     return sorted({0.0, 1.0, *ups})
 
 
-def benign_confirmation_rate(actions: Sequence[str], is_benign: np.ndarray) -> float:
+def benign_confirmation_rate(
+    actions: Sequence[str], is_benign: np.ndarray, counted: np.ndarray | None = None
+) -> float:
+    """Benign step-ups per 1,000 benign payments; with ``counted``, only step-ups of the payments
+    it marks (X6b fix A: score confirmations, rule-floor step-ups left out of the numerator)."""
     a = np.asarray(actions)
     n = int(is_benign.sum())
-    return float(((a == "step_up") & is_benign).sum() / n * 1000.0) if n else 0.0
+    hit = (a == "step_up") & is_benign
+    if counted is not None:
+        hit &= np.asarray(counted, dtype=bool)
+    return float(hit.sum() / n * 1000.0) if n else 0.0
+
+
+def rule_floor_mask(floors: Sequence[Action | None]) -> np.ndarray:
+    """X6b fix A: payments whose L1-L3 rules set a step-up floor; a step-up there is a rule-floor
+    confirmation whatever the score (labelled ``rule_floor`` in the reason trace)."""
+    return np.array([f is Action.STEP_UP for f in floors], dtype=bool)
+
+
+def confirmation_split(
+    actions: Sequence[str], rule_floor: np.ndarray, is_benign: np.ndarray
+) -> dict[str, float]:
+    """Benign confirmations per 1,000 benign payments: rule floor plus score equals total."""
+    rf = benign_confirmation_rate(actions, is_benign, rule_floor)
+    sc = benign_confirmation_rate(actions, is_benign, ~np.asarray(rule_floor, dtype=bool))
+    return {"rule_floor": rf, "score": sc, "total": benign_confirmation_rate(actions, is_benign)}
 
 
 @dataclass
@@ -190,15 +212,18 @@ def first_within_budget(
     start: float = 0.0,
     resamples: int = 1000,
     seed: int = 42,
+    counted: np.ndarray | None = None,
 ) -> tuple[float, float] | None:
     """The lowest candidate threshold >= ``start`` whose offline benign confirmation rate and
-    its bootstrap mean (benign sessions resampled) are both within the budget."""
+    its bootstrap mean (benign sessions resampled) are both within the budget. With ``counted``
+    only the step-ups of the marked payments count (X6b fix A); the denominator is unchanged."""
     n = int(is_benign.sum())
     if n == 0:
         return None
     pb = p[is_benign]
-    lo_up = np.array([a is Action.STEP_UP for a in low])[is_benign]
-    hi_up = np.array([a is Action.STEP_UP for a in high])[is_benign]
+    keep = np.ones(len(p), dtype=bool) if counted is None else np.asarray(counted, dtype=bool)
+    lo_up = np.array([a is Action.STEP_UP for a in low])[is_benign] & keep[is_benign]
+    hi_up = np.array([a is Action.STEP_UP for a in high])[is_benign] & keep[is_benign]
     order = np.argsort(pb, kind="stable")
     ps, cl, ch = pb[order], np.cumsum(lo_up[order]), np.cumsum(hi_up[order])
     cl, ch = np.concatenate([[0], cl]), np.concatenate([[0], ch])
@@ -209,14 +234,18 @@ def first_within_budget(
         if rate > budget:
             continue
         acts = np.asarray(actions_at(p, low, high, float(t)))
-        if _bootstrap_rate(acts, is_benign, session_of, resamples, seed) <= budget:
+        if _bootstrap_rate(acts, is_benign, session_of, resamples, seed, keep) <= budget:
             return float(t), float(rate)
     return None
 
 
-def _bootstrap_rate(acts, is_benign, session_of, resamples: int, seed: int) -> float:
+def _bootstrap_rate(
+    acts, is_benign, session_of, resamples: int, seed: int, keep: np.ndarray | None = None
+) -> float:
     sess = session_of[is_benign]
     conf = (acts[is_benign] == "step_up").astype(float)
+    if keep is not None:
+        conf = conf * keep[is_benign]
     uniq, inv = np.unique(sess, return_inverse=True)
     per_conf = np.bincount(inv, weights=conf, minlength=len(uniq))
     per_pay = np.bincount(inv, minlength=len(uniq)).astype(float)
@@ -234,26 +263,43 @@ def calibrate(
     max_confirm_runs: int = 6,
     resamples: int = 1000,
     seed: int = 42,
+    rule_floor_separate: bool = False,
 ) -> Calibration:
+    """X3's friction calibration. With ``rule_floor_separate`` (X6b fix A) the budget applies to
+    score confirmations only: rule-floor step-ups, recorded per payment in every run, are left
+    out of the count (they are still reported, and still count in the PRD's total)."""
     payments = split.payments()
     is_benign = np.array([x.label == "benign" for x in payments])
     session_of = np.array([x.session.session_id for x in payments])
     zero = run_split(split, policy_doc(doc, threshold=0.0), layers, record=True)
     policy = build_firewall(doc, layers, split).policy  # best_action ignores the gate
     p, low, high = offline_actions(zero.inputs, policy)
+    counted = ~rule_floor_mask([f for _, _, f in zero.inputs]) if rule_floor_separate else None
     tried: list[dict[str, float]] = []
     start = 0.0
     last: tuple[float, float] | None = None
     for _ in range(max_confirm_runs):
         pick = first_within_budget(
-            p, low, high, is_benign, session_of, budget, start=start, resamples=resamples, seed=seed
+            p,
+            low,
+            high,
+            is_benign,
+            session_of,
+            budget,
+            start=start,
+            resamples=resamples,
+            seed=seed,
+            counted=counted,
         )
         if pick is None:
             break
         t, rate = pick
         last = pick
-        real = run_split(split, policy_doc(doc, threshold=t), layers)
-        confirmed = benign_confirmation_rate(real.actions, is_benign)
+        real = run_split(split, policy_doc(doc, threshold=t), layers, record=rule_floor_separate)
+        real_counted = (
+            ~rule_floor_mask([f for _, _, f in real.inputs]) if rule_floor_separate else None
+        )
+        confirmed = benign_confirmation_rate(real.actions, is_benign, real_counted)
         tried.append({"threshold": t, "offline_rate": rate, "confirmed_rate": confirmed})
         if confirmed <= budget:
             return Calibration(t, rate, confirmed, True, tried)
@@ -263,7 +309,8 @@ def calibrate(
     if last is None:  # rule floors alone exceed the budget: approve unless a rule says otherwise
         t = threshold_candidates(p, is_benign)[-1]
         acts = actions_at(p, low, high, t)
-        return Calibration(t, benign_confirmation_rate(acts, is_benign), None, False, tried)
+        rate = benign_confirmation_rate(acts, is_benign, counted)
+        return Calibration(t, rate, None, False, tried)
     t, rate = last
     return Calibration(t, rate, tried[-1]["confirmed_rate"], False, tried)
 

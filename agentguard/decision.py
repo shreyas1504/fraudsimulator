@@ -68,11 +68,17 @@ class CostPolicy:
         else:
             best = self.best_action(p, amount_cents)
         action = stricter(best, floor) or best
+        if action is Action.STEP_UP and floor is Action.STEP_UP:
+            rule = "rule_floor"  # X6b fix A: forced by an L1-L3 rule regardless of the score
+        elif action is not best:
+            rule = "floor"
+        else:
+            rule = "lowest_expected_cost"
         reasons: list[ReasonTrace] = list(context.get("reasons", []))
         reasons.append(
             ReasonTrace(
                 "decision",
-                "floor" if action is not best else "lowest_expected_cost",
+                rule,
                 f"{action.value}: p={p:.4f}, amount={amount_cents}c, "
                 + ", ".join(f"{k}={v:.2f}" for k, v in costs.items()),
                 score=p,
@@ -121,6 +127,39 @@ class InterpCalibrator:
         if len(self.x) == 1:
             return np.full(s.shape, float(self.y[0]))
         return np.interp(s, self.x, self.y)
+
+
+def base_rate_weights(
+    session_ids: Sequence[Any], attack_session: Sequence[bool], attack_rate: float
+) -> np.ndarray:
+    """X6b fix B: per-payment weights for fitting the calibrator at a stated base rate. Each
+    session's payments share one session weight equally (a session that submits many payments
+    does not count many times), and attack sessions carry ``attack_rate`` of the total weight,
+    benign sessions the rest. Weights sum to 1."""
+    sess = np.asarray(session_ids)
+    attack = np.asarray(attack_session, dtype=bool)
+    if not 0.0 < attack_rate < 1.0:
+        raise ValueError("attack_rate must be strictly between 0 and 1")
+    uniq, inv, n_pay = np.unique(sess, return_inverse=True, return_counts=True)
+    sess_attack = np.zeros(len(uniq), dtype=bool)
+    sess_attack[inv] = attack
+    n_attack = int(sess_attack.sum())
+    n_benign = len(uniq) - n_attack
+    if n_attack == 0 or n_benign == 0:
+        raise ValueError("base-rate weights need both attack and benign sessions")
+    per_session = np.where(sess_attack, attack_rate / n_attack, (1.0 - attack_rate) / n_benign)
+    return per_session[inv] / n_pay[inv]
+
+
+def fit_weighted_isotonic(scores: Any, y: Any, weights: Any) -> InterpCalibrator:
+    """Isotonic calibration with sample weights (X6b fix B), with the lab calibrator's settings
+    (``y`` in [0, 1], clipped out of range), stored as knots."""
+    from sklearn.isotonic import IsotonicRegression
+
+    m = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(
+        np.asarray(scores, float), np.asarray(y, float), sample_weight=np.asarray(weights, float)
+    )
+    return InterpCalibrator(m.X_thresholds_, m.y_thresholds_)
 
 
 class CalibratedThreeWayPolicy(CostPolicy):

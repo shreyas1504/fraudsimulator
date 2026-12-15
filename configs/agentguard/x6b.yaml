@@ -1,0 +1,51 @@
+# X6b constants. Every value restates docs/preregistration/x6b-upgrades-e3.md or is a run-size
+# choice fixed before any X6b run. Never edited after results exist.
+master_seed: 42
+x3_config: configs/agentguard/eval.yaml   # dev split, policy, L4 fit and amount rule: X3's, unchanged
+
+# Fresh splits (pre-registration "Data and split"): same sizes as X3's cal and eval splits;
+# variants 4 and 5 stay out of calibration. E2/C2 (9001/9002), the X6 dry run (7001/7002) and
+# X3's derived seeds are never reused.
+splits:
+  C3: {seed: 9101, benign: 5000, attacks_per_type: 1000, variants: [1, 2, 3]}
+  E3: {seed: 9102, benign: 5000, attacks_per_type: 1000, variants: [1, 2, 3, 4, 5]}
+held_out_variants: [4, 5]
+never_reuse_seeds: [9001, 9002, 7001, 7002]
+manifest: results/agentguard/x6b_upgrades_e3/splits_manifest.json
+
+# Pre-registered thresholds (unchanged from X6, criterion 3 split into 3a and 3b).
+non_inferiority_margin: -0.01      # 1: CI lower bound of (upgraded - launch1) macro catch rate
+improvement_min: 0.02              # 2: point estimate needed to claim an improvement (and CI low > 0)
+score_friction_per_1000: 2.0       # 3a: score confirmations, both systems
+total_friction_per_1000: 2.0       # 3b: rule floor + score confirmations, both systems
+p99_latency_ms_max: 50.0           # 4: upgraded system
+false_block_max: 0.001             # 5: upgraded system
+
+bootstrap: {resamples: 1000, seed: 42, level: 0.95}
+
+# The three fixes (pre-registration "Method"); none has a parameter chosen on C3 or E3.
+fixes:
+  # A: the step-up threshold is the lowest on C3 with score confirmations <= 2 per 1,000 benign
+  #    payments; rule-floor step-ups (labelled rule_floor in the reason trace) do not enter it.
+  rule_floor_separate: true
+  # B: isotonic calibrator weights: each session's payments share a total weight of 1, and
+  #    attack sessions carry this share of the total weight (the frozen simulator's attack_rate).
+  attack_base_rate: 0.30
+  attack_base_rate_source: "configs/agentguard/sim.yaml@x1-frozen: attack_rate"
+  # C: +1 monotone constraint on every L4 feature (signs of launch 1's DEFAULT_WEIGHTS, all > 0).
+  monotone: true
+
+# The upgrades (lab results they come from; read at run time, never tuned here).
+behavior: {model: xgboost, source: results/lab/m3_leaderboard.json, seed: 42}
+decision: {calibrator: isotonic, source: results/lab/m4_decision.json}
+intent: {rule: number_matches, source: results/lab/m6_memos.json}
+
+# launch1 and upgraded are the pre-registered comparison, both calibrated with fix A.
+# launch1_x3_rule is the pre-registered extra baseline: launch 1 with X3's original friction rule
+# (total confirmations within 2 per 1,000).
+systems:
+  launch1: {behavior: false, decision: false, intent: false, rule_floor_separate: true}
+  upgraded: {behavior: true, decision: true, intent: true, rule_floor_separate: true}
+  launch1_x3_rule: {behavior: false, decision: false, intent: false, rule_floor_separate: false}
+
+calibration_max_confirm_runs: 6   # as X6
