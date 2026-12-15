@@ -258,4 +258,4 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   correctness (duplicates, late events, malformed, backfill hash) met in every run. Three runs gave 1,733 / 1,497 / 603
   rec/s depending on machine load; the notebook reports all three.
 - Real datasets: ULB and PaySim are downloaded to data/raw/ (gitignored) and pinned in data/manifest.json in the main
-  checkout (owner to commit). REQ-10 asks cursor for tasks to rerun M1 and M3-M6 with them.
+  checkout (owner to commit). REQ-12 asks cursor for tasks to rerun M1 and M3-M6 with them.
