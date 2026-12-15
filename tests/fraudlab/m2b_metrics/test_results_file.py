@@ -44,3 +44,21 @@ def test_results_report_misses_consistently(results):
     assert m["latency_thresholds_met"]["value"] == (not misses & {"latency_p50", "latency_p99"})
     assert m["throughput_thresholds_met"]["value"] == ("throughput" not in misses)
     assert m["correctness_misses"]["value"] == []
+
+
+def test_determinism_hash_ignores_every_wall_clock_dependent_number(results):
+    """Gate attempt 2 failed determinism: the latency metrics carried n = samples inside the 60 s
+    wall-clock window, which varies between runs. Every timing-dependent count must live in a
+    volatile timing metric so the results hash covers only what the seed fixes."""
+    import copy
+
+    from contracts.results import results_hash
+
+    m = results["metrics"]
+    assert "n" not in m["latency_p50_ms"] and "n" not in m["latency_p99_ms"]
+    assert m["latency_window_samples"]["volatile"] is True
+    assert "latency_window_samples" in TIMING_METRICS
+    other = copy.deepcopy(results)
+    for name in TIMING_METRICS:
+        other["metrics"][name]["value"] = 1.0  # a different machine, a different run
+    assert results_hash(other) == results_hash(results)

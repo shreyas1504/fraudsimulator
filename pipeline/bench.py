@@ -48,6 +48,7 @@ TIMING_METRICS = (
     "producer_only_throughput_events_per_second",
     "latency_p50_ms",
     "latency_p99_ms",
+    "latency_window_samples",
     "baseline_inprocess_latency_p50_ms",
     "baseline_inprocess_latency_p99_ms",
     "latency_thresholds_met",
@@ -445,8 +446,11 @@ def run_bench(
             baseline="producer alone, unpaced",
             n=len(msgs),
         ),
-        "latency_p50_ms": timing(p50, n=len(measured), unit="ms"),
-        "latency_p99_ms": timing(p99, n=len(measured), unit="ms"),
+        # How many samples fall in the 60 s window depends on wall-clock timing, so the count
+        # is its own volatile timing metric rather than an `n` the determinism hash would see.
+        "latency_p50_ms": timing(p50, unit="ms", samples="latency_window_samples"),
+        "latency_p99_ms": timing(p99, unit="ms", samples="latency_window_samples"),
+        "latency_window_samples": timing(len(measured), unit="records"),
         "baseline_inprocess_latency_p50_ms": timing(
             _pct(base_ms, 50), n=len(base_ms), unit="ms", baseline="online store, no broker"
         ),
