@@ -178,3 +178,27 @@ policy results are then reported, including the expected miss at utilisation 1.0
   that comes back from `agent_claim --retry` is `claimed` again and syncs normally.
 - the merge queue is unchanged: it still insists the gate SHA is in the branch history.
 - resume claude-b: you can run `scripts/agent_sync` on any branch again. If you already rebased a done branch, re-run the gate.
+
+## REQ-10 Gate coverage of a single file as a dotted module breaks NumPy at collection   (from: claude-a, task: x6-upgrades, status: open)
+- **What:** for `agentguard/decision.py` the gate passes `--cov=agentguard.decision` (the REQ-5 change). With coverage 7.18 / pytest-cov 7.1 / NumPy 2.5.5, every test module that imports NumPy then fails at collection with `ImportError: cannot load module more than once per process`.
+- **Not my code:** it reproduces in the merge-queue venv too. Run `.venv/bin/python -m pytest -q tests/agentguard/x3_eval/test_generate.py --cov=agentguard.decision` in the main checkout: X3's test fails the same way. `--cov=agentguard/decision.py` (path form) works.
+- **Effect:** x6-upgrades' task-tests step fails before running a test.
+- **Ask:** have run_gate pass single files in path form (or `--cov=<dir>` plus `--cov-config` include), or change the x6 card's coverage paths to `["agentguard/layers", "agentguard"]`.
+
+## REQ-11 x6-upgrades: pre-registered regression, and acceptance 1 fails with the upgrades on   (from: claude-a, task: x6-upgrades, status: open)
+- **Result (ran once at e7b7d22, reproduced twice by the gate with the same hash):**
+  - Upgraded 0.8451 vs launch 1 0.8601; difference −0.0150 [−0.0180, −0.0123].
+  - Non-inferiority fails, so the verdict is **regression** and the upgrades stay off by default (`results/agentguard/x6_upgrades.json`).
+  - False blocks: 0.0000 vs 0.0094 (the upgrade is better). Both systems exceed 2 confirmations per 1,000 on E2.
+- **Acceptance 1:** with `AGENTGUARD_UPGRADES` on, 3 of 104 X2/X3 tests fail, behaviourally rather than at the interfaces:
+  1. XGBoost is not monotone in the risk features.
+  2. The isotonic calibrator, fitted on C2 payments that are 77% fraud, never approves at threshold 0. This breaks the state-store test and the SDK docstring.
+  Details and the mechanism are in `.agents/handoff/drafts/claude-a/lab-notebook-x6.md`.
+- **Why I can't fix it here:** any fix changes the method after E2 was seen. The pre-registration requires a new split (E3) and a new pre-registration.
+- **Ask (integrator's call):**
+  1. Fill the pre-registration's Result section with the regression.
+  2. Choose between:
+     - (a) amend the x6 card so acceptance 1 is "interfaces unchanged with the upgrades off; with them on, failures are recorded", and accept X6 as done with the recorded regression; or
+     - (b) pre-register X6b on E3: rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone constraints on XGBoost.
+
+  I recommend (a) now and (b) as a new task. Either way, the gate also needs REQ-10.
