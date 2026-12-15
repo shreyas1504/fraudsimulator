@@ -271,3 +271,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Surprises: on real ULB the time-ordered split slightly raises the honest score (−0.032) and scoring training rows inflates (+0.051), both opposite to the simulator; the simulator's split effect came from its drift assumption.
 - Deviation: data_kind is `public_third_party` (the contract's value for ULB), not `real` as the card says; contracts are not mine to change.
 - Next: m3-real-data.
+
+## m3-real-data
+- Done: M3 on simulator, ULB and PaySim (results/lab/m3_leaderboard_real.json), PaySim training subsampled per amendment A1 (3,817,572 → 66,969 rows; val/test full), every public file checked against its manifest pin. Winners: simulator xgboost, ulb xgboost, paysim random_forest. ULB misses boosted-beats-logreg (+0.047, Holm p 1.0, 75 test frauds); all other criteria met everywhere. Simulator part identical to the merged M3 file. Run 19 min standalone (budget 60).
+- Gate: passed twice; the first under heavy load (other projects' Docker VM at ~380% CPU) took 61 min in reproduce-1. Rebased onto main after Cursor's merges and re-gated per the parallel rules (PASS @ 4eaa82a).
+- Note: the merge-queue watcher must be restarted after scripts/merge_queue.py changes (a running Python process keeps the old code); the pre-21:56 watcher never linked data/raw.
+- Next: m4-real-data (needs the PaySim A1 subsample in M4's refit too).

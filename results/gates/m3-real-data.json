@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "task": "m3-real-data",
+  "passed": true,
+  "sha": "4eaa82a2998a48a8b320476252c9f9f424ad9ea7",
+  "branch": "agent/claude-b/m3-real-data",
+  "finished_at": 1797318952.6411111,
+  "duration_seconds": 2571.5,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m3-real-data"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 12, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m3_real_data",
+        "--cov=fraudlab/data",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-kbiqgoo9/gate-coverage.rc",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 21.22,
+      "tail": [
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (228). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name    Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------",
+        "TOTAL      30      0      6      0   100%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 100.00%",
+        "12 passed, 10 warnings in 20.78s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 369.41,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (228). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "369 passed, 127 warnings in 367.80s (0:06:07)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.12,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "154 files already formatted"
+      ]
+    },
+    {
+      "name": "results-clean-commit",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "--require-clean",
+        "results/lab/m3_leaderboard_real.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.12,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m03_leaderboard.py --seed 42 --config configs/lab/m3_real.yaml --out results/lab/m3_leaderboard_real.json --figure results/lab/figures/m3_leaderboard_real.png"
+      ],
+      "returncode": 0,
+      "seconds": 1166.03,
+      "tail": [
+        "simulator: 208836 rows, 1616 frauds",
+        "ulb: 284807 rows, 492 frauds",
+        "paysim: 6362620 rows, 8213 frauds",
+        "simulator: 1. xgboost 0.8891, 2. lightgbm 0.8781, 3. random_forest 0.8511, 4. logreg 0.7493, 5. isolation_forest 0.4562; mean tau 0.997",
+        "ulb: 1. xgboost 0.7917, 2. random_forest 0.7909, 3. logreg 0.7448, 4. lightgbm 0.3905, 5. isolation_forest 0.0489; mean tau 0.821",
+        "paysim: 1. random_forest 1.0000, 2. lightgbm 0.9998, 3. xgboost 0.9997, 4. logreg 0.7607, 5. isolation_forest 0.0082; mean tau 0.921",
+        "-> results/lab/m3_leaderboard_real.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m03_leaderboard.py --seed 42 --config configs/lab/m3_real.yaml --out results/lab/m3_leaderboard_real.json --figure results/lab/figures/m3_leaderboard_real.png"
+      ],
+      "returncode": 0,
+      "seconds": 1011.95,
+      "tail": [
+        "simulator: 208836 rows, 1616 frauds",
+        "ulb: 284807 rows, 492 frauds",
+        "paysim: 6362620 rows, 8213 frauds",
+        "simulator: 1. xgboost 0.8891, 2. lightgbm 0.8781, 3. random_forest 0.8511, 4. logreg 0.7493, 5. isolation_forest 0.4562; mean tau 0.997",
+        "ulb: 1. xgboost 0.7917, 2. random_forest 0.7909, 3. logreg 0.7448, 4. lightgbm 0.3905, 5. isolation_forest 0.0489; mean tau 0.821",
+        "paysim: 1. random_forest 1.0000, 2. lightgbm 0.9998, 3. xgboost 0.9997, 4. logreg 0.7607, 5. isolation_forest 0.0082; mean tau 0.921",
+        "-> results/lab/m3_leaderboard_real.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['fdcf5c59896e3d95b1ab6d765d392cd9bcad1b812c1669f4293fe34bc2967734']",
+        "run2=['fdcf5c59896e3d95b1ab6d765d392cd9bcad1b812c1669f4293fe34bc2967734']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m3_leaderboard_real.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.1,
+      "tail": []
+    }
+  ]
+}
