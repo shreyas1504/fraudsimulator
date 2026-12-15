@@ -83,8 +83,8 @@ def test_paired_difference_is_upgraded_minus_launch1(env):
     _ci(d)
     assert d["resamples"] == 1000 and d["direction"] == "upgraded - launch1" and d["split"] == "E3"
     sysv = m["systems"]["value"]
-    a, b = (sysv[s]["macro_catch_rate"]["value"] for s in PAIR)
-    assert d["value"] == pytest.approx(a - b, abs=1e-12)
+    l1, up = (sysv[s]["macro_catch_rate"]["value"] for s in PAIR)
+    assert d["value"] == pytest.approx(up - l1, abs=1e-12)  # upgraded - launch1
     for s in PAIR:
         assert (
             m[f"p99_latency_ms_{s}"]["volatile"] is True and m[f"p99_latency_ms_{s}"]["value"] > 0
