@@ -44,5 +44,8 @@ intent: {rule: number_matches, source: results/lab/m6_memos.json}
 # launch1_x3_rule is the pre-registered extra baseline: launch 1 with X3's original friction rule
 # (total confirmations within 2 per 1,000).
 systems:
-  launch1: {behavior: false, decision: false, intent: false}
-  upgraded: {behavior: true, decision: true, intent: true}
+  launch1: {behavior: false, decision: false, intent: false, rule_floor_separate: true}
+  upgraded: {behavior: true, decision: true, intent: true, rule_floor_separate: true}
+  launch1_x3_rule: {behavior: false, decision: false, intent: false, rule_floor_separate: false}
+
+calibration_max_confirm_runs: 6   # as X6
