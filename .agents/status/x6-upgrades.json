@@ -1,9 +1,9 @@
 {
-  "blocked_reason": "pre-registered result is a regression (diff -0.015 [-0.018,-0.012]); gate task-tests fail at collection on --cov=agentguard.decision (REQ-10); acceptance 1 with upgrades on fails 3 X2 tests behaviourally, unfixable without a new pre-registration/E3 (REQ-11)",
+  "blocked_reason": "REQ-14: ownership hook refuses merging main into the pushed branch, so the parallel rules' merge-before-gate and clean-commit results run cannot happen; acceptance 1 (amended) coded and tested at 5e2d2f4",
   "gate_attempts": 0,
   "owner": "claude-a",
   "status": "blocked",
   "task": "x6-upgrades",
-  "updated_at": 1797296186.303249,
+  "updated_at": 1797310794.119381,
   "wip_branch": "agent/claude-a/x6-upgrades"
 }
