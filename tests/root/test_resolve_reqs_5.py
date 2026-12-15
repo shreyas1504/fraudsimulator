@@ -148,3 +148,22 @@ def test_x6_result_is_filled_with_the_regression():
     assert "results/agentguard/x6_upgrades.json" in result
     assert re.search(r"Overall:\s*missed", result)
     assert "regression" in result
+
+
+def test_the_linked_raw_data_does_not_dirty_the_clean_gate_worktree(tmp_path):
+    """The merge queue symlinks data/raw into its worktree; the gate's clean-tree check must not see it."""
+    repo = tmp_path / "r"
+    (repo / "data").mkdir(parents=True)
+    (repo / ".gitignore").write_text((ROOT / ".gitignore").read_text())
+    real = tmp_path / "raw"
+    real.mkdir()
+    (repo / "data" / "raw").symlink_to(real, target_is_directory=True)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    status = subprocess.run(
+        ["git", "status", "--porcelain", "--untracked-files=all"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert "data/raw" not in status

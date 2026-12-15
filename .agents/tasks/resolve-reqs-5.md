@@ -15,6 +15,7 @@ Task focus:
 - scripts/board_spec.py
 - scripts/build_board.py
 - docs/preregistration/x6-upgrades.md
+- .gitignore
 - tests/root/test_resolve_reqs_5.py
 
 Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch `agent/cursor/resolve-reqs-5`):
@@ -28,7 +29,8 @@ Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch
 Write these FIRST (failing), then build. Tests live in `tests/root/test_resolve_reqs_5.py`, `tests/root/test_run_gate_cov.py`.
 1. A card listing a file measures that file by path: covered passes, barely covered fails, never imported counts as 0% (not 'no data'), siblings are not counted, and NumPy tests collect (the REQ-10 reproduction).
 2. Directory-only cards get the same flags as before.
-3. The x6 card's acceptance 1 is 'unchanged with the upgrades off; failures with them on recorded', the x6 Result says missed with the regression, and x6b-upgrades-e3 exists with its own pre-registration task.
+3. The data/raw symlink the merge queue puts in its clean worktree is ignored by git, so the clean-tree check passes.
+4. The x6 card's acceptance 1 is 'unchanged with the upgrades off; failures with them on recorded', the x6 Result says missed with the regression, and x6b-upgrades-e3 exists with its own pre-registration task.
 
 ## Pre-registration
 Not required.

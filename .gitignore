@@ -14,6 +14,8 @@ dist/
 
 # Data (downloaded by scripts/download_data.py, never redistributed)
 data/raw/
+# also when it is a symlink (the merge queue links the owner's data into its clean worktree)
+data/raw
 data/cache/
 lake/
 *.csv

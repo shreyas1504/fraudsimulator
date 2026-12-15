@@ -387,11 +387,13 @@
         "scripts/board_spec.py",
         "scripts/build_board.py",
         "docs/preregistration/x6-upgrades.md",
+        ".gitignore",
         "tests/root/test_resolve_reqs_5.py"
       ],
       "acceptance": [
         "A card listing a file measures that file by path: covered passes, barely covered fails, never imported counts as 0% (not 'no data'), siblings are not counted, and NumPy tests collect (the REQ-10 reproduction).",
         "Directory-only cards get the same flags as before.",
+        "The data/raw symlink the merge queue puts in its clean worktree is ignored by git, so the clean-tree check passes.",
         "The x6 card's acceptance 1 is 'unchanged with the upgrades off; failures with them on recorded', the x6 Result says missed with the regression, and x6b-upgrades-e3 exists with its own pre-registration task."
       ],
       "adr": [],
