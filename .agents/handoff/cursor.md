@@ -147,3 +147,11 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   docs/PLAN.md over that source file so the two stay identical.
 - Restart the merge-queue watcher in the owner's terminal so it runs the new code (it pushes main after each merge).
 - Dirty-tree results on main: x3_eval.json, x3_adaptive.json, arena_coldstart.json (regenerate when re-gated).
+
+## prereg-x6b-upgrades-e3
+- docs/preregistration/x6b-upgrades-e3.md: C3 seed 9101, E3 seed 9102 (X3 sizes; variants 4-5 held out); X6's thresholds kept,
+  friction split into 3a (score confirmations <= 2/1,000, used for calibration) and 3b (total <= 2/1,000, the PRD constraint).
+- Fixes fixed as rules: rule-floor step-ups labelled and left out of the threshold choice; isotonic fit with per-session weights
+  at the frozen simulator's 30% session attack rate; monotone +1 on all 12 L4 features (sign of launch 1's prior weights).
+- Paired difference is against launch 1 calibrated with the same rule; launch 1 with X3's original rule is reported alongside.
+- Also corrected the x6b card's file list (l4_behavior.py, l3_intent.py; the old names did not exist).

@@ -12,9 +12,9 @@ X6 was a pre-registered regression on E2 (REQ-11), so its upgrades stay off. Fix
 
 ## Files allowed
 Task focus:
-- agentguard/layers/behavior.py
+- agentguard/layers/l4_behavior.py
 - agentguard/decision.py
-- agentguard/layers/intent.py
+- agentguard/layers/l3_intent.py
 - experiments/x6b_upgrades_e3.py
 - results/agentguard/x6b_upgrades_e3.json
 

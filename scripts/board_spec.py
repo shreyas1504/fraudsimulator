@@ -557,9 +557,9 @@ task(
         "monotone constraints on the XGBoost risk features. Evaluate once on a new split E3 with new seeds; E2 is never reused."
     ),
     files=[
-        "agentguard/layers/behavior.py",
+        "agentguard/layers/l4_behavior.py",
         "agentguard/decision.py",
-        "agentguard/layers/intent.py",
+        "agentguard/layers/l3_intent.py",
         "experiments/x6b_upgrades_e3.py",
         "results/agentguard/x6b_upgrades_e3.json",
     ],
