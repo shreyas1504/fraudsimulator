@@ -3,9 +3,11 @@
   "branch": "agent/cursor/ci-full-history",
   "claimed_at": 1797353443.1128051,
   "claims": 1,
+  "done_at": 1797353741.060462,
   "gate_attempts": 0,
+  "gate_sha": "aef9e7eddadfcdadbe2638588508dd8b4ed74885",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "ci-full-history",
-  "updated_at": 1797353443.112824
+  "updated_at": 1797353741.060517
 }
