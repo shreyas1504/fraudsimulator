@@ -584,15 +584,66 @@ Scripts that make the loop deterministic:
 
 ### The loop every worker runs (the "workhorse")
 
-1. Pull main and rebase; read this plan, the board and your handoff file.
+1. `scripts/agent_sync` (rebase onto main if the branch was never pushed, merge main in if it was); read this plan, the board and your handoff file.
 2. `agent_next` to pick the next task; if `idle`, write it to the board and stop.
 3. `agent_claim`; read the task card; write failing tests first.
 4. Build until `make gate TASK=<id>` passes. Same failure three times: mark `blocked`, write the blocker and what was tried to the handoff, move to the next unblocked task.
 5. Update ADR draft, lab notebook and results JSON (Cursor writes the finished ADR and README text); commit in small steps.
-6. Push the branch and open a PR. CI re-runs the gate and the ownership check; GitHub auto-merge merges on green for PRs that stay inside the owner's paths.
+6. Bring the branch up to date with main again and re-run the gate on that exact commit, then push the branch once and open a PR for review. Only the merge queue merges: it re-runs the gate and the ownership check in a clean worktree and pushes main after each merge.
 7. `agent_done`, write the handoff, then go straight back to step 1.
 
 Hard rules: no force push, no deleting other workers' branches, no files outside ownership, no secrets, no paid service or API key, no skipping or weakening a test to get green (changing a gate test needs a request to Cursor), no claim in docs without a results file.
+
+### Working in parallel without hiccups
+
+Three workers merge into one `main` all day. This section was added after 2026-12-14, when GitHub PR checks were red
+because GitHub's `main` was stale, shared files conflicted between parallel merges, a script rewrote finished
+branches, gate specs measured the wrong files, two workers took the same request number, and one benchmark put a
+timing-dependent count into the determinism hash (requests REQ-5 to REQ-13 in `.agents/requests.md`).
+
+**Definition of "ready to merge" (all must hold at the moment of `agent_done`):**
+1. The branch is current: `main` is an ancestor of the branch tip. `agent_done` refuses otherwise.
+2. `make gate TASK=<id>` passed on that exact tip (the gate record's SHA is the tip, or only bookkeeping files changed
+   after it). `agent_done` refuses otherwise.
+3. Nothing outside the worker's paths changed relative to `main` (`scripts/check_ownership.py --base main`, also run by
+   the gate).
+4. Results files were produced at a clean commit (provenance `git_dirty: false`). The gate checks the committed results
+   files with `scripts/check_results.py --require-clean` before it reproduces them.
+
+**Only the merge queue merges, and it keeps one `main`.** `scripts/merge_queue.py` re-runs each finished branch's gate in
+a clean worktree, merges it, and pushes `main` to GitHub after every merge (never forced). Nobody merges a PR by hand
+and `agent_done` never enables auto-merge. Until a push succeeds (decision D-7), GitHub's `main` lags the local one and
+its PR checks are informational only: the local merge queue's verdict is the check.
+
+**Shared files are append-only and conflict-free by construction.**
+- In shared files, one entry per line. Registries such as `LAB_REPRODUCE` get one line per entry
+  (`LAB_REPRODUCE += experiments/<x>.py`), or one include file per task, never a shared wrapped line.
+- Request and decision IDs carry the worker letter (A = claude-a, B = claude-b, C = cursor): `REQ-B-12`, `REQ-A-10`,
+  `D-C-11`. Check main before taking a number: `scripts/agent_next_id REQ <worker>` (or `D`) reads main's copy and this
+  checkout's copy and prints the next free one. REQ-1 to REQ-13 and D-1 to D-11 keep their old numbers.
+- `.agents/status/<task>.json` is written only by the agent scripts. When `agent_sync` hits a conflict only in status
+  files, it keeps the branch's own copy and carries on; any other conflict stops it cleanly.
+
+**Branches are never rewritten after they are pushed.** `scripts/agent_sync` rebases a branch that was never pushed and
+merges `main` into one that was; it leaves a branch whose task is done alone, because its gate record pins the commit.
+Never force-push. The ownership hook understands that merge: in a merge commit it checks only the files that differ from
+the merged-in `main` (`git diff --cached --name-only MERGE_HEAD`), not everything `main` brings in.
+
+**Gate specs are checked when written.** A card's `coverage.paths` must name the task's own files, or a directory that
+contains them, as paths (never module names). `scripts/build_board.py` refuses a board that breaks this. The gate
+measures a listed file by path through a generated coverage config, so a file that is never imported counts as 0% and
+nothing is imported early. A change to a gate spec or gate script is announced to the owners of the affected tasks in
+`.agents/requests.md`.
+
+**Determinism covers only what the seed fixes.** Any number that depends on clock time (latencies, throughputs, and
+counts taken inside a time window) is a volatile timing metric: flag it `"volatile": true` and give it a timing name, so
+it stays out of the results hash. Every benchmark task has a test that changes all of its timing metrics and asserts the
+results hash does not move.
+
+**Pre-PR checklist (every worker, every task):**
+`scripts/agent_sync` -> `make gate TASK=<id>` (the gate runs ruff without a cache) -> results regenerated at a clean
+commit -> handoff section committed -> `scripts/agent_sync` again; if `main` moved, re-run the gate -> `scripts/agent_done
+<id>` (pushes once, opens the PR) -> the merge queue merges.
 
 ### Making it run back to back
 

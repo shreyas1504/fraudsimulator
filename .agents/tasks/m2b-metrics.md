@@ -12,6 +12,7 @@ Measure sustained events/sec, end-to-end latency p50/p99 (event produced to feat
 
 ## Files allowed
 Task focus:
+- pipeline/bench.py
 - experiments/m02b_pipeline_bench.py
 - results/lab/m2b_pipeline.json
 
