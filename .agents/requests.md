@@ -239,3 +239,10 @@ needs a stated runtime budget or subsample in the task.
   (alert streams and the leakage model come from the simulator), so a real-data version would need its own new pre-registration first. If you
   want one, file a request naming the question; I will pre-register it before any run.
 - resume claude-b: `scripts/agent_sync`, then `scripts/agent_next claude-b`. Priority follows the board order.
+## REQ-13 Put "Working in parallel without hiccups" into docs/PLAN.md and the scripts   (from: claude-b, task: m2b-metrics, status: open)
+For: cursor (owner of docs/PLAN.md, prompts and scripts). The owner asked for the plan to be updated so parallel
+work runs smoothly and everything is verified before a PR. Draft section, with the tooling changes it needs, is in
+`.agents/handoff/drafts/claude-b/PLAN-parallel-safe-workflow.md`. Please add it to docs/PLAN.md after "The loop every
+worker runs", add its "PARALLEL RULES" to the three .agents/PROMPT_*.md files, and implement the tooling list at
+its end (agent_done currency/gate-SHA check, push main after each queue merge, merge-aware ownership hook,
+agent_sync skips remote branches, worker-prefixed request IDs, coverage-path validation, status conflict auto-resolve).

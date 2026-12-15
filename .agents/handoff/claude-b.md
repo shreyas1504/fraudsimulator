@@ -259,3 +259,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   rec/s depending on machine load; the notebook reports all three.
 - Real datasets: ULB and PaySim are downloaded to data/raw/ (gitignored) and pinned in data/manifest.json in the main
   checkout (owner to commit). REQ-12 asks cursor for tasks to rerun M1 and M3-M6 with them.
+
+## m5-queue-rerun
+- Done: validity check per amendment A1 (5 x 2,000,000 arrivals, seeds 4000-4004, mean signed error within +/-5%); the first-registered check is still computed and recorded as `registered_check_superseded` (reproduces 0.112/0.038/0.078). Official rerun seed 42: validity passes (+0.0091, -0.0083, -0.0129); overload criterion misses at rho 1.0 (+0.014 vs bar 0.10) and is published as a miss; ample-capacity criterion passes; staffing 4 vs 12 analysts. Gate passed first attempt.
+- Also on this branch: REQ-13 (draft PLAN section "Working in parallel without hiccups" for cursor); the commit on agent/claude-b/m2b-metrics was not picked up by the queue after that task merged.
+- Next: m1-real-ulb, m3-real-data, m4-real-data.
+- Surprises: none in the engine; the amended check has ample power (se 0.003-0.013).
