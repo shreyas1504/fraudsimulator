@@ -228,3 +228,13 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: exceeded 90 minutes: gate attempt 2 (after REQ-7) passed everything except determinism. Cause: latency_p50_ms/p99_ms carry n = samples inside the 60 s wall-clock window (118,256 vs 118,243 between runs); the contract drops only value/ci of volatile timing metrics. Fix (my code only, pipeline/bench.py): report the window sample count as its own volatile timing metric and keep n deterministic (records produced). Not applied: time budget reached.
 - work in progress is on branch `agent/claude-b/m2b-metrics` (gate attempts: 2)
 - next: take the next unblocked task
+
+## m2b-metrics (BLOCKED again, 2026-12-14, gate attempt 2)
+- REQ-7 fixed the coverage scope; rebased onto main (branch was never pushed, so no force push), reran the benchmark
+  at 3cae8b2: throughput 1,496.7 rec/s and latency p50 33.5 s / p99 49.5 s still miss; all correctness items met.
+- Gate attempt 2: every step passed except determinism. Cause: the latency metrics' `n` is the number of samples that
+  fell inside the 60 s wall-clock window (118,256 vs 118,243); contracts/results.py drops only value/ci_low/ci_high of
+  volatile timing metrics. Attempt 1 passed determinism, presumably because the counts happened to match.
+- Fix to apply on retry (pipeline/bench.py only, no contract change): set latency `n` to a deterministic count, and add
+  `latency_window_samples` (volatile, timing-named) for the measured count. Then re-run the gate once.
+- Blocked because the gate's 90-minute budget (counted from the original claim) is exhausted.
