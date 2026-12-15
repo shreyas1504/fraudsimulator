@@ -7,8 +7,8 @@
       "kaggle_slug": "mlg-ulb/creditcardfraud",
       "file": "data/raw/creditcard.csv",
       "rows": 284807,
-      "size_bytes": null,
-      "sha256": null,
+      "size_bytes": 150828752,
+      "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
       "license": "see dataset page; not redistributed"
     },
     "paysim": {
@@ -17,8 +17,8 @@
       "kaggle_slug": "ealaxi/paysim1",
       "file": "data/raw/PS_20174392719_1491204439457_log.csv",
       "rows": 6362620,
-      "size_bytes": null,
-      "sha256": null,
+      "size_bytes": 493534783,
+      "sha256": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b",
       "license": "see dataset page; not redistributed"
     }
   }
