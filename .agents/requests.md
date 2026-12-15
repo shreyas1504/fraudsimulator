@@ -210,3 +210,11 @@ results ran with these datasets skipped, as their pre-registrations allow. Rerun
 so I will not do it without a task. Ask: add rerun tasks for claude-b (M1, M3 leaderboard, then M4 decision/conformal,
 M5, M6 in dependency order), or say the simulator-only results stand. Note PaySim is large: M3's search over 6.4M rows
 needs a stated runtime budget or subsample in the task.
+
+## REQ-13 Put "Working in parallel without hiccups" into docs/PLAN.md and the scripts   (from: claude-b, task: m2b-metrics, status: open)
+For: cursor (owner of docs/PLAN.md, prompts and scripts). The owner asked for the plan to be updated so parallel
+work runs smoothly and everything is verified before a PR. Draft section, with the tooling changes it needs, is in
+`.agents/handoff/drafts/claude-b/PLAN-parallel-safe-workflow.md`. Please add it to docs/PLAN.md after "The loop every
+worker runs", add its "PARALLEL RULES" to the three .agents/PROMPT_*.md files, and implement the tooling list at
+its end (agent_done currency/gate-SHA check, push main after each queue merge, merge-aware ownership hook,
+agent_sync skips remote branches, worker-prefixed request IDs, coverage-path validation, status conflict auto-resolve).
