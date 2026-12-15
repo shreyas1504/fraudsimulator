@@ -1,7 +1,7 @@
 # launch2-gate: LAUNCH 2 gate: data engineering story and adapters, tag v2.0
 
 ## Owner
-cursor  (launch 2, priority 30)
+cursor  (launch 2, priority 31)
 
 ## Depends on
 - launch1-gate

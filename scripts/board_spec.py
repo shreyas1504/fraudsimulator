@@ -281,6 +281,29 @@ task(
     min_tests=30,
 )
 task(
+    id="ci-full-history",
+    title="GitHub CI: full git history in every job, ownership against the current main, job time limits",
+    owner="cursor",
+    launch=3,
+    depends_on=["parallel-safe-workflow"],
+    goal="GitHub CI is red for two reasons that are not the workers' code. lint-test checks out one commit, so check_results reads every pre-registration as edited after its results. The ownership job compares a PR with the base SHA saved when the PR was opened, so a re-run after main is pushed still sees the stale main. Fetch full history everywhere, compare ownership with origin/main fetched at run time, make check_results say plainly when history is shallow, and give every job a time limit so a hang fails within the hour instead of after six.",
+    files=[
+        ".github/workflows/ci.yml",
+        "scripts/check_results.py",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+        "tests/root/test_ci_history.py",
+    ],
+    acceptance=[
+        "Every CI job that runs git-history checks (lint-test, doctor-reproduce, ownership, gate) checks out with fetch-depth 0.",
+        "The ownership job fetches origin/main when it runs and checks the PR against it, not against the PR's saved base SHA.",
+        "Every CI job has a timeout-minutes limit.",
+        "In a shallow clone check_results reports that history is shallow (and how to fix it) instead of 'goalposts moved'; in a full clone the real check is unchanged.",
+    ],
+    gate_tests=["tests/root/test_ci_history.py"],
+    min_tests=6,
+)
+task(
     id="x2b-portable-fixture-hash",
     title="Make the x2b v2 fixture hash platform independent (CI on Linux is red)",
     owner="claude-a",
