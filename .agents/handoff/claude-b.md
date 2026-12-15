@@ -235,3 +235,12 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - for cursor (integrator): fill the prereg `## Result` with the misses above. A tuning follow-up
   needs its own pre-registration.
 - note: the gate reproduces this run twice with Docker (~3 min each).
+
+## m2b-metrics (done, gate PASS @ 9d25dee66b, attempt 3)
+- Fix: the number of latency samples inside the 60 s window is timing-dependent, so it is now its own volatile metric
+  (`latency_window_samples`) instead of the latency metrics' `n`; a test checks the hash ignores every timing number.
+- Result (Docker, seed 42, loaded laptop): throughput 603 rec/s and latency p50 125 s / p99 169 s miss the bars;
+  correctness (duplicates, late events, malformed, backfill hash) met in every run. Three runs gave 1,733 / 1,497 / 603
+  rec/s depending on machine load; the notebook reports all three.
+- Real datasets: ULB and PaySim are downloaded to data/raw/ (gitignored) and pinned in data/manifest.json in the main
+  checkout (owner to commit). REQ-10 asks cursor for tasks to rerun M1 and M3-M6 with them.
