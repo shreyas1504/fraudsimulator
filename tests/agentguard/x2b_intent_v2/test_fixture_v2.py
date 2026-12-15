@@ -27,7 +27,8 @@ def gen():
 def test_manifest_hash_seed_and_count_match_the_fixture():
     man = json.loads((FIX / "MANIFEST.json").read_text())
     blob = (FIX / man["file"]).read_bytes()
-    assert hashlib.sha256(blob).hexdigest() == man["sha256"]
+    assert hashlib.sha256(blob).hexdigest() == man["sha256"]  # the committed file as built
+    assert hashlib.sha256(gzip.decompress(blob)).hexdigest() == man["content_sha256"]
     assert man["seed"] == 44 and man["count"] == 5000
     rows = gzip.decompress(blob).decode().splitlines()
     assert len(rows) == 5000
@@ -66,7 +67,10 @@ def test_generator_is_deterministic_and_reproduces_the_manifest():
     g = gen()
     blob = g.build()
     assert blob == g.build()
-    assert g.manifest_for(blob) == json.loads((FIX / "MANIFEST.json").read_text())
+    # Portable: the .gz bytes depend on the zlib build, so compare content and the other fields.
+    on_disk = json.loads((FIX / "MANIFEST.json").read_text())
+    assert g.portable(g.manifest_for(blob)) == g.portable(on_disk)
+    assert gzip.decompress(blob) == gzip.decompress((FIX / on_disk["file"]).read_bytes())
 
 
 def _git(*args: str) -> str:
