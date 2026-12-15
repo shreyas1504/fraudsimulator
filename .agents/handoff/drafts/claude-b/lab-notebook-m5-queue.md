@@ -47,3 +47,18 @@ at every overloaded level even if validity passed.
 ## Open
 - D-10 (user/cursor): amend the validity check (more arrivals, or a tolerance tied to its
   standard error) and rerun, or keep M5-queue as "validity failed, no result".
+
+## 2026-12-14: rerun under amendment A1 (m5-queue-rerun)
+
+Source: `results/lab/m5_queue.json` (seed 42, config hash 0005897c…, git_dirty false). The earlier failed
+official run stays in git history; its numbers (0.112 / 0.038 / 0.078) are recomputed in the results file
+under `registered_check_superseded`, so it's clear what was replaced.
+
+- **Validity (A1): pass.** Mean signed relative error over 5 runs × 2,000,000 arrivals (seeds 4000–4004):
+  +0.0091 (se 0.0130) at ρ 0.5, −0.0083 (se 0.0029) at ρ 0.8, −0.0129 (se 0.0112) at ρ 0.95.
+- **Criterion 2, overload gain: miss.** Expected-loss vs FIFO, relative $ caught: +0.014 [0.013, 0.016]
+  at ρ 1.0 (bar is ≥ 0.10), +0.496 at ρ 1.2, +1.171 at ρ 1.5. Fails because ρ 1.0 misses; published as a miss.
+- **Criterion 3, equal at ample capacity: pass.** Max |difference| 0.000 at ρ 0.5, 0.001 at ρ 0.7 (< 0.02).
+- **Staffing curve:** smallest team catching 95% of $: expected-loss 4, FIFO 12, probability 12.
+- Interpretation: ordering by expected loss matters only once the queue is actually overloaded; at
+  exactly full utilisation almost everything still gets reviewed in time, so the gain is small.

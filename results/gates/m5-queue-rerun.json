@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "task": "m5-queue-rerun",
+  "passed": true,
+  "sha": "8e9f41a94e04332d7e7c75adc94753dbc470ce1e",
+  "branch": "agent/claude-b/m5-queue-rerun",
+  "finished_at": 1797308590.754056,
+  "duration_seconds": 438.0,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m5-queue-rerun"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 12, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m5_queue_rerun",
+        "--cov=fraudlab/queue",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 7.23,
+      "tail": [
+        "............                                                             [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                           Stmts   Miss Branch BrPart  Cover   Missing",
+        "--------------------------------------------------------------------------",
+        "fraudlab/queue/des.py             76      3     20      3    94%   44, 46, 91",
+        "fraudlab/queue/experiment.py     209     33     42      4    84%   273-274, 385-386, 400->404, 403, 409-436",
+        "fraudlab/queue/policies.py        11      1      6      1    88%   24",
+        "--------------------------------------------------------------------------",
+        "TOTAL                            296     37     68      8    87%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 86.54%",
+        "12 passed in 6.34s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 312.17,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "349 passed, 117 warnings in 310.00s (0:05:10)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "152 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m05_queue.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 66.68,
+      "tail": [
+        "validity: all pass = True",
+        "m5-queue: 100 seeds done",
+        "validity (A1) rho=0.5: mean signed rel error +0.0091 (se 0.0130) pass=True",
+        "validity (A1) rho=0.8: mean signed rel error -0.0083 (se 0.0029) pass=True",
+        "validity (A1) rho=0.95: mean signed rel error -0.0129 (se 0.0112) pass=True",
+        "rho=0.5: expected_loss vs fifo +0.000 [+0.000, +0.000]",
+        "rho=0.7: expected_loss vs fifo +0.001 [+0.001, +0.001]",
+        "rho=1.0: expected_loss vs fifo +0.014 [+0.013, +0.016]",
+        "rho=1.2: expected_loss vs fifo +0.496 [+0.490, +0.502]",
+        "rho=1.5: expected_loss vs fifo +1.171 [+1.160, +1.181]",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m5_queue.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m05_queue.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 50.13,
+      "tail": [
+        "validity: all pass = True",
+        "m5-queue: 100 seeds done",
+        "validity (A1) rho=0.5: mean signed rel error +0.0091 (se 0.0130) pass=True",
+        "validity (A1) rho=0.8: mean signed rel error -0.0083 (se 0.0029) pass=True",
+        "validity (A1) rho=0.95: mean signed rel error -0.0129 (se 0.0112) pass=True",
+        "rho=0.5: expected_loss vs fifo +0.000 [+0.000, +0.000]",
+        "rho=0.7: expected_loss vs fifo +0.001 [+0.001, +0.001]",
+        "rho=1.0: expected_loss vs fifo +0.014 [+0.013, +0.016]",
+        "rho=1.2: expected_loss vs fifo +0.496 [+0.490, +0.502]",
+        "rho=1.5: expected_loss vs fifo +1.171 [+1.160, +1.181]",
+        "-> /Users/shreyas/Desktop/agentguard-claude-b/results/lab/m5_queue.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['372f7520ed7343a0777421f21f0959d9a6b3533549b16f341298caf438e4dd6c']",
+        "run2=['372f7520ed7343a0777421f21f0959d9a6b3533549b16f341298caf438e4dd6c']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m5_queue.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.1,
+      "tail": []
+    }
+  ]
+}
