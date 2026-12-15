@@ -12,11 +12,17 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Every job that checks git history (pre-registrations committed before results, files changed vs
+# main) needs the full history: a one-commit checkout makes every pre-registration look newer than
+# its results. Every job has a time limit, so a hang fails within the hour instead of after six.
 jobs:
   lint-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,8 +37,11 @@ jobs:
   # The free-infrastructure guard: no secrets, no paid service, scrubbed environment.
   doctor-reproduce:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -45,9 +54,12 @@ jobs:
         run: |
           env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 make doctor reproduce
 
+  # Compared with main as GitHub has it when the job runs, so re-running after main is pushed
+  # uses the new main (the PR's saved base SHA would not move).
   ownership:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,13 +70,15 @@ jobs:
       - name: Branch must be agent/<worker>/<task> and touch only that worker's paths
         env:
           HEAD_REF: ${{ github.head_ref }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: python scripts/check_ownership.py --branch "$HEAD_REF" --base "$BASE_SHA"
+        run: |
+          git fetch --no-tags --quiet origin +refs/heads/main:refs/remotes/origin/main
+          python scripts/check_ownership.py --branch "$HEAD_REF" --base origin/main
 
   # Re-runs the task gate for agent branches. Skipped (counts as passing) for other PRs.
   gate:
     if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'agent/')
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -81,6 +95,7 @@ jobs:
         env:
           HEAD_REF: ${{ github.head_ref }}
         run: |
+          git fetch --no-tags --quiet origin +refs/heads/main:refs/remotes/origin/main
           TASK="${HEAD_REF##*/}"
           make gate TASK="$TASK"
       - uses: actions/upload-artifact@v4

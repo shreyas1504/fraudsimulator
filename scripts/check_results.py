@@ -54,6 +54,16 @@ def prereg_commit_time(rel: str, root: Path | None = None) -> float | None:
     return float(commits[-1][1])
 
 
+def is_shallow(root: Path | None = None) -> bool:
+    r = subprocess.run(
+        ["git", "rev-parse", "--is-shallow-repository"],
+        cwd=root or ROOT,
+        capture_output=True,
+        text=True,
+    )
+    return r.stdout.strip() == "true"
+
+
 def check_file(path: Path, require_clean: bool = False) -> list[str]:
     if not path.exists():
         return [f"{path}: missing (did the experiment run?)"]
@@ -75,6 +85,12 @@ def check_file(path: Path, require_clean: bool = False) -> list[str]:
     if prereg:
         if not (ROOT / prereg).exists():
             problems.append(f"{path}: preregistration {prereg} does not exist")
+        elif is_shallow(ROOT):
+            problems.append(
+                f"{path}: cannot check that {prereg} was committed before the results: this clone is "
+                "shallow (only part of the git history). Fetch the full history: `git fetch --unshallow`, "
+                "or `fetch-depth: 0` in actions/checkout"
+            )
         else:
             ts = prereg_commit_time(prereg)
             if ts is None:

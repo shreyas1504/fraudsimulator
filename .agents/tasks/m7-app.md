@@ -1,7 +1,7 @@
 # m7-app: M7 remaining app pages (lab_* and agent_* assembly), deploy docs
 
 ## Owner
-cursor  (launch 4, priority 29)
+cursor  (launch 4, priority 30)
 
 ## Depends on
 - app-shell
