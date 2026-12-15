@@ -24,8 +24,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from contracts.results import build_envelope, write_results
+from fraudlab.decision.sections import (
+    load_pinned,
+    real_part_fields,
+    section_config,
+    winner_train_rows,
+)
 from fraudlab.eval.bootstrap import average_precision
-from fraudlab.eval.leaderboard import derived_seed, load_dataset, time_split
+from fraudlab.eval.leaderboard import derived_seed, time_split
 from fraudlab.models.conformal import (
     conformal_threshold,
     false_alert_rate,
@@ -63,7 +69,7 @@ def _merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
 def load_config(
     path: str | Path | None = None, overrides: dict[str, Any] | None = None
 ) -> dict[str, Any]:
-    cfg = yaml.safe_load(Path(path or CONFIG_PATH).read_text())
+    cfg = section_config(yaml.safe_load(Path(path or CONFIG_PATH).read_text()), "conformal")
     return _merge(cfg, overrides or {})
 
 
@@ -78,6 +84,7 @@ def _key(x: float) -> str:
 
 def _scores(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int):
     tr, va, te = time_split(ds.time, cfg["split"])
+    tr, rule = winner_train_rows(tr, ds.y, m3_entry)
     win = m3_entry["ranking"][0]
     model_name, params = win["model"], win["config"]
     det = make_detector(
@@ -89,11 +96,14 @@ def _scores(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int):
     val_ap = average_precision(ds.y[va], s_va)
     m3_val = [t["val_pr_auc"] for t in win.get("search", []) if t["config"] == params]
     matches = None if not m3_val else bool(abs(m3_val[0] - val_ap) < 1e-9)
-    return model_name, s_va, s_te, ds.y[va], ds.y[te], val_ap, matches
+    extra = real_part_fields(ds, cfg, len(tr), rule)
+    if extra:
+        extra["model_config"] = params
+    return model_name, s_va, s_te, ds.y[va], ds.y[te], val_ap, matches, extra
 
 
 def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int):
-    model_name, s_va, s_te, y_va, y_te, val_ap, matches = _scores(ds, m3_entry, cfg, seed)
+    model_name, s_va, s_te, y_va, y_te, val_ap, matches, extra = _scores(ds, m3_entry, cfg, seed)
     legit = np.concatenate([s_va[y_va == 0], s_te[y_te == 0]])
     alphas = [float(a) for a in cfg["alphas"]]
     deltas = [float(d) for d in cfg["drift"]["deltas"]]
@@ -158,6 +168,7 @@ def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int)
     return {
         "status": "ok",
         "model": model_name,
+        **extra,
         "val_pr_auc": val_ap,
         "val_pr_auc_matches_m3": matches,
         "legit_rows": res["n"],
@@ -193,7 +204,7 @@ def run_conformal(
             table[name] = {"status": "skipped", "message": f"skipped: {name} has no M3 winner"}
             say(f"{name}: {table[name]['message']}")
             continue
-        ds, msg = load_dataset(name, cfg, seed)
+        ds, msg = load_pinned(name, cfg, seed)
         if ds is None:
             table[name] = {"status": "skipped", "message": msg}
             say(f"{name}: {msg}")

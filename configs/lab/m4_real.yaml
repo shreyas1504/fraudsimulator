@@ -1,0 +1,16 @@
+# M4 decision policy and conformal on the real datasets (m4-real-data, REQ-12).
+# Each experiment takes its registered config as the base (`base:`), unchanged, so no registered
+# value is retyped here. Only the data changes: the M3 winners come from the real-data leaderboard,
+# the datasets are ULB and PaySim, and each file must match its pin in data/manifest.json.
+# PaySim's training rows are reduced exactly as M3 did it (amendment A1): the rule is read from
+# the M3 real results file, not from this config.
+task: m4-real-data
+m3_results: results/lab/m3_leaderboard_real.json
+datasets: [ulb, paysim]
+manifest_path: data/manifest.json
+decision:
+  base: configs/lab/m4_decision.yaml
+  experiment: m4_decision_real
+conformal:
+  base: configs/lab/m4_conformal.yaml
+  experiment: m4_conformal_real

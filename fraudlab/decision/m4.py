@@ -33,8 +33,14 @@ from fraudlab.decision.costs import (
     realized_costs,
 )
 from fraudlab.decision.policy import best_single_threshold, search_three_way
+from fraudlab.decision.sections import (
+    load_pinned,
+    real_part_fields,
+    section_config,
+    winner_train_rows,
+)
 from fraudlab.eval.bootstrap import average_precision, percentile_ci
-from fraudlab.eval.leaderboard import derived_seed, load_dataset, time_split
+from fraudlab.eval.leaderboard import derived_seed, time_split
 from fraudlab.models.calibrate import (
     CALIBRATORS,
     brier,
@@ -73,7 +79,7 @@ def _merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
 def load_config(
     path: str | Path | None = None, overrides: dict[str, Any] | None = None
 ) -> dict[str, Any]:
-    cfg = yaml.safe_load(Path(path or CONFIG_PATH).read_text())
+    cfg = section_config(yaml.safe_load(Path(path or CONFIG_PATH).read_text()), "decision")
     return _merge(cfg, overrides or {})
 
 
@@ -86,6 +92,9 @@ def _per10k(rows: np.ndarray) -> float:
     return 1e4 * float(np.mean(rows))
 
 
+MAX_COUNT_CELLS = 100_000_000  # 800 MB of float64 resample counts
+
+
 def _boot(rng: np.random.Generator, n: int, b: int) -> np.ndarray:
     """(b, n) resample count matrix, built in blocks to bound memory."""
     return np.vstack([np.bincount(rng.integers(0, n, n), minlength=n) for _ in range(b)])
@@ -94,6 +103,35 @@ def _boot(rng: np.random.Generator, n: int, b: int) -> np.ndarray:
 def _ci_per10k(rows: np.ndarray, counts: np.ndarray, alpha: float) -> tuple[float, float]:
     samples = 1e4 * (counts @ rows) / counts.sum(axis=1)
     return percentile_ci(samples, alpha)
+
+
+def _boot_cis(
+    rng: np.random.Generator,
+    rows: list[np.ndarray],
+    b: int,
+    alpha: float,
+    block: int | None = None,
+) -> list[tuple[float, float]]:
+    """``_ci_per10k`` of every row vector over the same ``b`` resamples as ``_boot``.
+
+    When the (b, n) count matrix fits in ``MAX_COUNT_CELLS`` it is built whole, exactly as before
+    (the simulator and ULB runs). Otherwise (PaySim's test split has 1.27M rows, about 10 GB) it is
+    drawn in blocks of resamples: the same draws, with intervals equal up to float rounding."""
+    n = len(rows[0])
+    if block is None:
+        block = b if b * n <= MAX_COUNT_CELLS else max(1, MAX_COUNT_CELLS // n)
+    num = [[] for _ in rows]
+    den = []
+    done = 0
+    while done < b:
+        m = min(block, b - done)
+        counts = _boot(rng, n, m).astype(float)
+        den.append(counts.sum(axis=1))
+        for i, r in enumerate(rows):
+            num[i].append(counts @ r)
+        done += m
+    d = np.concatenate(den)
+    return [percentile_ci(1e4 * np.concatenate(x) / d, alpha) for x in num]
 
 
 def _efficient(points: list[dict[str, Any]]) -> None:
@@ -112,6 +150,7 @@ def _efficient(points: list[dict[str, Any]]) -> None:
 
 def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int, k: int):
     tr, va, te = time_split(ds.time, cfg["split"])
+    tr, rule = winner_train_rows(tr, ds.y, m3_entry)
     win = m3_entry["ranking"][0]
     model_name, params = win["model"], win["config"]
     det = make_detector(
@@ -164,13 +203,48 @@ def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int,
     B = int(cfg["bootstrap"]["n_resamples"])
     alpha = float(cfg["bootstrap"]["alpha"])
     rng = np.random.default_rng(derived_seed(seed, 500 + k))
-    counts = _boot(rng, len(y_te), B).astype(float)
+    saving_rows = rows["best_single_threshold"] - rows["three_way"]
+    # Decomposition (not a pre-registered metric): how much of the saving the step-up arm adds on
+    # top of an amount-aware approve/decline rule.
+    step_rows = rows["two_way_expected_cost"] - rows["three_way"]
+
+    # Sensitivity over c_f and s: re-choose both policies on validation, evaluate on test.
+    sens = []
+    sens_rows = []
+    for cf in cfg["sensitivity"]["friction_cost"]:
+        for s in cfg["sensitivity"]["step_up_catch_rate"]:
+            c = load_costs(_resolve(cfg["costs_path"]), friction_cost=cf, step_up_catch_rate=s)
+            t1, _ = best_single_threshold(y_va, p_va, a_va, c)
+            pol_c, info_c = search_three_way(y_va, p_va, a_va, c, t1, n_cand, calibrator=cal)
+            d = realized_costs(
+                np.where(p_te >= t1, DECLINE, APPROVE), y_te, a_te, c
+            ) - realized_costs(pol_c.actions(s_te, a_te), y_te, a_te, c)
+            sens_rows.append(d)
+            sens.append(
+                {
+                    "friction_cost": cf,
+                    "step_up_catch_rate": s,
+                    "saving_per_10k": _per10k(d),
+                    "chosen_mode": info_c["chosen"],
+                }
+            )
+    cis = _boot_cis(rng, [*rows.values(), saving_rows, step_rows, *sens_rows], B, alpha)
     policies = {}
-    for name, r in rows.items():
-        lo, hi = _ci_per10k(r, counts, alpha)
+    for (name, r), (lo, hi) in zip(rows.items(), cis, strict=False):
         policies[name] = {
             "cost_per_10k": {"value": _per10k(r), "ci_low": lo, "ci_high": hi, "n": len(r)}
         }
+    (s_lo, s_hi), (t_lo, t_hi) = cis[len(rows)], cis[len(rows) + 1]
+    for cell, (lo, hi) in zip(sens, cis[len(rows) + 2 :], strict=True):
+        mode = cell.pop("chosen_mode")
+        cell.update(
+            {
+                "ci_low": lo,
+                "ci_high": hi,
+                "ci_includes_zero": bool(lo <= 0 <= hi),
+                "chosen_mode": mode,
+            }
+        )
     policies["three_way"].update(
         {
             "chosen_mode": info["chosen"],
@@ -180,42 +254,13 @@ def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int,
         }
     )
     policies["best_single_threshold"]["threshold"] = t_single
-    saving_rows = rows["best_single_threshold"] - rows["three_way"]
-    s_lo, s_hi = _ci_per10k(saving_rows, counts, alpha)
     saving = {"value": _per10k(saving_rows), "ci_low": s_lo, "ci_high": s_hi, "n": len(saving_rows)}
-    # Decomposition (not a pre-registered metric): how much of the saving the step-up arm adds on
-    # top of an amount-aware approve/decline rule.
-    step_rows = rows["two_way_expected_cost"] - rows["three_way"]
-    t_lo, t_hi = _ci_per10k(step_rows, counts, alpha)
     saving_step_up = {
         "value": _per10k(step_rows),
         "ci_low": t_lo,
         "ci_high": t_hi,
         "n": len(step_rows),
     }
-
-    # Sensitivity over c_f and s: re-choose both policies on validation, evaluate on test.
-    sens = []
-    for cf in cfg["sensitivity"]["friction_cost"]:
-        for s in cfg["sensitivity"]["step_up_catch_rate"]:
-            c = load_costs(_resolve(cfg["costs_path"]), friction_cost=cf, step_up_catch_rate=s)
-            t1, _ = best_single_threshold(y_va, p_va, a_va, c)
-            pol_c, info_c = search_three_way(y_va, p_va, a_va, c, t1, n_cand, calibrator=cal)
-            d = realized_costs(
-                np.where(p_te >= t1, DECLINE, APPROVE), y_te, a_te, c
-            ) - realized_costs(pol_c.actions(s_te, a_te), y_te, a_te, c)
-            lo, hi = _ci_per10k(d, counts, alpha)
-            sens.append(
-                {
-                    "friction_cost": cf,
-                    "step_up_catch_rate": s,
-                    "saving_per_10k": _per10k(d),
-                    "ci_low": lo,
-                    "ci_high": hi,
-                    "ci_includes_zero": bool(lo <= 0 <= hi),
-                    "chosen_mode": info_c["chosen"],
-                }
-            )
 
     # Pareto: the expected-cost rule decided with a scaled friction cost, scored at default costs.
     pareto = [
@@ -259,6 +304,7 @@ def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int,
         "data_kind": ds.data_kind,
         "model": model_name,
         "model_config": params,
+        **real_part_fields(ds, cfg, len(tr), rule),
         "val_pr_auc": float(val_ap),
         "val_pr_auc_matches_m3": matches_m3,
         "test_rows": len(y_te),
@@ -303,7 +349,7 @@ def run_m4(
             table[name] = {"status": "skipped", "message": f"skipped: {name} has no M3 winner"}
             say(f"{name}: {table[name]['message']}")
             continue
-        ds, msg = load_dataset(name, cfg, seed)
+        ds, msg = load_pinned(name, cfg, seed)
         if ds is None:
             table[name] = {"status": "skipped", "message": msg}
             say(f"{name}: {msg}")
