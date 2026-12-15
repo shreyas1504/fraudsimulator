@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "m2b-metrics",
   "passed": true,
-  "sha": "9d25dee66b2596a85ba3311f528e8c42ac185c3c",
+  "sha": "2753801f45f8b76946bc14558767144dd3d15748",
   "branch": "agent/claude-b/m2b-metrics",
-  "finished_at": 1797296836.428044,
-  "duration_seconds": 659.7,
+  "finished_at": 1797298767.446238,
+  "duration_seconds": 731.7,
   "attempt": 3,
   "python": "3.13.1",
   "steps": [
@@ -45,7 +45,7 @@
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 26.09,
+      "seconds": 28.67,
       "tail": [
         ".............                                                            [100%]",
         "================================ tests coverage ================================",
@@ -57,7 +57,7 @@
         "---------------------------------------------------------------",
         "TOTAL                 189     11     46     13    89%",
         "Required test coverage of 80% reached. Total coverage: 88.94%",
-        "13 passed in 24.89s"
+        "13 passed in 27.57s"
       ]
     },
     {
@@ -70,7 +70,7 @@
         "tests/fraudlab"
       ],
       "returncode": 0,
-      "seconds": 282.73,
+      "seconds": 273.08,
       "tail": [
         "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
         "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
@@ -86,7 +86,7 @@
         "    warn(",
         "",
         "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
-        "337 passed, 117 warnings in 280.88s (0:04:40)"
+        "337 passed, 117 warnings in 271.34s (0:04:31)"
       ]
     },
     {
@@ -138,23 +138,23 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m02b_pipeline_bench.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 177.44,
+      "seconds": 194.73,
       "tail": [
-        "%3|1797296663.965|FAIL|rdkafka#consumer-8| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv4#127.0.0.1:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296663.995|FAIL|rdkafka#producer-9| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296663.995|FAIL|rdkafka#producer-7| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.001|FAIL|rdkafka#consumer-11| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv4#127.0.0.1:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.016|FAIL|rdkafka#consumer-6| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.021|FAIL|rdkafka#consumer-8| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.049|FAIL|rdkafka#producer-9| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv4#127.0.0.1:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.051|FAIL|rdkafka#producer-7| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv4#127.0.0.1:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.057|FAIL|rdkafka#consumer-11| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv4#127.0.0.1:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.070|FAIL|rdkafka#consumer-6| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv4#127.0.0.1:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.078|FAIL|rdkafka#consumer-8| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.114|FAIL|rdkafka#consumer-11| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.127|FAIL|rdkafka#consumer-6| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.133|FAIL|rdkafka#consumer-8| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv4#127.0.0.1:65446 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296664.168|FAIL|rdkafka#consumer-11| [thrd:localhost:65446/bootstrap]: localhost:65446/bootstrap: Connect to ipv6#[::1]:65446 failed: Connection refused (after 0ms in state CONNECT)"
+        "%3|1797298533.120|FAIL|rdkafka#producer-5| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.135|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.158|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.161|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.191|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.212|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.216|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.245|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.268|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.268|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.301|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.324|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.324|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.351|FAIL|rdkafka#producer-12| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.379|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)"
       ]
     },
     {
@@ -165,23 +165,23 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m02b_pipeline_bench.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 171.57,
+      "seconds": 232.71,
       "tail": [
-        "%3|1797296835.687|FAIL|rdkafka#producer-12| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv4#127.0.0.1:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.704|FAIL|rdkafka#consumer-6| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.731|FAIL|rdkafka#consumer-11| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv4#127.0.0.1:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.740|FAIL|rdkafka#consumer-8| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.763|FAIL|rdkafka#consumer-6| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.789|FAIL|rdkafka#consumer-11| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv4#127.0.0.1:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.800|FAIL|rdkafka#consumer-8| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.807|FAIL|rdkafka#producer-9| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.820|FAIL|rdkafka#consumer-6| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv4#127.0.0.1:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.847|FAIL|rdkafka#consumer-11| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv4#127.0.0.1:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.849|FAIL|rdkafka#producer-7| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv4#127.0.0.1:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.858|FAIL|rdkafka#consumer-8| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.862|FAIL|rdkafka#producer-9| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.875|FAIL|rdkafka#consumer-6| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv6#[::1]:49637 failed: Connection refused (after 0ms in state CONNECT)",
-        "%3|1797296835.900|FAIL|rdkafka#consumer-11| [thrd:localhost:49637/bootstrap]: localhost:49637/bootstrap: Connect to ipv4#127.0.0.1:49637 failed: Connection refused (after 0ms in state CONNECT)"
+        "%3|1797298765.657|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.669|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.682|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.711|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.726|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.734|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.768|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.780|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.788|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.824|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.836|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.845|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.878|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.889|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.900|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)"
       ]
     },
     {
@@ -202,7 +202,7 @@
         "results/lab/m2b_pipeline.json"
       ],
       "returncode": 0,
-      "seconds": 0.08,
+      "seconds": 0.09,
       "tail": []
     }
   ]
