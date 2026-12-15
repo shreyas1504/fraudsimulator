@@ -3,9 +3,11 @@
   "branch": "agent/cursor/resolve-reqs-4",
   "claimed_at": 1797303377.3650439,
   "claims": 1,
+  "done_at": 1797303663.83618,
   "gate_attempts": 1,
+  "gate_sha": "a3da7cec4cb7baa9c6ebb31f9e86179e4ab29fdf",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "resolve-reqs-4",
-  "updated_at": 1797303511.819005
+  "updated_at": 1797303663.836339
 }
