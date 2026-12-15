@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "task": "launch2-gate",
+  "passed": true,
+  "sha": "ea3011b6207183d33fed11fa8179a7d9c0cb6800",
+  "branch": "agent/cursor/launch2-gate",
+  "finished_at": 1797315721.3720891,
+  "duration_seconds": 317.9,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/cursor/launch2-gate"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 10, need >= 3"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root/launch2"
+      ],
+      "returncode": 0,
+      "seconds": 26.1,
+      "tail": [
+        "..........                                                               [100%]",
+        "10 passed in 25.60s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 290.77,
+      "tail": [
+        "........................................................................ [ 14%]",
+        "........................................................................ [ 28%]",
+        "........................................................................ [ 43%]",
+        "........................................................................ [ 57%]",
+        "........................................................................ [ 71%]",
+        "........................................................................ [ 86%]",
+        "......................................................................   [100%]",
+        "502 passed in 289.80s (0:04:49)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": [
+        "48 files already formatted"
+      ]
+    }
+  ]
+}
