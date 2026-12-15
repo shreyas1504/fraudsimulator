@@ -277,3 +277,10 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Gate: passed twice; the first under heavy load (other projects' Docker VM at ~380% CPU) took 61 min in reproduce-1. Rebased onto main after Cursor's merges and re-gated per the parallel rules (PASS @ 4eaa82a).
 - Note: the merge-queue watcher must be restarted after scripts/merge_queue.py changes (a running Python process keeps the old code); the pre-21:56 watcher never linked data/raw.
 - Next: m4-real-data (needs the PaySim A1 subsample in M4's refit too).
+
+## m4-real-data
+- Done: M4 decision and conformal on pinned ULB and PaySim with each dataset's M3 winner. `configs/lab/m4_real.yaml` uses the registered configs as `base` (no values retyped). PaySim is refitted on M3's A1 subsample, with the rule read from the M3 results. The validation PR-AUC matches M3 on both datasets. An unpinned file is skipped with a message; a pin mismatch is refused. The figure path follows the results file name, so the simulator figures are never overwritten.
+- Results: decision: ULB misses "saving CI above 0" (169.76 [-46.65, 607.23], 75 frauds); PaySim meets all three criteria (saving 100,240 [19,981, 207,580] per 10k, all from the amount-aware rule, with no step-ups). Conformal: every criterion met on both datasets.
+- Surprise, fixed with a test and disclosed: the "never worse on validation" tolerance was absolute (1e-9) and read rounding of totals near 1e10 as a PaySim miss. Now max(1e-9, 1e-12 x the cost-table sum). The simulator M4 metrics re-run identical.
+- Surprise: the bootstrap count matrix for PaySim would be about 10 GB, so it's drawn in blocks over 1e8 cells. Below that, the computation is unchanged.
+- Next: none on the board for claude-b after this. M5 and M6 real-data reruns would need new pre-registrations (cursor, REQ-12).

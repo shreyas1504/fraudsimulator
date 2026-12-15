@@ -72,3 +72,23 @@ X6 may adopt the policy: threshold 2 holds on the simulator.
 - Simulated fraud amounts are large (cash-outs around 400 USD), which is why amount-aware decisions matter
   so much here. Real portfolios differ.
 - Runtime: about 5 seconds.
+
+## 2026-12-15: m4-real-data (decision policy on ULB and PaySim)
+
+Results: `results/lab/m4_decision_real.json` (seed 42, produced at aefc6e8). Config `configs/lab/m4_real.yaml` takes `m4_decision.yaml` as its base, unchanged; only the data changes. Each model is the dataset's M3 winner, read from `results/lab/m3_leaderboard_real.json`. PaySim is refitted on the same A1 subsample M3 used (66,969 training rows), with the rule read from that file. The validation PR-AUC matches M3's on both datasets.
+
+| | ULB (xgboost) | PaySim (random_forest) |
+|---|---|---|
+| test rows / frauds | 56,961 / 75 | 1,272,524 / 4,254 |
+| calibrator chosen | platt, ECE 0.00015 | isotonic, ECE 0.0000 |
+| best single threshold, cost per 10k | 671.6 | 106,157.4 |
+| three-way (chosen mode: expected cost), cost per 10k | 501.9 | 5,916.9 |
+| saving per 10k [95% CI] | 169.76 [-46.65, 607.23] | 100,240.45 [19,981.07, 207,579.68] |
+| ECE <= 0.02 | met | met |
+| never worse on validation | met | met (see below) |
+| saving CI above 0 | **missed** | met |
+
+- ULB misses the saving criterion. The point estimate is positive, but with 75 test frauds the interval includes 0. All 25 sensitivity cells include 0 too. This is not retuned.
+- On PaySim, the saving comes from using the amount, not from step-ups. The three-way rule picks the expected-cost mode and makes no step-ups, so it equals the two-way expected-cost rule (difference 0). PaySim amounts are large, so per-10k figures run to five or six digits. These costs are the assumed ones from `configs/lab/costs.yaml`.
+- Rounding fix: the first run reported PaySim as missing "never worse on validation". Both policies cost exactly 0 on validation (calibrated p = 1 on every validation fraud), but the single-threshold total summed to -3.6e-7, and the fixed 1e-9 tolerance read that as a miss. The comparison now uses a tolerance of max(1e-9, 1e-12 x the validation cost table's absolute sum), with a test (`test_never_worse_allows_only_the_rounding_of_large_cost_totals`). It can only change an outcome when the two totals are equal up to rounding. The simulator M4 metrics re-run identical to the merged `m4_decision.json`.
+- Memory: the bootstrap count matrix for PaySim's test split would be about 10 GB, so `_boot_cis` draws the same resamples in blocks when the matrix is over 1e8 cells. Below that (the simulator and ULB) the computation is unchanged.

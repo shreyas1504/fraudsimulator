@@ -42,3 +42,19 @@ because the simulator drifts over time. The guarantee assumes exchangeability, a
 - The baselines are indistinguishable from conformal at this size; the method's value here is the
   stated guarantee and its failure mode, not a better number.
 - Shift sensitivity is large: even delta 0.5 more than doubles the rate at alpha 0.05 (0.111).
+
+## 2026-12-15: m4-real-data (conformal on ULB and PaySim)
+
+Results: `results/lab/m4_conformal_real.json` (seed 42, produced at aefc6e8). The base is `m4_conformal.yaml`, unchanged. The models are the M3 real-data winners, refitted as M3 did them; the validation PR-AUC matches M3's.
+
+| | ULB | PaySim |
+|---|---|---|
+| legitimate rows (validation + test) | 113,791 | 2,540,024 |
+| mean false-alert rate, alpha 0.01 / 0.05 / 0.10 | 0.00996 / 0.04994 / 0.09997 | 0.00982 / 0.03512 / 0.03512 |
+| mean within alpha + 2 se (all alphas) | met | met |
+| >= 90% of splits within binomial bound (all alphas) | met | met |
+| drift (alpha 0.05, delta 2.0): rate, ratio to alpha | 0.604, 12.1x: met | 1.000, 20.0x: met |
+| time-ordered diagnostic, alpha 0.01 / 0.05 / 0.10 | 0.0081 / 0.0387 / 0.0788 | 0.0057 / 0.0331 / 0.0331 |
+
+- PaySim's rates at alpha 0.05 and 0.10 are the same (0.0351). The random-forest scores are tied at their lowest value for about 96.5% of legitimate rows, and the conformal threshold cannot split a tie, so the guarantee holds but is conservative there.
+- Time-ordered, without shuffling, both datasets stay under alpha. These are real time orders, unlike the simulator's built-in drift.
