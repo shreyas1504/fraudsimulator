@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "task": "m4-real-data",
+  "passed": true,
+  "sha": "1448072608f6f40b5f3c6aeb81e7ffc1a43a1379",
+  "branch": "agent/claude-b/m4-real-data",
+  "finished_at": 1797328476.276444,
+  "duration_seconds": 582.6,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m4-real-data"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 12, need >= 8"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m4_real_data",
+        "--cov=fraudlab/decision",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 11.19,
+      "tail": [
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                            Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------------------------------",
+        "fraudlab/decision/m4.py           238     56     54      4    77%   355, 363-365, 406-407, 425, 431-496",
+        "fraudlab/decision/policy.py        78     11     12      3    82%   39, 41, 51->53, 63-77",
+        "fraudlab/decision/sections.py      43      3     12      3    89%   25, 39, 75",
+        "---------------------------------------------------------------------------",
+        "TOTAL                             387     70     78     10    81%",
+        "",
+        "2 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 80.65%",
+        "12 passed, 4 warnings in 10.83s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 271.01,
+      "tail": [
+        "",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m3_real_data/test_real_data.py::test_split_is_made_before_subsampling_and_val_test_are_untouched",
+        "tests/fraudlab/m4_real_data/test_real_data.py::test_every_part_records_kind_pin_and_the_m3_winner",
+        "tests/fraudlab/m4_real_data/test_real_data.py::test_every_part_records_kind_pin_and_the_m3_winner",
+        "tests/fraudlab/m4_real_data/test_real_data.py::test_every_part_records_kind_pin_and_the_m3_winner",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (228). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "381 passed, 131 warnings in 269.63s (0:04:29)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "159 files already formatted"
+      ]
+    },
+    {
+      "name": "results-clean-commit",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "--require-clean",
+        "results/lab/m4_decision_real.json",
+        "results/lab/m4_conformal_real.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.09,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_decision.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_decision_real.json && /Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_conformal.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_conformal_real.json"
+      ],
+      "returncode": 0,
+      "seconds": 148.76,
+      "tail": [
+        "ulb: saving per 10k 169.76",
+        "paysim: saving per 10k 100240.45",
+        "ulb: calibrator platt, three-way expected_cost, saving per 10k 169.76 [-46.65, 607.23]",
+        "paysim: calibrator isotonic, three-way expected_cost, saving per 10k 100240.45 [19981.07, 207579.68]",
+        "-> results/lab/m4_decision_real.json",
+        "ulb: 1000 splits of 113791 legitimate rows; drift ratio 12.09",
+        "paysim: 1000 splits of 2540024 legitimate rows; drift ratio 20.00",
+        "ulb: mean within 2 se {'0.01': True, '0.05': True, '0.1': True}",
+        "ulb: share within binomial bound {'0.01': True, '0.05': True, '0.1': True}",
+        "ulb: drift alpha=0.05 delta=2.0 rate 0.6044 (12.09x alpha) pass=True",
+        "paysim: mean within 2 se {'0.01': True, '0.05': True, '0.1': True}",
+        "paysim: share within binomial bound {'0.01': True, '0.05': True, '0.1': True}",
+        "paysim: drift alpha=0.05 delta=2.0 rate 1.0000 (20.00x alpha) pass=True",
+        "-> results/lab/m4_conformal_real.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_decision.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_decision_real.json && /Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m04_conformal.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_conformal_real.json"
+      ],
+      "returncode": 0,
+      "seconds": 149.0,
+      "tail": [
+        "ulb: saving per 10k 169.76",
+        "paysim: saving per 10k 100240.45",
+        "ulb: calibrator platt, three-way expected_cost, saving per 10k 169.76 [-46.65, 607.23]",
+        "paysim: calibrator isotonic, three-way expected_cost, saving per 10k 100240.45 [19981.07, 207579.68]",
+        "-> results/lab/m4_decision_real.json",
+        "ulb: 1000 splits of 113791 legitimate rows; drift ratio 12.09",
+        "paysim: 1000 splits of 2540024 legitimate rows; drift ratio 20.00",
+        "ulb: mean within 2 se {'0.01': True, '0.05': True, '0.1': True}",
+        "ulb: share within binomial bound {'0.01': True, '0.05': True, '0.1': True}",
+        "ulb: drift alpha=0.05 delta=2.0 rate 0.6044 (12.09x alpha) pass=True",
+        "paysim: mean within 2 se {'0.01': True, '0.05': True, '0.1': True}",
+        "paysim: share within binomial bound {'0.01': True, '0.05': True, '0.1': True}",
+        "paysim: drift alpha=0.05 delta=2.0 rate 1.0000 (20.00x alpha) pass=True",
+        "-> results/lab/m4_conformal_real.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['ac3e101a6ec48b703fd1baff669907d9fb28da368fd6eb381481a9bb15296128', '3f5ac07d41fbd6f777ebda9b0ec10dff5664ef6d3f3e7f4acca9d2a655e545aa']",
+        "run2=['ac3e101a6ec48b703fd1baff669907d9fb28da368fd6eb381481a9bb15296128', '3f5ac07d41fbd6f777ebda9b0ec10dff5664ef6d3f3e7f4acca9d2a655e545aa']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m4_decision_real.json",
+        "results/lab/m4_conformal_real.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    }
+  ]
+}
