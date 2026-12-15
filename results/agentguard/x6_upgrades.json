@@ -1,5 +1,5 @@
 {
-  "created_at": 1797295392.4712708,
+  "created_at": 1797316377.521515,
   "data_kind": "simulated",
   "experiment": "x6_upgrades",
   "limitations": [
@@ -315,7 +315,7 @@
       "value": 3.4970351223962295
     },
     "enable_upgrades_by_default": {
-      "rule": "pre-registration: upgrades stay off by default if non-inferiority fails",
+      "rule": "pre-registration: upgrades stay off by default if non-inferiority fails; card acceptance 1 (REQ-11): and while any X2/X3 test fails with them on",
       "value": false
     },
     "exploratory_single_upgrades": {
@@ -644,13 +644,13 @@
     "p99_latency_ms_launch1": {
       "n": 38562,
       "unit": "ms",
-      "value": 1.713,
+      "value": 1.3918,
       "volatile": true
     },
     "p99_latency_ms_upgraded": {
       "n": 38562,
       "unit": "ms",
-      "value": 2.1613,
+      "value": 1.8757,
       "volatile": true
     },
     "policies": {
@@ -1295,6 +1295,36 @@
     },
     "verdict": {
       "value": "regression"
+    },
+    "x2_x3_suites": {
+      "value": {
+        "suites": [
+          "tests/agentguard/x2_firewall",
+          "tests/agentguard/x2b_intent_v2",
+          "tests/agentguard/x3_eval"
+        ],
+        "upgrades_off": {
+          "failures": [],
+          "passed": 105
+        },
+        "upgrades_on": {
+          "failures": [
+            {
+              "mechanism": "The dev-fitted XGBoost L4 is not monotone in the risk features: it scores a new-device, abroad, new-agent payment below a familiar one, because the development split's attacks do not teach that ordering.",
+              "test_id": "tests/agentguard/x2_firewall/test_l4_behavior.py::test_default_model_scores_new_device_abroad_above_a_familiar_session"
+            },
+            {
+              "mechanism": "The calibrated three-way decision never approves at threshold 0: the isotonic calibrator was fitted on all C2 payments, 77% of them fraud, so its probabilities carry the benchmark base rate, not a deployment one.",
+              "test_id": "tests/agentguard/x2_firewall/test_latency_and_sdk.py::test_sdk_example_in_the_package_docstring_runs"
+            },
+            {
+              "mechanism": "The test needs all three actions, and the calibrated three-way decision never approves: the isotonic calibrator was fitted on C2 payments that are 77% fraud (benchmark base rate, not a deployment one).",
+              "test_id": "tests/agentguard/x2_firewall/test_state_store.py::test_firewall_decisions_are_identical_on_both_stores"
+            }
+          ],
+          "passed": 102
+        }
+      }
     }
   },
   "preregistration": "docs/preregistration/x6-upgrades.md",
@@ -1302,9 +1332,9 @@
     "config_hash": "424c4898314047cbfcc8467bf3c113d3b282a0ac8dd2f35abb2e6bddc610a989",
     "data_hash": "cb1a47a8776e5b74233f3a9cba08fd83f6390795d205b8f5ece1de0e2fc75c8a",
     "git_dirty": false,
-    "git_sha": "e7b7d22cc605c51aa4604b6407f190ac2d2b2be0",
+    "git_sha": "5cd7727a988f716065e7644d2c4d4ba20de90126",
     "python": "3.13.1",
-    "runtime_seconds": 126.36798977851868,
+    "runtime_seconds": 176.21239805221558,
     "seed": 42
   },
   "schema_version": "1.0",
