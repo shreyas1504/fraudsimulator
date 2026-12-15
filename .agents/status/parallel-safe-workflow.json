@@ -3,9 +3,11 @@
   "branch": "agent/cursor/parallel-safe-workflow",
   "claimed_at": 1797310764.227158,
   "claims": 1,
+  "done_at": 1797311073.677473,
   "gate_attempts": 0,
+  "gate_sha": "c6a4333fb2e6a415e487cda1f2eac518f4965059",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "parallel-safe-workflow",
-  "updated_at": 1797310764.2271738
+  "updated_at": 1797311073.678632
 }
