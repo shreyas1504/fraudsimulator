@@ -116,3 +116,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - **Results:** `results/agentguard/x2b_intent_v2.json` is not changed by this task. A rerun at this commit (to scratch) gives byte-identical metrics. Its `config_hash` and `data_hash` differ, only because the manifest, which feeds both the config and the data paths, gained the field. For cursor: the next `make reproduce` will rewrite that file's provenance with the new hashes and the same numbers.
 - **Open:** card acceptance 4 (GitHub lint-test green after push) is for the integrator to confirm.
 - **Next:** x6-upgrades (all dependencies now on main).
+
+## x6-upgrades (BLOCKED)
+- reason: pre-registered result is a regression (diff -0.015 [-0.018,-0.012]); gate task-tests fail at collection on --cov=agentguard.decision (REQ-10); acceptance 1 with upgrades on fails 3 X2 tests behaviourally, unfixable without a new pre-registration/E3 (REQ-11)
+- work in progress is on branch `agent/claude-a/x6-upgrades` (gate attempts: 0)
+- next: take the next unblocked task
