@@ -3,11 +3,11 @@
   "branch": "agent/claude-a/x6-upgrades",
   "claimed_at": 1797294341.381831,
   "claims": 1,
-  "done_at": 1797317139.053765,
+  "done_at": 1797367422.007958,
   "gate_attempts": 0,
-  "gate_sha": "73e52202c65666c6852b11b82887ef3474ec5069",
+  "gate_sha": "f58070265ddb988234d384d1d2129dfa1e4d5947",
   "owner": "claude-a",
   "status": "done",
   "task": "x6-upgrades",
-  "updated_at": 1797317139.0538292
+  "updated_at": 1797367422.007998
 }
