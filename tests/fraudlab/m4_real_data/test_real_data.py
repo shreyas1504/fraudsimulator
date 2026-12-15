@@ -247,6 +247,25 @@ def test_blocked_bootstrap_gives_the_same_intervals_as_the_full_count_matrix():
         np.testing.assert_allclose(np.array(got), np.array(expected), rtol=1e-12, atol=1e-9)
 
 
+# ------------------------------------------- "never worse" compares totals up to their own rounding
+
+
+def test_never_worse_allows_only_the_rounding_of_large_cost_totals():
+    from fraudlab.decision.costs import action_costs
+    from fraudlab.decision.m4 import load_costs, not_worse
+
+    cost = load_costs(ROOT / "configs" / "lab" / "costs.yaml")
+    y = np.array([0, 1, 0, 1])
+    small = action_costs(y, np.array([10.0, 20.0, 30.0, 40.0]), cost)
+    big = action_costs(y, np.array([1e9, 5e9, 2e9, 8e9]), cost)
+    # PaySim's validation run: both policies cost exactly 0; the single-threshold sum came out
+    # as -3.6e-7 after summing amounts near 1e10.
+    assert not_worse(0.0, -3.5762786865234375e-07, big)
+    assert not not_worse(0.0, -3.5762786865234375e-07, small)
+    assert not_worse(5.0, 5.0, small) and not not_worse(5.01, 5.0, small)
+    assert not not_worse(1.0, 0.0, big)  # a real difference is still a miss
+
+
 # --------------------------------------------------------------------------- the committed results
 
 

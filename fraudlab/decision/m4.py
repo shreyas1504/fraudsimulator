@@ -28,6 +28,7 @@ from fraudlab.decision.costs import (
     APPROVE,
     DECLINE,
     STEP_UP,
+    action_costs,
     cheapest,
     load_costs,
     realized_costs,
@@ -132,6 +133,17 @@ def _boot_cis(
         done += m
     d = np.concatenate(den)
     return [percentile_ci(1e4 * np.concatenate(x) / d, alpha) for x in num]
+
+
+def not_worse(cost: float, reference: float, cost_table: np.ndarray) -> bool:
+    """``cost <= reference`` up to the rounding of the sums both are made of.
+
+    Both are totals over the validation rows, accumulated in a different order, so they can differ
+    by rounding that grows with the size of the cost table (PaySim: amounts up to 1e7, totals near
+    1e10). The tolerance is 1e-12 of the table's absolute sum, and never below the earlier 1e-9.
+    """
+    tol = max(1e-9, 1e-12 * float(np.abs(cost_table).sum()))
+    return bool(cost <= reference + tol)
 
 
 def _efficient(points: list[dict[str, Any]]) -> None:
@@ -289,7 +301,9 @@ def _evaluate(ds: Any, m3_entry: dict[str, Any], cfg: dict[str, Any], seed: int,
             "ece": calibration[chosen]["ece"],
             "pass": bool(calibration[chosen]["ece"] <= th["ece_max"]),
         },
-        "never_worse_on_validation": bool(info["validation_cost"] <= single_val + 1e-9),
+        "never_worse_on_validation": not_worse(
+            info["validation_cost"], single_val, action_costs(y_va, a_va, cost)
+        ),
         "saving_positive_ci": {
             "saving_per_10k": saving["value"],
             "ci_low": saving["ci_low"],
