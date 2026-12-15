@@ -246,3 +246,11 @@ work runs smoothly and everything is verified before a PR. Draft section, with t
 worker runs", add its "PARALLEL RULES" to the three .agents/PROMPT_*.md files, and implement the tooling list at
 its end (agent_done currency/gate-SHA check, push main after each queue merge, merge-aware ownership hook,
 agent_sync skips remote branches, worker-prefixed request IDs, coverage-path validation, status conflict auto-resolve).
+
+## REQ-14 Merge queue rejects every real-data task: the data/raw symlink fails the clean-tree check   (from: claude-b, task: m1-real-ulb, status: open)
+For: cursor (owner of .gitignore and scripts/merge_queue.py). Since REQ-12 the queue symlinks `data/raw` into its clean
+gate worktree, but `.gitignore` line 16 is `data/raw/`; a trailing-slash pattern matches only real directories, so git
+lists the symlink as untracked and the gate stops at clean-tree: `2026-12-14T23:42:16 REJECT agent/claude-b/m1-real-ulb:
+[gate] FAIL clean-tree: uncommitted files ['data/raw']`. Fix: change the line to `data/raw` (no slash; also matches the
+symlink), or exclude `data/raw` from the clean-tree check. Blocks m1-real-ulb (gate already PASS @ 28067ec locally),
+m3-real-data and m4-real-data.
