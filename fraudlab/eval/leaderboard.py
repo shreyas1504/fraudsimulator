@@ -116,6 +116,7 @@ class Dataset:
     data_kind: str
     data_paths: list[Path] = field(default_factory=list)
     events_hash: str | None = None
+    input_file: dict[str, Any] | None = None
 
 
 def simulator_dataset(sim_cfg: dict[str, Any], seed: int = 42) -> Dataset:
@@ -225,10 +226,15 @@ def load_dataset(name: str, cfg: dict[str, Any], seed: int) -> tuple[Dataset | N
         return simulator_dataset(cfg["simulator"], seed=seed), "ok"
     loader = {"ulb": ulb_dataset, "paysim": paysim_dataset}[name]
     try:
-        return loader(cfg[f"{name}_path"]), "ok"
+        ds = loader(cfg[f"{name}_path"])
     except FileNotFoundError as e:
         # repo-relative paths only: the message is written into a committed results file
         return None, "skipped: " + str(e).replace(f"{ROOT}/", "")
+    if cfg.get("manifest_path"):
+        from fraudlab.data.pins import verify_pin
+
+        ds.input_file = verify_pin(ds.data_paths[0], name, _resolve(cfg["manifest_path"]))
+    return ds, "ok"
 
 
 def time_split(t: np.ndarray, fractions: tuple[float, float, float] | list[float]):
@@ -394,6 +400,12 @@ def _tune(name: str, ds: Dataset, tr: np.ndarray, va: np.ndarray, cfg: dict, see
 
 def evaluate_dataset(ds: Dataset, cfg: dict[str, Any], seed: int, ds_index: int) -> dict[str, Any]:
     tr, va, te = time_split(ds.time, cfg["split"])
+    train_before = len(tr)
+    subsample = (cfg.get("train_subsample") or {}).get(ds.name)
+    if subsample:  # amendment A1: training part only, after the split, same for every model
+        from fraudlab.data.paysim import subsample_train
+
+        tr = subsample_train(tr, ds.y, subsample["legit_per_fraud"], subsample["seed"])
     for part, idx in (("train", tr), ("validation", va), ("test", te)):
         if ds.y[idx].sum() == 0:
             raise ValueError(f"{ds.name}: the {part} split holds no frauds")
@@ -521,12 +533,12 @@ def evaluate_dataset(ds: Dataset, cfg: dict[str, Any], seed: int, ds_index: int)
             "pass": ranking[-1]["model"] == "isolation_forest",
         },
     }
-    return {
+    out = {
         "status": "ok",
         "data_kind": ds.data_kind,
         "rows": len(ds.y),
         "frauds": int(ds.y.sum()),
-        "split_rows": {"train": len(tr), "validation": len(va), "test": len(te)},
+        "split_rows": {"train": train_before, "validation": len(va), "test": len(te)},
         "test_frauds": int(y_te.sum()),
         "feature_names": ds.feature_names,
         "events_hash": ds.events_hash,
@@ -540,6 +552,14 @@ def evaluate_dataset(ds: Dataset, cfg: dict[str, Any], seed: int, ds_index: int)
         },
         "criteria": criteria,
     }
+    if "train_subsample" in cfg:  # the real-data run (m3-real-data) records the A1 rule per part
+        out["train_rows_before_subsample"] = train_before
+        out["train_rows"] = len(tr)
+        out["trained_on_subsample"] = bool(subsample)
+        out["train_subsample_rule"] = dict(subsample) if subsample else None
+    if ds.input_file is not None:
+        out["input_file"] = ds.input_file
+    return out
 
 
 def _jsonable(x: Any) -> Any:
