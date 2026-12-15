@@ -1,0 +1,35 @@
+# X6 constants. Every value restates docs/preregistration/x6-upgrades.md or is a run-size choice
+# fixed before any X6 run. Never edited after results exist.
+master_seed: 42
+x3_config: configs/agentguard/eval.yaml   # dev split, policy, L4 fit and amount rule: X3's, unchanged
+
+# Fresh splits from new simulator seeds (>= 9000), same sizes as X3's cal and eval splits;
+# variants 4 and 5 stay out of calibration. The X3 eval split is consumed and never reused.
+splits:
+  C2: {seed: 9001, benign: 5000, attacks_per_type: 1000, variants: [1, 2, 3]}
+  E2: {seed: 9002, benign: 5000, attacks_per_type: 1000, variants: [1, 2, 3, 4, 5]}
+held_out_variants: [4, 5]
+
+# Pre-registered thresholds (fixed before the run).
+non_inferiority_margin: -0.01      # CI lower bound of (upgraded - launch1) macro catch rate
+improvement_min: 0.02              # point estimate needed to claim an improvement (and CI low > 0)
+friction_budget_per_1000: 2.0      # both systems at their calibrated operating points
+false_block_max: 0.001             # upgraded system
+p99_latency_ms_max: 50.0           # upgraded system
+
+bootstrap: {resamples: 1000, seed: 42, level: 0.95}
+calibration_max_confirm_runs: 6
+
+# The upgrades (lab results they come from; read at run time, never tuned here).
+behavior: {model: xgboost, source: results/lab/m3_leaderboard.json, seed: 42}
+decision: {calibrator: isotonic, source: results/lab/m4_decision.json}
+intent: {rule: number_matches, source: results/lab/m6_memos.json}
+
+# Systems run through the same C2 calibration and one E2 evaluation. launch1 and upgraded are
+# the pre-registered comparison; the single-upgrade systems are exploratory (which part moves).
+systems:
+  launch1: {behavior: false, decision: false, intent: false}
+  upgraded: {behavior: true, decision: true, intent: true}
+  behavior_only: {behavior: true, decision: false, intent: false}
+  decision_only: {behavior: false, decision: true, intent: false}
+  intent_only: {behavior: false, decision: false, intent: true}

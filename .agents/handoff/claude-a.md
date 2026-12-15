@@ -105,6 +105,37 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   would need ES256 (a contract change).
 - next: x6-upgrades (waits on claude-b's M3/M4 and prereg-x6).
 
+## x6-upgrades
+**Blocked.** Gate FAIL @ 975aaa0 (attempt 1 of 3). The failure is deterministic and can't be fixed in my lane; see REQ-10 and REQ-11.
+
+- **Built:**
+  - L4 XGBoost: the M3 winner config, fitted on X3 dev rows.
+  - `CalibratedThreeWayPolicy`: isotonic calibrator plus the lab's `ThreeWayPolicy`, keeping AgentGuard's rule floor and friction gate.
+  - `GroundedIntentVerifier`: M6's `number_matches` for numbers in item names.
+  - Policy `upgrades:` flags, off by default, and the `AGENTGUARD_UPGRADES` overlay.
+  - `experiments/x6_upgrades.py`, `configs/agentguard/x6.yaml` and `make product-x6`.
+  - 27 tests in `tests/agentguard/x6_upgrades`; 26 pass. The one that fails runs the X2/X3 suites with the overlay on.
+- **Result, pre-registered, run once at e7b7d22:** **regression.**
+  - Macro catch rate 0.8451 vs 0.8601; difference −0.0150 [−0.0180, −0.0123]. The upgrades stay off by default.
+  - False blocks: 0 vs 0.0094.
+  - p99 latency 2.2 ms with the upgrades on.
+  - Both systems exceed the friction budget on E2 (3.50 and 3.04 per 1,000).
+- **Mechanism, read from the C2 record:**
+  - Launch 1 meets friction partly by declining benign customers whom an L2 rule stepped up.
+  - XGBoost scores those customers lower, so they stay step-ups. No threshold fits the budget, and the calibration falls back to 1.0, which switches score-based step-ups off.
+  - Full write-up: `.agents/handoff/drafts/claude-a/lab-notebook-x6.md`.
+- **Gate (attempt 1):**
+  - Reproduce and determinism: OK, same hash twice, including the model bytes.
+  - Task-tests: FAIL at collection. The gate's `--cov=agentguard.decision` breaks NumPy imports; X3's tests fail the same way (REQ-10).
+  - Regression: FAIL. Acceptance 1 with the upgrades on fails 3 X2 tests behaviourally (REQ-11).
+- **Not done:** I didn't weaken any test and didn't rerun anything on E2. X6b would need a new pre-registration and an E3 split.
+- **Environment note:** my worktree venv needed `lightgbm`/`xgboost` installed by hand. `make setup-lab` fails here on dbt's SSL download; the merge-queue venv already has them.
+- **Next:** idle unless the integrator acts on REQ-10/11.
+
+### x6-upgrades, resumed after RES-REQ-10 and RES-REQ-11
+- done: acceptance 1 as amended. The experiment runs the X2/X2b/X3 suites with the upgrades off (104 of 104 pass) and on (3 fail) and records each failure with its diagnosed mechanism in `x2_x3_suites`; `enable_upgrades_by_default` also stays false while any failure stands. Tests were written first (4 failing), then code, at `5e2d2f4`.
+- blocked (since resolved, see below): REQ-A-1, first filed as REQ-14. Merging `main` into the pushed branch fails the ownership hook on 63 files from `main`. The parallel rules require the merge before the gate and the results run, so the results file is not re-run yet and its committed version still lacks `x2_x3_suites` (2 x6 tests fail until the rerun).
+- next: after REQ-14, merge `main`, run `experiments/x6_upgrades.py --seed 42` once on that clean commit, gate, merge `main` again if it moved and re-gate, then agent_done.
 ## x2b-portable-fixture-hash
 **Done.** Gate PASS @ e6de26e (attempt 1).
 
@@ -126,3 +157,6 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: REQ-14: ownership hook refuses merging main into the pushed branch, so the parallel rules' merge-before-gate and clean-commit results run cannot happen; acceptance 1 (amended) coded and tested at 5e2d2f4
 - work in progress is on branch `agent/claude-a/x6-upgrades` (gate attempts: 0)
 - next: take the next unblocked task
+- resumed and done: REQ-A-1 resolved by cursor's merge-aware hook (c6a4333). Merged main (9b83a95), reran the experiment once on the clean commit 5cd7727; E2 numbers identical to the first run (upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123], regression). Suites off 105/105 pass; on 3 fail, recorded with mechanisms. Gate PASS @ 73e5220 on attempt 1 (coverage now works, REQ-10); main had not moved since.
+- surprises: two workers took REQ-14 before worker-prefixed IDs landed; mine is now REQ-A-1.
+- next: x6b-upgrades-e3 (its pre-registration is merged; it waits only for x6-upgrades on main).

@@ -3,83 +3,310 @@
   "title": "AgentGuard policy",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "policy_version", "layers", "cost", "decision", "l1", "l2", "l3", "l4"],
+  "required": [
+    "version",
+    "policy_version",
+    "layers",
+    "cost",
+    "decision",
+    "l1",
+    "l2",
+    "l3",
+    "l4"
+  ],
   "properties": {
-    "version": {"const": 1},
-    "policy_version": {"type": "string", "minLength": 1},
-    "layers": {"type": "array", "items": {"enum": ["L1", "L2", "L3", "L4"]}, "uniqueItems": true},
+    "version": {
+      "const": 1
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "uniqueItems": true
+    },
     "cost": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["review_cost", "friction_cost", "decline_cost", "step_up_catch_rate"],
+      "required": [
+        "review_cost",
+        "friction_cost",
+        "decline_cost",
+        "step_up_catch_rate"
+      ],
       "properties": {
-        "review_cost": {"type": "number", "minimum": 0},
-        "friction_cost": {"type": "number", "minimum": 0},
-        "decline_cost": {"type": "number", "minimum": 0},
-        "step_up_catch_rate": {"type": "number", "minimum": 0, "maximum": 1},
-        "currency": {"type": "string"}
+        "review_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "friction_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "decline_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "step_up_catch_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "currency": {
+          "type": "string"
+        }
       }
     },
     "decision": {
       "type": "object",
       "additionalProperties": false,
-      "properties": {"min_step_up_probability": {"type": "number", "minimum": 0, "maximum": 1}}
+      "properties": {
+        "min_step_up_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "calibrator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y"
+          ],
+          "properties": {
+            "x": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1
+            },
+            "y": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "three_way": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "expected_cost",
+                "thresholds"
+              ]
+            },
+            "t_step": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "t_decline": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      }
     },
     "l1": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "clock_skew_s": {"type": "integer", "minimum": 0},
-        "nonce_ttl_s": {"type": ["integer", "null"], "minimum": 1}
+        "clock_skew_s": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonce_ttl_s": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
       }
     },
     "l2": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["rules"],
-      "properties": {"rules": {"type": "array", "items": {"$ref": "#/$defs/rule"}}}
+      "required": [
+        "rules"
+      ],
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      }
     },
     "l3": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "mismatch_probability": {"type": "number", "minimum": 0, "maximum": 1},
-        "uncertain_probability": {"type": "number", "minimum": 0, "maximum": 1},
-        "injection_probability": {"type": "number", "minimum": 0, "maximum": 1},
-        "name_similarity": {"type": "number", "minimum": 0, "maximum": 1},
-        "normaliser": {"enum": ["v2", "x2"]}
+        "mismatch_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "uncertain_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "injection_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "name_similarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "normaliser": {
+          "enum": [
+            "v2",
+            "x2"
+          ]
+        }
       }
     },
     "l4": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "history_len": {"type": "integer", "minimum": 1},
-        "velocity_window_s": {"type": "number", "minimum": 1},
-        "weights": {"type": "object", "additionalProperties": {"type": "number"}},
-        "bias": {"type": "number"}
+        "history_len": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "velocity_window_s": {
+          "type": "number",
+          "minimum": 1
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "bias": {
+          "type": "number"
+        },
+        "model_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "upgrades": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "behavior": {
+          "type": "boolean"
+        },
+        "decision": {
+          "type": "boolean"
+        },
+        "intent": {
+          "type": "boolean"
+        }
       }
     }
   },
   "$defs": {
     "rule": {
       "type": "object",
-      "required": ["id", "kind", "action"],
+      "required": [
+        "id",
+        "kind",
+        "action"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "kind": {"enum": [
-          "merchant_allowlist", "category_scope", "currency_match", "per_payment_limit",
-          "total_consistency", "cumulative_cap", "max_payments", "velocity", "amount_ceiling",
-          "merchant_denylist", "category_risk"
-        ]},
-        "action": {"enum": ["step_up", "decline"]},
-        "enabled": {"type": "boolean"},
-        "scope": {"enum": ["agent", "user", "intent"]},
-        "window_s": {"type": "number", "minimum": 1},
-        "max_count": {"type": "integer", "minimum": 1},
-        "max_cents": {"type": "integer", "minimum": 0},
-        "merchants": {"type": "array", "items": {"type": "string"}},
-        "categories": {"type": "array", "items": {"type": "string"}}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "merchant_allowlist",
+            "category_scope",
+            "currency_match",
+            "per_payment_limit",
+            "total_consistency",
+            "cumulative_cap",
+            "max_payments",
+            "velocity",
+            "amount_ceiling",
+            "merchant_denylist",
+            "category_risk"
+          ]
+        },
+        "action": {
+          "enum": [
+            "step_up",
+            "decline"
+          ]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "scope": {
+          "enum": [
+            "agent",
+            "user",
+            "intent"
+          ]
+        },
+        "window_s": {
+          "type": "number",
+          "minimum": 1
+        },
+        "max_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "merchants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
       "additionalProperties": false
     }

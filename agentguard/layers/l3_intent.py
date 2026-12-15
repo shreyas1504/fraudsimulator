@@ -195,6 +195,44 @@ class IntentVerifier:
         return IntentResult(verdict, [("llm_judge", why)], score)
 
 
+_NUMBER = re.compile(r"(?<![a-z])(\d+(?:\.\d+)?)([a-z]*)", re.I)
+
+
+def split_numbers(name: str) -> tuple[str, list[tuple[str, str]]]:
+    """'Olive oil 1.0L' -> ('Olive oil', [('1.0', 'l')]): the words, and each number with the
+    unit written right after it, in order."""
+    nums = [(m.group(1), m.group(2).lower()) for m in _NUMBER.finditer(name)]
+    return _NUMBER.sub(" ", name), nums
+
+
+class GroundedIntentVerifier(IntentVerifier):
+    """X6: L3 with M6's grounding rule for numbers. Item names are compared as words (the
+    launch-1 normaliser) plus numbers; two numbers agree when each states the other at the
+    precision it is written in (``fraudlab.explain.verifier.number_matches``), so '1L' and
+    '1.0L' match while '1L' and '1.5L' do not. Every other check, and the closed-world rule
+    that each cart item must be one the intent asked for, is launch 1's."""
+
+    def __init__(
+        self, judge: IntentJudge | None = None, *, exact: bool = False, normaliser: str = "v2"
+    ) -> None:
+        from fraudlab.explain.verifier import number_matches
+
+        super().__init__(judge, exact=exact, normaliser=normaliser)
+        self._number_matches = number_matches
+
+    def _same(self, a: str, b: str) -> bool:
+        if self.exact:
+            return a == b
+        wa, na = split_numbers(a)
+        wb, nb = split_numbers(b)
+        if self._tokens(wa) != self._tokens(wb) or len(na) != len(nb):
+            return False
+        return all(
+            ua == ub and self._number_matches(xa, float(xb)) and self._number_matches(xb, float(xa))
+            for (xa, ua), (xb, ub) in zip(na, nb, strict=True)
+        )
+
+
 class IntentLayer:
     name = "L3"
 
@@ -214,8 +252,13 @@ class IntentLayer:
     @classmethod
     def from_policy(cls, policy: dict[str, Any], judge: IntentJudge | None = None) -> IntentLayer:
         c = policy.get("l3", {})
+        kind = (
+            GroundedIntentVerifier
+            if (policy.get("upgrades") or {}).get("intent")
+            else IntentVerifier
+        )
         return cls(
-            IntentVerifier(judge, normaliser=c.get("normaliser", "v2")),
+            kind(judge, normaliser=c.get("normaliser", "v2")),
             mismatch_probability=c.get("mismatch_probability", 0.99),
             uncertain_probability=c.get("uncertain_probability", 0.30),
             injection_probability=c.get("injection_probability", 0.60),

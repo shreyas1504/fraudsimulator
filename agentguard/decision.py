@@ -14,8 +14,10 @@ low-score payments approved (X3 calibrates it to the friction budget).
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
+
+import numpy as np
 
 from contracts.policy import Action, CostConfig, Decision, ReasonTrace
 
@@ -52,6 +54,11 @@ class CostPolicy:
             "decline": (1 - p) * c.decline_cost,
         }
 
+    def best_action(self, p: float, amount_cents: int) -> Action:
+        """The action before the friction gate and any rule floor."""
+        costs = self.expected_costs(p, amount_cents)
+        return Action(min(costs, key=lambda k: (costs[k], SEVERITY[Action(k)])))
+
     def decide(self, probability: float, amount_cents: int, context: Mapping[str, Any]) -> Decision:
         p = min(1.0, max(0.0, float(probability)))
         costs = self.expected_costs(p, amount_cents)
@@ -59,7 +66,7 @@ class CostPolicy:
         if p < self.min_step_up_probability:
             best = Action.APPROVE
         else:
-            best = Action(min(costs, key=lambda k: (costs[k], SEVERITY[Action(k)])))
+            best = self.best_action(p, amount_cents)
         action = stricter(best, floor) or best
         reasons: list[ReasonTrace] = list(context.get("reasons", []))
         reasons.append(
@@ -79,3 +86,121 @@ class CostPolicy:
             reasons=reasons,
             policy_version=self.version,
         )
+
+
+# X6: M4's calibrated three-way policy -------------------------------------------------------
+class InterpCalibrator:
+    """A fitted isotonic map stored as its knots (``x`` ascending, ``y`` in [0, 1]); applied by
+    linear interpolation, clipped at the ends: exactly scikit-learn's ``IsotonicRegression``
+    prediction with ``out_of_bounds="clip"``, which the lab's ``IsotonicCalibrator`` uses."""
+
+    name = "isotonic"
+
+    def __init__(self, x: Sequence[float], y: Sequence[float]) -> None:
+        self.x = np.asarray(x, dtype=float)
+        self.y = np.asarray(y, dtype=float)
+        if self.x.shape != self.y.shape or self.x.ndim != 1 or len(self.x) == 0:
+            raise ValueError("calibrator knots x and y must be equal-length, non-empty")
+        if np.any(np.diff(self.x) < 0) or np.any(np.diff(self.y) < 0):
+            raise ValueError("calibrator knots must be non-decreasing")
+
+    @classmethod
+    def from_isotonic(cls, cal: Any) -> InterpCalibrator:
+        m = cal.model_
+        return cls(m.X_thresholds_, m.y_thresholds_)
+
+    @classmethod
+    def from_dict(cls, d: Mapping[str, Any]) -> InterpCalibrator:
+        return cls(d["x"], d["y"])
+
+    def to_dict(self) -> dict[str, list[float]]:
+        return {"x": [float(v) for v in self.x], "y": [float(v) for v in self.y]}
+
+    def transform(self, scores: Any) -> np.ndarray:
+        s = np.asarray(scores, dtype=float)
+        if len(self.x) == 1:
+            return np.full(s.shape, float(self.y[0]))
+        return np.interp(s, self.x, self.y)
+
+
+class CalibratedThreeWayPolicy(CostPolicy):
+    """The lab's ``ThreeWayPolicy`` (fraudlab/decision/policy.py, M4) on the calibrated
+    probability, inside AgentGuard's guard rails: a hard-rule floor is never overridden and the
+    friction gate (``min_step_up_probability``, on the uncalibrated score) is kept, so X3's
+    calibration procedure applies unchanged."""
+
+    def __init__(
+        self,
+        cost: CostConfig,
+        calibrator: InterpCalibrator,
+        *,
+        mode: str = "expected_cost",
+        t_step: float | None = None,
+        t_decline: float | None = None,
+        min_step_up_probability: float = 0.0,
+        version: str = "agentguard-x6-three-way-1",
+    ) -> None:
+        from fraudlab.decision.policy import ThreeWayPolicy
+
+        super().__init__(cost, min_step_up_probability=min_step_up_probability, version=version)
+        self.calibrator = calibrator
+        self.lab = ThreeWayPolicy(
+            cost, mode, t_step=t_step, t_decline=t_decline, calibrator=calibrator
+        )
+
+    @property
+    def mode(self) -> str:
+        return self.lab.mode
+
+    def best_action(self, p: float, amount_cents: int) -> Action:
+        code = int(self.lab.actions(np.array([p]), np.array([amount_cents / 100.0]))[0])
+        return (Action.APPROVE, Action.STEP_UP, Action.DECLINE)[code]
+
+    def decide(self, probability: float, amount_cents: int, context: Mapping[str, Any]) -> Decision:
+        d = super().decide(probability, amount_cents, context)
+        q = float(self.calibrator.transform([min(1.0, max(0.0, float(probability)))])[0])
+        reasons = list(d.reasons)
+        last = reasons[-1]
+        reasons[-1] = ReasonTrace(
+            last.layer,
+            last.rule,
+            f"{last.detail}; calibrated p={q:.4f}, three-way {self.lab.mode}",
+            last.score,
+        )
+        return Decision(
+            action=d.action,
+            probability=d.probability,
+            amount_cents=d.amount_cents,
+            expected_cost=self.expected_costs(q, amount_cents),
+            reasons=reasons,
+            policy_version=d.policy_version,
+        )
+
+    def describe(self) -> dict[str, Any]:
+        return {**self.lab.describe(), "min_step_up_probability": self.min_step_up_probability}
+
+
+def policy_from_doc(doc: Mapping[str, Any]) -> CostPolicy:
+    """The decision policy a validated policy document asks for (X6 flag ``decision``)."""
+    c = doc["cost"]
+    cost = CostConfig(
+        c["review_cost"],
+        c["friction_cost"],
+        c["decline_cost"],
+        c["step_up_catch_rate"],
+        c.get("currency", "USD"),
+    )
+    dec = doc.get("decision", {}) or {}
+    gate = dec.get("min_step_up_probability", 0.0)
+    if not (doc.get("upgrades") or {}).get("decision"):
+        return CostPolicy(cost, min_step_up_probability=gate, version=doc["policy_version"])
+    tw = dec["three_way"]
+    return CalibratedThreeWayPolicy(
+        cost,
+        InterpCalibrator.from_dict(dec["calibrator"]),
+        mode=tw["mode"],
+        t_step=tw.get("t_step"),
+        t_decline=tw.get("t_decline"),
+        min_step_up_probability=gate,
+        version=f"{doc['policy_version']}+x6-three-way",
+    )

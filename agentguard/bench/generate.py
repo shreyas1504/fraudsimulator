@@ -104,8 +104,12 @@ class BenchSplit:
         return stream_hash(self.sessions)
 
 
-def generate_split(spec: SplitSpec, master_seed: int, sim_config=None) -> BenchSplit:
-    seed = split_seed(master_seed, spec.name)
+def generate_split(
+    spec: SplitSpec, master_seed: int, sim_config=None, *, seed: int | None = None
+) -> BenchSplit:
+    """One split; its simulator seed is derived from ``master_seed`` and the split name unless
+    ``seed`` is given (X6's fresh C2/E2 splits use explicit seeds >= 9000)."""
+    seed = split_seed(master_seed, spec.name) if seed is None else int(seed)
     sim = Simulator(sim_config or load_config(), seed=seed)
     schedule: list[str | None] = [None] * spec.benign
     for t in ATTACK_TYPES:

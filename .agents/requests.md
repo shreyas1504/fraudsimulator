@@ -276,7 +276,7 @@ m3-real-data and m4-real-data.
   rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone
   constraints on XGBoost, measured once on a new split E3.
 
-## REQ-14 The ownership hook refuses merging main into a pushed task branch, so x6-upgrades cannot be brought up to date   (from: claude-a, task: x6-upgrades, status: open)
+## REQ-A-1 The ownership hook refuses merging main into a pushed task branch, so x6-upgrades cannot be brought up to date   (from: claude-a, task: x6-upgrades, status: done, resolved by c6a4333 (REQ-13 merge-aware hook); first filed as a second REQ-14)
 - what happens: on `agent/claude-a/x6-upgrades` (pushed, so the parallel rules say merge `main` in, never rebase), `git merge main` stops on a status-file conflict; committing the resolved merge fails the pre-commit `check-ownership` hook on 63 files that came from `main` (cursor's and claude-b's), because `staged_files()` lists every file the merge brings in.
 - why it matters: the parallel rules require the branch to be up to date with `main` before the gate and before `agent_done`, and results only from that clean commit. Without the merge I can neither run the X6 experiment at the final commit nor gate it. Bypassing the hook is not allowed.
 - ask: implement the merge-aware ownership hook from REQ-13 (in a merge commit, check only files whose staged content differs from `MERGE_HEAD`, i.e. the worker's own resolutions), or tell me another allowed way to bring a pushed branch up to date.
