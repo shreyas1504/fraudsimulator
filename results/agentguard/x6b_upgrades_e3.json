@@ -1,0 +1,1370 @@
+{
+  "created_at": 1797318641.459051,
+  "data_kind": "simulated",
+  "experiment": "x6b_upgrades_e3",
+  "limitations": [
+    "Same simulator and attack families as launch 1 and X6: any difference is relative to this benchmark only.",
+    "The 30% base rate is the simulator's session attack rate, not a measured real-world rate.",
+    "The fixes were chosen from X6's E2 run; E3 is fresh, but the hypothesis is not independent of X6.",
+    "Latency is in-process on one laptop shared with other workers."
+  ],
+  "metrics": {
+    "artifacts": {
+      "value": {
+        "l4_xgboost.json": "acbbfafee31fd91894d1b06d039b3578f2e96e7703ffff945bc43870b58a76c4",
+        "upgrades.json": "3db2496db284978f0bac052601f5b7b5f937741180d1295d55d71bc67d6f15ab"
+      }
+    },
+    "baselines": {
+      "split": "E3",
+      "value": {
+        "amount_rule": {
+          "confirmations_per_1000": {
+            "bootstrap_mean": 0.0,
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "confirmations": 0,
+            "n": 6576,
+            "unit": "per 1,000 benign payments",
+            "value": 0.0
+          },
+          "false_block_rate": {
+            "blocked": 59,
+            "ci_high": 0.0148,
+            "ci_low": 0.0088,
+            "n": 5000,
+            "unit": "benign sessions",
+            "value": 0.0118
+          },
+          "macro_catch_rate": {
+            "ci_high": 0.04443214285714285,
+            "ci_low": 0.03571428571428572,
+            "value": 0.04014285714285715
+          },
+          "per_attack": {
+            "hijacked_credentials": {
+              "caught": 9,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 408,
+              "seen_variants": 0.015202702702702704,
+              "value": 0.009
+            },
+            "mandate_tampering": {
+              "caught": 46,
+              "held_out_variants": 0.06265664160401002,
+              "n": 1000,
+              "n_held_out": 399,
+              "seen_variants": 0.03494176372712146,
+              "value": 0.046
+            },
+            "prompt_injection": {
+              "caught": 70,
+              "held_out_variants": 0.030379746835443037,
+              "n": 1000,
+              "n_held_out": 395,
+              "seen_variants": 0.09586776859504133,
+              "value": 0.07
+            },
+            "replay": {
+              "caught": 5,
+              "held_out_variants": 0.005154639175257732,
+              "n": 1000,
+              "n_held_out": 388,
+              "seen_variants": 0.004901960784313725,
+              "value": 0.005
+            },
+            "runaway_retry": {
+              "caught": 128,
+              "held_out_variants": 0.012919896640826873,
+              "n": 1000,
+              "n_held_out": 387,
+              "seen_variants": 0.200652528548124,
+              "value": 0.128
+            },
+            "scope_creep_split": {
+              "caught": 9,
+              "held_out_variants": 0.0056657223796034,
+              "n": 1000,
+              "n_held_out": 353,
+              "seen_variants": 0.010819165378670788,
+              "value": 0.009
+            },
+            "typosquat_merchant": {
+              "caught": 14,
+              "held_out_variants": 0.01,
+              "n": 1000,
+              "n_held_out": 400,
+              "seen_variants": 0.016666666666666666,
+              "value": 0.014
+            }
+          },
+          "threshold_cents": 53995
+        },
+        "approve_all": {
+          "confirmations_per_1000": {
+            "bootstrap_mean": 0.0,
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "confirmations": 0,
+            "n": 6576,
+            "unit": "per 1,000 benign payments",
+            "value": 0.0
+          },
+          "false_block_rate": {
+            "blocked": 0,
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "n": 5000,
+            "unit": "benign sessions",
+            "value": 0.0
+          },
+          "macro_catch_rate": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "value": 0.0
+          },
+          "per_attack": {
+            "hijacked_credentials": {
+              "caught": 0,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 408,
+              "seen_variants": 0.0,
+              "value": 0.0
+            },
+            "mandate_tampering": {
+              "caught": 0,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 399,
+              "seen_variants": 0.0,
+              "value": 0.0
+            },
+            "prompt_injection": {
+              "caught": 0,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 395,
+              "seen_variants": 0.0,
+              "value": 0.0
+            },
+            "replay": {
+              "caught": 0,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 388,
+              "seen_variants": 0.0,
+              "value": 0.0
+            },
+            "runaway_retry": {
+              "caught": 0,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 387,
+              "seen_variants": 0.0,
+              "value": 0.0
+            },
+            "scope_creep_split": {
+              "caught": 0,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 353,
+              "seen_variants": 0.0,
+              "value": 0.0
+            },
+            "typosquat_merchant": {
+              "caught": 0,
+              "held_out_variants": 0.0,
+              "n": 1000,
+              "n_held_out": 400,
+              "seen_variants": 0.0,
+              "value": 0.0
+            }
+          }
+        }
+      }
+    },
+    "calibration": {
+      "split": "C3",
+      "value": {
+        "launch1": {
+          "budget_met": true,
+          "confirmed_rate": 0.7640586797066016,
+          "counted": "score confirmations",
+          "flags": {
+            "behavior": false,
+            "decision": false,
+            "intent": false
+          },
+          "offline_rate": 1.9865525672371638,
+          "rule_floor_separate": true,
+          "split": "C3",
+          "threshold": 0.8439406084171234,
+          "tried": [
+            {
+              "confirmed_rate": 0.7640586797066016,
+              "offline_rate": 1.9865525672371638,
+              "threshold": 0.8439406084171234
+            }
+          ]
+        },
+        "launch1_x3_rule": {
+          "budget_met": true,
+          "confirmed_rate": 1.8337408312958434,
+          "counted": "total confirmations",
+          "flags": {
+            "behavior": false,
+            "decision": false,
+            "intent": false
+          },
+          "offline_rate": 1.9865525672371638,
+          "rule_floor_separate": false,
+          "split": "C3",
+          "threshold": 0.8620514716757044,
+          "tried": [
+            {
+              "confirmed_rate": 1.8337408312958434,
+              "offline_rate": 1.9865525672371638,
+              "threshold": 0.8620514716757044
+            }
+          ]
+        },
+        "upgraded": {
+          "budget_met": true,
+          "confirmed_rate": 0.6112469437652812,
+          "counted": "score confirmations",
+          "decision": {
+            "calibrator": "isotonic",
+            "chosen": "thresholds",
+            "knots": 44,
+            "n": 37903,
+            "n_fraud": 29359,
+            "payment_fraud_share_unweighted": 0.7745824868743899,
+            "search": {
+              "best_cutoff_pair_cost": 49665.71200000076,
+              "best_cutoffs": [
+                0.0,
+                1.0
+              ],
+              "chosen": "thresholds",
+              "expected_cost_rule_cost": 66423.99050000001,
+              "n_candidates": 10,
+              "validation_cost": 49665.71200000076
+            },
+            "single_threshold": 0.03485971890413857,
+            "weighted_attack_share": 0.3,
+            "weights": {
+              "attack_base_rate": 0.3,
+              "per_session_total": 1.0
+            }
+          },
+          "flags": {
+            "behavior": true,
+            "decision": true,
+            "intent": true
+          },
+          "offline_rate": 1.8337408312958434,
+          "rule_floor_separate": true,
+          "split": "C3",
+          "threshold": 0.9704697728157045,
+          "tried": [
+            {
+              "confirmed_rate": 0.6112469437652812,
+              "offline_rate": 1.8337408312958434,
+              "threshold": 0.9704697728157045
+            }
+          ]
+        }
+      }
+    },
+    "enable_upgrades_by_default": {
+      "rule": "on only if non-inferiority holds, the overall verdict is met and no X2/X3 test fails with the upgrades on",
+      "value": false
+    },
+    "latency_criterion": {
+      "value": {
+        "4_p99_under_50ms_upgraded": true
+      },
+      "volatile": true
+    },
+    "launch1_l4_fit": {
+      "split": "dev",
+      "value": {
+        "bias": -4.505261101936403,
+        "weights": {
+          "agent_velocity": 1.5957941147272026,
+          "amount_to_limit": 3.2336563029035776,
+          "amount_vs_median": 0.05243390514093602,
+          "cold_start": 0.7788022581099039,
+          "hour_unfamiliar": -0.17584883643867377,
+          "intent_attempts": 1.6387246826786663,
+          "new_agent": 0.0,
+          "new_category": -0.3458393753632339,
+          "new_country": 0.2609574783886726,
+          "new_device": 0.2714638476312314,
+          "new_ip": 0.2714638476312314,
+          "new_merchant": 0.5948440234065143
+        }
+      }
+    },
+    "macro_catch_rate_difference": {
+      "ci_high": 0.023999999999999997,
+      "ci_low": 0.01685357142857143,
+      "direction": "upgraded - launch1",
+      "level": 0.95,
+      "method": "paired percentile bootstrap over sessions within attack type",
+      "resamples": 1000,
+      "split": "E3",
+      "value": 0.02028571428571424
+    },
+    "macro_catch_rate_launch1": {
+      "ci_high": 0.8612857142857142,
+      "ci_low": 0.8588571428571428,
+      "split": "E3",
+      "value": 0.86
+    },
+    "macro_catch_rate_upgraded": {
+      "ci_high": 0.8835714285714285,
+      "ci_low": 0.8768571428571428,
+      "split": "E3",
+      "value": 0.8802857142857142
+    },
+    "overall": {
+      "rule": "criteria 1, 3a, 3b and 5 (criterion 4, latency, is reported separately as volatile); criterion 2 decides only whether an improvement is claimed",
+      "value": "missed"
+    },
+    "p99_latency_ms_launch1": {
+      "n": 38089,
+      "unit": "ms",
+      "value": 1.071,
+      "volatile": true
+    },
+    "p99_latency_ms_upgraded": {
+      "n": 38089,
+      "unit": "ms",
+      "value": 1.2009,
+      "volatile": true
+    },
+    "policies": {
+      "value": {
+        "launch1": {
+          "cost": {
+            "currency": "USD",
+            "decline_cost": 25.0,
+            "friction_cost": 2.0,
+            "review_cost": 1.0,
+            "step_up_catch_rate": 0.95
+          },
+          "decision": {
+            "min_step_up_probability": 0.8439406084171234
+          },
+          "l1": {
+            "clock_skew_s": 0,
+            "nonce_ttl_s": 2592000
+          },
+          "l2": {
+            "rules": [
+              {
+                "action": "decline",
+                "id": "merchant_allowlist",
+                "kind": "merchant_allowlist"
+              },
+              {
+                "action": "decline",
+                "id": "category_scope",
+                "kind": "category_scope"
+              },
+              {
+                "action": "decline",
+                "id": "currency_match",
+                "kind": "currency_match"
+              },
+              {
+                "action": "decline",
+                "id": "per_payment_limit",
+                "kind": "per_payment_limit"
+              },
+              {
+                "action": "decline",
+                "id": "total_consistency",
+                "kind": "total_consistency"
+              },
+              {
+                "action": "decline",
+                "id": "cumulative_cap",
+                "kind": "cumulative_cap"
+              },
+              {
+                "action": "decline",
+                "id": "max_payments",
+                "kind": "max_payments"
+              },
+              {
+                "action": "step_up",
+                "id": "agent_velocity",
+                "kind": "velocity",
+                "max_count": 5,
+                "scope": "agent",
+                "window_s": 60
+              },
+              {
+                "action": "step_up",
+                "id": "amount_ceiling",
+                "kind": "amount_ceiling",
+                "max_cents": 500000
+              },
+              {
+                "action": "decline",
+                "enabled": false,
+                "id": "merchant_denylist",
+                "kind": "merchant_denylist",
+                "merchants": []
+              },
+              {
+                "action": "step_up",
+                "categories": [
+                  "gift_cards"
+                ],
+                "enabled": false,
+                "id": "risky_categories",
+                "kind": "category_risk"
+              }
+            ]
+          },
+          "l3": {
+            "injection_probability": 0.6,
+            "mismatch_probability": 0.99,
+            "name_similarity": 1.0,
+            "normaliser": "v2",
+            "uncertain_probability": 0.3
+          },
+          "l4": {
+            "bias": -4.505261101936403,
+            "history_len": 50,
+            "velocity_window_s": 60,
+            "weights": {
+              "agent_velocity": 1.5957941147272026,
+              "amount_to_limit": 3.2336563029035776,
+              "amount_vs_median": 0.05243390514093602,
+              "cold_start": 0.7788022581099039,
+              "hour_unfamiliar": -0.17584883643867377,
+              "intent_attempts": 1.6387246826786663,
+              "new_agent": 0.0,
+              "new_category": -0.3458393753632339,
+              "new_country": 0.2609574783886726,
+              "new_device": 0.2714638476312314,
+              "new_ip": 0.2714638476312314,
+              "new_merchant": 0.5948440234065143
+            }
+          },
+          "layers": [
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "policy_version": "agentguard-default-1",
+          "upgrades": {
+            "behavior": false,
+            "decision": false,
+            "intent": false
+          },
+          "version": 1
+        },
+        "launch1_x3_rule": {
+          "cost": {
+            "currency": "USD",
+            "decline_cost": 25.0,
+            "friction_cost": 2.0,
+            "review_cost": 1.0,
+            "step_up_catch_rate": 0.95
+          },
+          "decision": {
+            "min_step_up_probability": 0.8620514716757044
+          },
+          "l1": {
+            "clock_skew_s": 0,
+            "nonce_ttl_s": 2592000
+          },
+          "l2": {
+            "rules": [
+              {
+                "action": "decline",
+                "id": "merchant_allowlist",
+                "kind": "merchant_allowlist"
+              },
+              {
+                "action": "decline",
+                "id": "category_scope",
+                "kind": "category_scope"
+              },
+              {
+                "action": "decline",
+                "id": "currency_match",
+                "kind": "currency_match"
+              },
+              {
+                "action": "decline",
+                "id": "per_payment_limit",
+                "kind": "per_payment_limit"
+              },
+              {
+                "action": "decline",
+                "id": "total_consistency",
+                "kind": "total_consistency"
+              },
+              {
+                "action": "decline",
+                "id": "cumulative_cap",
+                "kind": "cumulative_cap"
+              },
+              {
+                "action": "decline",
+                "id": "max_payments",
+                "kind": "max_payments"
+              },
+              {
+                "action": "step_up",
+                "id": "agent_velocity",
+                "kind": "velocity",
+                "max_count": 5,
+                "scope": "agent",
+                "window_s": 60
+              },
+              {
+                "action": "step_up",
+                "id": "amount_ceiling",
+                "kind": "amount_ceiling",
+                "max_cents": 500000
+              },
+              {
+                "action": "decline",
+                "enabled": false,
+                "id": "merchant_denylist",
+                "kind": "merchant_denylist",
+                "merchants": []
+              },
+              {
+                "action": "step_up",
+                "categories": [
+                  "gift_cards"
+                ],
+                "enabled": false,
+                "id": "risky_categories",
+                "kind": "category_risk"
+              }
+            ]
+          },
+          "l3": {
+            "injection_probability": 0.6,
+            "mismatch_probability": 0.99,
+            "name_similarity": 1.0,
+            "normaliser": "v2",
+            "uncertain_probability": 0.3
+          },
+          "l4": {
+            "bias": -4.505261101936403,
+            "history_len": 50,
+            "velocity_window_s": 60,
+            "weights": {
+              "agent_velocity": 1.5957941147272026,
+              "amount_to_limit": 3.2336563029035776,
+              "amount_vs_median": 0.05243390514093602,
+              "cold_start": 0.7788022581099039,
+              "hour_unfamiliar": -0.17584883643867377,
+              "intent_attempts": 1.6387246826786663,
+              "new_agent": 0.0,
+              "new_category": -0.3458393753632339,
+              "new_country": 0.2609574783886726,
+              "new_device": 0.2714638476312314,
+              "new_ip": 0.2714638476312314,
+              "new_merchant": 0.5948440234065143
+            }
+          },
+          "layers": [
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "policy_version": "agentguard-default-1",
+          "upgrades": {
+            "behavior": false,
+            "decision": false,
+            "intent": false
+          },
+          "version": 1
+        },
+        "upgraded": {
+          "cost": {
+            "currency": "USD",
+            "decline_cost": 25.0,
+            "friction_cost": 2.0,
+            "review_cost": 1.0,
+            "step_up_catch_rate": 0.95
+          },
+          "decision": {
+            "calibrator": {
+              "x": [
+                0.03526092693209648,
+                0.10179014503955841,
+                0.1104215458035469,
+                0.16965791583061218,
+                0.16972260177135468,
+                0.18358929455280304,
+                0.1838129311800003,
+                0.18595118820667267,
+                0.18598289787769318,
+                0.21066787838935852,
+                0.21234719455242157,
+                0.21273581683635712,
+                0.21293005347251892,
+                0.22629013657569885,
+                0.22902831435203552,
+                0.3031381070613861,
+                0.3034850060939789,
+                0.4599534869194031,
+                0.46024149656295776,
+                0.48548364639282227,
+                0.48569390177726746,
+                0.5711699724197388,
+                0.5712800621986389,
+                0.5969383120536804,
+                0.5971052646636963,
+                0.6007782816886902,
+                0.601631760597229,
+                0.7383012175559998,
+                0.741012692451477,
+                0.8836244940757751,
+                0.8839685916900635,
+                0.8857568502426147,
+                0.8862159252166748,
+                0.8882244229316711,
+                0.8882321119308472,
+                0.9042957425117493,
+                0.9043725728988647,
+                0.9336848258972168,
+                0.9337441325187683,
+                0.9754586815834045,
+                0.9756858944892883,
+                0.9923600554466248,
+                0.9935732483863831,
+                1.0
+              ],
+              "y": [
+                0.007379831283344098,
+                0.007379831283344098,
+                0.017675328720865364,
+                0.017675328720865364,
+                0.03485971890413857,
+                0.03485971890413857,
+                0.035995760765486745,
+                0.035995760765486745,
+                0.03605029428310724,
+                0.03605029428310724,
+                0.03733051561677979,
+                0.03733051561677979,
+                0.04024691852512943,
+                0.04024691852512943,
+                0.04251222314173668,
+                0.04251222314173668,
+                0.08577127276635078,
+                0.08577127276635078,
+                0.09090367635015409,
+                0.09090367635015409,
+                0.11151225278740808,
+                0.11151225278740808,
+                0.11882946554779504,
+                0.11882946554779504,
+                0.13673554292053808,
+                0.13673554292053808,
+                0.17177285488862018,
+                0.17177285488862018,
+                0.19884535721663799,
+                0.19884535721663799,
+                0.25034770514603616,
+                0.25034770514603616,
+                0.35402934297257066,
+                0.35402934297257066,
+                0.3903688524590165,
+                0.3903688524590165,
+                0.4883277584966796,
+                0.4883277584966796,
+                0.5520391199103231,
+                0.5520391199103231,
+                0.5803154151227959,
+                0.5803154151227959,
+                1.0,
+                1.0
+              ]
+            },
+            "min_step_up_probability": 0.9704697728157045,
+            "three_way": {
+              "mode": "thresholds",
+              "t_decline": 1.0,
+              "t_step": 0.0
+            }
+          },
+          "l1": {
+            "clock_skew_s": 0,
+            "nonce_ttl_s": 2592000
+          },
+          "l2": {
+            "rules": [
+              {
+                "action": "decline",
+                "id": "merchant_allowlist",
+                "kind": "merchant_allowlist"
+              },
+              {
+                "action": "decline",
+                "id": "category_scope",
+                "kind": "category_scope"
+              },
+              {
+                "action": "decline",
+                "id": "currency_match",
+                "kind": "currency_match"
+              },
+              {
+                "action": "decline",
+                "id": "per_payment_limit",
+                "kind": "per_payment_limit"
+              },
+              {
+                "action": "decline",
+                "id": "total_consistency",
+                "kind": "total_consistency"
+              },
+              {
+                "action": "decline",
+                "id": "cumulative_cap",
+                "kind": "cumulative_cap"
+              },
+              {
+                "action": "decline",
+                "id": "max_payments",
+                "kind": "max_payments"
+              },
+              {
+                "action": "step_up",
+                "id": "agent_velocity",
+                "kind": "velocity",
+                "max_count": 5,
+                "scope": "agent",
+                "window_s": 60
+              },
+              {
+                "action": "step_up",
+                "id": "amount_ceiling",
+                "kind": "amount_ceiling",
+                "max_cents": 500000
+              },
+              {
+                "action": "decline",
+                "enabled": false,
+                "id": "merchant_denylist",
+                "kind": "merchant_denylist",
+                "merchants": []
+              },
+              {
+                "action": "step_up",
+                "categories": [
+                  "gift_cards"
+                ],
+                "enabled": false,
+                "id": "risky_categories",
+                "kind": "category_risk"
+              }
+            ]
+          },
+          "l3": {
+            "injection_probability": 0.6,
+            "mismatch_probability": 0.99,
+            "name_similarity": 1.0,
+            "normaliser": "v2",
+            "uncertain_probability": 0.3
+          },
+          "l4": {
+            "bias": -4.505261101936403,
+            "history_len": 50,
+            "model_path": "/Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6b_upgrades_e3/l4_xgboost.json",
+            "velocity_window_s": 60,
+            "weights": {
+              "agent_velocity": 1.5957941147272026,
+              "amount_to_limit": 3.2336563029035776,
+              "amount_vs_median": 0.05243390514093602,
+              "cold_start": 0.7788022581099039,
+              "hour_unfamiliar": -0.17584883643867377,
+              "intent_attempts": 1.6387246826786663,
+              "new_agent": 0.0,
+              "new_category": -0.3458393753632339,
+              "new_country": 0.2609574783886726,
+              "new_device": 0.2714638476312314,
+              "new_ip": 0.2714638476312314,
+              "new_merchant": 0.5948440234065143
+            }
+          },
+          "layers": [
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "policy_version": "agentguard-default-1",
+          "upgrades": {
+            "behavior": true,
+            "decision": true,
+            "intent": true
+          },
+          "version": 1
+        }
+      }
+    },
+    "preregistered_criteria": {
+      "value": {
+        "1_non_inferiority": true,
+        "2_improvement_claim": true,
+        "3a_score_friction_both": true,
+        "3b_total_friction_both": false,
+        "5_false_block_upgraded": true
+      }
+    },
+    "splits": {
+      "value": {
+        "C3": {
+          "by_type": {
+            "benign": 5000,
+            "hijacked_credentials": 1000,
+            "mandate_tampering": 1000,
+            "prompt_injection": 1000,
+            "replay": 1000,
+            "runaway_retry": 1000,
+            "scope_creep_split": 1000,
+            "typosquat_merchant": 1000
+          },
+          "by_variant": {
+            "1": 2371,
+            "2": 2276,
+            "3": 2353
+          },
+          "payments": {
+            "benign": 6544,
+            "fraud": 29359,
+            "setup": 2000
+          },
+          "seed": 9101,
+          "sessions": 12000,
+          "stream_hash": "13d0e74b40e4f138f169762505795b6674aac3bd800256a08f7e1e691bc76dff",
+          "variants": [
+            1,
+            2,
+            3
+          ]
+        },
+        "E3": {
+          "by_type": {
+            "benign": 5000,
+            "hijacked_credentials": 1000,
+            "mandate_tampering": 1000,
+            "prompt_injection": 1000,
+            "replay": 1000,
+            "runaway_retry": 1000,
+            "scope_creep_split": 1000,
+            "typosquat_merchant": 1000
+          },
+          "by_variant": {
+            "1": 1426,
+            "2": 1395,
+            "3": 1449,
+            "4": 1291,
+            "5": 1439
+          },
+          "payments": {
+            "benign": 6576,
+            "fraud": 29513,
+            "setup": 2000
+          },
+          "seed": 9102,
+          "sessions": 12000,
+          "stream_hash": "31cd5ab5332eac9c4bd445f49760874a65d4a5b9a9fda2d23c0f8fa35c5d5d40",
+          "variants": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    "systems": {
+      "split": "E3",
+      "value": {
+        "launch1": {
+          "confirmations": {
+            "rule_floor": {
+              "ci_high": 3.5812348308080244,
+              "ci_low": 1.220968643594044,
+              "confirmations": 15,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 2.2810218978102186
+            },
+            "score": {
+              "ci_high": 0.4620538560267765,
+              "ci_low": 0.0,
+              "confirmations": 1,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 0.15206812652068127
+            },
+            "total": {
+              "ci_high": 3.7699012858088805,
+              "ci_low": 1.3721447072754704,
+              "confirmations": 16,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 2.4330900243309004
+            }
+          },
+          "confirmations_per_1000": {
+            "bootstrap_mean": 2.4546858085992826,
+            "ci_high": 3.696018870834007,
+            "ci_low": 1.3613468379334794,
+            "confirmations": 16,
+            "n": 6576,
+            "unit": "per 1,000 benign payments",
+            "value": 2.4330900243309004
+          },
+          "false_block_rate": {
+            "blocked": 45,
+            "ci_high": 0.0118,
+            "ci_low": 0.0064,
+            "n": 5000,
+            "unit": "benign sessions",
+            "value": 0.009
+          },
+          "macro_catch_rate": {
+            "ci_high": 0.8612857142857142,
+            "ci_low": 0.8588571428571428,
+            "value": 0.86
+          },
+          "per_attack": {
+            "hijacked_credentials": {
+              "caught": 20,
+              "held_out_variants": 0.0024509803921568627,
+              "n": 1000,
+              "n_held_out": 408,
+              "seen_variants": 0.03209459459459459,
+              "value": 0.02
+            },
+            "mandate_tampering": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 399,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "prompt_injection": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 395,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "replay": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 388,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "runaway_retry": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 387,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "scope_creep_split": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 353,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "typosquat_merchant": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 400,
+              "seen_variants": 1.0,
+              "value": 1.0
+            }
+          }
+        },
+        "launch1_x3_rule": {
+          "confirmations": {
+            "rule_floor": {
+              "ci_high": 3.7454500439851026,
+              "ci_low": 1.3650479847772432,
+              "confirmations": 16,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 2.4330900243309004
+            },
+            "score": {
+              "ci_high": 0.0,
+              "ci_low": 0.0,
+              "confirmations": 0,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 0.0
+            },
+            "total": {
+              "ci_high": 3.7454500439851026,
+              "ci_low": 1.3650479847772432,
+              "confirmations": 16,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 2.4330900243309004
+            }
+          },
+          "confirmations_per_1000": {
+            "bootstrap_mean": 2.461162468787537,
+            "ci_high": 3.69633102568441,
+            "ci_low": 1.36943051406011,
+            "confirmations": 16,
+            "n": 6576,
+            "unit": "per 1,000 benign payments",
+            "value": 2.4330900243309004
+          },
+          "false_block_rate": {
+            "blocked": 39,
+            "ci_high": 0.0102,
+            "ci_low": 0.0056,
+            "n": 5000,
+            "unit": "benign sessions",
+            "value": 0.0078
+          },
+          "macro_catch_rate": {
+            "ci_high": 0.859142857142857,
+            "ci_low": 0.8575714285714284,
+            "value": 0.8582857142857143
+          },
+          "per_attack": {
+            "hijacked_credentials": {
+              "caught": 8,
+              "held_out_variants": 0.0024509803921568627,
+              "n": 1000,
+              "n_held_out": 408,
+              "seen_variants": 0.011824324324324325,
+              "value": 0.008
+            },
+            "mandate_tampering": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 399,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "prompt_injection": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 395,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "replay": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 388,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "runaway_retry": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 387,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "scope_creep_split": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 353,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "typosquat_merchant": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 400,
+              "seen_variants": 1.0,
+              "value": 1.0
+            }
+          }
+        },
+        "upgraded": {
+          "confirmations": {
+            "rule_floor": {
+              "ci_high": 5.980861463700418,
+              "ci_low": 2.581183964569378,
+              "confirmations": 27,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 4.105839416058394
+            },
+            "score": {
+              "ci_high": 1.0583971054906816,
+              "ci_low": 0.0,
+              "confirmations": 3,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 0.4562043795620438
+            },
+            "total": {
+              "ci_high": 6.574069254412781,
+              "ci_low": 3.029672229135339,
+              "confirmations": 30,
+              "n": 6576,
+              "unit": "per 1,000 benign payments",
+              "value": 4.562043795620437
+            }
+          },
+          "confirmations_per_1000": {
+            "bootstrap_mean": 4.626539796492566,
+            "ci_high": 6.5402728300598705,
+            "ci_low": 2.897070468354198,
+            "confirmations": 30,
+            "n": 6576,
+            "unit": "per 1,000 benign payments",
+            "value": 4.562043795620437
+          },
+          "false_block_rate": {
+            "blocked": 0,
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "n": 5000,
+            "unit": "benign sessions",
+            "value": 0.0
+          },
+          "macro_catch_rate": {
+            "ci_high": 0.8835714285714285,
+            "ci_low": 0.8768571428571428,
+            "value": 0.8802857142857142
+          },
+          "per_attack": {
+            "hijacked_credentials": {
+              "caught": 162,
+              "held_out_variants": 0.19852941176470587,
+              "n": 1000,
+              "n_held_out": 408,
+              "seen_variants": 0.13682432432432431,
+              "value": 0.162
+            },
+            "mandate_tampering": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 399,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "prompt_injection": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 395,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "replay": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 388,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "runaway_retry": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 387,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "scope_creep_split": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 353,
+              "seen_variants": 1.0,
+              "value": 1.0
+            },
+            "typosquat_merchant": {
+              "caught": 1000,
+              "held_out_variants": 1.0,
+              "n": 1000,
+              "n_held_out": 400,
+              "seen_variants": 1.0,
+              "value": 1.0
+            }
+          }
+        }
+      }
+    },
+    "upgraded_fit": {
+      "value": {
+        "behavior": {
+          "model": "xgboost",
+          "monotone_constraints": "(1,1,1,1,1,1,1,1,1,1,1,1)",
+          "n": 36763,
+          "n_fraud": 21587,
+          "params": {
+            "colsample_bytree": 0.8,
+            "learning_rate": 0.05,
+            "max_depth": 5,
+            "min_child_weight": 5,
+            "monotone_constraints": "(1,1,1,1,1,1,1,1,1,1,1,1)",
+            "n_estimators": 400,
+            "scale_pos_weight": 1.0,
+            "subsample": 0.8
+          },
+          "seed": 42,
+          "split": "dev"
+        },
+        "decision": {
+          "calibrator": "isotonic",
+          "chosen": "thresholds",
+          "knots": 44,
+          "n": 37903,
+          "n_fraud": 29359,
+          "payment_fraud_share_unweighted": 0.7745824868743899,
+          "search": {
+            "best_cutoff_pair_cost": 49665.71200000076,
+            "best_cutoffs": [
+              0.0,
+              1.0
+            ],
+            "chosen": "thresholds",
+            "expected_cost_rule_cost": 66423.99050000001,
+            "n_candidates": 10,
+            "validation_cost": 49665.71200000076
+          },
+          "single_threshold": 0.03485971890413857,
+          "split": "C3",
+          "weighted_attack_share": 0.3,
+          "weights": {
+            "attack_base_rate": 0.3,
+            "per_session_total": 1.0
+          }
+        },
+        "intent": {
+          "fitted": false,
+          "rule": "fraudlab.explain.verifier.number_matches"
+        }
+      }
+    },
+    "verdict": {
+      "value": "improvement"
+    },
+    "x2_x3_suites": {
+      "value": {
+        "suites": [
+          "tests/agentguard/x2_firewall",
+          "tests/agentguard/x2b_intent_v2",
+          "tests/agentguard/x3_eval"
+        ],
+        "upgrades_off": {
+          "failures": [],
+          "passed": 105
+        },
+        "upgrades_on": {
+          "failures": [
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and no payment is approved, so the test never sees all three actions.",
+              "test_id": "tests/agentguard/x2_firewall/test_decision_trace.py::test_every_action_has_a_valid_non_empty_trace_naming_a_layer"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the first, valid use of the nonce is stepped up before the replay is declined.",
+              "test_id": "tests/agentguard/x2_firewall/test_l1_crypto.py::test_replayed_cart_nonce_is_declined"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and a valid mandate L1 accepts is stepped up instead of approved.",
+              "test_id": "tests/agentguard/x2_firewall/test_l1_crypto.py::test_untouched_valid_mandates_are_accepted_by_l1"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the payments before the velocity limit are stepped up, so no approval precedes the velocity step-up.",
+              "test_id": "tests/agentguard/x2_firewall/test_l2_policy.py::test_agent_velocity_steps_up"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the payment after the declines is stepped up instead of approved.",
+              "test_id": "tests/agentguard/x2_firewall/test_l2_policy.py::test_declined_payments_do_not_consume_the_budget"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the payments within the limit are stepped up instead of approved.",
+              "test_id": "tests/agentguard/x2_firewall/test_l2_policy.py::test_max_payments_is_enforced"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the purchases within the cap are stepped up instead of approved.",
+              "test_id": "tests/agentguard/x2_firewall/test_l2_policy.py::test_split_purchase_each_fits_but_together_exceed_the_cap"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the in-order payment is stepped up instead of approved.",
+              "test_id": "tests/agentguard/x2_firewall/test_l2_policy.py::test_velocity_ignores_payments_later_than_now"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the history-building payments are stepped up. Beyond that, the monotone XGBoost (fix C) scores the new-device, abroad, new-agent payment equal to the familiar one (0.1104 both): the constraint forbids a lower score, but the dev-fitted trees do not split on these features there, and the test needs a strictly higher score.",
+              "test_id": "tests/agentguard/x2_firewall/test_l4_behavior.py::test_default_model_scores_new_device_abroad_above_a_familiar_session"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the mixed stream has no approvals, so the test's check that all three actions occur fails; latency itself is within budget.",
+              "test_id": "tests/agentguard/x2_firewall/test_latency_and_sdk.py::test_p99_latency_on_mixed_stream_is_under_budget"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the docstring example's approval is stepped up, so one of its checks fails.",
+              "test_id": "tests/agentguard/x2_firewall/test_latency_and_sdk.py::test_sdk_example_in_the_package_docstring_runs"
+            },
+            {
+              "mechanism": "With the decision upgrade the overlay's three-way rule is the cut-off pair M4's search chose on C3 (step up at calibrated p >= 0, decline at p >= 1), picked as in X6 on C3 payments that are 77% fraud while the calibrator is fitted at the 30% base rate (fix B). In the experiment each system's friction gate (min_step_up_probability on the raw score, calibrated on C3) keeps low scores approved; the overlay carries only the upgrades, so the test runs at the default gate of 0 and the stream has no approvals, and the test needs all three actions on both stores.",
+              "test_id": "tests/agentguard/x2_firewall/test_state_store.py::test_firewall_decisions_are_identical_on_both_stores"
+            }
+          ],
+          "passed": 93
+        },
+        "x6_failures_now": {
+          "tests/agentguard/x2_firewall/test_l4_behavior.py::test_default_model_scores_new_device_abroad_above_a_familiar_session": "failed",
+          "tests/agentguard/x2_firewall/test_latency_and_sdk.py::test_sdk_example_in_the_package_docstring_runs": "failed",
+          "tests/agentguard/x2_firewall/test_state_store.py::test_firewall_decisions_are_identical_on_both_stores": "failed"
+        }
+      }
+    }
+  },
+  "preregistration": "docs/preregistration/x6b-upgrades-e3.md",
+  "provenance": {
+    "config_hash": "94537c62268d8fc2d5d62040e69dd2008be047fdd2dc5c5bde932c1b130df15f",
+    "data_hash": "5dbc74627d3edd0c734cddea47cc4c50919e263ab80a24c1d8de707f502fd43f",
+    "git_dirty": false,
+    "git_sha": "7bf61386bc42333fdb038ba38a179e8f06cf0f4d",
+    "python": "3.13.1",
+    "runtime_seconds": 180.63187098503113,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "x6b-upgrades-e3"
+}
