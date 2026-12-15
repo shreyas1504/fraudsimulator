@@ -208,3 +208,19 @@ def test_a_tracked_raw_directory_in_the_worktree_is_left_alone(tmp_path):
     (wt / "data" / "raw").mkdir(parents=True)
     merge_queue.link_local_data(main, wt)
     assert not (wt / "data" / "raw").is_symlink()
+
+
+@pytest.mark.parametrize("name", ["m5-queue", "m3-leaderboard"])
+@pytest.mark.parametrize("field", check_prereg.AMENDMENT_FIELDS)
+def test_each_real_amendment_has_every_required_field_filled_in(name, field):
+    entry = amendment(name)
+    m = re.search(rf"^-\s+{re.escape(field)}:\s*(\S.*)$", entry, re.M)
+    assert m and len(m.group(1)) > 20, (name, field)
+
+
+@pytest.mark.parametrize("name", ["m5-queue", "m3-leaderboard"])
+def test_the_registered_text_above_the_amendment_is_still_there(name):
+    text = (ROOT / "docs" / "preregistration" / f"{name}.md").read_text()
+    head = text.split("## Amendments", 1)[0]
+    assert "Status: pre-registered" in head
+    assert "## Success threshold" in head and "## Result" in head
