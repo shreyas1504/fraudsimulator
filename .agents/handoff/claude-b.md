@@ -265,3 +265,9 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Also on this branch: REQ-13 (draft PLAN section "Working in parallel without hiccups" for cursor); the commit on agent/claude-b/m2b-metrics was not picked up by the queue after that task merged.
 - Next: m1-real-ulb, m3-real-data, m4-real-data.
 - Surprises: none in the engine; the amended check has ample power (se 0.003-0.013).
+
+## m1-real-ulb
+- Done: M1 on the pinned real ULB file (results/lab/m1_leaky_vs_honest_ulb.json). The run refuses a file whose sha256 doesn't match data/manifest.json and records the pin in an `input_files` metric (the only key beyond the simulator file's). Leaky 1.000, honest 0.744, inflation 0.256 [0.137, 0.364]; all four checkable conditions met. Gate passed first attempt.
+- Surprises: on real ULB the time-ordered split slightly raises the honest score (−0.032) and scoring training rows inflates (+0.051), both opposite to the simulator; the simulator's split effect came from its drift assumption.
+- Deviation: data_kind is `public_third_party` (the contract's value for ULB), not `real` as the card says; contracts are not mine to change.
+- Next: m3-real-data.
