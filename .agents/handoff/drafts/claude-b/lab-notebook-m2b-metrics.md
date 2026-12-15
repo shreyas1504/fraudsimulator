@@ -30,11 +30,11 @@ test asserts 0 too-late and per-partition parity.
 
 | metric | value | pre-registered bar | met |
 |---|---|---|---|
-| sustained throughput (feature consumer, 60 s window) | 1,496.7 records/s (offered 2,500) | >= 2,000 | no (miss) |
-| bronze sink throughput, same window | 2,501.1 records/s | (none) | |
-| latency p50 / p99, produce -> features in Redis | 33,515 ms / 49,538 ms (n = 118,256) | <= 500 / <= 2,000 ms | no (miss) |
-| baseline: producer alone | 60,515.0 messages/s | (baseline) | |
-| baseline: online store in process, p50 / p99 | 0.368 / 1.378 ms (n = 20,000) | (baseline) | |
+| sustained throughput (feature consumer, 60 s window) | 603.3 records/s (offered 2,500) | >= 2,000 | no (miss) |
+| bronze sink throughput, same window | 2,508.6 records/s | (none) | |
+| latency p50 / p99, produce -> features in Redis | 124,759 ms / 168,919 ms (118,233 samples in the window) | <= 500 / <= 2,000 ms | no (miss) |
+| baseline: producer alone | 54,741.0 messages/s | (baseline) | |
+| baseline: online store in process, p50 / p99 | 0.354 / 1.061 ms (n = 20,000) | (baseline) | |
 | duplicates removed (silver / online) | 1.0 of 10,171 / 1.0 of 6,847 card | 1.000 | yes |
 | late events recovered (silver / online) | 1.0 of 3,977 / 1.0 of 2,644 card | 1.000 | yes |
 | malformed quarantined | 1.0 of 193 | 1.000 | yes |
@@ -42,15 +42,18 @@ test asserts 0 too-late and per-partition parity.
 | backfill hash match | true | true | yes |
 
 Stream: 200,000 events (134,537 card, 65,463 agent), 210,364 messages with faults. Machine: arm64,
-10 CPUs, Darwin 27.2.0, Docker 29.8.2. Runtime 193 s; rerun after rebasing onto main (git 3cae8b2). Timing varies between runs on this
-laptop: the first run (git 944996f, before the rebase) measured 1,733 records/s and p50 24.0 s; both miss the bars.
+10 CPUs, Darwin 27.2.0, Docker 29.8.2. Final run at the gate commit's parent, with the laptop fully loaded (load average 10.7 on 10 cores: a video
+call, other Docker stacks). Timing varies a lot with load: three runs gave 1,733 / 1,497 / 603 records/s and
+p50 24.0 s / 33.5 s / 124.8 s. All miss the bars; correctness and the backfill hash were identical in every run.
+The window's sample count is reported as its own volatile metric (`latency_window_samples`), because it depends
+on timing; gate attempt 2 failed determinism when it was the latency `n`.
 
 ## Reading
 - Correctness holds on every item. The timing bars are missed and reported, not tuned.
 - The miss is capacity, not the broker: the bronze sink keeps up with the offered 2,500 records/s
-  and the producer alone sends ~60k/s, but the online feature consumer sustains ~1.5k/s, so a backlog
-  builds and the latency numbers are mostly queueing (p50 ~34 s). In process with no broker the same
-  feature code takes 0.37 ms per event, i.e. the gap is per-event Redis round trips through Docker
+  and the producer alone sends ~60k/s, but the online feature consumer sustains 0.6k-1.7k/s depending on machine load, so a backlog
+  builds and the latency numbers are mostly queueing (p50 24-125 s). In process with no broker the same
+  feature code takes about 0.35 ms per event, i.e. the gap is per-event Redis round trips through Docker
   Desktop's port forwarding plus three Python threads sharing one interpreter.
 - What a follow-up could test (new pre-registration, not this result): pipelining Redis calls per
   batch, one process per consumer, Redis on the host network.
