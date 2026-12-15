@@ -83,14 +83,55 @@ def _is_ancestor(a: str, b: str) -> bool:
     return subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=ROOT).returncode == 0
 
 
+FIX_REL = "tests/agentguard/fixtures/intent_v2"
+# Derived from the frozen content and checked against it, so adding it is not a fixture change
+# (added by x2b-portable-fixture-hash after the verifier work; see that task's tests).
+DERIVED_MANIFEST_KEYS = ("content_sha256",)
+
+
+def _show(commit: str, rel: str) -> bytes | None:
+    r = subprocess.run(["git", "show", f"{commit}:{rel}"], cwd=ROOT, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def _frozen_state(commit: str) -> tuple:
+    """What the freeze protects at a commit: the decompressed rows and every manifest field
+    except the derived ones. None for a file that does not exist there."""
+    blob = _show(commit, f"{FIX_REL}/benign_v2.jsonl.gz")
+    raw = _show(commit, f"{FIX_REL}/MANIFEST.json")
+    man = json.loads(raw) if raw else None
+    if man is not None:
+        man = {k: v for k, v in man.items() if k not in DERIVED_MANIFEST_KEYS}
+    return (gzip.decompress(blob) if blob else None, man)
+
+
+def fixture_changing_commits() -> list[str]:
+    """Commits touching the fixture folder that change its frozen state (newest first)."""
+    touched = _git("log", "--format=%H", "--", FIX_REL).split()
+    out = []
+    for c in touched:
+        parents = _git("rev-list", "--parents", "-n", "1", c).split()[1:]
+        before = [_frozen_state(p) for p in parents] or [(None, None)]
+        if any(_frozen_state(c) != b for b in before):
+            out.append(c)
+    return out
+
+
+def test_freeze_filter_counts_the_freeze_and_skips_only_derived_keys():
+    touched = _git("log", "--format=%H", "--", FIX_REL).split()
+    changing = fixture_changing_commits()
+    assert touched[-1] in changing  # the commit that froze the fixture always counts
+    for c in set(touched) - set(changing):  # a skipped commit changed only derived keys
+        names = _git("diff", "--name-only", f"{c}^", c, "--", FIX_REL).split()
+        assert names == [f"{FIX_REL}/MANIFEST.json"], (c[:10], names)
+
+
 def test_fixture_was_committed_before_any_verifier_change():
-    fixture_commits = _git(
-        "log", "--format=%H", "--", "tests/agentguard/fixtures/intent_v2"
-    ).split()
+    fixture_commits = fixture_changing_commits()
     assert fixture_commits, "the v2 fixture must be committed"
     first_fixture = fixture_commits[-1]
     verifier_commits = _git("log", "--format=%H", "--", VERIFIER_GLOB).split()
     later = [v for v in verifier_commits if not _is_ancestor(v, first_fixture)]
     for v in later:  # every verifier change after the freeze ...
-        for f in fixture_commits:  # ... comes after every commit that touched the fixture
+        for f in fixture_commits:  # ... comes after every commit that changed the fixture
             assert _is_ancestor(f, v), f"fixture commit {f[:10]} is not before verifier {v[:10]}"
