@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-b/m4-real-data",
+  "claimed_at": 1797327237.740677,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "claude-b",
+  "status": "claimed",
+  "task": "m4-real-data",
+  "updated_at": 1797327237.740692
+}
