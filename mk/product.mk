@@ -7,9 +7,10 @@ PRODUCT_TEST_PATHS := tests/agentguard
 PRODUCT_REPRODUCE := experiments/x2_latency.py \
 	experiments/x2b_intent_v2.py \
 	experiments/x3_eval.py \
-	experiments/x3_adaptive.py
+	experiments/x3_adaptive.py \
+	experiments/x6_upgrades.py
 
-.PHONY: product-test product-lint product-reproduce product-sim product-x2 product-x2b product-x3 product-bench
+.PHONY: product-test product-lint product-reproduce product-sim product-x2 product-x2b product-x3 product-x6 product-bench
 
 product-test:
 	$(PY) -m pytest -q $(PRODUCT_TEST_PATHS)
@@ -36,6 +37,11 @@ product-x2b:
 # X3: pre-registered evaluation and adaptive attacker (docs/preregistration/x3-eval.md).
 product-x3:
 	$(PY) experiments/x3_eval.py --seed 42 && $(PY) experiments/x3_adaptive.py --seed 42
+
+# X6: the lab's upgrades vs launch 1 on fresh C2/E2 splits (docs/preregistration/x6-upgrades.md).
+# Needs the lab extra (xgboost, lightgbm). Writes results/agentguard/x6_upgrades{.json,/}.
+product-x6:
+	$(PY) experiments/x6_upgrades.py --seed 42
 
 # AgentPay-Bench: write the released dataset (BENCH_OUT, default data-bench/) and check it.
 BENCH_OUT ?= data-bench
