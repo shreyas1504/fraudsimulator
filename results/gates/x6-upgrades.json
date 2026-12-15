@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "x6-upgrades",
   "passed": true,
-  "sha": "73e52202c65666c6852b11b82887ef3474ec5069",
+  "sha": "f58070265ddb988234d384d1d2129dfa1e4d5947",
   "branch": "agent/claude-a/x6-upgrades",
-  "finished_at": 1797317117.410468,
-  "duration_seconds": 697.1,
+  "finished_at": 1797367406.865752,
+  "duration_seconds": 644.4,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -20,7 +20,7 @@
         "agent/claude-a/x6-upgrades"
       ],
       "returncode": 0,
-      "seconds": 0.05,
+      "seconds": 0.06,
       "tail": []
     },
     {
@@ -29,7 +29,7 @@
       "returncode": 0,
       "seconds": 0,
       "tail": [
-        "collected 29, need >= 10"
+        "collected 32, need >= 10"
       ]
     },
     {
@@ -42,28 +42,28 @@
         "tests/agentguard/x6_upgrades",
         "--cov=agentguard/layers",
         "--cov=agentguard",
-        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-p0m2tjn9/gate-coverage.rc",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-8pj1k4uj/gate-coverage.rc",
         "--cov-report=term-missing:skip-covered",
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 30.85,
+      "seconds": 38.58,
       "tail": [
         "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
         "",
         "Name                               Stmts   Miss Branch BrPart  Cover   Missing",
         "------------------------------------------------------------------------------",
-        "agentguard/decision.py                87      7     14      3    90%   59-60, 103, 105, 122, 153, 180",
+        "agentguard/decision.py               110     23     22      3    77%   59-60, 109, 111, 128, 139-151, 157-162, 192, 219",
         "agentguard/layers/l1_crypto.py        59     13     20      5    75%   32-34, 40-41, 44-49, 60-63, 71-72, 74-79",
         "agentguard/layers/l2_policy.py       115     12     28      3    88%   51-53, 71-73, 110, 139-140, 144-146",
         "agentguard/layers/l3_intent.py       173     27     72     11    80%   60-64, 73, 75, 94, 96, 106, 111, 143, 163, 171-176, 192-195, 225, 276-278",
-        "agentguard/layers/l4_behavior.py     148     16     14      3    88%   79-85, 88-89, 92-94, 97, 148, 166, 195-196",
+        "agentguard/layers/l4_behavior.py     162     23     18      5    84%   79-85, 88-89, 92-94, 97, 126-127, 140-144, 166, 181, 190, 219-220",
         "------------------------------------------------------------------------------",
-        "TOTAL                                619     75    148     25    85%",
+        "TOTAL                                656     98    160     27    82%",
         "",
         "2 files skipped due to complete coverage.",
-        "Required test coverage of 80% reached. Total coverage: 84.88%",
-        "29 passed in 30.52s"
+        "Required test coverage of 80% reached. Total coverage: 82.23%",
+        "32 passed in 38.25s"
       ]
     },
     {
@@ -76,12 +76,13 @@
         "tests/agentguard"
       ],
       "returncode": 0,
-      "seconds": 70.15,
+      "seconds": 134.89,
       "tail": [
-        "........................................................................ [ 33%]",
-        "........................................................................ [ 67%]",
-        "......................................................................   [100%]",
-        "214 passed in 69.82s (0:01:09)"
+        "........................................................................ [ 29%]",
+        "........................................................................ [ 58%]",
+        "........................................................................ [ 87%]",
+        "................................                                         [100%]",
+        "248 passed in 134.58s (0:02:14)"
       ]
     },
     {
@@ -116,9 +117,9 @@
         "experiments"
       ],
       "returncode": 0,
-      "seconds": 0.04,
+      "seconds": 0.03,
       "tail": [
-        "100 files already formatted"
+        "108 files already formatted"
       ]
     },
     {
@@ -141,9 +142,9 @@
         "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6_upgrades.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 242.64,
+      "seconds": 232.78,
       "tail": [
-        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 3.021 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
+        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 2.110 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
       ]
     },
     {
@@ -154,9 +155,9 @@
         "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6_upgrades.py --seed 42"
       ],
       "returncode": 0,
-      "seconds": 352.51,
+      "seconds": 237.02,
       "tail": [
-        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 3.391 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
+        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 2.354 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
       ]
     },
     {
@@ -177,7 +178,7 @@
         "results/agentguard/x6_upgrades.json"
       ],
       "returncode": 0,
-      "seconds": 0.11,
+      "seconds": 0.09,
       "tail": []
     }
   ]
