@@ -3,11 +3,11 @@
   "branch": "agent/cursor/resolve-reqs-5",
   "claimed_at": 1797309083.334985,
   "claims": 1,
-  "done_at": 1797309347.949331,
+  "done_at": 1797309724.365171,
   "gate_attempts": 0,
-  "gate_sha": "721d6fedef9487512549577bbc0b088be6f85e20",
+  "gate_sha": "852b0dc96d2fb80be23cce22ad8540eaf38e9bd5",
   "owner": "cursor",
   "status": "done",
   "task": "resolve-reqs-5",
-  "updated_at": 1797309347.949497
+  "updated_at": 1797309724.365599
 }
