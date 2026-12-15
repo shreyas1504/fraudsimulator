@@ -44,4 +44,22 @@ Direct in-process scoring of the same events without the broker (the floor for l
 A single node on a laptop shared with other jobs; the numbers are not a capacity claim. Latency includes only the local broker and store. Chaos behaviour is measured separately (`m2b-chaos`).
 
 ## Result
-pending
+Measured by `experiments/m02b_pipeline_bench.py` (seed 42) on 200,000 events (210,364 messages with faults), against
+`apache/kafka:3.9.0` and `redis:7.2-alpine`: `results/lab/m2b_pipeline.json`. Timing values are volatile (they vary with
+machine load and are outside the results hash); the correctness values are deterministic.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Sustained throughput >= 2,000 events/s | 603.3 records/s through the online feature consumer at an offered 2,500 messages/s | **missed** |
+| 2 | Latency p50 <= 500 ms and p99 <= 2,000 ms | p50 124758.771 ms, p99 168918.786 ms (118,233 samples) | **missed** |
+| 3 | Duplicates removed = 1.000 and valid records quarantined = 0 | 1.0 of 10,171 injected; 0 valid records quarantined | met |
+| 4 | Late events recovered = 1.000 and malformed quarantined = 1.000 | 1.0 of 3,977 late; 1.0 of 193 malformed | met |
+| 5 | Backfill hash match | true | met |
+
+Overall: partly met. Every correctness requirement holds; both timing bars are missed and are reported, not tuned.
+
+The miss is the online feature consumer's capacity, not the broker. In the same window the bronze sink kept up at
+2,508.6 records/s, and the producer alone sends 54,741.0 messages/s. The feature consumer fell behind the offered rate, a
+backlog built, and the latency figures are mostly queueing time. The same feature code in process, without the broker,
+takes 0.354 ms at p50 and 1.061 ms at p99. The owner's lab notebook records two more runs under lighter load; both also
+missed the bars. Ideas for a follow-up (batched Redis calls, one process per consumer) need a new pre-registration.

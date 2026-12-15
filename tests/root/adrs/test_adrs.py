@@ -11,6 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[3]
 DECISIONS = ROOT / "docs" / "decisions"
 IDS = ["000", "001", "002", "021", "022", "023", "024", "025", "026", "027", "028"]
+IDS += ["011", "012", "013", "014", "015", "016", "017", "018"]
 SECTIONS = [
     "## Context",
     "## Options considered",

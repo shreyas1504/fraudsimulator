@@ -37,7 +37,10 @@ from typing import Any
 HERE = Path(__file__).resolve().parents[1]
 RESULT_LINK = re.compile(r"results/[\w/.\-]+?\.json(?![\w])")
 VERDICT = re.compile(r"Overall:\s*(met|partly met|missed)\b", re.I)
-ADR_IDS = {1: ("000", "001", "002", "021", "022", "023", "024", "025", "026", "027", "028")}
+ADR_IDS = {
+    1: ("000", "001", "002", "021", "022", "023", "024", "025", "026", "027", "028"),
+    2: ("011", "012", "013", "014", "015", "016", "017", "018"),
+}
 THRESHOLD_KEYS = ("preregistered_thresholds_met", "preregistered_criteria")
 
 
@@ -199,10 +202,14 @@ def missed(root: Path, launch: int) -> Iterator[str]:
                 metrics = load(f)["metrics"]
             except (ValueError, KeyError):
                 continue
-            for key in THRESHOLD_KEYS:
+            for key in sorted(metrics):
+                if key not in THRESHOLD_KEYS and not key.endswith("_met"):
+                    continue
                 value = (metrics.get(key) or {}).get("value")
                 if isinstance(value, dict):
                     yield from (f"{f.stem}: {k}" for k in _false_keys(value))
+                elif value is False:
+                    yield f"{f.stem}: {key}"
 
 
 def _false_keys(d: dict[str, Any], prefix: str = "") -> Iterator[str]:
