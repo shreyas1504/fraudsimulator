@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m2b-metrics",
   "claimed_at": 1797278954.075192,
   "claims": 1,
+  "done_at": 1797296859.8173518,
   "gate_attempts": 2,
+  "gate_sha": "9d25dee66b2596a85ba3311f528e8c42ac185c3c",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m2b-metrics",
-  "updated_at": 1797293779.602432
+  "updated_at": 1797296859.8173928
 }
