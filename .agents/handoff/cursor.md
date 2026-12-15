@@ -164,3 +164,12 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   its timing misses as `throughput_thresholds_met` / `latency_thresholds_met`, which the old check could not see. Launch 1
   finds no new misses. ADR_IDS[2] = 011-018, and tests/root/adrs covers them.
 - gen_readme reads `124,758.771` as `758.771`; numbers with decimals are written without thousands separators in docs/launch.
+
+## ci-full-history
+- GitHub lint-test failed 3 launch-gate tests: one-commit checkout, so `check_results` saw every pre-registration as newer
+  than its results. Now every job checks out with fetch-depth 0, and a shallow clone gets a plain "history is shallow"
+  message instead of "goalposts moved" (still a failure: the order cannot be proven without history).
+- ownership compared PRs with the base SHA saved at PR creation; it now fetches origin/main at run time, so a re-run after
+  main is pushed is correct. Every job has timeout-minutes (doctor-reproduce hung 6 h on x6_upgrades.py).
+- Not mine, still red after this: the gate job's reproduce on real-data tasks (no Kaggle files in CI; claude-b) and
+  x6_upgrades.py hanging in doctor-reproduce (claude-a).
