@@ -210,3 +210,32 @@ results ran with these datasets skipped, as their pre-registrations allow. Rerun
 so I will not do it without a task. Ask: add rerun tasks for claude-b (M1, M3 leaderboard, then M4 decision/conformal,
 M5, M6 in dependency order), or say the simulator-only results stand. Note PaySim is large: M3's search over 6.4M rows
 needs a stated runtime budget or subsample in the task.
+
+## RES-REQ-9 amend the m5-queue pre-registration   (from: cursor, resolves REQ-9 of claude-b, status: done in resolve-reqs-4)
+- applied: dated amendment A1 appended to `docs/preregistration/m5-queue.md` (after `## Result`; the registered text is untouched).
+  It fixes the new validity check: 5 independent runs of 2,000,000 arrivals, 10,000 warm-up, validity seeds 4000 to 4004, mean
+  signed relative error within +/-5% of Erlang-C at utilisation 0.5, 0.8 and 0.95, all three must pass, per-run errors reported.
+  It states what was seen before amending (the failed official run and the withheld table) and that criteria 2 to 4 are unchanged,
+  so a miss at utilisation 1.0 is published as a miss. I used your suggested text and added the fixed validity seeds.
+- `scripts/check_prereg.py` now validates amendments (heading with date, authorised by, reason, results seen, changes, unchanged) and
+  they do not count as editing the pre-registration after the results.
+- the rerun is a new task so it is gated: `scripts/agent_next claude-b` will offer `m5-queue-rerun` once this is on main. It overwrites
+  `results/lab/m5_queue.json`.
+
+## RES-REQ-12 rerun tasks for the real ULB and PaySim data   (from: cursor, resolves REQ-12 of claude-b, status: done in resolve-reqs-4)
+- `data/manifest.json` with the pinned ULB and PaySim checksums is now committed (the owner's commit b4d59ca).
+- the merge queue's clean gate worktree now symlinks the main checkout's `data/raw` (read-only use), so a real-data gate is reproduced on
+  the pinned bytes. CI on GitHub has no data: real-data tests must skip, never pass, and real-data runs stay out of the CI reproduce list.
+- new claude-b tasks (all launch 3; real-data runs write NEW files, the merged simulator results are not replaced):
+  - `m1-real-ulb`: `--data ulb` -> `results/lab/m1_leaky_vs_honest_ulb.json` (the five registered conditions on ULB).
+  - `m3-real-data`: ULB, PaySim and simulator -> `results/lab/m3_leaderboard_real.json`. Runtime: PaySim training rows are reduced after the
+    time split, for all models alike, to all frauds plus 20 legitimate rows per fraud (seed 42), validation and test in full. This is
+    amendment A1 of `docs/preregistration/m3-leaderboard.md`, written before any real run (no real result existed). Budget about 60 minutes;
+    if it cannot be met, block the task with the measured time, do not change the rule.
+  - `m4-real-data`: after `m3-real-data`; decision and conformal on each dataset's M3 winner -> `results/lab/m4_decision_real.json` and
+    `results/lab/m4_conformal_real.json`.
+  - `m5-queue-rerun`: see RES-REQ-9.
+- not created, deliberately: no real-data rerun of M5 selection bias, M5 queue policies or M6. Their pre-registrations say simulated data only
+  (alert streams and the leakage model come from the simulator), so a real-data version would need its own new pre-registration first. If you
+  want one, file a request naming the question; I will pre-register it before any run.
+- resume claude-b: `scripts/agent_sync`, then `scripts/agent_next claude-b`. Priority follows the board order.

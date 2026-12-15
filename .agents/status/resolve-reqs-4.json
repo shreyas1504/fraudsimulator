@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/resolve-reqs-4",
+  "claimed_at": 1797303377.3650439,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "resolve-reqs-4",
+  "updated_at": 1797303377.36506
+}
