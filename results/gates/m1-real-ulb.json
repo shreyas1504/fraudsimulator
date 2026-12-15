@@ -2,10 +2,10 @@
   "schema": 1,
   "task": "m1-real-ulb",
   "passed": true,
-  "sha": "28067ec2a3cf97c7b67c13d97733eaaa72e68c58",
+  "sha": "e61c8f2f365e3bfbcc7a82e5caf59447d7b5a2c6",
   "branch": "agent/claude-b/m1-real-ulb",
-  "finished_at": 1797309511.7555578,
-  "duration_seconds": 327.8,
+  "finished_at": 1797310650.2291992,
+  "duration_seconds": 368.9,
   "attempt": 1,
   "python": "3.13.1",
   "steps": [
@@ -40,12 +40,13 @@
         "pytest",
         "-q",
         "tests/fraudlab/m1_real_ulb",
-        "--cov=fraudlab.eval.m1",
+        "--cov=fraudlab/eval",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-t491bjx3/gate-coverage.rc",
         "--cov-report=term-missing:skip-covered",
         "--cov-fail-under=80"
       ],
       "returncode": 0,
-      "seconds": 5.5,
+      "seconds": 8.47,
       "tail": [
         "........                                                                 [100%]",
         "================================ tests coverage ================================",
@@ -57,7 +58,7 @@
         "-----------------------------------------------------------------",
         "TOTAL                   110      1     26      4    96%",
         "Required test coverage of 80% reached. Total coverage: 96.32%",
-        "8 passed in 4.95s"
+        "8 passed in 7.65s"
       ]
     },
     {
@@ -70,7 +71,7 @@
         "tests/fraudlab"
       ],
       "returncode": 0,
-      "seconds": 287.16,
+      "seconds": 319.35,
       "tail": [
         "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
         "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
@@ -86,7 +87,7 @@
         "    warn(",
         "",
         "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
-        "357 passed, 117 warnings in 285.46s (0:04:45)"
+        "357 passed, 117 warnings in 317.03s (0:05:17)"
       ]
     },
     {
@@ -138,7 +139,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m01_leaky_vs_honest.py --seed 42 --data ulb"
       ],
       "returncode": 0,
-      "seconds": 16.24,
+      "seconds": 18.96,
       "tail": [
         "m1 [public_third_party] leaky=1.0000 honest=0.7438 inflation=0.2562 CI=[0.1374, 0.3636] -> results/lab/m1_leaky_vs_honest_ulb.json"
       ]
@@ -151,7 +152,7 @@
         "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m01_leaky_vs_honest.py --seed 42 --data ulb"
       ],
       "returncode": 0,
-      "seconds": 16.14,
+      "seconds": 17.8,
       "tail": [
         "m1 [public_third_party] leaky=1.0000 honest=0.7438 inflation=0.2562 CI=[0.1374, 0.3636] -> results/lab/m1_leaky_vs_honest_ulb.json"
       ]
