@@ -7,6 +7,8 @@ Pre-registration: docs/preregistration/m1-leaky-vs-honest.md. Entry point:
 from __future__ import annotations
 
 import copy
+import hashlib
+import json
 import time
 from pathlib import Path
 from typing import Any
@@ -31,6 +33,8 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "task": "m1-leaky-vs-honest",
     "experiment": "m1_leaky_vs_honest",
     "ulb_path": "data/raw/creditcard.csv",
+    "ulb_task": "m1-real-ulb",
+    "manifest_path": "data/manifest.json",
     "standin": {"n_rows": 284_807, "n_fraud": 492},
     "split": {
         "leaky_test_size": 0.3,
@@ -97,6 +101,30 @@ def _ci_metric(point: float, boot: Any, n: int, **extra: Any) -> dict[str, Any]:
     return _metric(float(point), ci_low=boot.ci_low, ci_high=boot.ci_high, n=n, **extra)
 
 
+def _verify_pin(path: Path, cfg: dict[str, Any]) -> dict[str, Any]:
+    """The ULB file must match the sha256 pinned in data/manifest.json (decision D-3)."""
+    mp = Path(cfg["manifest_path"])
+    entry = json.loads((mp if mp.is_absolute() else ROOT / mp).read_text())["datasets"]["ulb"]
+    pin = entry.get("sha256")
+    if not pin:
+        raise ValueError("ULB is not pinned in data/manifest.json: run download_data.py pin ulb")
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    if h.hexdigest() != pin:
+        raise ValueError(
+            f"{path.name} does not match the sha256 pinned in data/manifest.json; "
+            "re-download it (the experiment never runs on an unpinned file)"
+        )
+    return {
+        "name": "ulb",
+        "path": entry.get("file", DEFAULT_CONFIG["ulb_path"]),
+        "sha256": pin,
+        "matches_manifest": True,
+    }
+
+
 def run_m1(
     cfg: dict[str, Any],
     seed: int = 42,
@@ -105,6 +133,7 @@ def run_m1(
     out_figure: str | Path | None = None,
 ) -> dict[str, Any]:
     t0 = time.time()
+    input_files: list[dict[str, Any]] | None = None
     if data == "standin":
         frame = make_ulb_standin(seed=seed, **cfg["standin"])
         data_kind, data_paths = "simulated", []
@@ -112,6 +141,7 @@ def run_m1(
         path = Path(cfg["ulb_path"])
         path = path if path.is_absolute() else ROOT / path
         frame = load_ulb(path)
+        input_files = [_verify_pin(path, cfg)]
         data_kind, data_paths = "public_third_party", [path]
     else:
         raise ValueError(f"unknown data {data!r}: use 'standin' or 'ulb'")
@@ -186,6 +216,8 @@ def run_m1(
             }
         ),
     }
+    if input_files is not None:
+        metrics["input_files"] = _metric(input_files)
     if cfg.get("secondary_gbm"):
         gbm = HistGradientBoostingClassifier(random_state=seed)
         gbm.fit(frame.loc[honest.fit_row_ids, FEATURES], y.loc[honest.fit_row_ids])
@@ -202,7 +234,7 @@ def run_m1(
     )
     artifacts = [_rel(out_figure)] if out_figure else None
     env = build_envelope(
-        task=cfg["task"],
+        task=cfg["task"] if data == "standin" else cfg["ulb_task"],
         experiment=cfg["experiment"],
         seed=seed,
         config={**cfg, "data": data},

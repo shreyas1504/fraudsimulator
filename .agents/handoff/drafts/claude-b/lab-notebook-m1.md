@@ -48,3 +48,22 @@ key named; the integrator should render them from the JSON, not copy them.
 - To do when ULB is present (D-3): `python experiments/m01_leaky_vs_honest.py --seed 42 --data ulb`
   writes `results/lab/m1_leaky_vs_honest_ulb.json`; the pre-registration requires reporting it side
   by side with the stand-in, not averaged.
+
+## 2026-12-14: real ULB run (m1-real-ulb)
+
+Source: `results/lab/m1_leaky_vs_honest_ulb.json` (seed 42, data_kind public_third_party, ULB sha256 76274b69…
+matching data/manifest.json, git_dirty false). The simulator result is unchanged and stays the headline for
+the stand-in; this file is the real-data counterpart. Same config, same ablation order, nothing retuned.
+
+- Leaky PR-AUC 1.000, honest 0.744; inflation 0.256 [0.137, 0.364] (1,000 bootstrap resamples).
+- Pre-registered conditions: inflation ≥ 0.10 **met**; CI low > 0.05 **met**; ablation sums to inflation
+  within 1e-9 **met** (difference 0.0); no test rows in fit and scaler on train **met**; determinism by the gate.
+- Ablation (contribution to inflation, in the registered order): remove label copy +0.251; score held-out
+  rows only +0.051; scaler inside pipeline −0.005; threshold on validation −0.008; time-ordered split −0.032.
+- Differences from the simulator: the copied label is again the dominant cause, but scoring training rows
+  inflates on real data (simulator: −0.034), and the time-ordered split slightly *raises* the honest score
+  (simulator: +0.135). The simulator's large split effect came from its built-in drift assumption; ULB's two
+  days show no such drift. Honest test split holds 75 frauds, so the honest PR-AUC is noisy.
+- Secondary (not a criterion): default HistGradientBoosting honest PR-AUC 0.385, below logistic regression.
+- Deviation: the card asked for data_kind `real`; the results contract only allows `public_third_party`
+  for ULB, and contracts are not changed by workers, so the contract's value is used.

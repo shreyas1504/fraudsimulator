@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "task": "m1-real-ulb",
+  "passed": true,
+  "sha": "e61c8f2f365e3bfbcc7a82e5caf59447d7b5a2c6",
+  "branch": "agent/claude-b/m1-real-ulb",
+  "finished_at": 1797310650.2291992,
+  "duration_seconds": 368.9,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m1-real-ulb"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 8, need >= 5"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m1_real_ulb",
+        "--cov=fraudlab/eval",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-t491bjx3/gate-coverage.rc",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 8.47,
+      "tail": [
+        "........                                                                 [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                  Stmts   Miss Branch BrPart  Cover   Missing",
+        "-----------------------------------------------------------------",
+        "fraudlab/eval/m1.py     110      1     26      4    96%   86->88, 147, 221->232, 254->256",
+        "-----------------------------------------------------------------",
+        "TOTAL                   110      1     26      4    96%",
+        "Required test coverage of 80% reached. Total coverage: 96.32%",
+        "8 passed in 7.65s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 319.35,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "357 passed, 117 warnings in 317.03s (0:05:17)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "153 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m01_leaky_vs_honest.py --seed 42 --data ulb"
+      ],
+      "returncode": 0,
+      "seconds": 18.96,
+      "tail": [
+        "m1 [public_third_party] leaky=1.0000 honest=0.7438 inflation=0.2562 CI=[0.1374, 0.3636] -> results/lab/m1_leaky_vs_honest_ulb.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m01_leaky_vs_honest.py --seed 42 --data ulb"
+      ],
+      "returncode": 0,
+      "seconds": 17.8,
+      "tail": [
+        "m1 [public_third_party] leaky=1.0000 honest=0.7438 inflation=0.2562 CI=[0.1374, 0.3636] -> results/lab/m1_leaky_vs_honest_ulb.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['d804a7f7932c7710c210414b16cb6bdcab607d7737056365c4c8bfd97a2d131b']",
+        "run2=['d804a7f7932c7710c210414b16cb6bdcab607d7737056365c4c8bfd97a2d131b']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m1_leaky_vs_honest_ulb.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.11,
+      "tail": []
+    }
+  ]
+}

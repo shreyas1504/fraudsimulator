@@ -4,6 +4,8 @@
 task: m1-leaky-vs-honest
 experiment: m1_leaky_vs_honest
 ulb_path: data/raw/creditcard.csv
+ulb_task: m1-real-ulb              # task id of the --data ulb run (results/lab/m1_leaky_vs_honest_ulb.json)
+manifest_path: data/manifest.json  # the ULB file must match its pinned sha256 (D-3)
 standin:
   n_rows: 284807
   n_fraud: 492
