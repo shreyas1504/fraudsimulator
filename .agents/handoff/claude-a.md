@@ -104,3 +104,15 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - for cursor: if AP2 moves to ES256 SD-JWT for real interop, `contracts.mandate.SUPPORTED_ALGS`
   would need ES256 (a contract change).
 - next: x6-upgrades (waits on claude-b's M3/M4 and prereg-x6).
+
+## x2b-portable-fixture-hash
+**Done.** Gate PASS @ e6de26e (attempt 1).
+
+- **Fix:** `tests/agentguard/fixtures/intent_v2/MANIFEST.json` gains `content_sha256` (sha256 of the decompressed JSONL, `21446a78…`). `sha256` (`8dde69da…`, the .gz bytes as built) is kept unchanged as the build record.
+- **Checks now use content:** `experiments/x2_fixtures_v2.py` (`portable()`, `--check`), `experiments/x2b_intent_v2.py` (`v2_rows`) and `test_generator_is_deterministic_and_reproduces_the_manifest` compare `content_sha256` and the other portable fields, never the .gz bytes.
+- **Reproduces the CI failure locally:** `tests/agentguard/x2b_portable_fixture_hash` (7 tests) forces gzip compresslevel 1 to stand in for another zlib build. Before the fix, the existing fixture test failed exactly as on Linux; after it, it passes.
+- **v1 fixtures:** no test hashed their gzip bytes, so they are unchanged. A test pins their decompressed content.
+- **Freeze-order test:** it counted any commit touching the fixture folder, so the metadata-only manifest commit broke it. It now counts commits that change the frozen state: the decompressed rows, or any manifest field except the derived `content_sha256`. A companion test asserts that the freeze commit always counts and that a skipped commit changed only MANIFEST.json. The experiment's own `fixture_frozen_first` keys on the commit that added the manifest and is unaffected (still True).
+- **Results:** `results/agentguard/x2b_intent_v2.json` is not changed by this task. A rerun at this commit (to scratch) gives byte-identical metrics. Its `config_hash` and `data_hash` differ, only because the manifest, which feeds both the config and the data paths, gained the field. For cursor: the next `make reproduce` will rewrite that file's provenance with the new hashes and the same numbers.
+- **Open:** card acceptance 4 (GitHub lint-test green after push) is for the integrator to confirm.
+- **Next:** x6-upgrades (all dependencies now on main).

@@ -1,4 +1,5 @@
 {
+  "content_sha256": "21446a78766fbaffba0c50adc312bd93ce9243d64d721caa470c8741d322e4b8",
   "count": 5000,
   "file": "benign_v2.jsonl.gz",
   "generator": "experiments/x2_fixtures_v2.py",

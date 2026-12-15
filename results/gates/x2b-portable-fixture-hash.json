@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "task": "x2b-portable-fixture-hash",
+  "passed": true,
+  "sha": "e6de26e9d6bc52d341263020578513500d50672f",
+  "branch": "agent/claude-a/x2b-portable-fixture-hash",
+  "finished_at": 1797294319.071002,
+  "duration_seconds": 52.3,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "origin/main",
+        "--branch",
+        "agent/claude-a/x2b-portable-fixture-hash"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 7, need >= 5"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x2b_portable_fixture_hash"
+      ],
+      "returncode": 0,
+      "seconds": 5.63,
+      "tail": [
+        ".......                                                                  [100%]",
+        "7 passed in 5.49s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 46.21,
+      "tail": [
+        "........................................................................ [ 38%]",
+        "........................................................................ [ 77%]",
+        ".........................................                                [100%]",
+        "185 passed in 45.85s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "94 files already formatted"
+      ]
+    }
+  ]
+}
