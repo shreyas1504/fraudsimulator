@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "task": "x6b-upgrades-e3",
+  "passed": true,
+  "sha": "c9bf1cbae7bf037e5d669e0ca912b6a98f173fc8",
+  "branch": "agent/claude-a/x6b-upgrades-e3",
+  "finished_at": 1797319248.700968,
+  "duration_seconds": 522.2,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x6b-upgrades-e3"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 31, need >= 10"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x6b_upgrades_e3",
+        "--cov=agentguard",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-yngo41__/gate-coverage.rc",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 50.6,
+      "tail": [
+        "...............................                                          [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                     Stmts   Miss Branch BrPart  Cover   Missing",
+        "--------------------------------------------------------------------",
+        "agentguard/decision.py     110      7     22      2    93%   109, 111, 115-116, 123, 192, 219",
+        "--------------------------------------------------------------------",
+        "TOTAL                      110      7     22      2    93%",
+        "Required test coverage of 80% reached. Total coverage: 93.18%",
+        "31 passed in 50.26s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 0,
+      "seconds": 114.91,
+      "tail": [
+        "........................................................................ [ 29%]",
+        "........................................................................ [ 58%]",
+        "........................................................................ [ 88%]",
+        ".............................                                            [100%]",
+        "245 passed in 114.52s (0:01:54)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "106 files already formatted"
+      ]
+    },
+    {
+      "name": "results-clean-commit",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "--require-clean",
+        "results/agentguard/x6b_upgrades_e3.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.1,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6b_upgrades_e3.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 178.94,
+      "tail": [
+        "x6b: upgraded 0.8803 vs launch1 0.8600, diff +0.0203 [+0.0169, +0.0240] verdict=improvement overall=missed met={'1_non_inferiority': True, '2_improvement_claim': True, '3a_score_friction_both': True, '3b_total_friction_both': False, '5_false_block_upgraded': True} p99 1.208 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6b_upgrades_e3.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6b_upgrades_e3.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 176.88,
+      "tail": [
+        "x6b: upgraded 0.8803 vs launch1 0.8600, diff +0.0203 [+0.0169, +0.0240] verdict=improvement overall=missed met={'1_non_inferiority': True, '2_improvement_claim': True, '3a_score_friction_both': True, '3b_total_friction_both': False, '5_false_block_upgraded': True} p99 1.436 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6b_upgrades_e3.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['5baccf3d7ad7363f61cc5a6b295c801bb853f58e383c19ebbdd3b8b37716bf17']",
+        "run2=['5baccf3d7ad7363f61cc5a6b295c801bb853f58e383c19ebbdd3b8b37716bf17']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/agentguard/x6b_upgrades_e3.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    }
+  ]
+}

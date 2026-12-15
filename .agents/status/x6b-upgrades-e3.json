@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x6b-upgrades-e3",
+  "claimed_at": 1797317661.887234,
+  "claims": 1,
+  "done_at": 1797319268.243807,
+  "gate_attempts": 0,
+  "gate_sha": "c9bf1cbae7bf037e5d669e0ca912b6a98f173fc8",
+  "owner": "claude-a",
+  "status": "done",
+  "task": "x6b-upgrades-e3",
+  "updated_at": 1797319268.243847
+}

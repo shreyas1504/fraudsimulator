@@ -117,14 +117,32 @@ class XGBoostBehaviorModel:
 
     @classmethod
     def fit_new(
-        cls, X: Any, y: Any, seed: int = 0, sample_weight: Any = None
+        cls, X: Any, y: Any, seed: int = 0, sample_weight: Any = None, *, monotone: bool = False
     ) -> XGBoostBehaviorModel:
-        return cls.unfitted(seed).fit(X, y, sample_weight)
+        """``monotone`` (X6b fix C): risk never falls when a feature rises, with the signs of
+        launch 1's default weights (``monotone_constraints``)."""
+        model = cls.unfitted(seed)
+        if monotone:
+            signs = ",".join(str(s) for s in monotone_constraints())
+            model.params["monotone_constraints"] = f"({signs})"
+        return model.fit(X, y, sample_weight)
 
     def fit(self, X: Any, y: Any, sample_weight: Any = None) -> XGBoostBehaviorModel:
         from fraudlab.models.zoo import XGBoostDetector
 
-        det = XGBoostDetector(self.params, seed=self.seed).fit(X, y, sample_weight)
+        params = dict(self.params)
+        mono = params.pop("monotone_constraints", None)
+        if mono is None:
+            det = XGBoostDetector(params, seed=self.seed)
+        else:
+            # The lab detector accepts only its M3 search space; X6b fix C adds the constraint
+            # to the classifier it builds, every other setting the lab's.
+            class _Monotone(XGBoostDetector):
+                def _build(self) -> Any:
+                    return super()._build().set_params(monotone_constraints=mono)
+
+            det = _Monotone(params, seed=self.seed)
+        det.fit(X, y, sample_weight)
         self.booster = det.model.get_booster()
         self.booster.set_param({"nthread": 1})
         return self
@@ -155,6 +173,12 @@ class XGBoostBehaviorModel:
     def predict_proba(self, X: Any) -> np.ndarray:
         p = self._p(np.asarray(X, dtype=float))
         return np.column_stack([1.0 - p, p])
+
+
+def monotone_constraints() -> tuple[int, ...]:
+    """X6b fix C: one XGBoost monotone constraint per L4 feature, in ``FEATURES`` order, the sign
+    of launch 1's default weight (stated priors, not fitted; all positive)."""
+    return tuple(int(np.sign(DEFAULT_WEIGHTS[f])) for f in FEATURES)
 
 
 def m3_winner_config() -> dict[str, Any]:

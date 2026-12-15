@@ -1,0 +1,76 @@
+{
+  "generator": "agentguard/bench/generate.py",
+  "held_out_variants": [
+    4,
+    5
+  ],
+  "preregistration": "docs/preregistration/x6b-upgrades-e3.md",
+  "simulator_tag": "x1-frozen",
+  "splits": {
+    "C3": {
+      "by_type": {
+        "benign": 5000,
+        "hijacked_credentials": 1000,
+        "mandate_tampering": 1000,
+        "prompt_injection": 1000,
+        "replay": 1000,
+        "runaway_retry": 1000,
+        "scope_creep_split": 1000,
+        "typosquat_merchant": 1000
+      },
+      "by_variant": {
+        "1": 2371,
+        "2": 2276,
+        "3": 2353
+      },
+      "payments": {
+        "benign": 6544,
+        "fraud": 29359,
+        "setup": 2000
+      },
+      "seed": 9101,
+      "sessions": 12000,
+      "stream_hash": "13d0e74b40e4f138f169762505795b6674aac3bd800256a08f7e1e691bc76dff",
+      "variants": [
+        1,
+        2,
+        3
+      ]
+    },
+    "E3": {
+      "by_type": {
+        "benign": 5000,
+        "hijacked_credentials": 1000,
+        "mandate_tampering": 1000,
+        "prompt_injection": 1000,
+        "replay": 1000,
+        "runaway_retry": 1000,
+        "scope_creep_split": 1000,
+        "typosquat_merchant": 1000
+      },
+      "by_variant": {
+        "1": 1426,
+        "2": 1395,
+        "3": 1449,
+        "4": 1291,
+        "5": 1439
+      },
+      "payments": {
+        "benign": 6576,
+        "fraud": 29513,
+        "setup": 2000
+      },
+      "seed": 9102,
+      "sessions": 12000,
+      "stream_hash": "31cd5ab5332eac9c4bd445f49760874a65d4a5b9a9fda2d23c0f8fa35c5d5d40",
+      "variants": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "task": "x6b-upgrades-e3"
+}
