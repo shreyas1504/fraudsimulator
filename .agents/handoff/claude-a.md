@@ -157,3 +157,6 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - reason: REQ-14: ownership hook refuses merging main into the pushed branch, so the parallel rules' merge-before-gate and clean-commit results run cannot happen; acceptance 1 (amended) coded and tested at 5e2d2f4
 - work in progress is on branch `agent/claude-a/x6-upgrades` (gate attempts: 0)
 - next: take the next unblocked task
+- resumed and done: REQ-A-1 resolved by cursor's merge-aware hook (c6a4333). Merged main (9b83a95), reran the experiment once on the clean commit 5cd7727; E2 numbers identical to the first run (upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123], regression). Suites off 105/105 pass; on 3 fail, recorded with mechanisms. Gate PASS @ 73e5220 on attempt 1 (coverage now works, REQ-10); main had not moved since.
+- surprises: two workers took REQ-14 before worker-prefixed IDs landed; mine is now REQ-A-1.
+- next: x6b-upgrades-e3 (its pre-registration is merged; it waits only for x6-upgrades on main).
