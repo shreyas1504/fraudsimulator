@@ -18,6 +18,7 @@ from typing import Any
 import yaml
 from jsonschema import Draft202012Validator
 
+from agentguard import upgrades
 from agentguard.layers.base import CheckContext, LayerResult
 from contracts.policy import Action, Decision
 
@@ -44,11 +45,15 @@ def load_policy(source: str | Path | dict[str, Any] | None = None) -> dict[str, 
         if isinstance(source, dict)
         else yaml.safe_load(Path(source).read_text())
     )
+    doc = upgrades.apply_env_overlay(doc)
     errors = sorted(_validator().iter_errors(doc), key=lambda e: list(e.path))
     if errors:
         e = errors[0]
         where = "/".join(map(str, e.path)) or "<root>"
         raise PolicyError(f"invalid policy at {where}: {e.message}")
+    missing = upgrades.missing_artifacts(doc)
+    if missing:
+        raise PolicyError("; ".join(missing))
     return doc
 
 

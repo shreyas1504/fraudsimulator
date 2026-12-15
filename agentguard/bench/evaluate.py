@@ -28,18 +28,21 @@ from agentguard.layers.l4_behavior import FEATURES, BehaviorModel
 from contracts.policy import Action, Decision
 
 
-class RecordingPolicy(CostPolicy):
-    """A ``CostPolicy`` that remembers the inputs of every decision (p, amount, rule floor)."""
+class RecordingPolicy:
+    """Wraps a decision policy and remembers the inputs of every decision (p, amount, rule
+    floor); everything else is the wrapped policy's (launch-1 ``CostPolicy`` or X6's
+    ``CalibratedThreeWayPolicy``)."""
 
     def __init__(self, inner: CostPolicy) -> None:
-        super().__init__(
-            inner.cost, min_step_up_probability=inner.min_step_up_probability, version=inner.version
-        )
+        self.inner = inner
         self.inputs: list[tuple[float, int, Action | None]] = []
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.inner, name)
 
     def decide(self, probability: float, amount_cents: int, context: Mapping[str, Any]) -> Decision:
         self.inputs.append((float(probability), int(amount_cents), context.get("floor")))
-        return super().decide(probability, amount_cents, context)
+        return self.inner.decide(probability, amount_cents, context)
 
 
 def policy_doc(
@@ -142,15 +145,10 @@ def offline_actions(
     p = np.array([x[0] for x in inputs], dtype=float)
     low, high = [], []
     for prob, amount, floor in inputs:
-        costs = policy.expected_costs(prob, amount)
-        best = Action(min(costs, key=lambda k: (costs[k], _sev(k))))
+        best = policy.best_action(prob, amount)
         low.append(stricter(Action.APPROVE, floor) or Action.APPROVE)
         high.append(stricter(best, floor) or best)
     return p, low, high
-
-
-def _sev(k: str) -> int:
-    return {"approve": 0, "step_up": 1, "decline": 2}[k]
 
 
 def actions_at(p: np.ndarray, low: Sequence[Action], high: Sequence[Action], t: float) -> list[str]:
@@ -241,7 +239,7 @@ def calibrate(
     is_benign = np.array([x.label == "benign" for x in payments])
     session_of = np.array([x.session.session_id for x in payments])
     zero = run_split(split, policy_doc(doc, threshold=0.0), layers, record=True)
-    policy = CostPolicy(build_firewall(doc, layers, split).policy.cost)
+    policy = build_firewall(doc, layers, split).policy  # best_action ignores the gate
     p, low, high = offline_actions(zero.inputs, policy)
     tried: list[dict[str, float]] = []
     start = 0.0

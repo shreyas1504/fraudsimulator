@@ -14,6 +14,13 @@ cost:
 decision:
   min_step_up_probability: 0.0   # X3 calibrates this to the friction budget
 
+# X6: the lab's upgrades behind the same interfaces (agentguard/upgrades.py). Off by default;
+# docs/preregistration/x6-upgrades.md decides whether they may be switched on.
+upgrades:
+  behavior: false   # L4: M3 leaderboard winner (XGBoost) instead of the logistic model
+  decision: false   # M4: calibrated three-way policy instead of the minimal cost policy
+  intent: false     # L3: numbers in item names compared at their written precision (M6 rule)
+
 l1:
   clock_skew_s: 0            # strict by default; raise for real clocks that drift
   nonce_ttl_s: 2592000
