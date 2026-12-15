@@ -32,12 +32,13 @@ import json
 import os
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import yaml
+
+from agentguard.bench.pool import process_pool
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -253,7 +254,7 @@ def prepare(cfg: dict, x3: dict, art: Path, workers: int) -> dict[str, Any]:
     fit = fit_dev(cfg, x3, art)
     model = str((art / MODEL).resolve())
     systems = cfg["systems"]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    with process_pool(workers) as pool:
         futs = {
             n: pool.submit(calibrate_system, n, systems[n], fit["launch1_doc"], model, cfg, x3)
             for n in systems
@@ -365,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     names = list(systems)
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+    with process_pool(args.workers) as pool:
         futs = {n: pool.submit(evaluate_system, n, systems[n]["doc"], cfg, x3) for n in names}
         runs = {n: futs[n].result() for n in names}
 

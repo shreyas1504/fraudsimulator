@@ -22,10 +22,11 @@ import json
 import os
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+
+from agentguard.bench.pool import process_pool
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -158,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # 3-4. calibrate on cal, evaluate on eval (one worker per configuration)
     names = list(cfg["configs"])
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+    with process_pool(args.workers) as pool:
         futures = {
             n: pool.submit(_calibrate_and_evaluate, n, list(cfg["configs"][n]), doc, cfg)
             for n in names

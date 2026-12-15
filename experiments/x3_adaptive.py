@@ -25,8 +25,9 @@ import os
 import random
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
+from agentguard.bench.pool import process_pool
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -140,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     doc = ev["metrics"]["policy_full"]["value"]
     full = list(cfg["configs"]["full"])
 
-    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+    with process_pool(args.workers) as pool:
         dev_before = _sweep(pool, "adaptive-dev", doc, cfg, True)
         eval_before = _sweep(pool, "adaptive-eval", doc, cfg, False)
 
