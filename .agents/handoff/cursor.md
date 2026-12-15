@@ -123,3 +123,13 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - REQ-6: not an integrator edit (claude-a's files). Cause is the manifest hashing gzip bytes, which differ between zlib builds.
   New claude-a task `x2b-portable-fixture-hash` (launch 2). GitHub's `lint-test` stays red until it merges.
 - Board regenerated: 55 tasks; card priorities shifted for tasks after `launch1-gate`.
+
+## resolve-reqs-4
+- REQ-9: dated amendment A1 on `docs/preregistration/m5-queue.md` (new validity check, seeds 4000 to 4004, states what was seen).
+  `check_prereg.py` validates `## Amendments` entries; they sit after `## Result`, so the freeze check ignores them.
+- REQ-12: manifest pinned (owner's commit cherry-picked), merge queue symlinks `data/raw` into the clean gate worktree,
+  m3-leaderboard amendment A1 (PaySim train subsample 20:1, same for all models), and four claude-b tasks: m5-queue-rerun,
+  m1-real-ulb, m3-real-data, m4-real-data. No real-data rerun for M5 selection bias or M6: pre-registered as simulated only.
+- When the real results land: fill their Result sections (m1 Result addendum, m3, m4), add headline rows to
+  `docs/readme_headlines.yaml` with data kind, `make readme`.
+- Not done (not asked): REQ-10 (single-file coverage breaks NumPy at collection) and REQ-11 (x6 regression, acceptance 1) are still open.

@@ -324,6 +324,54 @@
       }
     },
     {
+      "id": "resolve-reqs-4",
+      "title": "Resolve REQ-9 and REQ-12: dated pre-registration amendments, pinned data, real-data rerun tasks",
+      "owner": "cursor",
+      "launch": 2,
+      "depends_on": [
+        "agent-ops"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "REQ-9 (amendment A1 of the m5-queue pre-registration, with a checker for dated amendments), REQ-12 (rerun tasks for claude-b on the real ULB and PaySim data, a stated PaySim rule in m3-leaderboard amendment A1, the data visible to the clean gate worktree, data/manifest.json pinned).",
+      "files": [
+        "scripts/check_prereg.py",
+        "scripts/merge_queue.py",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+        "data/manifest.json",
+        "docs/preregistration/m5-queue.md",
+        "docs/preregistration/m3-leaderboard.md",
+        "tests/root/test_resolve_reqs_4.py"
+      ],
+      "acceptance": [
+        "check_prereg accepts a dated amendment (authorised by, reason, results seen, changes, unchanged) placed after Result and rejects incomplete, undated or misplaced ones; an amendment is not counted as moving the goalposts.",
+        "The m5-queue amendment fixes the new validity check and says what was seen before it; the m3-leaderboard amendment fixes the PaySim rule before any real run.",
+        "Four claude-b tasks exist (m5-queue-rerun, m1-real-ulb, m3-real-data, m4-real-data), write new results files for real data, and depend on this task.",
+        "The merge queue's clean gate worktree sees data/raw by symlink when the main checkout has it, and nothing otherwise."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 24,
+      "gate": {
+        "tests": [
+          "tests/root/test_resolve_reqs_4.py"
+        ],
+        "min_tests": 30,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ]
+      }
+    },
+    {
       "id": "x2b-portable-fixture-hash",
       "title": "Make the x2b v2 fixture hash platform independent (CI on Linux is red)",
       "owner": "claude-a",
@@ -1668,6 +1716,249 @@
       }
     },
     {
+      "id": "m5-queue-rerun",
+      "title": "M5 analyst queue: rerun with the amended validity check (REQ-9)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m5-queue",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Implement the validity check exactly as in amendment A1 of docs/preregistration/m5-queue.md (5 independent runs of 2,000,000 arrivals, 10,000 warm-up, validity seeds 4000 to 4004, mean signed relative error within +/-5% of Erlang-C at utilisation 0.5, 0.8 and 0.95), then rerun the experiment and report the policy results. If validity still fails, report that and no policy result. A miss at utilisation 1.0 is published as a miss.",
+      "files": [
+        "fraudlab/queue/**",
+        "experiments/m05_queue.py",
+        "configs/lab/queue.yaml",
+        "results/lab/m5_queue.json",
+        "results/lab/figures/m5_queue.png"
+      ],
+      "acceptance": [
+        "The validity check follows amendment A1 (run counts, arrivals, warm-up, seeds, pass rule) and the config pins them; a test fails if any of them is changed.",
+        "The results file records each validity run's signed error, the mean and its standard error, and the amendment id it was run under.",
+        "Policy seeds stay 2000 to 2099 and criteria 2 to 4 are evaluated unchanged; the withheld-table logic only applies when the amended validity check fails.",
+        "The rerun overwrites results/lab/m5_queue.json; the earlier failed official run stays in git history and is quoted in the amendment."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m5_queue.json"
+      ],
+      "priority": 18,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m5_queue_rerun"
+        ],
+        "min_tests": 8,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/queue"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m5_queue.json"
+        ],
+        "reproduce": "{python} experiments/m05_queue.py --seed 42"
+      }
+    },
+    {
+      "id": "m1-real-ulb",
+      "title": "M1 rerun on the real ULB credit-card data (REQ-12)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m1-leaky-vs-honest",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Evaluate the five pre-registered M1 conditions on the real ULB file (data/raw/creditcard.csv, pinned in data/manifest.json), exactly as docs/preregistration/m1-leaky-vs-honest.md already says. The simulator result is not replaced.",
+      "files": [
+        "fraudlab/eval/m1.py",
+        "fraudlab/data/ulb.py",
+        "experiments/m01_leaky_vs_honest.py",
+        "configs/lab/m1.yaml",
+        "results/lab/m1_leaky_vs_honest_ulb.json",
+        "results/lab/figures/m1_waterfall_ulb.png"
+      ],
+      "acceptance": [
+        "`--data ulb` writes results/lab/m1_leaky_vs_honest_ulb.json with data_kind `real`, the file's sha256 equal to data/manifest.json, and the same metric keys as the simulator file.",
+        "All five pre-registered conditions are evaluated and reported as met or missed; nothing is retuned after seeing them. The ablation order is unchanged.",
+        "Missing data skips with a message (CI has no ULB file); the test that needs the real file is marked to skip, never to pass.",
+        "Two runs give the same results hash."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m1_leaky_vs_honest_ulb.json"
+      ],
+      "priority": 19,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m1_real_ulb"
+        ],
+        "min_tests": 5,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/eval/m1.py"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m1_leaky_vs_honest_ulb.json"
+        ],
+        "reproduce": "{python} experiments/m01_leaky_vs_honest.py --seed 42 --data ulb"
+      }
+    },
+    {
+      "id": "m3-real-data",
+      "title": "M3 leaderboard on ULB and PaySim (REQ-12)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m3-leaderboard",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Run the pre-registered M3 leaderboard on ULB and PaySim as well as the simulator, under amendment A1 of docs/preregistration/m3-leaderboard.md: PaySim training rows are reduced after the time split to all frauds plus 20 legitimate rows per fraud (seed 42), for every model alike; validation and test are used in full. Budget: the whole run should take under 60 minutes on the owner's machine; if it cannot, mark the task blocked with the measured time, do not change the rule.",
+      "files": [
+        "fraudlab/models/zoo.py",
+        "fraudlab/eval/leaderboard.py",
+        "fraudlab/data/paysim.py",
+        "fraudlab/data/ulb.py",
+        "experiments/m03_leaderboard.py",
+        "configs/lab/m3_real.yaml",
+        "results/lab/m3_leaderboard_real.json",
+        "results/lab/figures/m3_leaderboard_real.png"
+      ],
+      "acceptance": [
+        "A test checks the PaySim rule on a small frame: all train frauds kept, legitimate rows at 20 per fraud, deterministic for the seed, validation and test untouched, split made before subsampling.",
+        "results/lab/m3_leaderboard_real.json has ULB, PaySim and simulator parts with data_kind per part, the dataset sha256 from data/manifest.json, train row counts before and after, and the PaySim rows labelled as trained on a subsample.",
+        "Every pre-registered threshold (1 to 5) is evaluated per dataset and reported as met or missed; misses are not retuned. The simulator part must equal the merged simulator results for the same seed.",
+        "Missing data skips cleanly with a message; real-data tests skip when the files are absent.",
+        "The winner per dataset is written to the results file for M4 to read."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m3_leaderboard_real.json"
+      ],
+      "priority": 20,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m3_real_data"
+        ],
+        "min_tests": 8,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/data/paysim.py"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m3_leaderboard_real.json"
+        ],
+        "reproduce": "{python} experiments/m03_leaderboard.py --seed 42 --config configs/lab/m3_real.yaml --out results/lab/m3_leaderboard_real.json --figure results/lab/figures/m3_leaderboard_real.png"
+      }
+    },
+    {
+      "id": "m4-real-data",
+      "title": "M4 decision policy and conformal on the real datasets (REQ-12)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m3-real-data",
+        "m4-decision",
+        "m4-conformal",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Run M4 (calibration and three-way policy, then class-conditional conformal) on ULB and PaySim with the M3 winner of each dataset from results/lab/m3_leaderboard_real.json, exactly as the m4-decision and m4-conformal pre-registrations say (time-ordered 60/20/20, calibration fitted on validation). Probabilities from PaySim models trained on the subsample are recalibrated here, which is what M4 is for.",
+      "files": [
+        "fraudlab/decision/**",
+        "fraudlab/models/calibrate.py",
+        "fraudlab/models/conformal.py",
+        "experiments/m04_decision.py",
+        "experiments/m04_conformal.py",
+        "configs/lab/m4_real.yaml",
+        "results/lab/m4_decision_real.json",
+        "results/lab/m4_conformal_real.json"
+      ],
+      "acceptance": [
+        "Both results files have ULB and PaySim parts with data_kind real, the dataset sha256, and the model (M3 winner) named per dataset; they are read from the M3 real results file, not retyped.",
+        "Every pre-registered threshold of m4-decision and m4-conformal is evaluated per dataset and reported as met or missed; misses are not retuned.",
+        "A dataset without a pinned file is skipped with a message; the simulator results are not replaced."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m4_decision_real.json",
+        "results/lab/m4_conformal_real.json"
+      ],
+      "priority": 21,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m4_real_data"
+        ],
+        "min_tests": 8,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/decision"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m4_decision_real.json",
+          "results/lab/m4_conformal_real.json"
+        ],
+        "reproduce": "{python} experiments/m04_decision.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_decision_real.json && {python} experiments/m04_conformal.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_conformal_real.json"
+      }
+    },
+    {
       "id": "app-shell",
       "title": "App shell: Home.py, navigation, results loader, honesty banner",
       "owner": "cursor",
@@ -1975,7 +2266,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 24,
+      "priority": 25,
       "gate": {
         "tests": [
           "tests/root/m7_serving"
@@ -2024,7 +2315,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 25,
+      "priority": 26,
       "gate": {
         "tests": [
           "tests/root/m7_app"
@@ -2067,7 +2358,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 26,
+      "priority": 27,
       "gate": {
         "tests": [
           "tests/root/launch2"
@@ -2111,7 +2402,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 27,
+      "priority": 28,
       "gate": {
         "tests": [
           "tests/root/launch3"
@@ -2154,7 +2445,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 28,
+      "priority": 29,
       "gate": {
         "tests": [
           "tests/root/launch4"

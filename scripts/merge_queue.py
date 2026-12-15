@@ -127,11 +127,23 @@ def verify(
     return base, worker, problems
 
 
+def link_local_data(root: Path, wt: Path) -> None:
+    """The licence-restricted datasets (data/raw, gitignored, pinned in data/manifest.json) live only in
+    the owner's checkout. Show them to the clean gate worktree read-only by symlink, so a real-data task
+    is reproduced on the same bytes the pinned checksums describe. Never copied, never committed."""
+    raw = root / "data" / "raw"
+    target = wt / "data" / "raw"
+    if raw.is_dir() and not target.exists() and not target.is_symlink():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.symlink_to(raw.resolve(), target_is_directory=True)
+
+
 def rerun_gate(root: Path, branch: str, task: str, main: str) -> str | None:
     tmp = Path(tempfile.mkdtemp(prefix="mq-"))
     try:
         al.git("worktree", "add", "--detach", str(tmp / "wt"), branch, root=root)
         wt = tmp / "wt"
+        link_local_data(root, wt)
         r = subprocess.run(
             [sys.executable, "scripts/run_gate.py", task],
             cwd=wt,

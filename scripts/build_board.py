@@ -54,6 +54,7 @@ def compile_tasks() -> list[dict]:
             "adrs-launch1",
             "launch1-gate",
             "resolve-reqs-3",
+            "resolve-reqs-4",
             "m7-serving",
             "m7-app",
             "launch2-gate",

@@ -44,3 +44,12 @@ The simulator ranking says little about real fraud; ULB has few positives so int
 
 ## Result
 pending
+
+## Amendments
+
+### A1: PaySim training rows are subsampled the same way for every model (2026-12-14)
+- Authorised by: the integrator (cursor), under the integrator's right to state run budgets that the pre-registration leaves open, on request REQ-12 from claude-b. This does not touch any hypothesis, metric or threshold. The owner pinned the ULB and PaySim files on 2026-12-14 (decision D-3).
+- Reason: PaySim has 6,362,620 rows and the fixed hyperparameter search for five models over all of its training rows has no stated runtime. The rule is fixed now, as a deterministic data rule and not as a time trigger, so that results do not depend on how fast a machine is.
+- Results seen before this amendment: none. M3 has never run on ULB or PaySim; the merged results file contains the simulator part only.
+- Changes: on PaySim only, after the time-ordered 60/20/20 split is made, the training part is reduced to all of its fraudulent rows plus legitimate rows drawn at random at 20 legitimate rows per fraudulent row (seed 42, fixed in the config). The same reduced training part is used for all five models and for the prior-only scorer. The validation and test parts are used in full, with no subsampling, and all metrics, intervals and tests are computed on the full test part. The results file records the training row counts before and after, and the PaySim rows are labelled as trained on a subsample.
+- Unchanged: ULB and the simulator use all training rows. The hyperparameter search, the metrics, thresholds 1 to 5 and every miss condition are as registered. Probabilities from models trained at a changed class prior are not calibrated, so only ranking metrics and validation-chosen thresholds are used from the PaySim rows; calibration is the job of M4.
