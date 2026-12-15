@@ -1,0 +1,193 @@
+{
+  "artifacts": [
+    "results/lab/figures/m1_waterfall_ulb.png"
+  ],
+  "created_at": 1797309157.264069,
+  "data_kind": "public_third_party",
+  "experiment": "m1_leaky_vs_honest",
+  "limitations": [
+    "The ablation order is fixed by the pre-registration; the attribution of inflation to causes is a descriptive decomposition along that order, not a causal estimate.",
+    "PR-AUC does not depend on the decision threshold, so the 'threshold on validation' step moves PR-AUC only through the smaller training set it requires; its effect on recall and precision at the threshold is reported per step.",
+    "In the random-split steps the validation rows are carved out of the 70% training part (test rows stay identical); the time-ordered step then switches to 60/20/20 by Time.",
+    "The inflation CI uses independent bootstraps of the leaky (all rows) and honest (test rows) evaluation sets because the row sets differ.",
+    "ULB covers two days only, so the time-ordered test split is short and holds few frauds."
+  ],
+  "metrics": {
+    "ablation": {
+      "value": [
+        {
+          "delta": 0.2505324252594797,
+          "field": "label_copy",
+          "fix": "remove_label_copy",
+          "from": true,
+          "pr_auc_after": 0.7494675747405203,
+          "pr_auc_before": 1.0,
+          "precision_after": 0.8761467889908257,
+          "recall_after": 0.7764227642276422,
+          "step": 1,
+          "threshold_after": 0.9999999773107536,
+          "to": false
+        },
+        {
+          "delta": 0.0510917565593475,
+          "field": "eval_rows",
+          "fix": "score_held_out_rows_only",
+          "from": "all",
+          "pr_auc_after": 0.6983758181811728,
+          "pr_auc_before": 0.7494675747405203,
+          "precision_after": 0.8625954198473282,
+          "recall_after": 0.7635135135135135,
+          "step": 2,
+          "threshold_after": 0.9999999773107536,
+          "to": "test"
+        },
+        {
+          "delta": -0.005331327445105227,
+          "field": "scaler_fit",
+          "fix": "scaler_inside_pipeline",
+          "from": "all",
+          "pr_auc_after": 0.703707145626278,
+          "pr_auc_before": 0.6983758181811728,
+          "precision_after": 0.8625954198473282,
+          "recall_after": 0.7635135135135135,
+          "step": 3,
+          "threshold_after": 0.9999999859017197,
+          "to": "train"
+        },
+        {
+          "delta": -0.00787355418751845,
+          "field": "threshold_on",
+          "fix": "threshold_on_validation",
+          "from": "test",
+          "pr_auc_after": 0.7115806998137965,
+          "pr_auc_before": 0.703707145626278,
+          "precision_after": 0.8671875,
+          "recall_after": 0.75,
+          "step": 4,
+          "threshold_after": 0.9999999999652547,
+          "to": "validation"
+        },
+        {
+          "delta": -0.032189110454723946,
+          "field": "split",
+          "fix": "time_ordered_split",
+          "from": "random",
+          "pr_auc_after": 0.7437698102685204,
+          "pr_auc_before": 0.7115806998137965,
+          "precision_after": 0.9259259259259259,
+          "recall_after": 0.6666666666666666,
+          "step": 5,
+          "threshold_after": 0.9999767049128776,
+          "to": "time"
+        }
+      ]
+    },
+    "ablation_sum_minus_inflation": {
+      "value": 0.0
+    },
+    "frauds": {
+      "value": 492
+    },
+    "honest_gbm_pr_auc": {
+      "baseline": "honest_pr_auc (secondary row, not part of the success threshold)",
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.38499650121135665
+    },
+    "honest_pr_auc": {
+      "baseline": "leaky_pr_auc",
+      "ci_high": 0.8583543125578228,
+      "ci_low": 0.635179323522792,
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.7437698102685204
+    },
+    "honest_precision_at_val_threshold": {
+      "n": 56961,
+      "value": 0.9259259259259259
+    },
+    "honest_recall_at_val_threshold": {
+      "n": 56961,
+      "value": 0.6666666666666666
+    },
+    "honest_scaler_fit_equals_train": {
+      "value": true
+    },
+    "honest_test_frauds": {
+      "value": 75
+    },
+    "honest_test_rows": {
+      "value": 56961
+    },
+    "honest_val_threshold": {
+      "value": 0.9999767049128776
+    },
+    "inflation_ci_method": {
+      "value": "independent"
+    },
+    "inflation_pr_auc": {
+      "ci_high": 0.3635881805192932,
+      "ci_low": 0.13739876689803843,
+      "n": 341768,
+      "unit": "PR-AUC points",
+      "value": 0.2562301897314796
+    },
+    "input_files": {
+      "value": [
+        {
+          "matches_manifest": true,
+          "name": "ulb",
+          "path": "data/raw/creditcard.csv",
+          "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+        }
+      ]
+    },
+    "leaky_pr_auc": {
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "n": 284807,
+      "unit": "PR-AUC",
+      "value": 1.0
+    },
+    "leaky_precision_at_threshold": {
+      "n": 284807,
+      "value": 1.0
+    },
+    "leaky_recall_at_threshold": {
+      "n": 284807,
+      "value": 1.0
+    },
+    "preregistered_criteria": {
+      "value": {
+        "ablation_sums_within_1e_9": true,
+        "determinism": "checked by the task gate (two runs, same results hash)",
+        "inflation_at_least_0_10": true,
+        "inflation_ci_low_above_0_05": true,
+        "no_test_rows_in_fit_and_scaler_on_train": true
+      }
+    },
+    "rows": {
+      "value": 284807
+    },
+    "test_rows_in_honest_fit": {
+      "value": 0
+    },
+    "trivial_prior_pr_auc": {
+      "n": 56961,
+      "unit": "PR-AUC",
+      "value": 0.0013166903670932743
+    }
+  },
+  "preregistration": "docs/preregistration/m1-leaky-vs-honest.md",
+  "provenance": {
+    "config_hash": "b8b98c55d9992e1ac0bba7f60bb32bd2a5d777a9f43744abb372c64feb2d3e84",
+    "data_hash": "5bc033112d8afd74688a7ea38c8561499bfd79dc17d56a920a9cea8cb37c9068",
+    "git_dirty": false,
+    "git_sha": "2b358a1f83a6282c5da8e20af1366c5119b89737",
+    "python": "3.13.1",
+    "runtime_seconds": 16.21,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m1-real-ulb"
+}
