@@ -3,9 +3,11 @@
   "branch": "agent/claude-b/m4-real-data",
   "claimed_at": 1797327237.740677,
   "claims": 1,
+  "done_at": 1797328490.5663722,
   "gate_attempts": 0,
+  "gate_sha": "1448072608f6f40b5f3c6aeb81e7ffc1a43a1379",
   "owner": "claude-b",
-  "status": "claimed",
+  "status": "done",
   "task": "m4-real-data",
-  "updated_at": 1797327237.740692
+  "updated_at": 1797328490.566405
 }
