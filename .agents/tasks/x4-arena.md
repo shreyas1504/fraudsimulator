@@ -1,7 +1,7 @@
 # x4-arena: X4 Agent Checkout Arena (runs the real firewall in-process)
 
 ## Owner
-cursor  (launch 1, priority 19)
+cursor  (launch 1, priority 20)
 
 ## Depends on
 - x2-firewall

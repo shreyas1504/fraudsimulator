@@ -133,3 +133,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - When the real results land: fill their Result sections (m1 Result addendum, m3, m4), add headline rows to
   `docs/readme_headlines.yaml` with data kind, `make readme`.
 - Not done (not asked): REQ-10 (single-file coverage breaks NumPy at collection) and REQ-11 (x6 regression, acceptance 1) are still open.
+
+## resolve-reqs-5
+- REQ-10: `run_gate.cov_args` measures listed files by path through a generated coverage config (no early import, no silent "no data").
+- REQ-11: x6 acceptance 1 now records failures with the upgrades on; x6 Result filled (missed, regression, upgrades off);
+  new claude-a task `x6b-upgrades-e3` waits on `prereg-x6b-upgrades-e3` (mine).
