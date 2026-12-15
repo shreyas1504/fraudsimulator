@@ -1,7 +1,9 @@
 # Decisions only the owner can make
 
 Append-only. Everyone keeps working on other tasks; nothing here blocks the build unless marked BLOCKING.
-Entry format: `## D-<n> <title>  (from: <who>, status: open|answered)` then context, options, recommended default.
+Entry format: `## D-<A|B|C>-<n> <title>  (from: <who>, status: open|answered)` then context, options, recommended default.
+IDs carry the worker letter (A = claude-a, B = claude-b, C = cursor); get the next one from main with
+`scripts/agent_next_id D <worker>`. D-1 to D-11 are the old numbering.
 
 ## D-1 Rename the GitHub repository  (from: cursor, status: open)
 The local project is renamed. The remote rename is yours to run (it was deliberately not executed):

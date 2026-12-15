@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """agent_done <task> [--no-push]: mark done. Refuses unless results/gates/<task>.json says pass for
 the current commit (only bookkeeping files may have changed since), and the handoff note has a
-'## <task>' section. Then pushes, opens the PR and enables auto-merge (if gh is available)."""
+'## <task>' section, and unless the branch is up to date with main (main is an ancestor of HEAD).
+Then pushes the branch and opens a PR for review (if gh is available). It never merges: only the
+merge queue does."""
 
 import argparse
 import sys

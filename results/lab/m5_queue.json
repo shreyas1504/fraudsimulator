@@ -1,5 +1,8 @@
 {
-  "created_at": 1797287054.7852008,
+  "artifacts": [
+    "results/lab/figures/m5_queue.png"
+  ],
+  "created_at": 1797308127.330658,
   "data_kind": "simulated",
   "experiment": "m5_queue",
   "limitations": [
@@ -9,8 +12,43 @@
     "Alerts are resampled with replacement from a fixed pool of scored simulator events."
   ],
   "metrics": {
+    "gain_expected_loss_vs_fifo_rho_0.5": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "n": 100,
+      "unit": "relative $ caught",
+      "value": 0.0
+    },
+    "gain_expected_loss_vs_fifo_rho_0.7": {
+      "ci_high": 0.0013664601930874875,
+      "ci_low": 0.0007223876331451939,
+      "n": 100,
+      "unit": "relative $ caught",
+      "value": 0.0010144448316078414
+    },
+    "gain_expected_loss_vs_fifo_rho_1.0": {
+      "ci_high": 0.015726164047641242,
+      "ci_low": 0.013428602203773971,
+      "n": 100,
+      "unit": "relative $ caught",
+      "value": 0.014462679668742595
+    },
+    "gain_expected_loss_vs_fifo_rho_1.2": {
+      "ci_high": 0.5024195494489362,
+      "ci_low": 0.48986308509791554,
+      "n": 100,
+      "unit": "relative $ caught",
+      "value": 0.4960477019269398
+    },
+    "gain_expected_loss_vs_fifo_rho_1.5": {
+      "ci_high": 1.1811006089496228,
+      "ci_low": 1.160315549111206,
+      "n": 100,
+      "unit": "relative $ caught",
+      "value": 1.1706133046888505
+    },
     "policy_results_withheld": {
-      "value": true
+      "value": false
     },
     "pool": {
       "value": {
@@ -22,18 +60,40 @@
     "preregistered_criteria": {
       "value": {
         "ample_capacity_equal": {
-          "status": "withheld: the pre-registered validity check failed (see validity); not reported"
+          "max_abs_diff_by_utilisation": {
+            "0.5": 0.0,
+            "0.7": 0.0010144448316078414
+          },
+          "pass": true
         },
         "deadline_property_test": "tests/fraudlab/m5_queue/test_des.py::test_deadline_accounting_property",
         "overload_gain": {
-          "status": "withheld: the pre-registered validity check failed (see validity); not reported"
+          "by_utilisation": {
+            "1.0": {
+              "ci_high": 0.015726164047641242,
+              "ci_low": 0.013428602203773971,
+              "value": 0.014462679668742595
+            },
+            "1.2": {
+              "ci_high": 0.5024195494489362,
+              "ci_low": 0.48986308509791554,
+              "value": 0.4960477019269398
+            },
+            "1.5": {
+              "ci_high": 1.1811006089496228,
+              "ci_low": 1.160315549111206,
+              "value": 1.1706133046888505
+            }
+          },
+          "pass": false
         },
         "validity": {
-          "all_pass": false,
-          "rel_errors": [
-            0.11225060947158788,
-            0.03837116147857932,
-            0.07818798065046109
+          "all_pass": true,
+          "amendment": "A1",
+          "mean_signed_rel_errors": [
+            0.009116022377320555,
+            -0.00828244716134211,
+            -0.012863008994567368
           ]
         }
       }
@@ -47,498 +107,522 @@
     },
     "staffing": {
       "value": {
-        "status": "withheld"
-      }
-    },
-    "unreported_results_for_review": {
-      "value": {
-        "staffing": {
-          "arrival_rate_per_hour": 48.0,
-          "curve": [
-            {
-              "analysts": 4,
-              "expected_loss": 1753700.2026,
-              "fifo": 310140.35579999996,
-              "probability": 829502.4653999999
-            },
-            {
-              "analysts": 6,
-              "expected_loss": 1782661.7131000003,
-              "fifo": 541087.906,
-              "probability": 1176852.6180000002
-            },
-            {
-              "analysts": 8,
-              "expected_loss": 1790881.326,
-              "fifo": 830248.6881,
-              "probability": 1384724.7658000002
-            },
-            {
-              "analysts": 10,
-              "expected_loss": 1797959.4382,
-              "fifo": 1197507.0121,
-              "probability": 1620688.6571000002
-            },
-            {
-              "analysts": 12,
-              "expected_loss": 1802666.1585999997,
-              "fifo": 1777945.6435999998,
-              "probability": 1791307.0504000003
-            },
-            {
-              "analysts": 14,
-              "expected_loss": 1803393.5935999998,
-              "fifo": 1792813.6394999998,
-              "probability": 1798276.0170000002
-            },
-            {
-              "analysts": 16,
-              "expected_loss": 1803502.5128,
-              "fifo": 1799007.9205999998,
-              "probability": 1801787.8943000003
-            },
-            {
-              "analysts": 20,
-              "expected_loss": 1803583.0714000002,
-              "fifo": 1803583.0714000002,
-              "probability": 1803583.0714000002
-            }
-          ],
-          "smallest_n_95pct": {
-            "expected_loss": 4,
-            "fifo": 12,
-            "probability": 12
+        "arrival_rate_per_hour": 48.0,
+        "curve": [
+          {
+            "analysts": 4,
+            "expected_loss": 1753700.2026,
+            "fifo": 310140.35579999996,
+            "probability": 829502.4653999999
+          },
+          {
+            "analysts": 6,
+            "expected_loss": 1782661.7131000003,
+            "fifo": 541087.906,
+            "probability": 1176852.6180000002
+          },
+          {
+            "analysts": 8,
+            "expected_loss": 1790881.326,
+            "fifo": 830248.6881,
+            "probability": 1384724.7658000002
+          },
+          {
+            "analysts": 10,
+            "expected_loss": 1797959.4382,
+            "fifo": 1197507.0121,
+            "probability": 1620688.6571000002
+          },
+          {
+            "analysts": 12,
+            "expected_loss": 1802666.1585999997,
+            "fifo": 1777945.6435999998,
+            "probability": 1791307.0504000003
+          },
+          {
+            "analysts": 14,
+            "expected_loss": 1803393.5935999998,
+            "fifo": 1792813.6394999998,
+            "probability": 1798276.0170000002
+          },
+          {
+            "analysts": 16,
+            "expected_loss": 1803502.5128,
+            "fifo": 1799007.9205999998,
+            "probability": 1801787.8943000003
+          },
+          {
+            "analysts": 20,
+            "expected_loss": 1803583.0714000002,
+            "fifo": 1803583.0714000002,
+            "probability": 1803583.0714000002
           }
-        },
-        "utilisation": {
-          "0.5": {
-            "arrived": {
-              "alerts": 14421.8,
-              "fraud_usd": 749209.9228000001
-            },
-            "gains": {
-              "expected_loss_vs_fifo": {
-                "ci_high": 0.0,
-                "ci_low": 0.0,
-                "value": 0.0
-              },
-              "expected_loss_vs_probability": {
-                "ci_high": 0.0,
-                "ci_low": 0.0,
-                "value": 0.0
-              },
-              "probability_vs_fifo": {
-                "ci_high": 0.0,
-                "ci_low": 0.0,
-                "value": 0.0
-              }
-            },
-            "policies": {
-              "expected_loss": {
-                "backlog_end": 0.0,
-                "caught_frauds": 5840.34,
-                "caught_usd": 749209.9228000001,
-                "caught_usd_ci": [
-                  744473.5721674999,
-                  754055.9468425
-                ],
-                "expired": 0.0,
-                "late": 0.0,
-                "p50_hours": 0.24229361399392466,
-                "p95_hours": 1.4338764829618338,
-                "reviewed": 14421.8
-              },
-              "fifo": {
-                "backlog_end": 0.0,
-                "caught_frauds": 5840.34,
-                "caught_usd": 749209.9228000001,
-                "caught_usd_ci": [
-                  744473.5721674999,
-                  754055.9468425
-                ],
-                "expired": 0.0,
-                "late": 0.0,
-                "p50_hours": 0.350302853915053,
-                "p95_hours": 1.218241652948356,
-                "reviewed": 14421.8
-              },
-              "probability": {
-                "backlog_end": 0.0,
-                "caught_frauds": 5840.34,
-                "caught_usd": 749209.9228000001,
-                "caught_usd_ci": [
-                  744473.5721674999,
-                  754055.9468425
-                ],
-                "expired": 0.0,
-                "late": 0.0,
-                "p50_hours": 0.24216890443363495,
-                "p95_hours": 1.4361223060597879,
-                "reviewed": 14421.8
-              }
-            }
-          },
-          "0.7": {
-            "arrived": {
-              "alerts": 20177.88,
-              "fraud_usd": 1049257.7439000001
-            },
-            "gains": {
-              "expected_loss_vs_fifo": {
-                "ci_high": 0.0013664601930874875,
-                "ci_low": 0.0007223876331451939,
-                "value": 0.0010144448316078414
-              },
-              "expected_loss_vs_probability": {
-                "ci_high": 0.0001724565726109628,
-                "ci_low": 2.287113562055576e-05,
-                "value": 8.141914976111941e-05
-              },
-              "probability_vs_fifo": {
-                "ci_high": 0.0012525742107895477,
-                "ci_low": 0.0006605973131174169,
-                "value": 0.0009329497218737437
-              }
-            },
-            "policies": {
-              "expected_loss": {
-                "backlog_end": 18.28,
-                "caught_frauds": 8155.11,
-                "caught_usd": 1049239.0939000002,
-                "caught_usd_ci": [
-                  1043060.6915575,
-                  1055650.8090175
-                ],
-                "expired": 0.0,
-                "late": 0.0,
-                "p50_hours": 0.37131731793137596,
-                "p95_hours": 9.246300494103236,
-                "reviewed": 20159.6
-              },
-              "fifo": {
-                "backlog_end": 17.99,
-                "caught_frauds": 8163.48,
-                "caught_usd": 1048175.7774000001,
-                "caught_usd_ci": [
-                  1041983.6965075001,
-                  1054410.0823124999
-                ],
-                "expired": 0.0,
-                "late": 0.0,
-                "p50_hours": 1.6797969081460733,
-                "p95_hours": 3.914365479379606,
-                "reviewed": 20159.89
-              },
-              "probability": {
-                "backlog_end": 18.23,
-                "caught_frauds": 8169.58,
-                "caught_usd": 1049153.6727000002,
-                "caught_usd_ci": [
-                  1042909.9982,
-                  1055612.379155
-                ],
-                "expired": 0.0,
-                "late": 0.0,
-                "p50_hours": 0.3718363846607844,
-                "p95_hours": 9.254088091262721,
-                "reviewed": 20159.65
-              }
-            }
-          },
-          "1.0": {
-            "arrived": {
-              "alerts": 28784.99,
-              "fraud_usd": 1498309.2962
-            },
-            "gains": {
-              "expected_loss_vs_fifo": {
-                "ci_high": 0.015726164047641242,
-                "ci_low": 0.013428602203773971,
-                "value": 0.014462679668742595
-              },
-              "expected_loss_vs_probability": {
-                "ci_high": 0.00701267550213952,
-                "ci_low": 0.0057372274294760104,
-                "value": 0.006353037011027851
-              },
-              "probability_vs_fifo": {
-                "ci_high": 0.00918321450892699,
-                "ci_low": 0.007027575578092615,
-                "value": 0.008058447045384165
-              }
-            },
-            "policies": {
-              "expected_loss": {
-                "backlog_end": 269.39,
-                "caught_frauds": 11065.33,
-                "caught_usd": 1497518.6972,
-                "caught_usd_ci": [
-                  1490655.912785,
-                  1504633.39125
-                ],
-                "expired": 445.93,
-                "late": 2.07,
-                "p50_hours": 0.6985133122650241,
-                "p95_hours": 16.18470493387827,
-                "reviewed": 28069.67
-              },
-              "fifo": {
-                "backlog_end": 414.76,
-                "caught_frauds": 11484.12,
-                "caught_usd": 1476169.3329999996,
-                "caught_usd_ci": [
-                  1468960.32241,
-                  1483447.4745649998
-                ],
-                "expired": 1.33,
-                "late": 4.81,
-                "p50_hours": 6.911012818841892,
-                "p95_hours": 12.799378658050045,
-                "reviewed": 28368.9
-              },
-              "probability": {
-                "backlog_end": 267.7,
-                "caught_frauds": 11604.14,
-                "caught_usd": 1488064.9654,
-                "caught_usd_ci": [
-                  1480947.3464374999,
-                  1495341.0693025002
-                ],
-                "expired": 441.84,
-                "late": 2.11,
-                "p50_hours": 0.7000758479297169,
-                "p95_hours": 16.19196210195698,
-                "reviewed": 28075.45
-              }
-            }
-          },
-          "1.2": {
-            "arrived": {
-              "alerts": 34602.45,
-              "fraud_usd": 1798770.6707000001
-            },
-            "gains": {
-              "expected_loss_vs_fifo": {
-                "ci_high": 0.5024195494489362,
-                "ci_low": 0.48986308509791554,
-                "value": 0.4960477019269398
-              },
-              "expected_loss_vs_probability": {
-                "ci_high": 0.11210119094240331,
-                "ci_low": 0.10597212466592605,
-                "value": 0.10891720302364427
-              },
-              "probability_vs_fifo": {
-                "ci_high": 0.3551794030797778,
-                "ci_low": 0.3435419117563734,
-                "value": 0.3491067663552525
-              }
-            },
-            "policies": {
-              "expected_loss": {
-                "backlog_end": 464.63,
-                "caught_frauds": 9402.64,
-                "caught_usd": 1793132.3154,
-                "caught_usd_ci": [
-                  1784243.9516775003,
-                  1801718.4514625005
-                ],
-                "expired": 5585.37,
-                "late": 4.77,
-                "p50_hours": 0.7418833752143486,
-                "p95_hours": 16.72081488104624,
-                "reviewed": 28552.45
-              },
-              "fifo": {
-                "backlog_end": 1077.17,
-                "caught_frauds": 9319.99,
-                "caught_usd": 1198579.6396,
-                "caught_usd_ci": [
-                  1190581.420605,
-                  1206207.981765
-                ],
-                "expired": 4981.87,
-                "late": 5484.03,
-                "p50_hours": 20.19798115464243,
-                "p95_hours": 24.33656824551807,
-                "reviewed": 28543.41
-              },
-              "probability": {
-                "backlog_end": 464.9,
-                "caught_frauds": 13470.89,
-                "caught_usd": 1617011.9018,
-                "caught_usd_ci": [
-                  1610165.2260474998,
-                  1624050.2197175
-                ],
-                "expired": 5608.71,
-                "late": 5.03,
-                "p50_hours": 0.7453623595271779,
-                "p95_hours": 16.71953467678038,
-                "reviewed": 28528.84
-              }
-            }
-          },
-          "1.5": {
-            "arrived": {
-              "alerts": 43199.27,
-              "fraud_usd": 2251286.374
-            },
-            "gains": {
-              "expected_loss_vs_fifo": {
-                "ci_high": 1.1811006089496228,
-                "ci_low": 1.160315549111206,
-                "value": 1.1706133046888505
-              },
-              "expected_loss_vs_probability": {
-                "ci_high": 0.2987812239108697,
-                "ci_low": 0.2911845360731834,
-                "value": 0.2946728621590442
-              },
-              "probability_vs_fifo": {
-                "ci_high": 0.6861129764346221,
-                "ci_low": 0.6676779765367187,
-                "value": 0.6765727993008641
-              }
-            },
-            "policies": {
-              "expected_loss": {
-                "backlog_end": 749.23,
-                "caught_frauds": 7134.64,
-                "caught_usd": 2235458.2414999995,
-                "caught_usd_ci": [
-                  2227008.4038500004,
-                  2244250.05142
-                ],
-                "expired": 13883.73,
-                "late": 5.02,
-                "p50_hours": 0.7459298381356111,
-                "p95_hours": 16.718904432586548,
-                "reviewed": 28566.31
-              },
-              "fifo": {
-                "backlog_end": 1381.51,
-                "caught_frauds": 8005.87,
-                "caught_usd": 1029874.0161,
-                "caught_usd_ci": [
-                  1023952.6005824998,
-                  1035917.4662874999
-                ],
-                "expired": 13237.96,
-                "late": 8809.75,
-                "p50_hours": 21.859892236548585,
-                "p95_hours": 24.454153604188832,
-                "reviewed": 28579.8
-              },
-              "probability": {
-                "backlog_end": 749.38,
-                "caught_frauds": 16194.67,
-                "caught_usd": 1726658.7621000002,
-                "caught_usd_ci": [
-                  1719653.0227800002,
-                  1733863.8248275006
-                ],
-                "expired": 13869.75,
-                "late": 4.93,
-                "p50_hours": 0.7419231344834668,
-                "p95_hours": 16.734543585430632,
-                "reviewed": 28580.14
-              }
-            }
-          }
+        ],
+        "smallest_n_95pct": {
+          "expected_loss": 4,
+          "fifo": 12,
+          "probability": 12
         }
       }
     },
     "utilisation": {
       "value": {
-        "status": "withheld"
+        "0.5": {
+          "arrived": {
+            "alerts": 14421.8,
+            "fraud_usd": 749209.9228000001
+          },
+          "gains": {
+            "expected_loss_vs_fifo": {
+              "ci_high": 0.0,
+              "ci_low": 0.0,
+              "value": 0.0
+            },
+            "expected_loss_vs_probability": {
+              "ci_high": 0.0,
+              "ci_low": 0.0,
+              "value": 0.0
+            },
+            "probability_vs_fifo": {
+              "ci_high": 0.0,
+              "ci_low": 0.0,
+              "value": 0.0
+            }
+          },
+          "policies": {
+            "expected_loss": {
+              "backlog_end": 0.0,
+              "caught_frauds": 5840.34,
+              "caught_usd": 749209.9228000001,
+              "caught_usd_ci": [
+                744473.5721674999,
+                754055.9468425
+              ],
+              "expired": 0.0,
+              "late": 0.0,
+              "p50_hours": 0.24229361399392466,
+              "p95_hours": 1.4338764829618338,
+              "reviewed": 14421.8
+            },
+            "fifo": {
+              "backlog_end": 0.0,
+              "caught_frauds": 5840.34,
+              "caught_usd": 749209.9228000001,
+              "caught_usd_ci": [
+                744473.5721674999,
+                754055.9468425
+              ],
+              "expired": 0.0,
+              "late": 0.0,
+              "p50_hours": 0.350302853915053,
+              "p95_hours": 1.218241652948356,
+              "reviewed": 14421.8
+            },
+            "probability": {
+              "backlog_end": 0.0,
+              "caught_frauds": 5840.34,
+              "caught_usd": 749209.9228000001,
+              "caught_usd_ci": [
+                744473.5721674999,
+                754055.9468425
+              ],
+              "expired": 0.0,
+              "late": 0.0,
+              "p50_hours": 0.24216890443363495,
+              "p95_hours": 1.4361223060597879,
+              "reviewed": 14421.8
+            }
+          }
+        },
+        "0.7": {
+          "arrived": {
+            "alerts": 20177.88,
+            "fraud_usd": 1049257.7439000001
+          },
+          "gains": {
+            "expected_loss_vs_fifo": {
+              "ci_high": 0.0013664601930874875,
+              "ci_low": 0.0007223876331451939,
+              "value": 0.0010144448316078414
+            },
+            "expected_loss_vs_probability": {
+              "ci_high": 0.0001724565726109628,
+              "ci_low": 2.287113562055576e-05,
+              "value": 8.141914976111941e-05
+            },
+            "probability_vs_fifo": {
+              "ci_high": 0.0012525742107895477,
+              "ci_low": 0.0006605973131174169,
+              "value": 0.0009329497218737437
+            }
+          },
+          "policies": {
+            "expected_loss": {
+              "backlog_end": 18.28,
+              "caught_frauds": 8155.11,
+              "caught_usd": 1049239.0939000002,
+              "caught_usd_ci": [
+                1043060.6915575,
+                1055650.8090175
+              ],
+              "expired": 0.0,
+              "late": 0.0,
+              "p50_hours": 0.37131731793137596,
+              "p95_hours": 9.246300494103236,
+              "reviewed": 20159.6
+            },
+            "fifo": {
+              "backlog_end": 17.99,
+              "caught_frauds": 8163.48,
+              "caught_usd": 1048175.7774000001,
+              "caught_usd_ci": [
+                1041983.6965075001,
+                1054410.0823124999
+              ],
+              "expired": 0.0,
+              "late": 0.0,
+              "p50_hours": 1.6797969081460733,
+              "p95_hours": 3.914365479379606,
+              "reviewed": 20159.89
+            },
+            "probability": {
+              "backlog_end": 18.23,
+              "caught_frauds": 8169.58,
+              "caught_usd": 1049153.6727000002,
+              "caught_usd_ci": [
+                1042909.9982,
+                1055612.379155
+              ],
+              "expired": 0.0,
+              "late": 0.0,
+              "p50_hours": 0.3718363846607844,
+              "p95_hours": 9.254088091262721,
+              "reviewed": 20159.65
+            }
+          }
+        },
+        "1.0": {
+          "arrived": {
+            "alerts": 28784.99,
+            "fraud_usd": 1498309.2962
+          },
+          "gains": {
+            "expected_loss_vs_fifo": {
+              "ci_high": 0.015726164047641242,
+              "ci_low": 0.013428602203773971,
+              "value": 0.014462679668742595
+            },
+            "expected_loss_vs_probability": {
+              "ci_high": 0.00701267550213952,
+              "ci_low": 0.0057372274294760104,
+              "value": 0.006353037011027851
+            },
+            "probability_vs_fifo": {
+              "ci_high": 0.00918321450892699,
+              "ci_low": 0.007027575578092615,
+              "value": 0.008058447045384165
+            }
+          },
+          "policies": {
+            "expected_loss": {
+              "backlog_end": 269.39,
+              "caught_frauds": 11065.33,
+              "caught_usd": 1497518.6972,
+              "caught_usd_ci": [
+                1490655.912785,
+                1504633.39125
+              ],
+              "expired": 445.93,
+              "late": 2.07,
+              "p50_hours": 0.6985133122650241,
+              "p95_hours": 16.18470493387827,
+              "reviewed": 28069.67
+            },
+            "fifo": {
+              "backlog_end": 414.76,
+              "caught_frauds": 11484.12,
+              "caught_usd": 1476169.3329999996,
+              "caught_usd_ci": [
+                1468960.32241,
+                1483447.4745649998
+              ],
+              "expired": 1.33,
+              "late": 4.81,
+              "p50_hours": 6.911012818841892,
+              "p95_hours": 12.799378658050045,
+              "reviewed": 28368.9
+            },
+            "probability": {
+              "backlog_end": 267.7,
+              "caught_frauds": 11604.14,
+              "caught_usd": 1488064.9654,
+              "caught_usd_ci": [
+                1480947.3464374999,
+                1495341.0693025002
+              ],
+              "expired": 441.84,
+              "late": 2.11,
+              "p50_hours": 0.7000758479297169,
+              "p95_hours": 16.19196210195698,
+              "reviewed": 28075.45
+            }
+          }
+        },
+        "1.2": {
+          "arrived": {
+            "alerts": 34602.45,
+            "fraud_usd": 1798770.6707000001
+          },
+          "gains": {
+            "expected_loss_vs_fifo": {
+              "ci_high": 0.5024195494489362,
+              "ci_low": 0.48986308509791554,
+              "value": 0.4960477019269398
+            },
+            "expected_loss_vs_probability": {
+              "ci_high": 0.11210119094240331,
+              "ci_low": 0.10597212466592605,
+              "value": 0.10891720302364427
+            },
+            "probability_vs_fifo": {
+              "ci_high": 0.3551794030797778,
+              "ci_low": 0.3435419117563734,
+              "value": 0.3491067663552525
+            }
+          },
+          "policies": {
+            "expected_loss": {
+              "backlog_end": 464.63,
+              "caught_frauds": 9402.64,
+              "caught_usd": 1793132.3154,
+              "caught_usd_ci": [
+                1784243.9516775003,
+                1801718.4514625005
+              ],
+              "expired": 5585.37,
+              "late": 4.77,
+              "p50_hours": 0.7418833752143486,
+              "p95_hours": 16.72081488104624,
+              "reviewed": 28552.45
+            },
+            "fifo": {
+              "backlog_end": 1077.17,
+              "caught_frauds": 9319.99,
+              "caught_usd": 1198579.6396,
+              "caught_usd_ci": [
+                1190581.420605,
+                1206207.981765
+              ],
+              "expired": 4981.87,
+              "late": 5484.03,
+              "p50_hours": 20.19798115464243,
+              "p95_hours": 24.33656824551807,
+              "reviewed": 28543.41
+            },
+            "probability": {
+              "backlog_end": 464.9,
+              "caught_frauds": 13470.89,
+              "caught_usd": 1617011.9018,
+              "caught_usd_ci": [
+                1610165.2260474998,
+                1624050.2197175
+              ],
+              "expired": 5608.71,
+              "late": 5.03,
+              "p50_hours": 0.7453623595271779,
+              "p95_hours": 16.71953467678038,
+              "reviewed": 28528.84
+            }
+          }
+        },
+        "1.5": {
+          "arrived": {
+            "alerts": 43199.27,
+            "fraud_usd": 2251286.374
+          },
+          "gains": {
+            "expected_loss_vs_fifo": {
+              "ci_high": 1.1811006089496228,
+              "ci_low": 1.160315549111206,
+              "value": 1.1706133046888505
+            },
+            "expected_loss_vs_probability": {
+              "ci_high": 0.2987812239108697,
+              "ci_low": 0.2911845360731834,
+              "value": 0.2946728621590442
+            },
+            "probability_vs_fifo": {
+              "ci_high": 0.6861129764346221,
+              "ci_low": 0.6676779765367187,
+              "value": 0.6765727993008641
+            }
+          },
+          "policies": {
+            "expected_loss": {
+              "backlog_end": 749.23,
+              "caught_frauds": 7134.64,
+              "caught_usd": 2235458.2414999995,
+              "caught_usd_ci": [
+                2227008.4038500004,
+                2244250.05142
+              ],
+              "expired": 13883.73,
+              "late": 5.02,
+              "p50_hours": 0.7459298381356111,
+              "p95_hours": 16.718904432586548,
+              "reviewed": 28566.31
+            },
+            "fifo": {
+              "backlog_end": 1381.51,
+              "caught_frauds": 8005.87,
+              "caught_usd": 1029874.0161,
+              "caught_usd_ci": [
+                1023952.6005824998,
+                1035917.4662874999
+              ],
+              "expired": 13237.96,
+              "late": 8809.75,
+              "p50_hours": 21.859892236548585,
+              "p95_hours": 24.454153604188832,
+              "reviewed": 28579.8
+            },
+            "probability": {
+              "backlog_end": 749.38,
+              "caught_frauds": 16194.67,
+              "caught_usd": 1726658.7621000002,
+              "caught_usd_ci": [
+                1719653.0227800002,
+                1733863.8248275006
+              ],
+              "expired": 13869.75,
+              "late": 4.93,
+              "p50_hours": 0.7419231344834668,
+              "p95_hours": 16.734543585430632,
+              "reviewed": 28580.14
+            }
+          }
+        }
       }
     },
     "validity": {
       "value": {
-        "all_pass": false,
-        "checks": [
+        "all_pass": true,
+        "amendment": "A1",
+        "registered_check_superseded": {
+          "all_pass": false,
+          "checks": [
+            {
+              "c": 10,
+              "erlang_c_wait_hours": 0.0018052679579160097,
+              "lambda": 20.0,
+              "mu": 4.0,
+              "n_arrivals": 100000,
+              "pass": false,
+              "rel_error": 0.11225060947158788,
+              "rho": 0.5,
+              "simulated_wait_hours": 0.0020079103864516106,
+              "warmup": 10000
+            },
+            {
+              "c": 10,
+              "erlang_c_wait_hours": 0.05114751884955545,
+              "lambda": 32.0,
+              "mu": 4.0,
+              "n_arrivals": 100000,
+              "pass": true,
+              "rel_error": 0.03837116147857932,
+              "rho": 0.8,
+              "simulated_wait_hours": 0.05311010855456042,
+              "warmup": 10000
+            },
+            {
+              "c": 10,
+              "erlang_c_wait_hours": 0.4127927890628493,
+              "lambda": 38.0,
+              "mu": 4.0,
+              "n_arrivals": 100000,
+              "pass": false,
+              "rel_error": 0.07818798065046109,
+              "rho": 0.95,
+              "simulated_wait_hours": 0.38051735445895335,
+              "warmup": 10000
+            }
+          ],
+          "status": "superseded by amendment A1; reported for the record, not a criterion"
+        },
+        "rule": "mean signed relative error over 5 runs within +/-0.05 of Erlang C, every setting",
+        "settings": [
           {
             "c": 10,
-            "erlang_c_wait_hours": 0.0018052679579160097,
-            "lambda": 20.0,
+            "mean_signed_rel_error": 0.009116022377320555,
             "mu": 4.0,
-            "n_arrivals": 100000,
-            "pass": false,
-            "rel_error": 0.11225060947158788,
-            "rho": 0.5,
-            "simulated_wait_hours": 0.0020079103864516106,
-            "warmup": 10000
-          },
-          {
-            "c": 10,
-            "erlang_c_wait_hours": 0.05114751884955545,
-            "lambda": 32.0,
-            "mu": 4.0,
-            "n_arrivals": 100000,
+            "n_arrivals": 2000000,
             "pass": true,
-            "rel_error": 0.03837116147857932,
-            "rho": 0.8,
-            "simulated_wait_hours": 0.05311010855456042,
+            "rho": 0.5,
+            "seeds": [
+              4000,
+              4001,
+              4002,
+              4003,
+              4004
+            ],
+            "signed_rel_errors": [
+              -0.041844884479912005,
+              0.02932226463834349,
+              0.016805423635746386,
+              0.016116140529013216,
+              0.02518116756341169
+            ],
+            "standard_error": 0.012983689170885921,
             "warmup": 10000
           },
           {
             "c": 10,
-            "erlang_c_wait_hours": 0.4127927890628493,
-            "lambda": 38.0,
+            "mean_signed_rel_error": -0.00828244716134211,
             "mu": 4.0,
-            "n_arrivals": 100000,
-            "pass": false,
-            "rel_error": 0.07818798065046109,
-            "rho": 0.95,
-            "simulated_wait_hours": 0.38051735445895335,
+            "n_arrivals": 2000000,
+            "pass": true,
+            "rho": 0.8,
+            "seeds": [
+              4000,
+              4001,
+              4002,
+              4003,
+              4004
+            ],
+            "signed_rel_errors": [
+              -0.019171043822489065,
+              -0.0044911831336508145,
+              -0.008512860264962846,
+              -0.0026753223373144606,
+              -0.006561826248293368
+            ],
+            "standard_error": 0.002892997541424591,
             "warmup": 10000
-          }
-        ],
-        "power_of_preregistered_check": [
-          {
-            "pass_rate": 0.45,
-            "rho": 0.5,
-            "seeds": 40
           },
           {
-            "pass_rate": 0.525,
-            "rho": 0.8,
-            "seeds": 40
-          },
-          {
-            "pass_rate": 0.2,
+            "c": 10,
+            "mean_signed_rel_error": -0.012863008994567368,
+            "mu": 4.0,
+            "n_arrivals": 2000000,
+            "pass": true,
             "rho": 0.95,
-            "seeds": 40
-          }
-        ],
-        "supplementary": [
-          {
-            "n_arrivals": 2000000,
-            "rho": 0.5,
+            "seeds": [
+              4000,
+              4001,
+              4002,
+              4003,
+              4004
+            ],
             "signed_rel_errors": [
-              0.003345332271295283,
-              -0.025186278213103337,
-              0.031118795938448435
-            ]
-          },
-          {
-            "n_arrivals": 2000000,
-            "rho": 0.8,
-            "signed_rel_errors": [
-              -0.0061447222349451346,
-              0.013644467196407259,
-              -0.0005910888527973824
-            ]
-          },
-          {
-            "n_arrivals": 2000000,
-            "rho": 0.95,
-            "signed_rel_errors": [
-              -0.00941836497451894,
-              0.049152111383020516,
-              0.0005216732393561022
-            ]
+              0.02397077410781742,
+              -0.0009043179306970457,
+              -0.03600052724847631,
+              -0.017192895530905507,
+              -0.034188078370575394
+            ],
+            "standard_error": 0.011199529279960176,
+            "warmup": 10000
           }
         ]
       }
@@ -546,14 +630,14 @@
   },
   "preregistration": "docs/preregistration/m5-queue.md",
   "provenance": {
-    "config_hash": "0918fc64560a6d02d3d0bee2a555f7e97a28dc9775bdd8e980f650387fd9d77e",
+    "config_hash": "0005897c44510080a53f0bc4b5086cd37037f7c26918910d5aac7d56bfad3d8c",
     "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "git_dirty": false,
-    "git_sha": "99050d62e93d252ae727e3de0de1bc8a58929d6e",
+    "git_sha": "b94c1a8faf9e4cb99479724a63700cebd875c3cd",
     "python": "3.13.1",
-    "runtime_seconds": 45.2485671043396,
+    "runtime_seconds": 57.80139994621277,
     "seed": 42
   },
   "schema_version": "1.0",
-  "task": "m5-queue"
+  "task": "m5-queue-rerun"
 }

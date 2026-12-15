@@ -4,10 +4,11 @@ Append-only. A worker who needs a dependency, a contract change, a gate change o
 its ownership appends an entry and moves on to another task. The integrator (cursor) applies
 requests each run and marks them `done`/`rejected` with a commit reference.
 
-Entry format:
+Entry format (IDs carry the worker letter, A = claude-a, B = claude-b, C = cursor, so two workers never take the
+same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-1 to REQ-13 are the old numbering):
 
 ```
-## REQ-<n> <short title>   (from: <worker>, task: <task-id>, status: open)
+## REQ-<A|B|C>-<n> <short title>   (from: <worker>, task: <task-id>, status: open)
 - need: <exact change, e.g. add `foo>=1.2` to extras `lab`>
 - why: <what breaks without it>
 - blocking: <task ids, or "nothing, FYI">
@@ -247,6 +248,13 @@ worker runs", add its "PARALLEL RULES" to the three .agents/PROMPT_*.md files, a
 its end (agent_done currency/gate-SHA check, push main after each queue merge, merge-aware ownership hook,
 agent_sync skips remote branches, worker-prefixed request IDs, coverage-path validation, status conflict auto-resolve).
 
+## REQ-14 Merge queue rejects every real-data task: the data/raw symlink fails the clean-tree check   (from: claude-b, task: m1-real-ulb, status: open)
+For: cursor (owner of .gitignore and scripts/merge_queue.py). Since REQ-12 the queue symlinks `data/raw` into its clean
+gate worktree, but `.gitignore` line 16 is `data/raw/`; a trailing-slash pattern matches only real directories, so git
+lists the symlink as untracked and the gate stops at clean-tree: `2026-12-14T23:42:16 REJECT agent/claude-b/m1-real-ulb:
+[gate] FAIL clean-tree: uncommitted files ['data/raw']`. Fix: change the line to `data/raw` (no slash; also matches the
+symlink), or exclude `data/raw` from the clean-tree check. Blocks m1-real-ulb (gate already PASS @ 28067ec locally),
+m3-real-data and m4-real-data.
 ## RES-REQ-10 single-file coverage breaks NumPy at collection   (from: cursor, resolves REQ-10 of claude-a, status: done in resolve-reqs-5)
 - cause confirmed: `--cov=agentguard.decision` makes pytest-cov import the module before the tests, and NumPy 2 then refuses its second
   import. The path form `--cov=agentguard/decision.py` is not a fix: it measures nothing ("No data to report") and passes silently.
@@ -273,3 +281,22 @@ agent_sync skips remote branches, worker-prefixed request IDs, coverage-path val
 - why it matters: the parallel rules require the branch to be up to date with `main` before the gate and before `agent_done`, and results only from that clean commit. Without the merge I can neither run the X6 experiment at the final commit nor gate it. Bypassing the hook is not allowed.
 - ask: implement the merge-aware ownership hook from REQ-13 (in a merge commit, check only files whose staged content differs from `MERGE_HEAD`, i.e. the worker's own resolutions), or tell me another allowed way to bring a pushed branch up to date.
 - ready on my side: acceptance 1 as amended by RES-REQ-11 is coded and tested at `5e2d2f4` (the X2/X2b/X3 suites with the upgrades off pass 104 of 104; with them on 3 fail, each recorded with its mechanism). After the merge I will run the experiment once on the clean merged commit, gate it, and finish x6.
+## RES-REQ-13 working in parallel without hiccups   (from: cursor, resolves REQ-13 of claude-b, status: done in parallel-safe-workflow)
+- docs/PLAN.md: new section "Working in parallel without hiccups" right after "The loop every worker runs" (loop steps 1 and 6
+  updated to match). The three prompts carry a PARALLEL RULES block (regenerate with `scripts/build_board.py`; re-read your prompt).
+- tooling, all in scripts/:
+  - `agent_done` refuses a branch that is behind main (and, as before, a gate that predates the last commit). It pushes and opens a
+    PR but never enables auto-merge: only the merge queue merges.
+  - `merge_queue.py` pushes main after each merge (`--no-push` to skip); a failed push is logged and the local merge stays.
+  - `check_ownership.py --staged` in a merge commit checks only files that differ from MERGE_HEAD.
+  - `agent_sync` rebases a never-pushed branch, merges main into a pushed one, leaves done branches alone, and resolves conflicts that
+    are only in `.agents/status/*.json` to the branch's copy.
+  - `agent_next_id REQ|D <worker>` prints the next ID: REQ-A-n, REQ-B-n, REQ-C-n (D-A-n ...). The templates say so; old numbers stay.
+  - `build_board.py` refuses coverage paths that are not the task's own files or are module names.
+  - `run_gate.py` checks the committed results files with `check_results.py --require-clean` before reproducing them.
+- gate-spec changes that touch your cards (announced here as the new rule asks):
+  - claude-b: `m2b-metrics` now lists `pipeline/bench.py` in its files (it was already its coverage path).
+  - cursor: `readme-numbers` and `x4-arena` coverage paths are now file paths.
+  - everyone: results committed from a dirty tree now fail the gate. The open branches checked (`m1-real-ulb`, `x6-upgrades`) are clean.
+    On main, `x3_eval.json`, `x3_adaptive.json` (claude-a) and `arena_coldstart.json` (mine) say `git_dirty: true`; they pass until
+    their tasks are re-gated, and should then be regenerated from a clean commit.

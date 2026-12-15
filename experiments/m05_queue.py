@@ -33,8 +33,11 @@ def main(argv: list[str] | None = None) -> int:
         log=print,
     )
     m = env["metrics"]
-    for r in m["validity"]["value"]["checks"]:
-        print(f"validity rho={r['rho']}: rel error {r['rel_error']:.4f} pass={r['pass']}")
+    for r in m["validity"]["value"]["settings"]:
+        print(
+            f"validity (A1) rho={r['rho']}: mean signed rel error "
+            f"{r['mean_signed_rel_error']:+.4f} (se {r['standard_error']:.4f}) pass={r['pass']}"
+        )
     table = m["utilisation"]["value"]
     if "status" in table:
         print("policy results withheld (validity check failed)")

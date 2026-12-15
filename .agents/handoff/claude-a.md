@@ -136,3 +136,24 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - done: acceptance 1 as amended. The experiment runs the X2/X2b/X3 suites with the upgrades off (104 of 104 pass) and on (3 fail) and records each failure with its diagnosed mechanism in `x2_x3_suites`; `enable_upgrades_by_default` also stays false while any failure stands. Tests were written first (4 failing), then code, at `5e2d2f4`.
 - blocked: REQ-14. Merging `main` into the pushed branch fails the ownership hook on 63 files from `main`. The parallel rules require the merge before the gate and the results run, so the results file is not re-run yet and its committed version still lacks `x2_x3_suites` (2 x6 tests fail until the rerun).
 - next: after REQ-14, merge `main`, run `experiments/x6_upgrades.py --seed 42` once on that clean commit, gate, merge `main` again if it moved and re-gate, then agent_done.
+## x2b-portable-fixture-hash
+**Done.** Gate PASS @ e6de26e (attempt 1).
+
+- **Fix:** `tests/agentguard/fixtures/intent_v2/MANIFEST.json` gains `content_sha256` (sha256 of the decompressed JSONL, `21446a78…`). `sha256` (`8dde69da…`, the .gz bytes as built) is kept unchanged as the build record.
+- **Checks now use content:** `experiments/x2_fixtures_v2.py` (`portable()`, `--check`), `experiments/x2b_intent_v2.py` (`v2_rows`) and `test_generator_is_deterministic_and_reproduces_the_manifest` compare `content_sha256` and the other portable fields, never the .gz bytes.
+- **Reproduces the CI failure locally:** `tests/agentguard/x2b_portable_fixture_hash` (7 tests) forces gzip compresslevel 1 to stand in for another zlib build. Before the fix, the existing fixture test failed exactly as on Linux; after it, it passes.
+- **v1 fixtures:** no test hashed their gzip bytes, so they are unchanged. A test pins their decompressed content.
+- **Freeze-order test:** it counted any commit touching the fixture folder, so the metadata-only manifest commit broke it. It now counts commits that change the frozen state: the decompressed rows, or any manifest field except the derived `content_sha256`. A companion test asserts that the freeze commit always counts and that a skipped commit changed only MANIFEST.json. The experiment's own `fixture_frozen_first` keys on the commit that added the manifest and is unaffected (still True).
+- **Results:** `results/agentguard/x2b_intent_v2.json` is not changed by this task. A rerun at this commit (to scratch) gives byte-identical metrics. Its `config_hash` and `data_hash` differ, only because the manifest, which feeds both the config and the data paths, gained the field. For cursor: the next `make reproduce` will rewrite that file's provenance with the new hashes and the same numbers.
+- **Open:** card acceptance 4 (GitHub lint-test green after push) is for the integrator to confirm.
+- **Next:** x6-upgrades (all dependencies now on main).
+
+## x6-upgrades (BLOCKED)
+- reason: pre-registered result is a regression (diff -0.015 [-0.018,-0.012]); gate task-tests fail at collection on --cov=agentguard.decision (REQ-10); acceptance 1 with upgrades on fails 3 X2 tests behaviourally, unfixable without a new pre-registration/E3 (REQ-11)
+- work in progress is on branch `agent/claude-a/x6-upgrades` (gate attempts: 0)
+- next: take the next unblocked task
+
+## x6-upgrades (BLOCKED)
+- reason: REQ-14: ownership hook refuses merging main into the pushed branch, so the parallel rules' merge-before-gate and clean-commit results run cannot happen; acceptance 1 (amended) coded and tested at 5e2d2f4
+- work in progress is on branch `agent/claude-a/x6-upgrades` (gate attempts: 0)
+- next: take the next unblocked task

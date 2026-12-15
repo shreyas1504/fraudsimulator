@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -64,6 +65,41 @@ def cov_target(root: Path, path: str) -> str:
         if not (cur / "__init__.py").exists():
             return rel.name
     return ".".join(rel.parts)
+
+
+def cov_args(root: Path, paths: list[str], workdir: Path) -> list[str]:
+    """pytest-cov flags for a card's coverage paths.
+
+    Directories pass straight through. A single file must not become `--cov=pkg.mod`: pytest-cov
+    then imports the module before the tests (with NumPy 2 that breaks every later NumPy import:
+    "cannot load module more than once per process", REQ-10). Nor can it stay `--cov=pkg/mod.py`,
+    which measures nothing ("No data to report") and passes silently. So a card with files gets a
+    coverage config that measures the parent directories by path and reports only the listed files
+    and directories. A file that is never imported then counts as 0%, not as no data."""
+    files = [p for p in paths if p.endswith(".py") and (root / p).is_file()]
+    if not files:
+        return [f"--cov={cov_target(root, p)}" for p in paths]
+    sources, include = [], []
+    for p in paths:
+        if p in files:
+            parent = Path(p).parent.as_posix()
+            sources.append(parent if parent != "." else ".")
+            include.append(p)
+        elif (root / p).is_dir():
+            sources.append(p)
+            include.append(f"{p.rstrip('/')}/*")
+        else:  # a module name: keep the old behaviour for it
+            sources.append(p)
+    sources = list(dict.fromkeys(sources))
+    workdir.mkdir(parents=True, exist_ok=True)
+    rc = workdir / "gate-coverage.rc"
+    rc.write_text(
+        "[run]\nbranch = True\nsource =\n"
+        + "".join(f"    {s}\n" for s in sources)
+        + "[report]\ninclude =\n"
+        + "".join(f"    {i}\n" for i in include)
+    )
+    return [*(f"--cov={s}" for s in sources), f"--cov-config={rc}"]
 
 
 def collect_count(paths: list[str], root: Path) -> tuple[int, dict[str, Any]]:
@@ -131,7 +167,8 @@ def build_and_run(
         cmd = [py, "-m", "pytest", "-q", *tests]
         cov = spec.get("coverage")
         if cov:
-            cmd += [f"--cov={cov_target(root, p)}" for p in cov["paths"]]
+            workdir = Path(tempfile.mkdtemp(prefix="gate-cov-"))
+            cmd += cov_args(root, cov["paths"], workdir)
             cmd += [
                 "--cov-report=term-missing:skip-covered",
                 f"--cov-fail-under={cov.get('min', 80)}",
@@ -145,6 +182,12 @@ def build_and_run(
         add("ruff-format", [py, "-m", "ruff", "format", "--check", "--no-cache", *lint])
     for argv in spec.get("commands", []):
         add(" ".join(argv[:3]), [py if a == "{python}" else a for a in argv])
+    if spec.get("results"):
+        # the committed files, before reproduce overwrites them: results come from a clean commit
+        add(
+            "results-clean-commit",
+            [py, "scripts/check_results.py", "--require-clean", *spec["results"]],
+        )
     if spec.get("reproduce"):
         cmd = spec["reproduce"].replace("{python}", py)
         files = spec.get("results", [])

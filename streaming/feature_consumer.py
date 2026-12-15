@@ -32,6 +32,9 @@ class FeatureConsumer:
         self.batch_size, self.dlq_topic = batch_size, dlq_topic
         self.fail_hook, self.poll_timeout = fail_hook, poll_timeout
         self.processed: list[str] = []
+        self.partition_of: dict[str, int] = {}  # event_id -> Kafka partition it was read from
+        # optional hook (record, event, features or None if too late), e.g. to time each event
+        self.on_processed: Callable[[Any, dict[str, Any], Any], None] | None = None
         self.features: dict[str, Features] = {}
         self.journal: list[tuple[Any, ...]] = []
         self.stats = {
@@ -66,13 +69,16 @@ class FeatureConsumer:
             ):
                 self.stats["duplicates"] += 1
                 continue
-            f = self.store.process(e)
+            f = self.store.process(e, partition=r.partition)
+            if self.on_processed is not None:
+                self.on_processed(r, e, f)
             if f is None:
                 bad.append((r, "too_late"))
                 self.stats["too_late"] += 1
                 continue
             self.features[e["event_id"]] = f
             self.processed.append(e["event_id"])
+            self.partition_of[e["event_id"]] = r.partition
             self.stats["processed"] += 1
         self.journal.append(("redis", len(records) - len(bad)))
         if bad:

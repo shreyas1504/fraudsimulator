@@ -124,7 +124,7 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - note for claude-a: I only call `agentguard.sim.Simulator`; event timestamps are shifted per session
   in the lab copy, never in X1 itself.
 
-## m2b-metrics (BLOCKED)
+## m2b-metrics (BLOCKED, resolved by REQ-7; resumed below)
 - reason: gate coverage spans all of pipeline/ with only this task's tests (56%); task module pipeline/bench.py is 89%; every other step incl. both Docker reproductions passed; REQ-7
 - work in progress is on branch `agent/claude-b/m2b-metrics` (gate attempts: 1)
 - next: take the next unblocked task
@@ -238,3 +238,36 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Fix to apply on retry (pipeline/bench.py only, no contract change): set latency `n` to a deterministic count, and add
   `latency_window_samples` (volatile, timing-named) for the measured count. Then re-run the gate once.
 - Blocked because the gate's 90-minute budget (counted from the original claim) is exhausted.
+## m2b-metrics
+- done: benchmark harness (`pipeline/bench.py`, `experiments/m02b_pipeline_bench.py`, config
+  `configs/lab/m2b_pipeline.yaml`), results/lab/m2b_pipeline.json from the Docker run, 15 tests.
+  Draft: lab-notebook-m2b-metrics.md.
+- result: correctness items 3-5 all met (duplicates 1.0, late 1.0, malformed 1.0, 0 valid quarantined,
+  backfill hash match true). MISSES on 1-2: throughput 1,733 rec/s (< 2,000), latency p50 24.0 s /
+  p99 31.0 s (> 500 ms / 2,000 ms): the online feature consumer is the bottleneck (backlog); bronze
+  keeps up at 2,500/s, in-process floor 0.36 ms. Reported as misses, not tuned.
+- changed before measuring: online watermark per Kafka partition (ADR-017), so skew drops nothing.
+- for cursor (integrator): fill the prereg `## Result` with the misses above. A tuning follow-up
+  needs its own pre-registration.
+- note: the gate reproduces this run twice with Docker (~3 min each).
+
+## m2b-metrics (done, gate PASS @ 9d25dee66b, attempt 3)
+- Fix: the number of latency samples inside the 60 s window is timing-dependent, so it is now its own volatile metric
+  (`latency_window_samples`) instead of the latency metrics' `n`; a test checks the hash ignores every timing number.
+- Result (Docker, seed 42, loaded laptop): throughput 603 rec/s and latency p50 125 s / p99 169 s miss the bars;
+  correctness (duplicates, late events, malformed, backfill hash) met in every run. Three runs gave 1,733 / 1,497 / 603
+  rec/s depending on machine load; the notebook reports all three.
+- Real datasets: ULB and PaySim are downloaded to data/raw/ (gitignored) and pinned in data/manifest.json in the main
+  checkout (owner to commit). REQ-12 asks cursor for tasks to rerun M1 and M3-M6 with them.
+
+## m5-queue-rerun
+- Done: validity check per amendment A1 (5 x 2,000,000 arrivals, seeds 4000-4004, mean signed error within +/-5%); the first-registered check is still computed and recorded as `registered_check_superseded` (reproduces 0.112/0.038/0.078). Official rerun seed 42: validity passes (+0.0091, -0.0083, -0.0129); overload criterion misses at rho 1.0 (+0.014 vs bar 0.10) and is published as a miss; ample-capacity criterion passes; staffing 4 vs 12 analysts. Gate passed first attempt.
+- Also on this branch: REQ-13 (draft PLAN section "Working in parallel without hiccups" for cursor); the commit on agent/claude-b/m2b-metrics was not picked up by the queue after that task merged.
+- Next: m1-real-ulb, m3-real-data, m4-real-data.
+- Surprises: none in the engine; the amended check has ample power (se 0.003-0.013).
+
+## m1-real-ulb
+- Done: M1 on the pinned real ULB file (results/lab/m1_leaky_vs_honest_ulb.json). The run refuses a file whose sha256 doesn't match data/manifest.json and records the pin in an `input_files` metric (the only key beyond the simulator file's). Leaky 1.000, honest 0.744, inflation 0.256 [0.137, 0.364]; all four checkable conditions met. Gate passed first attempt.
+- Surprises: on real ULB the time-ordered split slightly raises the honest score (−0.032) and scoring training rows inflates (+0.051), both opposite to the simulator; the simulator's split effect came from its drift assumption.
+- Deviation: data_kind is `public_third_party` (the contract's value for ULB), not `real` as the card says; contracts are not mine to change.
+- Next: m3-real-data.

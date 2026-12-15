@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/claude-a/x2b-portable-fixture-hash",
+  "claimed_at": 1797294087.588764,
+  "claims": 1,
+  "done_at": 1797294329.501927,
+  "gate_attempts": 0,
+  "gate_sha": "e6de26e9d6bc52d341263020578513500d50672f",
+  "owner": "claude-a",
+  "status": "done",
+  "task": "x2b-portable-fixture-hash",
+  "updated_at": 1797294329.502013
+}

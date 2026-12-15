@@ -2,7 +2,10 @@
 
 Per event: ZCOUNT over the open 1-hour and 24-hour ranges, ZRANGEBYSCORE over the open 30-day
 range (devices and amounts), then ZADD the event and trim the set to the retention horizon. The
-watermark lives in Redis too, so a restarted consumer keeps rejecting too-late events. CI uses
+watermark lives in Redis too, so a restarted consumer keeps rejecting too-late events. A stream
+consumer passes the Kafka partition: each partition has its own watermark (ADR-017), so reading one
+partition ahead of another never makes the other's on-time events look too late. A card always
+maps to one partition, so its features only ever depend on its own partition's order. CI uses
 fakeredis; the same code runs against a real ``redis:7.2`` / valkey server.
 """
 
@@ -36,9 +39,13 @@ class OnlineFeatureStore:
     def watermark_key(self) -> str:
         return f"{self.ns}:watermark"
 
-    def process(self, event: dict[str, Any]) -> Features | None:
+    def partition_watermark_key(self, partition: int | None) -> str:
+        return self.watermark_key if partition is None else f"{self.watermark_key}:p{partition}"
+
+    def process(self, event: dict[str, Any], partition: int | None = None) -> Features | None:
         t = float(event["event_ts"])
-        raw = self.r.get(self.watermark_key)
+        wm_key = self.partition_watermark_key(partition)
+        raw = self.r.get(wm_key)
         watermark = float(raw) if raw is not None else None
         if (
             watermark is not None
@@ -78,7 +85,7 @@ class OnlineFeatureStore:
         pipe = self.r.pipeline(transaction=False)
         pipe.zadd(k, {member: t})
         pipe.zremrangebyscore(k, "-inf", f"({new_mark - RETENTION_SECONDS!r}")
-        pipe.set(self.watermark_key, repr(new_mark))
+        pipe.set(wm_key, repr(new_mark))
         pipe.execute()
         return features
 

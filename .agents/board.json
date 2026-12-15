@@ -304,10 +304,166 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 23,
+      "priority": 24,
       "gate": {
         "tests": [
           "tests/root/test_resolve_reqs_3.py",
+          "tests/root/test_agent_ops.py"
+        ],
+        "min_tests": 30,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ]
+      }
+    },
+    {
+      "id": "resolve-reqs-4",
+      "title": "Resolve REQ-9 and REQ-12: dated pre-registration amendments, pinned data, real-data rerun tasks",
+      "owner": "cursor",
+      "launch": 2,
+      "depends_on": [
+        "agent-ops"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "REQ-9 (amendment A1 of the m5-queue pre-registration, with a checker for dated amendments), REQ-12 (rerun tasks for claude-b on the real ULB and PaySim data, a stated PaySim rule in m3-leaderboard amendment A1, the data visible to the clean gate worktree, data/manifest.json pinned).",
+      "files": [
+        "scripts/check_prereg.py",
+        "scripts/merge_queue.py",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+        "data/manifest.json",
+        "docs/preregistration/m5-queue.md",
+        "docs/preregistration/m3-leaderboard.md",
+        "tests/root/test_resolve_reqs_4.py"
+      ],
+      "acceptance": [
+        "check_prereg accepts a dated amendment (authorised by, reason, results seen, changes, unchanged) placed after Result and rejects incomplete, undated or misplaced ones; an amendment is not counted as moving the goalposts.",
+        "The m5-queue amendment fixes the new validity check and says what was seen before it; the m3-leaderboard amendment fixes the PaySim rule before any real run.",
+        "Four claude-b tasks exist (m5-queue-rerun, m1-real-ulb, m3-real-data, m4-real-data), write new results files for real data, and depend on this task.",
+        "The merge queue's clean gate worktree sees data/raw by symlink when the main checkout has it, and nothing otherwise."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 25,
+      "gate": {
+        "tests": [
+          "tests/root/test_resolve_reqs_4.py"
+        ],
+        "min_tests": 30,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ]
+      }
+    },
+    {
+      "id": "resolve-reqs-5",
+      "title": "Resolve REQ-10 and REQ-11: single-file coverage by path, x6 acceptance with the upgrades on, X6b",
+      "owner": "cursor",
+      "launch": 2,
+      "depends_on": [
+        "agent-ops"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "REQ-10 (the gate measures a single-file coverage path through a generated coverage config, never by importing the module), REQ-11 (x6 acceptance 1 records failures with the upgrades on, x6 pre-registration Result filled with the regression, new pre-registered task x6b-upgrades-e3).",
+      "files": [
+        "scripts/run_gate.py",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+        "docs/preregistration/x6-upgrades.md",
+        ".gitignore",
+        "tests/root/test_resolve_reqs_5.py"
+      ],
+      "acceptance": [
+        "A card listing a file measures that file by path: covered passes, barely covered fails, never imported counts as 0% (not 'no data'), siblings are not counted, and NumPy tests collect (the REQ-10 reproduction).",
+        "Directory-only cards get the same flags as before.",
+        "The data/raw symlink the merge queue puts in its clean worktree is ignored by git, so the clean-tree check passes.",
+        "The x6 card's acceptance 1 is 'unchanged with the upgrades off; failures with them on recorded', the x6 Result says missed with the regression, and x6b-upgrades-e3 exists with its own pre-registration task."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 26,
+      "gate": {
+        "tests": [
+          "tests/root/test_resolve_reqs_5.py",
+          "tests/root/test_run_gate_cov.py"
+        ],
+        "min_tests": 15,
+        "lint": [
+          "scripts",
+          "contracts",
+          "app",
+          "api",
+          "tests/root"
+        ],
+        "regression": [
+          "tests/root"
+        ]
+      }
+    },
+    {
+      "id": "parallel-safe-workflow",
+      "title": "REQ-13: working in parallel without hiccups (plan section, prompt rules, tooling)",
+      "owner": "cursor",
+      "launch": 2,
+      "depends_on": [
+        "agent-ops"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Add the 'Working in parallel without hiccups' section to docs/PLAN.md, the PARALLEL RULES to the three prompts, and the tooling: agent_done currency and gate-SHA check, merge queue pushes main after each merge, merge-aware ownership hook, agent_sync merges main into pushed branches and resolves status-file conflicts, worker-prefixed REQ/D IDs with scripts/agent_next_id, coverage-path validation in build_board, results from a clean commit.",
+      "files": [
+        "docs/PLAN.md",
+        "scripts/agentcli.py",
+        "scripts/agent_done",
+        "scripts/agent_sync",
+        "scripts/agent_next_id",
+        "scripts/merge_queue.py",
+        "scripts/check_ownership.py",
+        "scripts/check_results.py",
+        "scripts/run_gate.py",
+        "scripts/build_board.py",
+        "scripts/board_spec.py",
+        "scripts/sync_remote.sh",
+        ".agents/PROMPT_*.md",
+        ".agents/requests.md",
+        ".agents/DECISIONS_NEEDED.md",
+        "tests/root/test_parallel_workflow.py"
+      ],
+      "acceptance": [
+        "agent_done refuses a branch that is behind main or whose gate predates the sync, and never enables auto-merge.",
+        "The merge queue pushes main after each merge (never forced); --no-push and a failed push leave the local merge in place.",
+        "In a merge commit the ownership hook checks only files that differ from MERGE_HEAD, and still catches a worker edit inside the merge.",
+        "agent_sync rebases an unpushed branch, merges main into a pushed one without rewriting it, resolves status-file-only conflicts to the branch copy, and stops on real conflicts.",
+        "scripts/agent_next_id prints the next worker-prefixed ID from main and the local copy; the templates ask for prefixed IDs.",
+        "build_board refuses coverage paths outside the task's files or written as module names; the real board passes.",
+        "The gate checks committed results with check_results --require-clean before reproducing them.",
+        "docs/PLAN.md has the section right after the worker loop; every prompt carries the PARALLEL RULES verbatim."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 27,
+      "gate": {
+        "tests": [
+          "tests/root/test_parallel_workflow.py",
           "tests/root/test_agent_ops.py"
         ],
         "min_tests": 30,
@@ -712,7 +868,7 @@
         "experiments/x6_upgrades.py"
       ],
       "acceptance": [
-        "Interfaces unchanged: all X2 and X3 tests still pass with the upgrades enabled and disabled (feature flags).",
+        "Interfaces unchanged with the upgrades off (the default): all X2 and X3 tests pass. With the upgrades on, the same X2 and X3 tests are run and every failure is recorded in the results file (test id and mechanism); the upgrades stay off by default while any such failure or a regression stands (REQ-11).",
         "Improvement vs launch 1 (north-star catch rate at the same friction budget, latency, false blocks) is a results JSON with CIs; a null or negative result is reported as such.",
         "p99 latency still under 50 ms with the upgrades on."
       ],
@@ -746,6 +902,62 @@
           "results/agentguard/x6_upgrades.json"
         ],
         "reproduce": "{python} experiments/x6_upgrades.py --seed 42"
+      }
+    },
+    {
+      "id": "x6b-upgrades-e3",
+      "title": "X6b upgrades re-tested on a fresh split E3 with the three pre-registered fixes",
+      "owner": "claude-a",
+      "launch": 3,
+      "depends_on": [
+        "x6-upgrades",
+        "prereg-x6b-upgrades-e3"
+      ],
+      "prereg_required": true,
+      "prereg_file": "docs/preregistration/x6b-upgrades-e3.md",
+      "goal": "X6 was a pre-registered regression on E2 (REQ-11), so its upgrades stay off. Fix the three mechanisms found in the X6 lab notebook, each fixed in the X6b pre-registration before any run: rule-floor step-ups counted separately in the friction budget, the isotonic calibrator fitted at a stated deployment base rate instead of the 77%-fraud calibration split, and monotone constraints on the XGBoost risk features. Evaluate once on a new split E3 with new seeds; E2 is never reused.",
+      "files": [
+        "agentguard/layers/l4_behavior.py",
+        "agentguard/decision.py",
+        "agentguard/layers/l3_intent.py",
+        "experiments/x6b_upgrades_e3.py",
+        "results/agentguard/x6b_upgrades_e3.json"
+      ],
+      "acceptance": [
+        "The E3 split is generated with seeds not used by X3 or X6 and is committed (manifest with hashes) before any upgrade code changes.",
+        "Each of the three fixes is a unit-tested rule fixed by the pre-registration; nothing is chosen on E3.",
+        "With the upgrades off every X2 and X3 test passes; with them on, the X2 and X3 tests pass or each failure is recorded.",
+        "The results file reports non-inferiority, improvement, confirmations, false blocks and p99 latency against launch 1 on E3, with CIs; a regression is reported as one."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/agentguard/x6b_upgrades_e3.json"
+      ],
+      "priority": 8,
+      "gate": {
+        "tests": [
+          "tests/agentguard/x6b_upgrades_e3"
+        ],
+        "min_tests": 10,
+        "regression": [
+          "tests/agentguard"
+        ],
+        "lint": [
+          "agentguard",
+          "tests/agentguard",
+          "experiments"
+        ],
+        "coverage": {
+          "paths": [
+            "agentguard/decision.py"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/agentguard/x6b_upgrades_e3.json"
+        ],
+        "reproduce": "{python} experiments/x6b_upgrades_e3.py --seed 42"
       }
     },
     {
@@ -1186,6 +1398,7 @@
       "prereg_file": "docs/preregistration/m2b-metrics.md",
       "goal": "Measure sustained events/sec, end-to-end latency p50/p99 (event produced to feature visible in Redis), duplicates removed, late events recovered, records quarantined, backfill hash match.",
       "files": [
+        "pipeline/bench.py",
         "experiments/m02b_pipeline_bench.py",
         "results/lab/m2b_pipeline.json"
       ],
@@ -1668,6 +1881,249 @@
       }
     },
     {
+      "id": "m5-queue-rerun",
+      "title": "M5 analyst queue: rerun with the amended validity check (REQ-9)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m5-queue",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Implement the validity check exactly as in amendment A1 of docs/preregistration/m5-queue.md (5 independent runs of 2,000,000 arrivals, 10,000 warm-up, validity seeds 4000 to 4004, mean signed relative error within +/-5% of Erlang-C at utilisation 0.5, 0.8 and 0.95), then rerun the experiment and report the policy results. If validity still fails, report that and no policy result. A miss at utilisation 1.0 is published as a miss.",
+      "files": [
+        "fraudlab/queue/**",
+        "experiments/m05_queue.py",
+        "configs/lab/queue.yaml",
+        "results/lab/m5_queue.json",
+        "results/lab/figures/m5_queue.png"
+      ],
+      "acceptance": [
+        "The validity check follows amendment A1 (run counts, arrivals, warm-up, seeds, pass rule) and the config pins them; a test fails if any of them is changed.",
+        "The results file records each validity run's signed error, the mean and its standard error, and the amendment id it was run under.",
+        "Policy seeds stay 2000 to 2099 and criteria 2 to 4 are evaluated unchanged; the withheld-table logic only applies when the amended validity check fails.",
+        "The rerun overwrites results/lab/m5_queue.json; the earlier failed official run stays in git history and is quoted in the amendment."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m5_queue.json"
+      ],
+      "priority": 18,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m5_queue_rerun"
+        ],
+        "min_tests": 8,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/queue"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m5_queue.json"
+        ],
+        "reproduce": "{python} experiments/m05_queue.py --seed 42"
+      }
+    },
+    {
+      "id": "m1-real-ulb",
+      "title": "M1 rerun on the real ULB credit-card data (REQ-12)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m1-leaky-vs-honest",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Evaluate the five pre-registered M1 conditions on the real ULB file (data/raw/creditcard.csv, pinned in data/manifest.json), exactly as docs/preregistration/m1-leaky-vs-honest.md already says. The simulator result is not replaced.",
+      "files": [
+        "fraudlab/eval/m1.py",
+        "fraudlab/data/ulb.py",
+        "experiments/m01_leaky_vs_honest.py",
+        "configs/lab/m1.yaml",
+        "results/lab/m1_leaky_vs_honest_ulb.json",
+        "results/lab/figures/m1_waterfall_ulb.png"
+      ],
+      "acceptance": [
+        "`--data ulb` writes results/lab/m1_leaky_vs_honest_ulb.json with data_kind `real`, the file's sha256 equal to data/manifest.json, and the same metric keys as the simulator file.",
+        "All five pre-registered conditions are evaluated and reported as met or missed; nothing is retuned after seeing them. The ablation order is unchanged.",
+        "Missing data skips with a message (CI has no ULB file); the test that needs the real file is marked to skip, never to pass.",
+        "Two runs give the same results hash."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m1_leaky_vs_honest_ulb.json"
+      ],
+      "priority": 19,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m1_real_ulb"
+        ],
+        "min_tests": 5,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/eval/m1.py"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m1_leaky_vs_honest_ulb.json"
+        ],
+        "reproduce": "{python} experiments/m01_leaky_vs_honest.py --seed 42 --data ulb"
+      }
+    },
+    {
+      "id": "m3-real-data",
+      "title": "M3 leaderboard on ULB and PaySim (REQ-12)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m3-leaderboard",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Run the pre-registered M3 leaderboard on ULB and PaySim as well as the simulator, under amendment A1 of docs/preregistration/m3-leaderboard.md: PaySim training rows are reduced after the time split to all frauds plus 20 legitimate rows per fraud (seed 42), for every model alike; validation and test are used in full. Budget: the whole run should take under 60 minutes on the owner's machine; if it cannot, mark the task blocked with the measured time, do not change the rule.",
+      "files": [
+        "fraudlab/models/zoo.py",
+        "fraudlab/eval/leaderboard.py",
+        "fraudlab/data/paysim.py",
+        "fraudlab/data/ulb.py",
+        "experiments/m03_leaderboard.py",
+        "configs/lab/m3_real.yaml",
+        "results/lab/m3_leaderboard_real.json",
+        "results/lab/figures/m3_leaderboard_real.png"
+      ],
+      "acceptance": [
+        "A test checks the PaySim rule on a small frame: all train frauds kept, legitimate rows at 20 per fraud, deterministic for the seed, validation and test untouched, split made before subsampling.",
+        "results/lab/m3_leaderboard_real.json has ULB, PaySim and simulator parts with data_kind per part, the dataset sha256 from data/manifest.json, train row counts before and after, and the PaySim rows labelled as trained on a subsample.",
+        "Every pre-registered threshold (1 to 5) is evaluated per dataset and reported as met or missed; misses are not retuned. The simulator part must equal the merged simulator results for the same seed.",
+        "Missing data skips cleanly with a message; real-data tests skip when the files are absent.",
+        "The winner per dataset is written to the results file for M4 to read."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m3_leaderboard_real.json"
+      ],
+      "priority": 20,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m3_real_data"
+        ],
+        "min_tests": 8,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/data/paysim.py"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m3_leaderboard_real.json"
+        ],
+        "reproduce": "{python} experiments/m03_leaderboard.py --seed 42 --config configs/lab/m3_real.yaml --out results/lab/m3_leaderboard_real.json --figure results/lab/figures/m3_leaderboard_real.png"
+      }
+    },
+    {
+      "id": "m4-real-data",
+      "title": "M4 decision policy and conformal on the real datasets (REQ-12)",
+      "owner": "claude-b",
+      "launch": 3,
+      "depends_on": [
+        "m3-real-data",
+        "m4-decision",
+        "m4-conformal",
+        "resolve-reqs-4"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Run M4 (calibration and three-way policy, then class-conditional conformal) on ULB and PaySim with the M3 winner of each dataset from results/lab/m3_leaderboard_real.json, exactly as the m4-decision and m4-conformal pre-registrations say (time-ordered 60/20/20, calibration fitted on validation). Probabilities from PaySim models trained on the subsample are recalibrated here, which is what M4 is for.",
+      "files": [
+        "fraudlab/decision/**",
+        "fraudlab/models/calibrate.py",
+        "fraudlab/models/conformal.py",
+        "experiments/m04_decision.py",
+        "experiments/m04_conformal.py",
+        "configs/lab/m4_real.yaml",
+        "results/lab/m4_decision_real.json",
+        "results/lab/m4_conformal_real.json"
+      ],
+      "acceptance": [
+        "Both results files have ULB and PaySim parts with data_kind real, the dataset sha256, and the model (M3 winner) named per dataset; they are read from the M3 real results file, not retyped.",
+        "Every pre-registered threshold of m4-decision and m4-conformal is evaluated per dataset and reported as met or missed; misses are not retuned.",
+        "A dataset without a pinned file is skipped with a message; the simulator results are not replaced."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [
+        "results/lab/m4_decision_real.json",
+        "results/lab/m4_conformal_real.json"
+      ],
+      "priority": 21,
+      "gate": {
+        "tests": [
+          "tests/fraudlab/m4_real_data"
+        ],
+        "min_tests": 8,
+        "regression": [
+          "tests/fraudlab"
+        ],
+        "lint": [
+          "fraudlab",
+          "tests/fraudlab",
+          "experiments",
+          "streaming",
+          "pipeline"
+        ],
+        "coverage": {
+          "paths": [
+            "fraudlab/decision"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/lab/m4_decision_real.json",
+          "results/lab/m4_conformal_real.json"
+        ],
+        "reproduce": "{python} experiments/m04_decision.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_decision_real.json && {python} experiments/m04_conformal.py --seed 42 --config configs/lab/m4_real.yaml --out results/lab/m4_conformal_real.json"
+      }
+    },
+    {
       "id": "app-shell",
       "title": "App shell: Home.py, navigation, results loader, honesty banner",
       "owner": "cursor",
@@ -1757,7 +2213,7 @@
         ],
         "coverage": {
           "paths": [
-            "gen_readme"
+            "scripts/gen_readme.py"
           ],
           "min": 80
         }
@@ -1794,7 +2250,7 @@
       "results": [
         "results/arena_coldstart.json"
       ],
-      "priority": 19,
+      "priority": 20,
       "gate": {
         "tests": [
           "tests/root/x4_arena"
@@ -1812,7 +2268,7 @@
         ],
         "coverage": {
           "paths": [
-            "shell.arena"
+            "app/shell/arena.py"
           ],
           "min": 80
         },
@@ -1848,7 +2304,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 20,
+      "priority": 21,
       "gate": {
         "tests": [
           "tests/root/x4_bench_release"
@@ -1887,7 +2343,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 21,
+      "priority": 22,
       "gate": {
         "tests": [
           "tests/root/adrs"
@@ -1934,7 +2390,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 22,
+      "priority": 23,
       "gate": {
         "tests": [
           "tests/root/launch1"
@@ -1975,7 +2431,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 24,
+      "priority": 28,
       "gate": {
         "tests": [
           "tests/root/m7_serving"
@@ -2024,7 +2480,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 25,
+      "priority": 29,
       "gate": {
         "tests": [
           "tests/root/m7_app"
@@ -2067,7 +2523,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 26,
+      "priority": 30,
       "gate": {
         "tests": [
           "tests/root/launch2"
@@ -2111,7 +2567,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 27,
+      "priority": 31,
       "gate": {
         "tests": [
           "tests/root/launch3"
@@ -2154,7 +2610,7 @@
       "adr": [],
       "extra_done": [],
       "results": [],
-      "priority": 28,
+      "priority": 32,
       "gate": {
         "tests": [
           "tests/root/launch4"
@@ -2584,6 +3040,38 @@
             "{python}",
             "scripts/check_prereg.py",
             "docs/preregistration/x6-upgrades.md"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "prereg-x6b-upgrades-e3",
+      "title": "Pre-register x6b-upgrades-e3",
+      "owner": "cursor",
+      "launch": 3,
+      "depends_on": [
+        "agent-ops"
+      ],
+      "prereg_required": false,
+      "prereg_file": null,
+      "goal": "Write docs/preregistration/x6b-upgrades-e3.md (hypothesis, metrics, success threshold, data and split, method, baselines, what counts as a miss, limitations, result placeholder) BEFORE claude-a runs the experiment. The person setting the goalposts is not the one measuring them.",
+      "files": [
+        "docs/preregistration/x6b-upgrades-e3.md"
+      ],
+      "acceptance": [
+        "`python scripts/check_prereg.py docs/preregistration/x6b-upgrades-e3.md` passes (all sections, numeric threshold).",
+        "Thresholds cite the PRD north star or a stated prior; none are chosen after seeing results."
+      ],
+      "adr": [],
+      "extra_done": [],
+      "results": [],
+      "priority": 19,
+      "gate": {
+        "commands": [
+          [
+            "{python}",
+            "scripts/check_prereg.py",
+            "docs/preregistration/x6b-upgrades-e3.md"
           ]
         ]
       }

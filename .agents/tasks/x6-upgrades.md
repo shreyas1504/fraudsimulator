@@ -34,7 +34,7 @@ Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch
 
 ## Acceptance tests
 Write these FIRST (failing), then build. Tests live in `tests/agentguard/x6_upgrades`.
-1. Interfaces unchanged: all X2 and X3 tests still pass with the upgrades enabled and disabled (feature flags).
+1. Interfaces unchanged with the upgrades off (the default): all X2 and X3 tests pass. With the upgrades on, the same X2 and X3 tests are run and every failure is recorded in the results file (test id and mechanism); the upgrades stay off by default while any such failure or a regression stands (REQ-11).
 2. Improvement vs launch 1 (north-star catch rate at the same friction budget, latency, false blocks) is a results JSON with CIs; a null or negative result is reported as such.
 3. p99 latency still under 50 ms with the upgrades on.
 

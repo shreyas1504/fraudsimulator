@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "task": "m2b-metrics",
+  "passed": true,
+  "sha": "2753801f45f8b76946bc14558767144dd3d15748",
+  "branch": "agent/claude-b/m2b-metrics",
+  "finished_at": 1797298767.446238,
+  "duration_seconds": 731.7,
+  "attempt": 3,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-b/m2b-metrics"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 13, need >= 5"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab/m2b_metrics",
+        "--cov=pipeline.bench",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 28.67,
+      "tail": [
+        ".............                                                            [100%]",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                Stmts   Miss Branch BrPart  Cover   Missing",
+        "---------------------------------------------------------------",
+        "pipeline/bench.py     189     11     46     13    89%   93, 95, 121, 162->exit, 169, 171, 178, 246-248, 290, 317->exit, 407, 408->410, 410->412",
+        "---------------------------------------------------------------",
+        "TOTAL                 189     11     46     13    89%",
+        "Required test coverage of 80% reached. Total coverage: 88.94%",
+        "13 passed in 27.57s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/fraudlab"
+      ],
+      "returncode": 0,
+      "seconds": 273.08,
+      "tail": [
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_rank_table_for_all_three_datasets_with_skips",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_same_seed_gives_identical_results_hash",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_figure_is_drawn_from_the_results_file_only",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (600). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "tests/fraudlab/m3_leaderboard/test_leaderboard.py::test_public_datasets_run_when_present",
+        "  /Users/shreyas/Desktop/agentguard-claude-b/.venv/lib/python3.13/site-packages/sklearn/ensemble/_iforest.py:331: UserWarning: max_samples (1024) is greater than the total number of samples (610). max_samples will be set to n_samples for estimation.",
+        "    warn(",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "337 passed, 117 warnings in 271.34s (0:04:31)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "fraudlab",
+        "tests/fraudlab",
+        "experiments",
+        "streaming",
+        "pipeline"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "151 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m02b_pipeline_bench.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 194.73,
+      "tail": [
+        "%3|1797298533.120|FAIL|rdkafka#producer-5| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.135|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.158|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.161|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.191|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.212|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.216|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.245|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.268|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.268|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.301|FAIL|rdkafka#consumer-6| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.324|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.324|FAIL|rdkafka#consumer-8| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.351|FAIL|rdkafka#producer-12| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv4#127.0.0.1:54338 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298533.379|FAIL|rdkafka#consumer-11| [thrd:localhost:54338/bootstrap]: localhost:54338/bootstrap: Connect to ipv6#[::1]:54338 failed: Connection refused (after 0ms in state CONNECT)"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python experiments/m02b_pipeline_bench.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 232.71,
+      "tail": [
+        "%3|1797298765.657|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.669|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.682|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.711|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.726|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.734|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.768|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.780|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.788|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.824|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.836|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.845|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.878|FAIL|rdkafka#consumer-6| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv4#127.0.0.1:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.889|FAIL|rdkafka#consumer-11| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)",
+        "%3|1797298765.900|FAIL|rdkafka#consumer-8| [thrd:localhost:55185/bootstrap]: localhost:55185/bootstrap: Connect to ipv6#[::1]:55185 failed: Connection refused (after 0ms in state CONNECT)"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['fec15fe7b8f740f3bd3d558a76963e390602a3bbf5a7a3760bad13683ab4e3a5']",
+        "run2=['fec15fe7b8f740f3bd3d558a76963e390602a3bbf5a7a3760bad13683ab4e3a5']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-b/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/lab/m2b_pipeline.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.09,
+      "tail": []
+    }
+  ]
+}

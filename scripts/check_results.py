@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Validate results JSON files.
 
-check_results.py FILE...        envelope valid, provenance present, pre-registration committed
-                                before the results were created
+check_results.py [--require-clean] FILE...
+                                envelope valid, provenance present, pre-registration committed
+                                before the results were created; --require-clean also refuses
+                                results produced from a dirty tree (provenance git_dirty)
 check_results.py --hash FILE    print the determinism hash (see contracts.results.results_hash)
 """
 
@@ -52,7 +54,7 @@ def prereg_commit_time(rel: str, root: Path | None = None) -> float | None:
     return float(commits[-1][1])
 
 
-def check_file(path: Path) -> list[str]:
+def check_file(path: Path, require_clean: bool = False) -> list[str]:
     if not path.exists():
         return [f"{path}: missing (did the experiment run?)"]
     env = json.loads(path.read_text())
@@ -64,6 +66,11 @@ def check_file(path: Path) -> list[str]:
     prov = env["provenance"]
     if prov["git_sha"].endswith("nogit"):
         problems.append(f"{path}: no git SHA in provenance")
+    if require_clean and prov.get("git_dirty") is not False:
+        problems.append(
+            f"{path}: produced from a dirty tree (git_dirty is not false); commit the code, then re-run "
+            "the experiment from that clean commit"
+        )
     prereg = env.get("preregistration")
     if prereg:
         if not (ROOT / prereg).exists():
@@ -88,7 +95,9 @@ def main(argv: list[str]) -> int:
             return 1
         print(results.results_hash(json.loads(p.read_text())))
         return 0
-    problems = [msg for f in argv for msg in check_file(Path(f))]
+    require_clean = "--require-clean" in argv
+    argv = [a for a in argv if a != "--require-clean"]
+    problems = [msg for f in argv for msg in check_file(Path(f), require_clean)]
     for p in problems:
         print(f"check_results: {p}", file=sys.stderr)
     return 1 if problems or not argv else 0

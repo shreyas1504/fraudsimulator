@@ -27,7 +27,6 @@ def small_cfg():
             "utilisation": [0.5, 1.5],
             "staffing": {"analysts": [4, 10, 16]},
             "validity": {"n_arrivals": 200_000, "warmup": 2_000, "rho": [0.5], "c": 2},
-            "supplementary_validity": {"n_arrivals": 20_000, "seeds": 1, "power_seeds": 2},
             "bootstrap": {"n_resamples": 100},
             "workers": 1,
         }

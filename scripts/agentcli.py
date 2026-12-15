@@ -156,6 +156,20 @@ def gate_record_problems(task_id: str, root: Path) -> list[str]:
     return problems
 
 
+def currency_problems(root: Path) -> list[str]:
+    """Ready to merge means main is an ancestor of the branch tip (docs/PLAN.md, "Working in parallel")."""
+    ref = al.main_ref(root)
+    ok = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", ref, "HEAD"], cwd=root, capture_output=True
+    )
+    if ok.returncode == 0:
+        return []
+    return [
+        f"the branch is not up to date with main ({ref}): run `scripts/agent_sync`, re-run "
+        "`make gate`, then agent_done"
+    ]
+
+
 def _handoff_problem(task_id: str, owner: str, root: Path) -> str | None:
     p = root / ".agents" / "handoff" / f"{owner}.md"
     if not p.exists() or f"## {task_id}" not in p.read_text():
@@ -172,7 +186,7 @@ def cmd_done(task_id: str, root: Path | None = None, push: bool | None = None) -
     if task is None:
         raise AgentError(f"unknown task '{task_id}'")
     _check_role(task["owner"])
-    problems = gate_record_problems(task_id, r)
+    problems = currency_problems(r) + gate_record_problems(task_id, r)
     h = _handoff_problem(task_id, task["owner"], r)
     if h:
         problems.append(h)
@@ -198,12 +212,14 @@ def cmd_done(task_id: str, root: Path | None = None, push: bool | None = None) -
         else push
     )
     if do_push:
-        _push_and_automerge(branch, r)
+        _push_and_open_pr(branch, r)
     else:
         _log(f"agent_done: not pushing (branch {branch}); push + open a PR yourself")
 
 
-def _push_and_automerge(branch: str, root: Path) -> None:
+def _push_and_open_pr(branch: str, root: Path) -> None:
+    """Push the task branch and open a PR for review. Never merges and never enables auto-merge:
+    only the integrator's merge queue merges (it re-runs the gate and pushes main)."""
     try:
         al.git("push", "-u", "origin", branch, root=root)
     except RuntimeError as e:
@@ -215,27 +231,18 @@ def _push_and_automerge(branch: str, root: Path) -> None:
         ).returncode
         == 0
     )
-    if not have_pr:
-        r = subprocess.run(
-            ["gh", "pr", "create", "--fill", "--base", "main", "--head", branch],
-            cwd=root,
-            capture_output=True,
-            text=True,
-        )
-        if r.returncode:
-            _log(f"agent_done: gh pr create failed: {r.stderr.strip()}")
-            return
-        _log(r.stdout.strip())
+    if have_pr:
+        return
     r = subprocess.run(
-        ["gh", "pr", "merge", branch, "--auto", "--squash", "--delete-branch=false"],
+        ["gh", "pr", "create", "--fill", "--base", "main", "--head", branch],
         cwd=root,
         capture_output=True,
         text=True,
     )
     _log(
-        "agent_done: auto-merge enabled"
+        r.stdout.strip()
         if r.returncode == 0
-        else f"agent_done: could not enable auto-merge: {r.stderr.strip()}"
+        else f"agent_done: gh pr create failed: {r.stderr.strip()}"
     )
 
 
@@ -297,7 +304,7 @@ def cmd_block(task_id: str, reason: str, root: Path | None = None, push: bool | 
     print(f"{task_id}: blocked ({reason}); WIP preserved on {wip_branch}")
     do_push = has_remote and shutil.which("gh") is not None if push is None else push
     if do_push:
-        _push_and_automerge(branch, r)
+        _push_and_open_pr(branch, r)
     return branch
 
 

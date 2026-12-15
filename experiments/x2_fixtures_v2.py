@@ -131,16 +131,27 @@ def build(seed: int = SEED, n: int = N) -> bytes:
     return gzip.compress(data, mtime=0)
 
 
+# ``sha256`` records the .gz bytes as built; those differ between zlib builds, so every check
+# compares ``content_sha256`` (the decompressed JSONL) and the other portable fields instead.
+BUILD_RECORD = ("sha256",)
+
+
 def manifest_for(blob: bytes, seed: int = SEED, n: int = N) -> dict:
     return {
         "file": FIXTURE.name,
         "sha256": hashlib.sha256(blob).hexdigest(),
+        "content_sha256": hashlib.sha256(gzip.decompress(blob)).hexdigest(),
         "seed": seed,
         "count": n,
         "generator": "experiments/x2_fixtures_v2.py",
         "simulator_tag": "x1-frozen",
         "preregistration": "docs/preregistration/x2b-intent-v2.md",
     }
+
+
+def portable(man: dict) -> dict:
+    """The manifest without the platform-dependent build record."""
+    return {k: v for k, v in man.items() if k not in BUILD_RECORD}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -151,13 +162,16 @@ def main(argv: list[str] | None = None) -> int:
     man = manifest_for(blob)
     if args.check:
         on_disk = json.loads(MANIFEST.read_text())
-        ok = on_disk == man and FIXTURE.read_bytes() == blob
+        same_content = gzip.decompress(FIXTURE.read_bytes()) == gzip.decompress(blob)
+        ok = portable(on_disk) == portable(man) and same_content
         print("x2_fixtures_v2: manifest matches" if ok else "x2_fixtures_v2: MISMATCH")
         return 0 if ok else 1
     OUT.mkdir(parents=True, exist_ok=True)
     FIXTURE.write_bytes(blob)
     MANIFEST.write_text(json.dumps(man, indent=2, sort_keys=True) + "\n")
-    print(f"x2_fixtures_v2: {man['count']} carts, sha256 {man['sha256'][:16]} -> {FIXTURE}")
+    print(
+        f"x2_fixtures_v2: {man['count']} carts, content_sha256 {man['content_sha256'][:16]} -> {FIXTURE}"
+    )
     return 0
 
 

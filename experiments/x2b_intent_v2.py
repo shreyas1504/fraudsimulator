@@ -54,9 +54,12 @@ def read_rows(path: Path) -> list[dict]:
 def v2_rows() -> tuple[list[dict], dict]:
     manifest = json.loads((V2_DIR / "MANIFEST.json").read_text())
     path = V2_DIR / manifest["file"]
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest != manifest["sha256"]:
-        raise SystemExit(f"v2 fixture sha256 {digest} != MANIFEST {manifest['sha256']}")
+    # Portable check: the decompressed content, never the .gz bytes (they vary by zlib build).
+    digest = hashlib.sha256(gzip.decompress(path.read_bytes())).hexdigest()
+    if digest != manifest["content_sha256"]:
+        raise SystemExit(
+            f"v2 fixture content_sha256 {digest} != MANIFEST {manifest['content_sha256']}"
+        )
     rows = read_rows(path)
     if len(rows) != manifest["count"]:
         raise SystemExit(f"v2 fixture has {len(rows)} rows, MANIFEST says {manifest['count']}")
