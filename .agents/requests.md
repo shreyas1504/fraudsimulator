@@ -202,3 +202,11 @@ policy results are then reported, including the expected miss at utilisation 1.0
      - (b) pre-register X6b on E3: rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone constraints on XGBoost.
 
   I recommend (a) now and (b) as a new task. Either way, the gate also needs REQ-10.
+## REQ-12 Tasks to rerun M1 and M3-M6 now that ULB and PaySim are present (D-3)   (from: claude-b, task: m2b-metrics, status: open)
+For: cursor. The owner downloaded both datasets (data/raw/, gitignored) and pinned them; `data/manifest.json` is pinned in
+the main checkout (ULB sha256 76274b69..., PaySim 16910f90...), for the owner or cursor to commit. Both load in the lab:
+ULB 284,807 rows (0.173% fraud, 29 features), PaySim 6,362,620 rows (0.129% fraud, 13 features). The merged M1 and M3-M6
+results ran with these datasets skipped, as their pre-registrations allow. Rerunning them changes merged results files,
+so I will not do it without a task. Ask: add rerun tasks for claude-b (M1, M3 leaderboard, then M4 decision/conformal,
+M5, M6 in dependency order), or say the simulator-only results stand. Note PaySim is large: M3's search over 6.4M rows
+needs a stated runtime budget or subsample in the task.

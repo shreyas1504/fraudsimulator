@@ -1,0 +1,24 @@
+# m2b-metrics: streaming pipeline benchmark. Pre-registration: docs/preregistration/m2b-metrics.md.
+# Every value below was fixed before the first measured run.
+task: m2b-metrics
+experiment: m2b_pipeline_bench
+n_events: 200000            # fixed stream: card simulator (default config) + X1 agent sessions, first 200k by time
+agent_sessions: 11000       # ~60k agent events, spread over the card period
+simulator: {}               # overrides for configs/lab/simulator.yaml
+faults:
+  duplicate_rate: 0.05      # 5% of events re-sent later (pre-registered)
+  late_rate: 0.02           # 2% delivered out of event-time order, within the lateness window
+  malformed_rate: 0.001     # truncated JSON or contract violations
+partitions: 3
+offered_rate: 2500          # producer pace, messages/s: 200k events (+ faults) take ~84 s, covering warm-up + window
+warmup_seconds: 10
+window_seconds: 60
+feature_batch: 200
+bronze_batch: 2000
+poll_timeout: 0.05
+baseline_events: 20000      # card events for the in-process (no broker) latency floor
+drain_timeout_seconds: 1800
+thresholds:                 # pre-registered success thresholds 1 and 2
+  throughput_eps: 2000
+  latency_p50_ms: 500
+  latency_p99_ms: 2000
