@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "task": "x6-upgrades",
+  "passed": false,
+  "sha": "975aaa017b616600616b95b5821e80052463d729",
+  "branch": "agent/claude-a/x6-upgrades",
+  "finished_at": 1797296062.173604,
+  "duration_seconds": 389.0,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "main",
+        "--branch",
+        "agent/claude-a/x6-upgrades"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 27, need >= 10"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard/x6_upgrades",
+        "--cov=agentguard/layers",
+        "--cov=agentguard.decision",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 2,
+      "seconds": 0.49,
+      "tail": [
+        ".venv/lib/python3.13/site-packages/numpy/__init__.py:109: in <module>",
+        "    from numpy.__config__ import show_config",
+        ".venv/lib/python3.13/site-packages/numpy/__config__.py:4: in <module>",
+        "    from numpy._core._multiarray_umath import (",
+        ".venv/lib/python3.13/site-packages/numpy/_core/__init__.py:24: in <module>",
+        "    from . import multiarray",
+        ".venv/lib/python3.13/site-packages/numpy/_core/multiarray.py:11: in <module>",
+        "    from . import _multiarray_umath, overrides",
+        "E   ImportError: cannot load module more than once per process",
+        "=========================== short test summary info ============================",
+        "ERROR tests/agentguard/x6_upgrades/test_components.py",
+        "ERROR tests/agentguard/x6_upgrades/test_results.py",
+        "ERROR tests/agentguard/x6_upgrades/test_suites_with_flags.py",
+        "!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!",
+        "3 errors in 0.18s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agentguard"
+      ],
+      "returncode": 1,
+      "seconds": 46.36,
+      "tail": [
+        "E         E        +  where 0.019434871152043343 = Decision(action=<Action.APPROVE: 'approve'>, probability=0.019434871152043343, amount_cents=1499, expected_cost={'appr...ost', score=0.019434871152043343)], policy_version='agentguard-default-1+x6-three-way', latency_ms=0.13133406173437834).probability",
+        "E         E        +  and   0.04685257002711296 = Decision(action=<Action.APPROVE: 'approve'>, probability=0.04685257002711296, amount_cents=1499, expected_cost={'appro...cost', score=0.04685257002711296)], policy_version='agentguard-default-1+x6-three-way', latency_ms=0.12587499804794788).probability",
+        "E         ",
+        "E         tests/agentguard/x2_firewall/test_l4_behavior.py:40: AssertionError",
+        "E         =========================== short test summary info ============================",
+        "E         FAILED tests/agentguard/x2_firewall/test_l4_behavior.py::test_default_model_scores_new_device_abroad_above_a_familiar_session",
+        "E         !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "E         1 failed, 43 passed in 3.47s",
+        "E       assert 1 == 0",
+        "E        +  where 1 = CompletedProcess(args=['/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python', '-m', 'pytest', '-q', '-x', '-p'...!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\\n1 failed, 43 passed in 3.47s\\n', stderr='').returncode",
+        "",
+        "tests/agentguard/x6_upgrades/test_suites_with_flags.py:45: AssertionError",
+        "=========================== short test summary info ============================",
+        "FAILED tests/agentguard/x6_upgrades/test_suites_with_flags.py::test_x2_and_x3_suites_pass_with_every_upgrade_on",
+        "1 failed, 203 passed in 45.99s"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "agentguard",
+        "tests/agentguard",
+        "experiments"
+      ],
+      "returncode": 0,
+      "seconds": 0.03,
+      "tail": [
+        "98 files already formatted"
+      ]
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6_upgrades.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 179.31,
+      "tail": [
+        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 4.540 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python experiments/x6_upgrades.py --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 161.88,
+      "tail": [
+        "x6_upgrades: upgraded 0.8451 vs launch1 0.8601, diff -0.0150 [-0.0180, -0.0123] verdict=regression met={'non_inferiority': False, 'improvement_claim': False, 'friction_both': False, 'false_block_upgraded': True} p99 3.421 ms -> /Users/shreyas/Desktop/agentguard-claude-a/results/agentguard/x6_upgrades.json"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['cb290544d0f64fdeb4a9f70b2e6cf975467f29fe83c924d3da4742ac6137457c']",
+        "run2=['cb290544d0f64fdeb4a9f70b2e6cf975467f29fe83c924d3da4742ac6137457c']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/agentguard-claude-a/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/agentguard/x6_upgrades.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.09,
+      "tail": []
+    }
+  ]
+}
