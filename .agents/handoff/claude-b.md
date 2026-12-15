@@ -223,3 +223,8 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   I replaced it with a narrow-corner toy where search's purpose shows (0.78 vs 0.34), defaults unchanged.
 - Drafts: lab-notebook-m6-redteam.md (no ADR for this task).
 - Next: m6-memos.
+
+## m2b-metrics (BLOCKED)
+- reason: exceeded 90 minutes: gate attempt 2 (after REQ-7) passed everything except determinism. Cause: latency_p50_ms/p99_ms carry n = samples inside the 60 s wall-clock window (118,256 vs 118,243 between runs); the contract drops only value/ci of volatile timing metrics. Fix (my code only, pipeline/bench.py): report the window sample count as its own volatile timing metric and keep n deterministic (records produced). Not applied: time budget reached.
+- work in progress is on branch `agent/claude-b/m2b-metrics` (gate attempts: 2)
+- next: take the next unblocked task
