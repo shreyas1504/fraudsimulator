@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "task": "launch3-gate",
+  "passed": true,
+  "sha": "9a01693ff3541faf1c1dc2b05134e48c826f5cb8",
+  "branch": "agent/cursor/launch3-gate",
+  "finished_at": 1797413466.702223,
+  "duration_seconds": 269.1,
+  "attempt": 1,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "origin/main",
+        "--branch",
+        "agent/cursor/launch3-gate"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 17, need >= 3"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root/launch3"
+      ],
+      "returncode": 0,
+      "seconds": 11.89,
+      "tail": [
+        ".................                                                        [100%]",
+        "17 passed in 11.70s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 256.52,
+      "tail": [
+        "........................................................................ [ 22%]",
+        "........................................................................ [ 33%]",
+        "........................................................................ [ 45%]",
+        "........................................................................ [ 56%]",
+        "........................................................................ [ 67%]",
+        "........................................................................ [ 78%]",
+        "........................................................................ [ 90%]",
+        "..............................................................           [100%]",
+        "=============================== warnings summary ===============================",
+        ".venv/lib/python3.13/site-packages/fastapi/testclient.py:1",
+        "  /Users/shreyas/Desktop/fraudsimulator/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "    from starlette.testclient import TestClient as TestClient  # noqa",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "638 passed, 1 warning in 255.69s (0:04:15)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": [
+        "64 files already formatted"
+      ]
+    }
+  ]
+}

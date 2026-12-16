@@ -2,6 +2,27 @@
 
 All notable changes. Numbers are in [`docs/launch/`](docs/launch/) and come from `results/`.
 
+## [3.0.0] - launch 3
+
+### Added
+- The cross-dataset model leaderboard on the simulator, ULB and PaySim (M3).
+- Calibrated three-way expected-cost decisions (M4) and class-conditional split conformal false-alert thresholds with
+  a drift demonstration (M4 conformal).
+- Random exploration with IPW estimators of fraud rate and recall (M5), and the analyst-queue simulator with its
+  staffing curve (M5).
+- The constrained red-team attacker with adversarial retraining, and grounded investigation memos with a rule verifier
+  (M6).
+- The lab's model, policy and calibration inside AgentGuard behind a flag (X6), fixed and re-measured on a fresh split
+  (X6b); the upgrades stay off by default.
+- Decision records ADR-003 to ADR-010.
+- Process: CI uses full history and compares with main at run time; the merge queue gates the merge commit and lands it
+  only if main has not moved.
+
+### Known problems
+- X6b's total friction is above the PRD limit, and X6 regressed; M3 and M4 show no demonstrated benefit on ULB; IPW
+  coverage, the queue's gain at utilisation 1.0 and both red-team bars fell short. Details:
+  [`docs/launch/launch3.md`](docs/launch/launch3.md).
+
 ## [2.0.0] - launch 2
 
 ### Added

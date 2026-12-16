@@ -1,0 +1,13 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/launch3-gate",
+  "claimed_at": 1797412747.489692,
+  "claims": 1,
+  "done_at": 1797413474.6330318,
+  "gate_attempts": 0,
+  "gate_sha": "9a01693ff3541faf1c1dc2b05134e48c826f5cb8",
+  "owner": "cursor",
+  "status": "done",
+  "task": "launch3-gate",
+  "updated_at": 1797413474.633204
+}

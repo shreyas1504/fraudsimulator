@@ -207,3 +207,12 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - Deploy: `docs/deploy.md`, `app/requirements.txt` (Streamlit Community Cloud), `app/Dockerfile` (HF Docker Space, 7860;
   built and served locally), `.dockerignore`. The hosted URL needs the owner's account: D-12.
 - Note: docs/ numbers go through gen_readme's provenance check, so no version numbers in docs/deploy.md.
+
+## launch3-gate
+- `scripts/launch_gate.py --launch 3`: GO. Result sections written for the eight pending launch-3 pre-registrations (every
+  number re-read from its results file; verdicts: m4-conformal and m6-memos met; m3, m4-decision, m5-selection-bias,
+  m5-queue and m6-redteam partly met; x6b missed on 3b total friction, so upgrades stay off). x6-upgrades' stale "sits on
+  claude-a's branch" line removed.
+- ADR-003 to ADR-010 finalized from claude-b's drafts into the template; ADR_IDS[3] and tests/root/adrs cover them.
+- docs/launch/launch3.md names all 11 missed keys; CHANGELOG [3.0.0]. README gains the M5 sentence its miss rule requires.
+- The owner chose v3.0 for this release (v1.0 is the published launch-1 tag and is not moved).

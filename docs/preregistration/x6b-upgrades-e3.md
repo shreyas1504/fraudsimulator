@@ -63,4 +63,20 @@ The three fixes are rules, fixed here; none has a parameter chosen on C3 or E3.
 - The fixes come from X6's E2 run, so the choice of what to fix was informed by E2. E3 is fresh, which keeps the measurement honest, but the hypothesis is not independent of X6.
 
 ## Result
-pending
+Measured by `experiments/x6b_upgrades_e3.py` (seed 42) on the fresh evaluation split E3 (seed 9102), used once, with
+every choice made on C3 (seed 9101): `results/agentguard/x6b_upgrades_e3.json`. The earlier X6 run on E2 is
+`results/agentguard/x6_upgrades.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Non-inferiority: CI lower bound of the paired macro-catch difference >= -0.01 | +0.0203 (95% CI 0.0169 to 0.0240); upgraded 0.8803 against launch 1 0.8600 | met |
+| 2 | Improvement claim: point estimate >= +0.02 and CI lower bound > 0 | +0.0203, lower bound 0.0169 | met (improvement claimed) |
+| 3a | Score confirmations <= 2 per 1,000 benign payments, both systems | launch 1 0.1521, upgraded 0.4562 | met |
+| 3b | Total confirmations <= 2 per 1,000 benign payments, both systems (PRD) | launch 1 2.4331, upgraded 4.5620 | **missed** |
+| 4 | p99 latency under 50 ms with the upgrades on | 1.2009 ms (volatile) | met |
+| 5 | False-block rate <= 0.001 for the upgraded system | 0.0000 (0 of 5,000) | met |
+
+Overall: missed. The three fixes turn X6's regression into a measured improvement in catch rate, but total friction
+breaks the PRD constraint: the rule floor alone asks for 4.1058 confirmations per 1,000 benign payments with the upgrades
+on (launch 1: 2.2810), so even launch 1 is over the limit on E3. With the upgrades on, 12 X2/X3 tests also fail on
+behaviour. By the pre-registered rule the upgrades stay off by default (`enable_upgrades_by_default` is false).

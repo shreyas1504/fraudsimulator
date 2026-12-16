@@ -42,7 +42,7 @@ Same simulator and attack families as launch 1, so the improvement is relative t
 
 ## Result
 Measured by `experiments/x6_upgrades.py` (seed 42) on the evaluation split E2, used once, with every choice made on C2:
-`results/agentguard/x6_upgrades.json`. The result file sits on claude-a's branch `agent/claude-a/x6-upgrades` until that task merges.
+`results/agentguard/x6_upgrades.json`.
 
 | # | Criterion | Measured | Verdict |
 | --- | --- | --- | --- |

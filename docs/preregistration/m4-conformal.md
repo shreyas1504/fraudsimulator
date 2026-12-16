@@ -38,4 +38,15 @@ A fixed score threshold set to the empirical (1-alpha) quantile on the full legi
 The guarantee needs exchangeability between calibration and test rows; real transaction streams are not exchangeable over time, which is exactly what the drift demonstration shows. The guarantee is marginal, not conditional on any subgroup.
 
 ## Result
-pending
+Measured by `experiments/m04_conformal.py` (1,000 splits, seeds 3000 to 3999). Simulator:
+`results/lab/m4_conformal.json`. ULB and PaySim: `results/lab/m4_conformal_real.json`.
+
+| # | Criterion | Simulator | ULB | PaySim |
+| --- | --- | --- | --- | --- |
+| 1 | Mean false-alert rate <= alpha + 2 SE, each alpha | met: 0.0100 / 0.0499 / 0.1000 at alpha 0.01 / 0.05 / 0.10 | met | met |
+| 2 | >= 90% of splits within alpha + 3 binomial SD, each alpha | met | met | met |
+| 3 | At delta = 2.0 the rate is >= 2x alpha for alpha = 0.05 | met: 0.4441 (8.9x) | met: 0.6044 (12.1x) | met: 1.0000 (20x) |
+
+Overall: met. The conformal threshold holds its false-alert budget on all three datasets, and a 2-standard-deviation
+shift of legitimate scores breaks it by a wide margin, as pre-registered. In time order on the simulator (calibrate on
+the validation period, test later) the rate at alpha 0.05 was 0.0539, a modest overshoot from the simulator's drift.
