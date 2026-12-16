@@ -3,9 +3,11 @@
   "branch": "agent/cursor/m7-app",
   "claimed_at": 1797393917.914504,
   "claims": 1,
-  "gate_attempts": 0,
+  "done_at": 1797394871.3571358,
+  "gate_attempts": 1,
+  "gate_sha": "9fea922ec516071338a2f3aa8cfb0469122a0a14",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "m7-app",
-  "updated_at": 1797393917.914519
+  "updated_at": 1797394871.357176
 }
