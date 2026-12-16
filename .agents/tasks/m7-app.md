@@ -15,7 +15,9 @@ Assemble Results overview, Leaky vs Honest, Leaderboard, Decision Lab, Queue Sim
 ## Files allowed
 Task focus:
 - app/**
+- app/pages/lab_*.py (integrator override of the B glob: no claude-b task builds them)
 - docs/deploy.md
+- .agents/DECISIONS_NEEDED.md
 
 Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch `agent/cursor/m7-app`):
 - Makefile, pyproject.toml, .github/**, .pre-commit-config.yaml, README.md, LICENSE*
@@ -26,8 +28,10 @@ Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch
 
 ## Acceptance tests
 Write these FIRST (failing), then build. Tests live in `tests/root/m7_app`.
-1. AppTest smoke test for every page.
-2. The deployed URL loads without an upload (manual step logged to DECISIONS_NEEDED).
+1. AppTest smoke test for every page, with the committed results and with an empty results folder.
+2. Each lab page shows its numbers straight from results/lab/*.json (a changed file changes the page) with provenance; no hard-coded numbers.
+3. The Decision Lab recomputes the cheapest action from the M4 cost functions when the costs change.
+4. The deployed URL loads without an upload: no page asks for a file, deploy files for Streamlit Community Cloud and a Hugging Face Space exist (manual step logged to DECISIONS_NEEDED).
 
 ## Pre-registration
 Not required.
@@ -53,7 +57,13 @@ Not required.
   ],
   "regression": [
     "tests/root"
-  ]
+  ],
+  "coverage": {
+    "paths": [
+      "app/shell/lab.py"
+    ],
+    "min": 80
+  }
 }
 ```
 

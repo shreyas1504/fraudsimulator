@@ -194,3 +194,16 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   vs offline). `make serve`, `make serve-reproduce` (now part of `make reproduce`).
 - docker-compose.yml: redis:7.2-alpine + api (api/Dockerfile). Built and smoke-tested locally with Docker; the bench against
   that Redis also had 0 mismatches (not committed; the committed numbers are fakeredis, stated in limitations).
+
+## m7-app
+- Five lab pages under the integrator override of claude-b's `app/pages/lab_*` glob (no B task builds them):
+  results overview (criteria passed per file), leaky vs honest (M1 + ablation + figure), leaderboard (every dataset in
+  every m3 file, rows from metric names), decision lab (cost inputs -> exact step-up/decline cut-offs via M4's
+  `expected_costs`/`cheapest`, plus the measured policy table), queue simulator (gain vs FIFO by utilisation, staffing curve).
+  Helpers in `app/shell/lab.py` (no Streamlit, no hard-coded numbers). Every page also renders with no results.
+- Loader fix: seven committed JSONs under results/ are experiment artifacts (`x6_upgrades/`, `x6b_upgrades_e3/`,
+  `m6_memos/`, the bench manifest), not envelopes, and showed as red "Could not read" errors on Home. `is_artifact` skips
+  files in a folder named after a sibling results file and `*manifest.json`; a broken file is still reported.
+- Deploy: `docs/deploy.md`, `app/requirements.txt` (Streamlit Community Cloud), `app/Dockerfile` (HF Docker Space, 7860;
+  built and served locally), `.dockerignore`. The hosted URL needs the owner's account: D-12.
+- Note: docs/ numbers go through gen_readme's provenance check, so no version numbers in docs/deploy.md.
