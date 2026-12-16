@@ -1,0 +1,94 @@
+{
+  "created_at": 1797393260.894031,
+  "data_kind": "simulated",
+  "experiment": "m7_serving_latency",
+  "limitations": [
+    "Latency is measured in-process through FastAPI's TestClient: it includes request validation, the Redis feature lookup and update, the model and the policy, but no network hop between client and API.",
+    "With REDIS_URL unset the store is fakeredis, so feature-lookup latency understates a networked Redis; set REDIS_URL to measure against Redis 7.2 (docker-compose.yml).",
+    "Simulated data only; labels are the simulator's ground truth with no chargeback delay.",
+    "One machine and one seed; the latency numbers are volatile and not part of the results hash."
+  ],
+  "metrics": {
+    "actions": {
+      "value": {
+        "approve": 6205,
+        "decline": 11,
+        "step_up": 415
+      }
+    },
+    "cards": {
+      "value": 371
+    },
+    "feature_lookup_latency_p50_ms": {
+      "unit": "ms",
+      "value": 0.163,
+      "volatile": true
+    },
+    "feature_lookup_latency_p99_ms": {
+      "unit": "ms",
+      "value": 0.4,
+      "volatile": true
+    },
+    "feature_mismatches": {
+      "baseline": "offline DuckDB features",
+      "n": 6631,
+      "value": 0
+    },
+    "latency_p50_ms": {
+      "unit": "ms",
+      "value": 1.272,
+      "volatile": true
+    },
+    "latency_p99_ms": {
+      "unit": "ms",
+      "value": 2.779,
+      "volatile": true
+    },
+    "model_version": {
+      "value": "m7-logistic-dd4e3e7ef4d7"
+    },
+    "online_backend": {
+      "value": "fakeredis"
+    },
+    "requests": {
+      "unit": "requests",
+      "value": 6631
+    },
+    "test_events": {
+      "value": 42028
+    },
+    "test_fraud": {
+      "value": 365
+    },
+    "test_mean_probability": {
+      "value": 0.010803
+    },
+    "test_period_outcomes": {
+      "value": {
+        "fraud_approve": 10,
+        "fraud_decline": 11,
+        "fraud_step_up": 3,
+        "legit_approve": 1871,
+        "legit_step_up": 127
+      }
+    },
+    "test_pr_auc": {
+      "value": 0.569422
+    },
+    "test_roc_auc": {
+      "value": 0.923701
+    }
+  },
+  "preregistration": null,
+  "provenance": {
+    "config_hash": "be4282797087e8181b4caa33a5459e75249af7a90fbced810e274cb9ab6117cd",
+    "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_dirty": false,
+    "git_sha": "9befc0d1e6f6f44b2858629d8b540d789ae7d2d6",
+    "python": "3.13.1",
+    "runtime_seconds": 12.879,
+    "seed": 42
+  },
+  "schema_version": "1.0",
+  "task": "m7-serving"
+}
