@@ -182,3 +182,15 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   refusal (README.md is outside b1's paths and is now accepted, which test_resolve_reqs_6 covers).
 - D-3 and D-7 closed. setup_github.sh: auto-merge off, no required PRs (it would refuse the queue's push), no force-push or
   deletion of main. doctor-reproduce limit 150 min (passed in 107 min), per REQ-A-2.
+
+## m7-serving
+- `api/`: FastAPI `/score` (payment_attempt in, validated against the shared schema; 422 off-schema or no card_id, 409 too
+  late) -> Redis online features (`OnlineFeatureStore`, namespace `serve`) -> committed logistic model `api/model.json` ->
+  M4 `ThreeWayPolicy` (configs/lab/costs.yaml). Response: schema-valid `decision`, the six model inputs, model_version, timing.
+  `/health` pings Redis. `REDIS_URL` picks the store; unset = in-process fakeredis.
+- Model: time split 70/30 on the seed-42 card stream, offline DuckDB features (M2 parity), no class weights so the
+  expected-cost policy gets base-rate probabilities. `python -m api.bench --seed 42` refits (byte-identical model.json),
+  replays every 20th card through /score and writes results/serving/m7_serving.json (p50/p99 volatile; features 0 mismatches
+  vs offline). `make serve`, `make serve-reproduce` (now part of `make reproduce`).
+- docker-compose.yml: redis:7.2-alpine + api (api/Dockerfile). Built and smoke-tested locally with Docker; the bench against
+  that Redis also had 0 mismatches (not committed; the committed numbers are fakeredis, stated in limitations).

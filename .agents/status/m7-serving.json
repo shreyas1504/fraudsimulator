@@ -3,9 +3,11 @@
   "branch": "agent/cursor/m7-serving",
   "claimed_at": 1797392710.455489,
   "claims": 1,
-  "gate_attempts": 0,
+  "done_at": 1797393533.518071,
+  "gate_attempts": 1,
+  "gate_sha": "1580916bad2f9e042b7a6af2c3a3dbb4715fea16",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "m7-serving",
-  "updated_at": 1797392710.455503
+  "updated_at": 1797393533.518107
 }

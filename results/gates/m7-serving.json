@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "task": "m7-serving",
+  "passed": true,
+  "sha": "1580916bad2f9e042b7a6af2c3a3dbb4715fea16",
+  "branch": "agent/cursor/m7-serving",
+  "finished_at": 1797393513.847899,
+  "duration_seconds": 241.3,
+  "attempt": 2,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "origin/main",
+        "--branch",
+        "agent/cursor/m7-serving"
+      ],
+      "returncode": 0,
+      "seconds": 0.24,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 15, need >= 6"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root/m7_serving",
+        "--cov=api",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 22.59,
+      "tail": [
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name           Stmts   Miss Branch BrPart  Cover   Missing",
+        "----------------------------------------------------------",
+        "api/app.py        62      1      8      1    97%   105",
+        "api/bench.py      72     12     10      3    82%   62, 82, 135-147, 151",
+        "----------------------------------------------------------",
+        "TOTAL            204     13     18      4    92%",
+        "",
+        "3 files skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 92.34%",
+        "15 passed, 1 warning in 22.10s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 191.58,
+      "tail": [
+        "........................................................................ [ 13%]",
+        "........................................................................ [ 26%]",
+        "........................................................................ [ 39%]",
+        "........................................................................ [ 52%]",
+        "........................................................................ [ 66%]",
+        "........................................................................ [ 79%]",
+        "........................................................................ [ 92%]",
+        "........................................                                 [100%]",
+        "=============================== warnings summary ===============================",
+        ".venv/lib/python3.13/site-packages/fastapi/testclient.py:1",
+        "  /Users/shreyas/Desktop/fraudsimulator/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "    from starlette.testclient import TestClient as TestClient  # noqa",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "544 passed, 1 warning in 190.97s (0:03:10)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": [
+        "56 files already formatted"
+      ]
+    },
+    {
+      "name": "results-clean-commit",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_results.py",
+        "--require-clean",
+        "results/serving/m7_serving.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.08,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python -m api.bench --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 13.11,
+      "tail": [
+        "m7-serving: 6631 requests, p50 1.281 ms, p99 2.389 ms, feature mismatches 0 -> /Users/shreyas/Desktop/fraudsimulator/results/serving/m7_serving.json",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "  from starlette.testclient import TestClient as TestClient  # noqa"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python -m api.bench --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 12.57,
+      "tail": [
+        "m7-serving: 6631 requests, p50 1.267 ms, p99 2.336 ms, feature mismatches 0 -> /Users/shreyas/Desktop/fraudsimulator/results/serving/m7_serving.json",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "  from starlette.testclient import TestClient as TestClient  # noqa"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['43571806e5903c8b294b9116d1905bcf9256d0767b7bb2a034d3f0590e86ac85']",
+        "run2=['43571806e5903c8b294b9116d1905bcf9256d0767b7bb2a034d3f0590e86ac85']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/serving/m7_serving.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.06,
+      "tail": []
+    }
+  ]
+}
