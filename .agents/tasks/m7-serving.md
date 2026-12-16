@@ -14,6 +14,8 @@ FastAPI service using Redis online features, docker-compose (valkey or redis 7.2
 Task focus:
 - api/**
 - docker-compose.yml
+- Makefile
+- results/serving/m7_serving.json
 
 Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch `agent/cursor/m7-serving`):
 - Makefile, pyproject.toml, .github/**, .pre-commit-config.yaml, README.md, LICENSE*
@@ -24,8 +26,9 @@ Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch
 
 ## Acceptance tests
 Write these FIRST (failing), then build. Tests live in `tests/root/m7_serving`.
-1. API contract tests (schema in, schema out).
-2. Latency benchmark recorded in results JSON.
+1. API contract tests (schema in, schema out): /score accepts a payment_attempt event (the shared schema) and returns a decision with action, probability, expected costs, features and a reason trace; invalid events get 422.
+2. Features come from the Redis online store (the M2 definitions); scoring a card's second payment sees the first.
+3. Latency benchmark recorded in results JSON: p50 and p99 including the feature lookup (volatile), with deterministic model and decision metrics, reproducible by seed.
 
 ## Pre-registration
 Not required.
@@ -33,7 +36,8 @@ Not required.
 ## ADRs (drafts go to `.agents/handoff/drafts/cursor/`)
 - none for this task
 
-## Results files (none)
+## Results files
+- `results/serving/m7_serving.json` (contracts results envelope, with provenance; produced by `python -m api.bench --seed 42`)
 
 ## Gate (`make gate TASK=m7-serving`)
 ```json
@@ -57,7 +61,11 @@ Not required.
       "api"
     ],
     "min": 80
-  }
+  },
+  "results": [
+    "results/serving/m7_serving.json"
+  ],
+  "reproduce": "{python} -m api.bench --seed 42"
 }
 ```
 

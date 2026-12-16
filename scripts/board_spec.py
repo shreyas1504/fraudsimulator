@@ -1268,14 +1268,17 @@ task(
     launch=4,
     depends_on=["m2-features-parity", "m4-decision"],
     goal="FastAPI service using Redis online features, docker-compose (valkey or redis 7.2 image), latency benchmark p50/p99 including feature lookup.",
-    files=["api/**", "docker-compose.yml"],
+    files=["api/**", "docker-compose.yml", "Makefile", "results/serving/m7_serving.json"],
     acceptance=[
-        "API contract tests (schema in, schema out).",
-        "Latency benchmark recorded in results JSON.",
+        "API contract tests (schema in, schema out): /score accepts a payment_attempt event (the shared schema) and returns a decision with action, probability, expected costs, features and a reason trace; invalid events get 422.",
+        "Features come from the Redis online store (the M2 definitions); scoring a card's second payment sees the first.",
+        "Latency benchmark recorded in results JSON: p50 and p99 including the feature lookup (volatile), with deterministic model and decision metrics, reproducible by seed.",
     ],
     gate_tests=["tests/root/m7_serving"],
     min_tests=6,
     cov=["api"],
+    results=["results/serving/m7_serving.json"],
+    reproduce="{python} -m api.bench --seed 42",
 )
 task(
     id="m7-app",

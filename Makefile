@@ -9,13 +9,14 @@ TASK ?=
 unexport TASK
 
 .DEFAULT_GOAL := help
-.PHONY: help setup setup-lab setup-app app bench-release test test-root lint fmt gate reproduce readme readme-check doctor clean hooks
+.PHONY: help setup setup-lab setup-app app serve serve-reproduce bench-release test test-root lint fmt gate reproduce readme readme-check doctor clean hooks
 
 help:
 	@echo "setup        create .venv, install dev + product extras and the git hooks"
 	@echo "setup-lab    additionally install the lab extras (claude-b, integrator)"
 	@echo "setup-app    additionally install the app extras (integrator)"
 	@echo "app          run the Streamlit app (home page + Agent Checkout Arena)"
+	@echo "serve        run the scoring API (uvicorn api.app:app; REDIS_URL selects Redis)"
 	@echo "bench-release package and verify AgentPay-Bench v1.0 into dist/"
 	@echo "test         run every test (root + product + lab)"
 	@echo "lint         ruff check + ruff format --check"
@@ -42,6 +43,12 @@ setup-app:
 
 app:
 	$(PY) -m streamlit run app/Home.py
+
+serve:
+	$(PY) -m uvicorn api.app:app --port 8000
+
+serve-reproduce:
+	$(PY) -m api.bench --seed 42
 
 bench-release:
 	$(PY) scripts/package_bench.py build --out dist/agentpay-bench
@@ -76,7 +83,7 @@ readme:
 readme-check:
 	$(PY) scripts/gen_readme.py --check
 
-reproduce: doctor product-reproduce lab-reproduce readme
+reproduce: doctor product-reproduce lab-reproduce serve-reproduce readme
 	@echo "reproduce: done"
 
 clean:
