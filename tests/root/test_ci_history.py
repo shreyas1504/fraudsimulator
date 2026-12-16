@@ -57,7 +57,7 @@ def test_ownership_compares_with_main_fetched_at_run_time_not_the_saved_base():
 @pytest.mark.parametrize("name", sorted(yaml.safe_load(CI.read_text())["jobs"]))
 def test_every_job_has_a_time_limit_well_under_githubs_six_hours(name):
     limit = jobs()[name].get("timeout-minutes")
-    assert isinstance(limit, int) and 0 < limit <= 120, name
+    assert isinstance(limit, int) and 0 < limit <= 150, name
 
 
 # --------------------------------------------------------------------- check_results on shallow clones

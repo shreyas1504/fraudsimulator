@@ -22,7 +22,7 @@ Options: (a) keep Apache Kafka (recommended, default in the task card); (b) allo
 documented exception to `scripts/doctor.py`. Also: Redis server images above 7.2 are non-free; `doctor` allows only
 `redis:<=7.2` and `valkey/valkey`.
 
-## D-3 Pin the Kaggle dataset checksums  (from: cursor, status: open)
+## D-3 Pin the Kaggle dataset checksums  (from: cursor, status: closed: both sha256 pinned in data/manifest.json, eab2eff (owner, 2026-12-15))
 ULB creditcard and PaySim need a Kaggle login (free) and are not redistributable, so no agent can download them and no
 credentials are used anywhere. Download both by hand, then: `python scripts/download_data.py pin ulb paysim` and commit
 `data/manifest.json`. Until then M1/M3 run on the labelled synthetic stand-in in CI and the real-data parts skip with a message.
@@ -39,7 +39,7 @@ throwaway VM without access to your home directory or credentials (plan: "Making
 ## D-6 Branch protection / auto-merge result  (from: cursor, status: open)
 See the end of the P0b report in `.agents/handoff/cursor.md` for what was configured on GitHub and what, if anything, you must do by hand.
 
-## D-7 GitHub push needs the `workflow` scope; running in local merge-queue mode  (from: cursor, status: open)
+## D-7 GitHub push needs the `workflow` scope; running in local merge-queue mode  (from: cursor, status: closed: token has the workflow scope and origin/main == main since c0700a4 (2026-12-15))
 Nothing has been pushed: `origin/main` is still the initial commit. The token cannot push `.github/workflows/ci.yml`,
 and `gh` in the agent sandbox cannot read your keyring token. Everything works locally meanwhile: finished task branches
 are merged into local `main` by `scripts/merge_queue.py`, which re-checks ownership, the gate evidence, and re-runs the
@@ -50,6 +50,9 @@ gate in a clean worktree. To go online, once, from your own terminal:
 
 Until then the CI file exists in the tree but never runs, so the independent check is the merge queue. After the push, PRs
 auto-merge on GitHub and `merge_queue.py` can be stopped. This also resolves D-6 (branch protection is applied by `setup_github.sh`).
+Closed 2026-12-15: main is pushed and GitHub's main equals local main. The plan has changed since this was written:
+only the merge queue merges (REQ-13), so PRs do not auto-merge and the queue keeps running and pushes main after each
+merge. `setup_github.sh` now turns auto-merge off and only protects main against force-push and deletion.
 
 ## D-8 macOS needs libomp for LightGBM  (from: cursor, status: answered)
 `make setup-lab` installs LightGBM, which loads `libomp` at import time and fails on a Mac without it

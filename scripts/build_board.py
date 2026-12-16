@@ -99,6 +99,7 @@ def compile_tasks() -> list[dict]:
             "resolve-reqs-5",
             "parallel-safe-workflow",
             "ci-full-history",
+            "resolve-reqs-6",
             "m7-serving",
             "m7-app",
             "launch2-gate",

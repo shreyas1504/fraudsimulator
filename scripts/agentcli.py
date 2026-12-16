@@ -156,17 +156,30 @@ def gate_record_problems(task_id: str, root: Path) -> list[str]:
     return problems
 
 
-def currency_problems(root: Path) -> list[str]:
-    """Ready to merge means main is an ancestor of the branch tip (docs/PLAN.md, "Working in parallel")."""
+def currency_problems(root: Path, task: dict | None = None) -> list[str]:
+    """Ready to merge means main is an ancestor of the branch tip (docs/PLAN.md, "Working in parallel"),
+    or main's newer commits leave the task's paths alone and the branch merges cleanly (REQ-15)."""
     ref = al.main_ref(root)
     ok = subprocess.run(
         ["git", "merge-base", "--is-ancestor", ref, "HEAD"], cwd=root, capture_output=True
     )
     if ok.returncode == 0:
         return []
+    why = (
+        al.main_moved_elsewhere(task, al.load_board(root), ref, root=root)
+        if task
+        else ["no task given"]
+    )
+    if not why:
+        _log(
+            f"agent_done: main ({ref}) moved, but not in this task's paths and the merge is clean; "
+            "the merge queue re-runs the gate on the merged result"
+        )
+        return []
     return [
-        f"the branch is not up to date with main ({ref}): run `scripts/agent_sync`, re-run "
-        "`make gate`, then agent_done"
+        f"the branch is not up to date with main ({ref}) and the gate cannot stand: "
+        + "; ".join(why)
+        + ". Run `scripts/agent_sync`, re-run `make gate`, then agent_done"
     ]
 
 
@@ -186,7 +199,7 @@ def cmd_done(task_id: str, root: Path | None = None, push: bool | None = None) -
     if task is None:
         raise AgentError(f"unknown task '{task_id}'")
     _check_role(task["owner"])
-    problems = currency_problems(r) + gate_record_problems(task_id, r)
+    problems = currency_problems(r, task) + gate_record_problems(task_id, r)
     h = _handoff_problem(task_id, task["owner"], r)
     if h:
         problems.append(h)

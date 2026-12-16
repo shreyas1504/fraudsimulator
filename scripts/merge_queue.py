@@ -6,8 +6,12 @@ Merges finished task branches into local `main` after verifying, independently o
   2. the task status at the branch tip is `done` (or `blocked` for `<task>-blocked` branches)
   3. every changed file is inside that worker's ownership (computed against main's board)
   4. results/gates/<task>.json passes and matches the tip (only bookkeeping changed since)
-  5. unless --no-rerun: the gate is re-run in a clean detached worktree (what CI would do)
-  6. the merge is conflict-free (git merge-tree); main moves by compare-and-swap
+  5. the merge is conflict-free (git merge-tree); the merge commit is built before anything runs
+  6. unless --no-rerun: the gate is re-run on that merge commit in a clean detached worktree, so a
+     branch that is behind main is tested together with main (REQ-15). With --no-rerun, a branch
+     behind main is accepted only if main's newer commits leave the task's paths alone
+  7. main moves to exactly that commit by compare-and-swap; if main moved meanwhile, the branch
+     waits for the next pass (and is checked again against the new main)
 Rejections are logged to .agents/logs/merge_queue.log and printed; nothing is ever force-pushed.
 
   scripts/merge_queue.py --once            one pass (the integrator runs this each loop)
@@ -139,10 +143,11 @@ def link_local_data(root: Path, wt: Path) -> None:
         target.symlink_to(raw.resolve(), target_is_directory=True)
 
 
-def rerun_gate(root: Path, branch: str, task: str, main: str) -> str | None:
+def rerun_gate(root: Path, commit: str, branch: str, task: str, main: str) -> str | None:
+    """Run the task's gate on ``commit`` (the prepared merge) in a clean detached worktree."""
     tmp = Path(tempfile.mkdtemp(prefix="mq-"))
     try:
-        al.git("worktree", "add", "--detach", str(tmp / "wt"), branch, root=root)
+        al.git("worktree", "add", "--detach", str(tmp / "wt"), commit, root=root)
         wt = tmp / "wt"
         link_local_data(root, wt)
         r = subprocess.run(
@@ -165,34 +170,37 @@ def rerun_gate(root: Path, branch: str, task: str, main: str) -> str | None:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def merge_branch(root: Path, branch: str, main: str) -> str | None:
-    """Merge via plumbing. Returns an error string or None."""
+def prepare_merge(root: Path, branch: str, main_sha: str) -> tuple[str | None, str | None]:
+    """Build (but do not land) the merge commit of ``branch`` into ``main_sha``: (commit, error)."""
     r = subprocess.run(
-        ["git", "merge-tree", "--write-tree", main, branch],
+        ["git", "merge-tree", "--write-tree", main_sha, branch],
         cwd=root,
         capture_output=True,
         text=True,
     )
     if r.returncode != 0:
-        return "merge conflict (rebase onto main with scripts/agent_sync)"
+        return None, "merge conflict (bring the branch up to date with scripts/agent_sync)"
     tree = r.stdout.strip().splitlines()[0]
-    old = al.git("rev-parse", main, root=root)
-    new = al.git(
+    commit = al.git(
         "commit-tree",
         tree,
         "-p",
-        old,
+        main_sha,
         "-p",
         branch,
         "-m",
         f"Merge {branch} (verified by merge_queue)",
         root=root,
     )
-    ref = "refs/heads/main"
-    r2 = subprocess.run(
-        ["git", "update-ref", ref, new, old], cwd=root, capture_output=True, text=True
+    return commit, None
+
+
+def land(root: Path, commit: str, main_sha: str) -> bool:
+    """Move main to ``commit`` only if main is still ``main_sha`` (compare-and-swap)."""
+    r = subprocess.run(
+        ["git", "update-ref", "refs/heads/main", commit, main_sha], cwd=root, capture_output=True
     )
-    return None if r2.returncode == 0 else f"main moved concurrently: {r2.stderr.strip()}"
+    return r.returncode == 0
 
 
 def push_main(root: Path) -> str | None:
@@ -233,7 +241,9 @@ def one_pass(
         root=root,
     ).splitlines()
     for branch in refs:
-        main = "main"
+        main = al.git(
+            "rev-parse", "main", root=root
+        )  # the exact main this branch is checked against
         if is_ancestor(root, branch, main):
             continue
         task, _worker, problems = verify(root, branch, main, integrator_board)
@@ -243,31 +253,41 @@ def one_pass(
         if len(problems) == 1 and problems[0].startswith("in progress"):
             out["skipped"].append(branch)  # still in progress
             continue
+        commit = None
+        if not problems:
+            commit, err = prepare_merge(root, branch, main)
+            if err:
+                problems.append(err)
+        if not problems and not rerun and not is_ancestor(root, main, branch):
+            board = json.loads(show(root, main, ".agents/board.json") or "{}")
+            t = al.tasks_by_id(board).get(task) if board else None
+            if t is None and integrator_board:
+                board = json.loads(show(root, branch, ".agents/board.json") or "{}")
+                t = al.tasks_by_id(board).get(task) if board else None
+            if t is not None:
+                problems += al.main_moved_elsewhere(t, board, main, branch, root=root)
         if not problems and rerun:
             gate_task = al.parse_branch(branch)[1]
-            err = rerun_gate(root, branch, gate_task, main)
+            err = rerun_gate(root, commit, branch, gate_task, main)
             if err:
-                problems.append("independent gate re-run failed:\n" + err)
+                problems.append("independent gate re-run on the merge failed:\n" + err)
         if problems:
             log(root, f"REJECT {branch}: " + "; ".join(problems))
             out["rejected"].append(branch)
             continue
-        err = merge_branch(root, branch, main)
-        if err:
-            log(root, f"REJECT {branch}: {err}")
-            out["rejected"].append(branch)
-        else:
-            log(
-                root, f"MERGED {branch} -> main ({al.git('rev-parse', '--short', main, root=root)})"
-            )
-            out["merged"].append(branch)
-            if push:
-                perr = push_main(root)
-                if perr:
-                    log(
-                        root,
-                        f"main not pushed ({perr}); GitHub checks are informational until it is",
-                    )
+        if not land(root, commit, main):
+            log(root, f"WAIT {branch}: main moved during the check; it is checked again next pass")
+            out["skipped"].append(branch)
+            continue
+        log(root, f"MERGED {branch} -> main ({commit[:7]})")
+        out["merged"].append(branch)
+        if push:
+            perr = push_main(root)
+            if perr:
+                log(
+                    root,
+                    f"main not pushed ({perr}); GitHub checks are informational until it is",
+                )
     return out
 
 

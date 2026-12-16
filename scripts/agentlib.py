@@ -222,6 +222,45 @@ def changed_since(sha: str, root: Path | None = None) -> list[str]:
     return [line for line in out.splitlines() if line]
 
 
+def task_paths(task: dict[str, Any], board: dict[str, Any]) -> list[str]:
+    """What a task's gate depends on directly: the card's files plus everything its owner owns."""
+    return [*task.get("files", []), *board["ownership"].get(task["owner"], [])]
+
+
+def main_moved_elsewhere(
+    task: dict[str, Any],
+    board: dict[str, Any],
+    ref: str,
+    tip: str = "HEAD",
+    root: Path | None = None,
+) -> list[str]:
+    """Why a gate run before ``ref`` moved cannot stand for ``tip`` (empty: it can, see REQ-15).
+
+    It can when the merge is clean and none of ``ref``'s new commits (since the merge base) touch a
+    non-bookkeeping file in the task's paths. The merge queue still re-runs the gate on the merge."""
+    r = root or ROOT
+    base = git("merge-base", ref, tip, root=r)
+    moved = non_bookkeeping(
+        [
+            f
+            for f in git(
+                "diff", "--name-only", "--no-renames", f"{base}..{ref}", root=r
+            ).splitlines()
+            if f
+        ]
+    )
+    problems = []
+    touched = [f for f in moved if matches(f, task_paths(task, board))]
+    if touched:
+        problems.append(f"main changed the task's own paths since the branch point: {touched[:5]}")
+    clean = subprocess.run(
+        ["git", "merge-tree", "--write-tree", ref, tip], cwd=r, capture_output=True, text=True
+    )
+    if clean.returncode != 0:
+        problems.append("the branch does not merge cleanly into main")
+    return problems
+
+
 # ----------------------------------------------------------------------------- tasks
 
 
