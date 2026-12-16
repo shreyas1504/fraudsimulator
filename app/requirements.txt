@@ -1,0 +1,4 @@
+# Streamlit Community Cloud installs this file (it sits next to the entry point app/Home.py).
+# The app needs the product package (firewall, simulator), the shared contracts and the app extras;
+# every number it shows is read from the committed results/ folder, so nothing is downloaded.
+-e .[product,app]

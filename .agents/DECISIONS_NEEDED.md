@@ -93,3 +93,10 @@ wider (stated in `results/lab/m6_redteam.json` limitations). Results: criteria 1
 Q=1000) misses at 0.240; 4 (retraining) misses (reduction 0.034, PR-AUC loss 0.027).
 Options: 1. accept n = 267 as the reported deviation (no rerun); 2. amend the pre-registration to a longer simulation
 for M6 only (the model would no longer be the exact M3 winner fit), then I rerun.
+
+## D-12 Deploy the Streamlit app to a free host  (from: cursor, status: open)
+The app is ready to deploy with no upload, no secrets and no backend (m7-app): `docs/deploy.md` has the steps for
+Streamlit Community Cloud (main file `app/Home.py`, installs `app/requirements.txt`) and for a Hugging Face Docker
+Space (`app/Dockerfile`, port 7860). Creating the hosted app needs your account, so I cannot do it.
+Options: 1. Streamlit Community Cloud (simplest); 2. Hugging Face Space; 3. both. Once it loads, put the URL here and
+I will check that every page renders with the banner and no "Could not read" errors, and link it from the README.

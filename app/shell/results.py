@@ -32,6 +32,17 @@ class LoadedResults:
     problems: list[tuple[Path, str]] = field(default_factory=list)
 
 
+def is_artifact(base: Path, rel: Path) -> bool:
+    """Experiment artifacts that live beside results without being envelopes: anything in a folder
+    named after a sibling results file (``x6_upgrades/`` next to ``x6_upgrades.json``) and
+    manifests (``manifest.json``, ``*_manifest.json``)."""
+    if rel.name == "manifest.json" or rel.name.endswith("_manifest.json"):
+        return True
+    return any(
+        (base / parent).with_suffix(".json").is_file() for parent in rel.parents if parent.name
+    )
+
+
 def load_results(directory: Path | None = None) -> LoadedResults:
     base = directory or results_dir()
     out = LoadedResults()
@@ -39,7 +50,7 @@ def load_results(directory: Path | None = None) -> LoadedResults:
         return out
     for path in sorted(base.rglob("*.json")):
         rel = path.relative_to(base)
-        if rel.parts[0] in SKIP_DIRS:
+        if rel.parts[0] in SKIP_DIRS or is_artifact(base, rel):
             continue
         try:
             env = json.loads(path.read_text())

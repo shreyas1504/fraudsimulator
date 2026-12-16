@@ -1287,13 +1287,21 @@ task(
     launch=4,
     depends_on=["app-shell", "m3-leaderboard", "m4-decision", "m5-queue"],
     goal="Assemble Results overview, Leaky vs Honest, Leaderboard, Decision Lab, Queue Simulator pages (page code from claude-b under app/pages/lab_*; integrate and smoke-test), Streamlit Community Cloud and Hugging Face Space deploy docs.",
-    files=["app/**", "docs/deploy.md"],
+    files=[
+        "app/**",
+        "app/pages/lab_*.py (integrator override of the B glob: no claude-b task builds them)",
+        "docs/deploy.md",
+        ".agents/DECISIONS_NEEDED.md",
+    ],
     acceptance=[
-        "AppTest smoke test for every page.",
-        "The deployed URL loads without an upload (manual step logged to DECISIONS_NEEDED).",
+        "AppTest smoke test for every page, with the committed results and with an empty results folder.",
+        "Each lab page shows its numbers straight from results/lab/*.json (a changed file changes the page) with provenance; no hard-coded numbers.",
+        "The Decision Lab recomputes the cheapest action from the M4 cost functions when the costs change.",
+        "The deployed URL loads without an upload: no page asks for a file, deploy files for Streamlit Community Cloud and a Hugging Face Space exist (manual step logged to DECISIONS_NEEDED).",
     ],
     gate_tests=["tests/root/m7_app"],
     min_tests=6,
+    cov=["app/shell/lab.py"],
 )
 task(
     id="launch2-gate",
