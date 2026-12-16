@@ -30,6 +30,12 @@ and `pending` means the experiment has not run yet. Targets were fixed before an
 | Adaptive attacker evasion rate at the largest budget, after hardening (X3) | 0.2857 | simulated | `results/agentguard/x3_adaptive.json` |
 <!-- headline-numbers:end -->
 
+Missed pre-registered targets are published, not dropped; each launch's notes list them (for example
+[`docs/launch/launch3.md`](docs/launch/launch3.md)). One the M5 pre-registration asks to state here: at utilisation 1.0,
+ordering analyst alerts by expected loss catches only 1.4% more fraud dollars than first-in-first-out, so in this
+simulation the ordering matters little until the queue is clearly overloaded
+([`docs/preregistration/m5-queue.md`](docs/preregistration/m5-queue.md)).
+
 - Product brief and pre-registered north star: [`docs/PRD.md`](docs/PRD.md)
 - Full build plan: [`docs/PLAN.md`](docs/PLAN.md)
 - Layout: `agentguard/` (the product), `fraudlab/` (the evidence base), `contracts/` (shared schemas)

@@ -40,6 +40,7 @@ VERDICT = re.compile(r"Overall:\s*(met|partly met|missed)\b", re.I)
 ADR_IDS = {
     1: ("000", "001", "002", "021", "022", "023", "024", "025", "026", "027", "028"),
     2: ("011", "012", "013", "014", "015", "016", "017", "018"),
+    3: ("003", "004", "005", "006", "007", "008", "009", "010"),
 }
 THRESHOLD_KEYS = ("preregistered_thresholds_met", "preregistered_criteria")
 

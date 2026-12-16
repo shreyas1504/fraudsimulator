@@ -40,4 +40,14 @@ No verifier (all memos accepted) and an exact-string matching verifier.
 No real LLM output is evaluated, so the embellishing writer is a simulation of hallucination, not a measurement of any model; claims are checked against a structured packet, not against the real world.
 
 ## Result
-pending
+Measured by `experiments/m06_memos.py` on the frozen memo sets: `results/lab/m6_memos.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Planted-claim catch rate = 1.000 (300 of 300) | 1.000 (Wilson CI 0.9874 to 1.0000), 0 missed in every category | met |
+| 2 | False-flag rate on grounded memos <= 0.02 | 0.000 (0 of 1,000) | met |
+| 3 | Ungrounded-claim rate after the verifier <= 0.01 on the embellishing writer | before 0.311, after 0.000 | met |
+| 4 | No API key: template writer, no network call | template writer; sockets-disabled test passes | met |
+
+Overall: met. The exact-string baseline also catches every planted claim but flags 99.5% of grounded memos, which is why
+the verifier parses claims instead of matching strings.

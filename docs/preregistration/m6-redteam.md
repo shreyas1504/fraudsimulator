@@ -41,4 +41,16 @@ Random perturbation within the same constraints and budget; the undefended model
 A search attacker on a simulator; a real adversary can change features this one cannot and can adapt to retraining. Evasion is measured against a fixed threshold.
 
 ## Result
-pending
+Measured by `experiments/m06_redteam.py` on all 267 fraudulent test transactions (deviation from 2,000 accepted in
+D-11): `results/lab/m6_redteam.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | The attacker never violates a constraint | 0 violations; property test passes | met |
+| 2 | Evasion non-decreasing in the budget | search attacker 0.1273 / 0.2172 / 0.2322 / 0.2397 at Q = 10 / 50 / 250 / 1000 | met |
+| 3 | Evasion at Q = 1000 against the undefended model >= 0.30 | 0.2397 (CI 0.1910 to 0.2921) | **missed** |
+| 4 | Retraining lowers evasion at Q = 1000 by >= 0.10 with clean PR-AUC loss <= 0.02 | reduction 0.0337 (CI -0.0075 to 0.0749); PR-AUC loss 0.0272 | **missed** |
+
+Overall: partly met. The attack is correct and monotone, but this constrained attacker turns fewer than a quarter of the
+frauds into misses, and adversarial retraining buys little robustness (its CI includes 0) at more clean PR-AUC than the
+pre-registered budget. Both misses are reported, not retuned; with n = 267 the intervals are wide.

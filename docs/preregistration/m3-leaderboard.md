@@ -43,7 +43,28 @@ Logistic regression is the baseline for every pairwise comparison. A prior-only 
 The simulator ranking says little about real fraud; ULB has few positives so intervals are wide; PaySim and ULB are public datasets with known artefacts; hyperparameter search is small and equal across models, which favours models that are robust at defaults.
 
 ## Result
-pending
+Measured by `experiments/m03_leaderboard.py` (seed 42). Simulator: `results/lab/m3_leaderboard.json`. Simulator, ULB
+and PaySim together (real files pinned in `data/manifest.json`, PaySim trained on the amendment A1 subsample):
+`results/lab/m3_leaderboard_real.json`.
+
+| # | Criterion | Simulator | ULB | PaySim |
+| --- | --- | --- | --- | --- |
+| 1 | Every model passes the detector contract | met | met | met |
+| 2 | Best boosted beats logistic regression by >= 0.02 PR-AUC at Holm p < 0.05 | met: XGBoost +0.1398, p 0.0200 | **missed**: XGBoost +0.0469, Holm p 1.0000 | met: LightGBM +0.2391, p 0.0200 |
+| 3 | Mean Kendall's tau >= 0.70 | met: 0.9970 (5th pct 1.0000) | met: 0.8210 (5th pct 0.5900) | met: 0.9209 (5th pct 0.8000) |
+| 4 | Isolation Forest has the lowest PR-AUC | met | met | met |
+| 5 | Bootstrap CI covers a known answer in >= 93 of 100 trials; Holm equals a hand example | met: 93 of 100; Holm example met | (global) | (global) |
+
+PR-AUC on test, best first. Simulator: XGBoost 0.8891, LightGBM 0.8781, random forest 0.8511, logistic regression
+0.7493, Isolation Forest 0.4562 (prior floor 0.0064). ULB: XGBoost 0.7917, random forest 0.7909, logistic regression
+0.7448, LightGBM 0.3905, Isolation Forest 0.0489. PaySim: random forest 1.0000, LightGBM 0.9998, XGBoost 0.9997, logistic
+regression 0.7607, Isolation Forest 0.0082.
+
+Overall: partly met. Every criterion holds on the simulator and PaySim; on ULB boosting's gap over logistic regression
+is not significant after Holm correction (75 test frauds), so no boosted-tree claim is made for ULB. The hypothesis that
+boosted trees rank above random forest holds on the simulator only: random forest is level with them on ULB and first on
+PaySim, where three models are within 0.0003 of a perfect score. X6 may use the leaderboard winner, because thresholds 2
+and 3 hold on the simulator.
 
 ## Amendments
 

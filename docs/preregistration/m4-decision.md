@@ -41,4 +41,21 @@ Best single threshold; approve-all; decline-all-above-threshold without a step-u
 Costs are assumptions, not measured business values; the step-up catch rate s is an assumption about human behaviour; simulator results do not transfer to real fraud rates.
 
 ## Result
-pending
+Measured by `experiments/m04_decision.py` (seed 42) with the M3 winner per dataset. Simulator:
+`results/lab/m4_decision.json`. ULB and PaySim: `results/lab/m4_decision_real.json`.
+
+| # | Criterion | Simulator | ULB | PaySim |
+| --- | --- | --- | --- | --- |
+| 1 | Chosen calibrator's reliability error <= 0.02 | met: isotonic, ECE 0.0007 | met: Platt, ECE 0.0002 | met: isotonic, ECE 0.0000 |
+| 2 | Never worse on validation; test saving > 0 with CI lower bound > 0 | met: 4,433 USD per 10k (CI 2,059 to 7,499) | **missed**: 170 USD per 10k (CI -47 to 607) | met: 100,240 USD per 10k (CI 19,981 to 207,580) |
+| 3 | Property tests of the costs and the policy | met (`tests/fraudlab/m4_decision/test_costs_and_policy.py`) | met | met |
+| 4 | Sensitivity grid reports every cell, CIs including 0 marked | met: 25 of 25 cells, none includes 0 | met | met |
+
+Simulator cost per 10,000 payments: approve-all 13,627 USD, best single threshold 6,306, three-way 1,873. The step-up arm
+adds 895 USD per 10k (CI 139 to 1,896) over the amount-aware two-way rule, at 205 step-ups per 10k.
+
+Overall: partly met. The three-way policy saves money with a CI above 0 on the simulator and PaySim; on ULB the saving
+is positive but its CI includes 0, which is reported as no demonstrated benefit on ULB. The calibration hypothesis was
+not borne out: on the simulator test split Platt had the lower Brier score (0.0015 against isotonic 0.0016), although
+cross-fitted validation chose isotonic and both are far inside the reliability bound. The saving shrinks as the step-up
+catch rate falls, as hypothesised. X6 may adopt the policy, because threshold 2 holds on the simulator.

@@ -10,6 +10,14 @@ result that does not exist. Numbers quoted here come from those results files.
 | [000](ADR-000-product-first-lab-second.md) | Ship the product first, the lab second, and hold the cut line | accepted |
 | [001](ADR-001-time-split.md) | Time-ordered split instead of a random split | accepted |
 | [002](ADR-002-metrics.md) | PR-AUC, recall at a fixed false-positive rate and cost, not accuracy or ROC-AUC | accepted |
+| [003](ADR-003-isotonic-vs-platt.md) | Choose between isotonic and Platt calibration by cross-fitted Brier score | accepted |
+| [004](ADR-004-three-way-policy.md) | An amount-aware three-way expected-cost policy instead of a single threshold | accepted |
+| [005](ADR-005-gbdt-vs-deep-learning.md) | Gradient-boosted trees, not deep learning, for tabular fraud scoring | accepted |
+| [006](ADR-006-own-simulator.md) | Build our own card simulator in addition to the public datasets | accepted |
+| [007](ADR-007-exploration-ipw.md) | Random exploration plus IPW to measure fraud when labels come from our own alerts | accepted |
+| [008](ADR-008-split-conformal-vs-tuned-threshold.md) | Class-conditional split conformal for the false-alert budget, not a tuned threshold | accepted |
+| [009](ADR-009-grounded-facts-packet-verifier.md) | A grounded facts packet plus a rule verifier, not free-form LLM memos or RAG | accepted |
+| [010](ADR-010-heapq-des-vs-simpy.md) | A heapq discrete-event simulation instead of SimPy | accepted |
 | [011](ADR-011-broker.md) | Apache Kafka in KRaft mode as the local broker, not Redpanda or Kinesis | accepted |
 | [012](ADR-012-dagster.md) | Dagster, not Airflow or Prefect, for the lab pipeline | accepted |
 | [013](ADR-013-duckdb-parquet.md) | DuckDB over Parquet for the lab lakehouse | accepted |
@@ -27,5 +35,5 @@ result that does not exist. Numbers quoted here come from those results files.
 | [027](ADR-027-hash-chained-decision-log.md) | Hash-chained decision log rather than plain logging | accepted |
 | [028](ADR-028-in-process-demo.md) | An in-process real demo rather than a hosted backend | accepted |
 
-ADR-011 to ADR-018 came with launch 2. ADR-003 to ADR-010, ADR-019 and ADR-020 are written with the launch that makes
-those decisions (launches 3 and 4); they are not placeholders here because no evidence exists for them yet.
+ADR-011 to ADR-018 came with launch 2 and ADR-003 to ADR-010 with launch 3. ADR-019 and ADR-020 are written with
+launch 4; they are not placeholders here because no evidence exists for them yet.

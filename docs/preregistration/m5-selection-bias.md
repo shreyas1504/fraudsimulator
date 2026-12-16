@@ -41,4 +41,17 @@ The naive estimator is the baseline; an oracle that sees all labels gives the re
 A simulation with known propensities: real propensities are estimated, not known, which adds error not measured here. One flagging model and one chargeback-delay model are used. Exploration at 1% costs reviewer time that is not priced here.
 
 ## Result
-pending
+Measured by `experiments/m05_selection_bias.py` (200 repetitions, seeds 1000 to 1199):
+`results/lab/m5_selection_bias.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Naive fraud-rate relative bias below -0.20 | -0.3856 (naive plus chargebacks -0.2700) | met |
+| 2 | IPW absolute relative bias <= 0.05 and CI coverage >= 0.90 | fraud rate: bias -0.0127, coverage 0.885; recall: bias +0.0455, coverage 0.885 | **missed** (coverage) |
+| 3 | Variance ratio of every IPW variant reported with its CI | IPW fraud rate 37.81 (CI 29.39 to 48.75); recall 1,615 | met |
+| 4 | Clipped and self-normalised IPW reported next to IPW | clipped identical to IPW (two weight values); self-normalised bias -0.0131 | met |
+
+Overall: partly met. The problem exists as claimed (the naive estimate misses 39% of fraud) and IPW removes the bias in
+the point estimate, but its 500-resample bootstrap interval covers the truth in 88.5% of repetitions rather than the
+pre-registered 90%: the intervals are slightly too narrow for an estimator driven by a handful of explored frauds per
+run. No estimator used ground-truth labels of unreviewed events.

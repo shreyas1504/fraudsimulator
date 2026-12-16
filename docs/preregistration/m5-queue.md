@@ -41,7 +41,22 @@ FIFO is the baseline; probability ordering is the second comparison.
 Review time is exponential and analysts are identical; real analysts vary and cases have different handling times. Alerts do not interact. Amounts and probabilities come from simulated data.
 
 ## Result
-pending
+Measured by `experiments/m05_queue.py` (100 seeds, 2000 to 2099; validity under amendment A1, seeds 4000 to 4004):
+`results/lab/m5_queue.json`.
+
+| # | Criterion | Measured | Verdict |
+| --- | --- | --- | --- |
+| 1 | Validity (amendment A1): mean signed error within +/-5% of Erlang-C at utilisation 0.5, 0.8, 0.95 | +0.0091, -0.0083, -0.0129 | met |
+| 2 | At utilisation >= 1.0, expected-loss ordering catches >= 10% more $ than FIFO, CI lower bound > 0 | 1.0: +0.0145 (CI 0.0134 to 0.0157); 1.2: +0.4960; 1.5: +1.1706 | **missed** at 1.0 |
+| 3 | At utilisation <= 0.7 the policies differ by < 2% | max difference 0.0000 at 0.5, 0.0010 at 0.7 | met |
+| 4 | An alert reviewed after its deadline never counts as caught | property test `tests/fraudlab/m5_queue/test_des.py` | met |
+
+The registered single-run validity check (superseded by A1) failed, as recorded in D-10 and in the file.
+
+Overall: partly met. The engine is valid and ordering does not matter when capacity is ample. Under overload the gain of
+expected-loss ordering grows steeply with load (+50% of FIFO's dollars at utilisation 1.2, +117% at 1.5), but at
+utilisation 1.0 it is only +1.4%, below the pre-registered 10%. As the miss rule requires, `README.md` states that the
+ordering matters little in this simulation at that load.
 
 ## Amendments
 
