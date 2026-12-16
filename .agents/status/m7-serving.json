@@ -1,0 +1,11 @@
+{
+  "blocked_reason": null,
+  "branch": "agent/cursor/m7-serving",
+  "claimed_at": 1797392710.455489,
+  "claims": 1,
+  "gate_attempts": 0,
+  "owner": "cursor",
+  "status": "claimed",
+  "task": "m7-serving",
+  "updated_at": 1797392710.455503
+}
