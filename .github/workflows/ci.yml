@@ -37,7 +37,7 @@ jobs:
   # The free-infrastructure guard: no secrets, no paid service, scrubbed environment.
   doctor-reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150  # passed in 107 min on GitHub (2026-12-15)
     steps:
       - uses: actions/checkout@v4
         with:

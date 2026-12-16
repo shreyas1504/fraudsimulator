@@ -173,3 +173,12 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
   main is pushed is correct. Every job has timeout-minutes (doctor-reproduce hung 6 h on x6_upgrades.py).
 - Not mine, still red after this: the gate job's reproduce on real-data tasks (no Kaggle files in CI; claude-b) and
   x6_upgrades.py hanging in doctor-reproduce (claude-a).
+
+## resolve-reqs-6
+- REQ-15: `agentlib.main_moved_elsewhere` (main's new non-bookkeeping files vs the card's files + owner's paths, plus a clean
+  merge-tree). agent_done uses it when the branch is behind main. The merge queue now prepares the merge commit, re-runs
+  the gate on it (not the branch tip), and lands it by compare-and-swap (WAIT if main moved). That also ends duplicate merges.
+- Existing test `test_agent_done_refuses_a_branch_that_is_behind_main` now moves main inside fraudlab/ so it still tests the
+  refusal (README.md is outside b1's paths and is now accepted, which test_resolve_reqs_6 covers).
+- D-3 and D-7 closed. setup_github.sh: auto-merge off, no required PRs (it would refuse the queue's push), no force-push or
+  deletion of main. doctor-reproduce limit 150 min (passed in 107 min), per REQ-A-2.

@@ -304,6 +304,42 @@ task(
     min_tests=6,
 )
 task(
+    id="resolve-reqs-6",
+    title="REQ-15 (a gate stands when main moved elsewhere; the queue gates the merge), REQ-A-2, close D-3 and D-7",
+    owner="cursor",
+    launch=3,
+    depends_on=["ci-full-history"],
+    goal="Long gates loop forever when main keeps moving. Let agent_done accept a gate when main's newer commits leave the task's paths alone and the branch merges cleanly, and make the merge queue gate the exact merge commit and land it by compare-and-swap. Close D-3 and D-7, align setup_github.sh with 'only the merge queue merges', and give doctor-reproduce room (REQ-A-2).",
+    files=[
+        "scripts/agentlib.py",
+        "scripts/agentcli.py",
+        "scripts/merge_queue.py",
+        "scripts/setup_github.sh",
+        "scripts/board_spec.py",
+        "scripts/build_board.py",
+        ".github/workflows/ci.yml",
+        ".agents/requests.md",
+        ".agents/DECISIONS_NEEDED.md",
+        "tests/root/test_resolve_reqs_6.py",
+        "tests/root/test_parallel_workflow.py",
+        "tests/root/test_ci_history.py",
+    ],
+    acceptance=[
+        "agent_done accepts a gate when main moved outside the card's files and the owner's paths and the merge is clean; it refuses, naming the files or the conflict, otherwise.",
+        "The merge queue re-runs the gate on the prepared merge commit, not the branch tip, and a main change that breaks the branch is rejected.",
+        "main moves to exactly the gated commit by compare-and-swap; if main moved during the check the branch waits, and no branch is ever merged twice.",
+        "With --no-rerun the queue applies the agent_done rule to a branch that is behind main.",
+        "setup_github.sh never enables auto-merge and never requires PRs; main is protected against force-push and deletion.",
+        "D-3 and D-7 are closed in .agents/DECISIONS_NEEDED.md.",
+    ],
+    gate_tests=[
+        "tests/root/test_resolve_reqs_6.py",
+        "tests/root/test_parallel_workflow.py",
+        "tests/root/test_agent_ops.py",
+    ],
+    min_tests=15,
+)
+task(
     id="x2b-portable-fixture-hash",
     title="Make the x2b v2 fixture hash platform independent (CI on Linux is red)",
     owner="claude-a",

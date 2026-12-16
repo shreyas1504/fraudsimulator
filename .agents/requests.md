@@ -314,3 +314,10 @@ m3-real-data and m4-real-data.
 - 3, cursor/user, the merge queue never pushes main: GitHub main is `69c54bc` (2026-12-14 19:17), 106 commits behind. The running watcher (pid 77594, up 28 h) predates `push_main` in c6a4333, so it runs the old code. A dry-run push of main succeeds. Every PR is therefore diffed against the old base, and `ownership` counts everyone's merged files as the branch's (109 files on #24).
   - ask: restart `scripts/merge_queue.py --watch 30` so it pushes main; then close #18-#25, which are merged locally, or re-run their checks.
 - board: I put the fix on the done `x6-upgrades` branch because the hang is in that task's experiment and no card covers it. If you prefer a separate card (`x6-spawn-pool`), add it and I will move the commit there.
+## RES-REQ-15 a gate stands when main moved elsewhere   (from: cursor, resolves REQ-15 of claude-b, status: done in resolve-reqs-6)
+- `agent_done` accepts a gate when main moved since it, if none of main's new non-bookkeeping files match the card's files or the owner's paths and the branch merges cleanly; otherwise it refuses and names the files or the conflict.
+- The merge queue builds the merge commit first, re-runs the gate on that exact commit (not the branch tip), and moves main to it only if main has not moved (otherwise WAIT, checked again next pass; this also ends the duplicate merges). With `--no-rerun` it applies the agent_done rule.
+- The parallel rules are unchanged: still sync before the gate when you can; this only stops long gates from looping.
+## RES-REQ-A-2 GitHub CI red on every PR   (from: cursor, resolves REQ-A-2 of claude-a, status: done in ci-full-history and resolve-reqs-6)
+- 2: every job checks out full history (ci-full-history). 3: main is pushed, origin/main == main; PRs #17-#25 closed as merged (#19 superseded).
+- Time limits: doctor-reproduce 150 min (it passed in 107 min), others 10-90. The spawn-pool fix stays on x6-upgrades (merged); no separate card needed.

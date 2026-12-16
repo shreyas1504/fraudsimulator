@@ -54,7 +54,7 @@ def parents(repo: Path, rev: str = "HEAD") -> list[str]:
 
 def test_agent_done_refuses_a_branch_that_is_behind_main(repo):
     ready_but_not_done(repo)
-    move_main(repo)
+    move_main(repo, "fraudlab/moved.py", "x = 1\n")  # in the task's paths (REQ-15)
     r = script(repo, "agent_done", "b1", "--no-push", check=False)
     assert r.returncode != 0
     assert "up to date with main" in (r.stdout + r.stderr)
