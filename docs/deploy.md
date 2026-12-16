@@ -7,7 +7,7 @@ the Arena shows a wake-up note.
 
 What the app needs at runtime:
 
-- Python 3.12 (3.11+ works) and `pip install -e ".[product,app]"`, which `app/requirements.txt` does.
+- A current Python 3 (as pinned in `pyproject.toml`) and `pip install -e ".[product,app]"`, which `app/requirements.txt` does.
 - The `results/` folder from the repository (committed; nothing is generated at start-up).
 - No secrets and no environment variables. `AGENTGUARD_RESULTS_DIR` exists only for tests.
 
@@ -16,7 +16,7 @@ What the app needs at runtime:
 1. Sign in at share.streamlit.io with the GitHub account that can read the repository.
 2. **Create app** > **Deploy a public app from GitHub**: repository `shreyas1504/fraudsimulator`,
    branch `main`, main file path `app/Home.py`.
-3. Advanced settings: Python 3.12. Leave secrets empty.
+3. Advanced settings: the newest Python the host offers. Leave secrets empty.
 4. Deploy. The host installs `app/requirements.txt` (it sits next to the main file) and starts
    `streamlit run app/Home.py`.
 
