@@ -190,6 +190,18 @@ def summarise(runs: dict[str, dict[str, Any]], start_ts: float, cost: Any) -> di
     return m
 
 
+def run_config(card_stride: int, model: ServingModel, cost: Any) -> dict[str, Any]:
+    return {
+        "card_stride": card_stride,
+        "start_share": START_SHARE,
+        "bug": "amount_cents // 100 from the incident start until the fix",
+        "monitor": MONITOR,
+        "model_version": model.version,
+        "costs": cost.to_dict(),
+        "on_server_error": "approve (fail open)",
+    }
+
+
 def run(
     seed: int = 42,
     out: str | Path = OUT,
@@ -211,15 +223,7 @@ def run(
         task="launch4-gate",
         experiment="m7_incident_unit_change",
         seed=seed,
-        config={
-            "card_stride": card_stride,
-            "start_share": START_SHARE,
-            "bug": "amount_cents // 100 from the incident start until the fix",
-            "monitor": MONITOR,
-            "model_version": model.version,
-            "costs": cost.to_dict(),
-            "on_server_error": "approve (fail open)",
-        },
+        config=run_config(card_stride, model, cost),
         data_paths=[],
         metrics=summarise(runs, start_ts, cost),
         preregistration=None,

@@ -12,7 +12,7 @@ import pytest
 
 from api import incident
 from api.monitor import DriftMonitor
-from contracts.results import results_hash
+from contracts.results import config_hash, results_hash
 from contracts.validate import validate
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -83,7 +83,10 @@ def test_the_committed_incident_comes_from_a_clean_commit_and_tells_the_postmort
     env = json.loads(RESULT.read_text())
     m = env["metrics"]
     assert env["provenance"]["git_dirty"] is False and env["provenance"]["seed"] == 42
-    assert env["config"]["monitor"] == incident.MONITOR
+    config = incident.run_config(
+        incident.CARD_STRIDE, incident.ServingModel.load(incident.MODEL_PATH), incident.load_costs()
+    )
+    assert env["provenance"]["config_hash"] == config_hash(config)
     assert m["detected"]["value"] is True
     assert m["baseline_alert_episodes"]["value"] == 0
     assert (

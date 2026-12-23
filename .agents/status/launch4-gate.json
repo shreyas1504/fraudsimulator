@@ -3,9 +3,9 @@
   "branch": "agent/cursor/launch4-gate",
   "claimed_at": 1798050453.414936,
   "claims": 1,
-  "gate_attempts": 0,
+  "gate_attempts": 1,
   "owner": "cursor",
   "status": "claimed",
   "task": "launch4-gate",
-  "updated_at": 1798050453.414958
+  "updated_at": 1798052505.6674292
 }
