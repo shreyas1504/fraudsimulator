@@ -1,5 +1,5 @@
 {
-  "created_at": 1798051969.253504,
+  "created_at": 1798052683.881479,
   "data_kind": "simulated",
   "experiment": "m7_incident_unit_change",
   "limitations": [
@@ -119,9 +119,9 @@
     "config_hash": "e655d78bc173f45ddc7e8c47db803682c7c39f2e3b1e862d4179cae56768e781",
     "data_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "git_dirty": false,
-    "git_sha": "f093aeda014b89282ca35077c84cf3f81b0fa90b",
+    "git_sha": "8e9d93525f7c41cdf41dfd13e368e9e70d62c826",
     "python": "3.13.1",
-    "runtime_seconds": 144.955,
+    "runtime_seconds": 138.429,
     "seed": 42
   },
   "schema_version": "1.0",
