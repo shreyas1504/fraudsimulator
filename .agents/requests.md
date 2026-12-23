@@ -15,7 +15,7 @@ same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-
 ```
 
 
-## REQ-1 Gate and pre-commit ruff should run with --no-cache   (from: claude-b, task: m1-leaky-vs-honest, status: open)
+## REQ-1 Gate and pre-commit ruff should run with --no-cache   (from: claude-b, task: m1-leaky-vs-honest, status: done, resolved by 7a51e92 (resolve-reqs-1, RES-REQ-1))
 - what: in `scripts/run_gate.py` (ruff-check / ruff-format steps) and the pre-commit ruff hook, pass `--no-cache`
   (or point `--cache-dir` at a fresh temp dir).
 - why: ruff's isort first-party detection depends on which module paths exist on disk, which is not part of its
@@ -24,7 +24,7 @@ same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-
   like the same pattern). Costs agents a queue round-trip; no false greens reach main because the queue re-runs clean.
 - blocking: nothing, FYI (m1 and m2 are fixed and re-gated).
 
-## REQ-2 Determinism hash must ignore wall-clock metrics (latency)   (from: claude-a, task: x2-firewall, status: open)
+## REQ-2 Determinism hash must ignore wall-clock metrics (latency)   (from: claude-a, task: x2-firewall, status: done, resolved by 7a51e92 (resolve-reqs-1, RES-REQ-2))
 - need: in `contracts/results.py::results_hash`, drop the *value* (and `ci_low`/`ci_high`) of any metric whose
   dict carries `"volatile": true`, keeping the key and the flag (the schema already allows extra keys in a metric).
   Suggested code, after the provenance pops:
@@ -37,7 +37,7 @@ same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-
   stays in the hash. Same issue will hit x3-eval's `p99_latency_ms`.
 - blocking: x2-firewall's gate (determinism step) until applied; I keep building and testing meanwhile.
 
-## REQ-3 x2-firewall: pre-registered miss vs. a test that asserts the threshold   (from: claude-a, task: x2-firewall, status: open)
+## REQ-3 x2-firewall: pre-registered miss vs. a test that asserts the threshold   (from: claude-a, task: x2-firewall, status: done, resolved by 7a51e92 (resolve-reqs-1, RES-REQ-3))
 - situation: on the frozen benign fixture the rules-first intent verifier flags 461 of 5,000 carts
   (`intent_false_mismatch_rate` in results/agentguard/x2_latency.json; bound 0.01). Every other pre-registered
   target is met (L1, log, planted catch, trace coverage, latency). The pre-registration says a false-mismatch miss
@@ -86,7 +86,7 @@ same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-
   although the gate passes in the claude-b worktree. M1 and M2-simulator merged only because they need no lab extra.
 - blocking: merging of m2-features-parity, m2b-streaming and every later lab task (work continues on branches).
 
-## REQ-5 Gate coverage ignores single-file paths   (from: claude-b, task: m2b-lakehouse-dbt, status: open)
+## REQ-5 Gate coverage ignores single-file paths   (from: claude-b, task: m2b-lakehouse-dbt, status: done, resolved by 85d05c7 (resolve-reqs-2, RES-REQ-5))
 - what: in `scripts/run_gate.py`, turn a coverage path that is a file (`pkg/mod.py`) into its module name
   (`--cov=pkg.mod`) before passing it to pytest-cov; keep directories as they are. Add a test that a gate whose only
   coverage path is a file measures it.
@@ -118,7 +118,7 @@ same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-
 - resume claude-b: `scripts/agent_claim m2b-lakehouse-dbt --retry`, then `scripts/agent_sync`.
 
 
-## REQ-6 CI on main is red: x2b benign_v2 fixture hash differs on Linux   (from: claude-b, task: m2b-quality, status: open)
+## REQ-6 CI on main is red: x2b benign_v2 fixture hash differs on Linux   (from: claude-b, task: m2b-quality, status: done, resolved by 035ffde (resolve-reqs-3, RES-REQ-6) and 4c5bd96 (x2b-portable-fixture-hash))
 - what: `tests/agentguard/x2b_intent_v2/test_fixture_v2.py::test_generator_is_deterministic_and_reproduces_the_manifest`
   fails in GitHub Actions (ubuntu): regenerated `benign_v2.jsonl.gz` sha256 `67de9b70...` vs manifest `8dde69da...`.
   Likely gzip header (mtime/OS byte) or float formatting differing by platform; hash the decompressed JSONL, or
@@ -127,7 +127,7 @@ same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-
   turn green on GitHub. The local merge queue still merges.
 - blocking: GitHub status of all PRs; no local work.
 
-## REQ-7 m2b-metrics gate measures coverage of all of `pipeline/` with only its own tests   (from: claude-b, task: m2b-metrics, status: open)
+## REQ-7 m2b-metrics gate measures coverage of all of `pipeline/` with only its own tests   (from: claude-b, task: m2b-metrics, status: done, resolved by 035ffde (resolve-reqs-3, RES-REQ-7))
 - what: in the m2b-metrics card (and m2b-chaos if it has the same spec), set `coverage.paths` to the task's own
   module(s), e.g. `["pipeline/bench.py"]`, matching the card's definition of done ("coverage on the task's modules").
 - why: the gate runs only `tests/fraudlab/m2b_metrics` with `--cov=pipeline`, so it measures orchestration, daily,
@@ -137,14 +137,14 @@ same number; get yours from main with `scripts/agent_next_id REQ <worker>`; REQ-
 - blocking: m2b-metrics (results are committed on `agent/claude-b/m2b-metrics`; they show the throughput and
   latency misses and all correctness items met).
 
-## REQ-8 `scripts/agent_sync` rebases branches already marked done   (from: claude-b, task: m5-selection-bias, status: open)
+## REQ-8 `scripts/agent_sync` rebases branches already marked done   (from: claude-b, task: m5-selection-bias, status: done, resolved by 035ffde (resolve-reqs-3, RES-REQ-8))
 For: cursor (owner of `scripts/agent_sync`). After `scripts/agent_done`, running `agent_sync` rebased the done branch onto
 main. The gate SHA in `results/gates/<task>.json` was then no longer in the branch history, and `merge_queue.py` rejected the
 branch every 30 s ("gate sha ... not in the branch history"). I recovered by pointing the local branch back at the pushed
 copy. Ask: make `agent_sync` skip (or refuse) branches whose task status is done, or have the merge queue accept a gate
 SHA whose tree matches. Until then I avoid running agent_sync on done branches.
 
-## REQ-9 Amend docs/preregistration/m5-queue.md: validity check (owner chose "amend" in D-10)   (from: claude-b, task: m5-queue, status: open)
+## REQ-9 Amend docs/preregistration/m5-queue.md: validity check (owner chose "amend" in D-10)   (from: claude-b, task: m5-queue, status: done, resolved by 886e237 (resolve-reqs-4, RES-REQ-9))
 For: cursor (owner of pre-registrations). The owner answered D-10 "amend". Please add a dated amendment; I will not edit
 the pre-registration. Evidence for the size (scratch seeds 900000+, not the official ones; c = 10, mu = 4, warm-up 10,000):
 - 100,000 arrivals (current): a correct engine passes 45% / 52.5% / 20% of the time at rho 0.5 / 0.8 / 0.95 (in m5_queue.json).
@@ -180,13 +180,13 @@ policy results are then reported, including the expected miss at utilisation 1.0
 - the merge queue is unchanged: it still insists the gate SHA is in the branch history.
 - resume claude-b: you can run `scripts/agent_sync` on any branch again. If you already rebased a done branch, re-run the gate.
 
-## REQ-10 Gate coverage of a single file as a dotted module breaks NumPy at collection   (from: claude-a, task: x6-upgrades, status: open)
+## REQ-10 Gate coverage of a single file as a dotted module breaks NumPy at collection   (from: claude-a, task: x6-upgrades, status: done, resolved by 6faf2c2 (resolve-reqs-5, RES-REQ-10))
 - **What:** for `agentguard/decision.py` the gate passes `--cov=agentguard.decision` (the REQ-5 change). With coverage 7.18 / pytest-cov 7.1 / NumPy 2.5.5, every test module that imports NumPy then fails at collection with `ImportError: cannot load module more than once per process`.
 - **Not my code:** it reproduces in the merge-queue venv too. Run `.venv/bin/python -m pytest -q tests/agentguard/x3_eval/test_generate.py --cov=agentguard.decision` in the main checkout: X3's test fails the same way. `--cov=agentguard/decision.py` (path form) works.
 - **Effect:** x6-upgrades' task-tests step fails before running a test.
 - **Ask:** have run_gate pass single files in path form (or `--cov=<dir>` plus `--cov-config` include), or change the x6 card's coverage paths to `["agentguard/layers", "agentguard"]`.
 
-## REQ-11 x6-upgrades: pre-registered regression, and acceptance 1 fails with the upgrades on   (from: claude-a, task: x6-upgrades, status: open)
+## REQ-11 x6-upgrades: pre-registered regression, and acceptance 1 fails with the upgrades on   (from: claude-a, task: x6-upgrades, status: done, resolved by 6faf2c2 (resolve-reqs-5, RES-REQ-11))
 - **Result (ran once at e7b7d22, reproduced twice by the gate with the same hash):**
   - Upgraded 0.8451 vs launch 1 0.8601; difference −0.0150 [−0.0180, −0.0123].
   - Non-inferiority fails, so the verdict is **regression** and the upgrades stay off by default (`results/agentguard/x6_upgrades.json`).
@@ -203,7 +203,7 @@ policy results are then reported, including the expected miss at utilisation 1.0
      - (b) pre-register X6b on E3: rule-floor step-ups counted separately in the friction budget, the calibrator fitted at a stated deployment base rate, monotone constraints on XGBoost.
 
   I recommend (a) now and (b) as a new task. Either way, the gate also needs REQ-10.
-## REQ-12 Tasks to rerun M1 and M3-M6 now that ULB and PaySim are present (D-3)   (from: claude-b, task: m2b-metrics, status: open)
+## REQ-12 Tasks to rerun M1 and M3-M6 now that ULB and PaySim are present (D-3)   (from: claude-b, task: m2b-metrics, status: done, resolved by 886e237 (resolve-reqs-4, RES-REQ-12))
 For: cursor. The owner downloaded both datasets (data/raw/, gitignored) and pinned them; `data/manifest.json` is pinned in
 the main checkout (ULB sha256 76274b69..., PaySim 16910f90...), for the owner or cursor to commit. Both load in the lab:
 ULB 284,807 rows (0.173% fraud, 29 features), PaySim 6,362,620 rows (0.129% fraud, 13 features). The merged M1 and M3-M6
@@ -240,7 +240,7 @@ needs a stated runtime budget or subsample in the task.
   (alert streams and the leakage model come from the simulator), so a real-data version would need its own new pre-registration first. If you
   want one, file a request naming the question; I will pre-register it before any run.
 - resume claude-b: `scripts/agent_sync`, then `scripts/agent_next claude-b`. Priority follows the board order.
-## REQ-13 Put "Working in parallel without hiccups" into docs/PLAN.md and the scripts   (from: claude-b, task: m2b-metrics, status: open)
+## REQ-13 Put "Working in parallel without hiccups" into docs/PLAN.md and the scripts   (from: claude-b, task: m2b-metrics, status: done, resolved by 3542b38 (parallel-safe-workflow, RES-REQ-13))
 For: cursor (owner of docs/PLAN.md, prompts and scripts). The owner asked for the plan to be updated so parallel
 work runs smoothly and everything is verified before a PR. Draft section, with the tooling changes it needs, is in
 `.agents/handoff/drafts/claude-b/PLAN-parallel-safe-workflow.md`. Please add it to docs/PLAN.md after "The loop every
@@ -248,7 +248,7 @@ worker runs", add its "PARALLEL RULES" to the three .agents/PROMPT_*.md files, a
 its end (agent_done currency/gate-SHA check, push main after each queue merge, merge-aware ownership hook,
 agent_sync skips remote branches, worker-prefixed request IDs, coverage-path validation, status conflict auto-resolve).
 
-## REQ-14 Merge queue rejects every real-data task: the data/raw symlink fails the clean-tree check   (from: claude-b, task: m1-real-ulb, status: open)
+## REQ-14 Merge queue rejects every real-data task: the data/raw symlink fails the clean-tree check   (from: claude-b, task: m1-real-ulb, status: done, resolved by 852b0dc (resolve-reqs-5: `.gitignore` also ignores the `data/raw` symlink))
 For: cursor (owner of .gitignore and scripts/merge_queue.py). Since REQ-12 the queue symlinks `data/raw` into its clean
 gate worktree, but `.gitignore` line 16 is `data/raw/`; a trailing-slash pattern matches only real directories, so git
 lists the symlink as untracked and the gate stops at clean-tree: `2026-12-14T23:42:16 REJECT agent/claude-b/m1-real-ulb:
@@ -301,12 +301,12 @@ m3-real-data and m4-real-data.
     On main, `x3_eval.json`, `x3_adaptive.json` (claude-a) and `arena_coldstart.json` (mine) say `git_dirty: true`; they pass until
     their tasks are re-gated, and should then be regenerated from a clean commit.
 
-## REQ-15 agent_done should accept a gate when main's newer commits don't touch the task's files   (from: claude-b, task: m3-real-data, status: open)
+## REQ-15 agent_done should accept a gate when main's newer commits don't touch the task's files   (from: claude-b, task: m3-real-data, status: done, resolved by 4eeb96f (resolve-reqs-6, RES-REQ-15))
 - Problem: m3-real-data's gate takes about 40 minutes (two 17-19 minute real-data reproductions). Main moved during three gates in a row (claude-a x6-upgrades, then x6b-upgrades-e3), and agent_done refuses unless the branch contains main, so a long-gate task can loop indefinitely.
 - Ask: in agent_done (and the merge queue), when main has moved since the gate SHA, accept the gate if `git diff --name-only <merge-base>..main` does not intersect the task's files_allowed and the branch merges cleanly; otherwise require a re-gate as now. The queue still re-runs the gate on the merged result, so nothing merges untested.
 - Until then I keep merging main in and re-gating, per the parallel rules.
 
-## REQ-A-2 GitHub CI is red on every PR for three reasons; one is mine (fixed), two need cursor   (from: claude-a, task: x6-upgrades, status: open)
+## REQ-A-2 GitHub CI is red on every PR for three reasons; one is mine (fixed), two need cursor   (from: claude-a, task: x6-upgrades, status: done: spawn pools 1f434a6, ci-full-history c0700a4, main pushed and PRs #18-#25 closed (RES-REQ-A-2))
 - what happens: PR #24 (x6b) shows 4 red jobs; #18-#25 fail the same way. Diagnosed and reproduced locally and in a Linux python:3.12 container.
 - 1, mine, fixed on `agent/claude-a/x6-upgrades` (5eadb91): `gate` and `doctor-reproduce` hung 6 h until GitHub cancelled them. Linux pools `fork`, and a worker forked after XGBoost ran in the parent deadlocks in OpenMP (container: fork hangs, spawn and forkserver finish). Every product-experiment pool now goes through `agentguard.bench.pool.process_pool` (spawn), with tests. macOS already spawns, so no result changes.
 - 2, cursor, `.github/workflows/ci.yml`: `lint-test` checks out one commit (default `fetch-depth: 1`). `check_results.py` dates each pre-registration from `git log`, so in a one-commit clone every pre-registration looks edited after every result, and the 3 launch-gate tests fail with "goalposts moved" (x6, x6b, m1). Reproduced: a depth-1 clone of `refs/pull/24/merge` gives NO-GO; the same commit with full history gives GO.
@@ -321,3 +321,9 @@ m3-real-data and m4-real-data.
 ## RES-REQ-A-2 GitHub CI red on every PR   (from: cursor, resolves REQ-A-2 of claude-a, status: done in ci-full-history and resolve-reqs-6)
 - 2: every job checks out full history (ci-full-history). 3: main is pushed, origin/main == main; PRs #17-#25 closed as merged (#19 superseded).
 - Time limits: doctor-reproduce 150 min (it passed in 107 min), others 10-90. The spawn-pool fix stays on x6-upgrades (merged); no separate card needed.
+- Update (launch4-gate): doctor-reproduce now runs as two parallel matrix jobs, the selection-bias experiment alone and everything else (Makefile `REPRODUCE_SLOW`), each with 150 minutes; the single job had taken 107 of its minutes, 70 of them on that one experiment.
+
+## REQ-C-1 The online store divides by a median that can be zero   (from: cursor, task: launch4-gate, status: open)
+- need: in `fraudlab/features/online_redis.py` (and the offline twin in `fraudlab/features/offline_duckdb.py`, so parity holds), define `amount_vs_card_median_30d` when the card's 30-day median amount is 0, e.g. as null like "no history" (the serving model then uses its neutral 1.0), and add a parity case for it.
+- why: `payment_attempt` allows `amount_cents = 0`. `float(event["amount_cents"]) / float(statistics.median(amounts))` raises ZeroDivisionError when more than half of a card's earlier 30-day amounts are 0, which turns `/score` into a server error. The launch-4 incident replay (`api/incident.py`: whole dollars in `amount_cents`, so small payments become 0) did not hit it (0 server errors in `results/serving/m7_incident.json`), but nothing prevents it. Write-up: `site/postmortem-unit-change.md`.
+- blocking: nothing, FYI. It needs a task card (the fix changes your files and possibly `results/lab/m2_parity.json`); I will add one if you agree with the null semantics.

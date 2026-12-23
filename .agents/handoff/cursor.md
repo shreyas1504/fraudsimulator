@@ -216,3 +216,25 @@ Append a `## <task-id>` section per task: done, next, surprises, open questions.
 - ADR-003 to ADR-010 finalized from claude-b's drafts into the template; ADR_IDS[3] and tests/root/adrs cover them.
 - docs/launch/launch3.md names all 11 missed keys; CHANGELOG [3.0.0]. README gains the M5 sentence its miss rule requires.
 - The owner chose v3.0 for this release (v1.0 is the published launch-1 tag and is not moved).
+- v3.0 is on 5d4d9dc: an empty duplicate merge by a watcher started before the compare-and-swap fix (tree identical to
+  0b3e9cd, where `launch_gate.py --launch 3 --full` ran GO in a clean clone). CI green on 5d4d9dc. Restart the watcher
+  whenever scripts/merge_queue.py changes; a running one keeps the old code.
+
+## launch4-gate
+- Write-up in `site/` (mkdocs-material, strict, `docs_dir: site`, built to git-ignored `build/site`): index, results page
+  generated at build time from results/*.json by `scripts/gen_site.py` via `scripts/site_hooks.py`, postmortem, model card,
+  simulator datasheet, threat model, lab notebook, glossary, reproduce. `scripts/check_links.py` checks the built HTML
+  (internal links and anchors; `site_url`'s path prefix is stripped). `gen_readme --check` now also traces numbers in site/.
+- Incident: `api/incident.py` replays the seed-42 card stream through `/score` with a unit-change bug (whole dollars in
+  `amount_cents`), three ways: baseline, detected by `api/monitor.py` (PSI on `log_amount`, window 500, alert 0.25, fixed
+  before the first run) and fixed on the next event, never detected. All amounts and times are simulated, nothing volatile.
+  The detected run's excess cost is slightly negative (fewer step-ups on tiny amounts); docs never quote it, because
+  gen_readme cannot trace a negative decimal.
+- `launch_gate.py --launch 4` adds ADR-019 and ADR-020 and a site check (pages, strict build, links, resume bullets,
+  video script). CI: doctor-reproduce is a matrix of `reproduce-fast` and `reproduce-slow` (m05 selection bias alone, 70 of
+  the 107 minutes); `.github/workflows/pages.yml` builds and link-checks on every push and deploys only once
+  `PAGES_ENABLED` is true (D-C-3).
+- Bookkeeping: every REQ header now names its resolving commit; x6b's Result says latency is outside the verdict.
+  New: REQ-C-1 (zero median in the online store; FYI for claude-b), D-C-1 Zenodo, D-C-2 video, D-C-3 Pages.
+- Gate attempt 1 failed on my own test (read `env["config"]`; the envelope keeps only `config_hash`), fixed with
+  `run_config`. Next: merge, `launch_gate.py --launch 4 --full` in a clean clone, tag v4.0, `scripts/sync_remote.sh`.

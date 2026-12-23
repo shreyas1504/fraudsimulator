@@ -14,6 +14,8 @@ Fast checks (seconds, run on every gate):
   adrs              the decision records for the launch exist and use the template
   release-notes     docs/launch/launch<N>.md and CHANGELOG.md exist, and the notes name every
                     pre-registered threshold that was missed (`<results file>: <key>`)
+  site              from launch 4: the write-up pages, resume bullets and video script exist, and
+                    `mkdocs build --strict` plus the offline link check pass (scripts/check_links.py)
 
 `--full` additionally runs the whole test suite and `make doctor reproduce` in a clean environment
 (no keys, no tokens), the way CI does. It takes a long time, so the task gate does not use it; run
@@ -41,8 +43,22 @@ ADR_IDS = {
     1: ("000", "001", "002", "021", "022", "023", "024", "025", "026", "027", "028"),
     2: ("011", "012", "013", "014", "015", "016", "017", "018"),
     3: ("003", "004", "005", "006", "007", "008", "009", "010"),
+    4: ("019", "020"),
 }
 THRESHOLD_KEYS = ("preregistered_thresholds_met", "preregistered_criteria")
+SITE_FROM_LAUNCH = 4
+SITE_PAGES = (
+    "index.md",
+    "results.md",
+    "postmortem-unit-change.md",
+    "model-card.md",
+    "datasheet.md",
+    "threat-model.md",
+    "lab-notebook.md",
+    "glossary.md",
+    "reproduce.md",
+)
+CAREER_DOCS = ("docs/launch/resume-bullets.md", "docs/launch/video-script.md")
 
 
 def clean_env() -> dict[str, str]:
@@ -239,6 +255,17 @@ def check_release_notes(root: Path, launch: int) -> list[str]:
     return problems
 
 
+def check_site(root: Path, launch: int) -> list[str]:
+    """From launch 4: every write-up page exists, `mkdocs build --strict` passes and every link resolves."""
+    if launch < SITE_FROM_LAUNCH:
+        return []
+    problems = [f"site/{p} is missing" for p in SITE_PAGES if not (root / "site" / p).is_file()]
+    problems += [f"{p} is missing" for p in CAREER_DOCS if not (root / p).is_file()]
+    if not (root / "mkdocs.yml").is_file():
+        return [*problems, "mkdocs.yml is missing"]
+    return problems + script(root, "check_links.py")
+
+
 CHECKS: list[tuple[str, Callable[[Path, int], list[str]]]] = [
     ("tasks-done", check_tasks_done),
     ("board-current", check_board),
@@ -248,6 +275,7 @@ CHECKS: list[tuple[str, Callable[[Path, int], list[str]]]] = [
     ("preregistrations", check_preregistrations),
     ("adrs", check_adrs),
     ("release-notes", check_release_notes),
+    ("site", check_site),
 ]
 
 

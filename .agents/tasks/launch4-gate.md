@@ -15,6 +15,19 @@ GitHub Pages write-up (mkdocs), model card, simulator datasheet, threat model, l
 Task focus:
 - site/**
 - docs/**
+- mkdocs.yml
+- api/incident.py
+- api/monitor.py
+- results/serving/m7_incident.json
+- scripts/gen_site.py
+- scripts/site_hooks.py
+- scripts/check_links.py
+- scripts/launch_gate.py
+- scripts/gen_readme.py
+- Makefile
+- .github/workflows/**
+- CHANGELOG.md
+- README.md
 
 Everything the owner may touch (enforced by `scripts/check_ownership.py`, branch `agent/cursor/launch4-gate`):
 - Makefile, pyproject.toml, .github/**, .pre-commit-config.yaml, README.md, LICENSE*
@@ -28,6 +41,7 @@ Write these FIRST (failing), then build. Tests live in `tests/root/launch4`.
 1. mkdocs build --strict succeeds.
 2. Link check passes.
 3. scripts/launch_gate.py --launch 4 passes.
+4. The simulated incident is replayed through /score from a fixed seed; the postmortem's numbers trace to its results file.
 
 ## Pre-registration
 Not required.
@@ -35,7 +49,8 @@ Not required.
 ## ADRs (drafts go to `.agents/handoff/drafts/cursor/`)
 - none for this task
 
-## Results files (none)
+## Results files
+- `results/serving/m7_incident.json` (contracts results envelope, with provenance; produced by `python -m api.incident --seed 42`)
 
 ## Gate (`make gate TASK=launch4-gate`)
 ```json
@@ -53,7 +68,20 @@ Not required.
   ],
   "regression": [
     "tests/root"
-  ]
+  ],
+  "coverage": {
+    "paths": [
+      "api/incident.py",
+      "api/monitor.py",
+      "scripts/gen_site.py",
+      "scripts/check_links.py"
+    ],
+    "min": 80
+  },
+  "results": [
+    "results/serving/m7_incident.json"
+  ],
+  "reproduce": "{python} -m api.incident --seed 42"
 }
 ```
 

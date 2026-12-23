@@ -2,6 +2,24 @@
 
 All notable changes. Numbers are in [`docs/launch/`](docs/launch/) and come from `results/`.
 
+## [4.0.0] - launch 4
+
+### Added
+- The write-up as a static site (`site/`, mkdocs): the story, a results page rendered from `results/` at build time,
+  a model card, the simulator datasheet, a threat model, the lab notebook, a glossary and reproduction steps.
+- The scoring service (M7): FastAPI `/score` on Redis online features with the M4 policy, docker-compose, and a latency
+  benchmark that includes the feature lookup.
+- The five lab pages in the app, and deploy files for Streamlit Community Cloud and a Hugging Face Space.
+- One simulated incident (a schema-valid unit change upstream), replayed through `/score` with an input drift monitor,
+  and its blameless postmortem.
+- An offline link checker, site numbers traced like the README's, resume bullets and a 3-minute video script.
+- Decision records ADR-019 and ADR-020.
+- CI runs `make reproduce` as parallel jobs, so the slowest experiment no longer sets the time limit for all of them.
+
+### Known problems
+- The pre-registered misses of launches 1 to 3 stand; launch 4 adds no new pre-registered experiment. Details:
+  [`docs/launch/launch4.md`](docs/launch/launch4.md).
+
 ## [3.0.0] - launch 3
 
 ### Added

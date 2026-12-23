@@ -2720,16 +2720,32 @@
       "goal": "GitHub Pages write-up (mkdocs), model card, simulator datasheet, threat model, lab notebook, glossary, one simulated incident with blameless postmortem, resume bullets, 3-minute video script. Zenodo DOI and video upload are owner steps logged in DECISIONS_NEEDED.",
       "files": [
         "site/**",
-        "docs/**"
+        "docs/**",
+        "mkdocs.yml",
+        "api/incident.py",
+        "api/monitor.py",
+        "results/serving/m7_incident.json",
+        "scripts/gen_site.py",
+        "scripts/site_hooks.py",
+        "scripts/check_links.py",
+        "scripts/launch_gate.py",
+        "scripts/gen_readme.py",
+        "Makefile",
+        ".github/workflows/**",
+        "CHANGELOG.md",
+        "README.md"
       ],
       "acceptance": [
         "mkdocs build --strict succeeds.",
         "Link check passes.",
-        "scripts/launch_gate.py --launch 4 passes."
+        "scripts/launch_gate.py --launch 4 passes.",
+        "The simulated incident is replayed through /score from a fixed seed; the postmortem's numbers trace to its results file."
       ],
       "adr": [],
       "extra_done": [],
-      "results": [],
+      "results": [
+        "results/serving/m7_incident.json"
+      ],
       "priority": 34,
       "gate": {
         "tests": [
@@ -2745,7 +2761,20 @@
         ],
         "regression": [
           "tests/root"
-        ]
+        ],
+        "coverage": {
+          "paths": [
+            "api/incident.py",
+            "api/monitor.py",
+            "scripts/gen_site.py",
+            "scripts/check_links.py"
+          ],
+          "min": 80
+        },
+        "results": [
+          "results/serving/m7_incident.json"
+        ],
+        "reproduce": "{python} -m api.incident --seed 42"
       }
     },
     {

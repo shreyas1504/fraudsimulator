@@ -26,6 +26,8 @@ result that does not exist. Numbers quoted here come from those results files.
 | [016](ADR-016-pandera.md) | Pandera, not Great Expectations, for data contracts | accepted |
 | [017](ADR-017-at-least-once.md) | At-least-once delivery with idempotent deduplication downstream | accepted |
 | [018](ADR-018-redis-sorted-sets.md) | Redis sorted sets for online velocity features, not Feast | accepted |
+| [019](ADR-019-streamlit-on-precomputed-results.md) | Streamlit on precomputed results, not a Next.js app or live retraining | accepted |
+| [020](ADR-020-fastapi.md) | FastAPI for the scoring service, not Flask or gRPC | accepted |
 | [021](ADR-021-agent-payment-firewall.md) | An agent-payment firewall over the other frontier options | accepted |
 | [022](ADR-022-agent-payment-spec.md) | Model AP2-style signed mandates; other protocols are adapters | accepted |
 | [023](ADR-023-ed25519.md) | Ed25519, not ECDSA, for mandate signatures | accepted |
@@ -35,5 +37,4 @@ result that does not exist. Numbers quoted here come from those results files.
 | [027](ADR-027-hash-chained-decision-log.md) | Hash-chained decision log rather than plain logging | accepted |
 | [028](ADR-028-in-process-demo.md) | An in-process real demo rather than a hosted backend | accepted |
 
-ADR-011 to ADR-018 came with launch 2 and ADR-003 to ADR-010 with launch 3. ADR-019 and ADR-020 are written with
-launch 4; they are not placeholders here because no evidence exists for them yet.
+ADR-011 to ADR-018 came with launch 2, ADR-003 to ADR-010 with launch 3, and ADR-019 and ADR-020 with launch 4.
