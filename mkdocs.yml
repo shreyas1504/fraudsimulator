@@ -1,0 +1,50 @@
+site_name: AgentGuard
+site_description: A fraud firewall and benchmark for AI-agent payments, with a pre-registered fraud lab behind it.
+site_author: Sai Shreyas Vyamajala
+site_url: https://shreyas1504.github.io/fraudsimulator/
+repo_url: https://github.com/shreyas1504/fraudsimulator
+edit_uri: ""
+copyright: Code Apache-2.0, text and data CC-BY-4.0. Simulated data only.
+
+# The write-up lives in site/; the built HTML goes to build/site (git-ignored).
+docs_dir: site
+site_dir: build/site
+strict: true
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+hooks:
+  - scripts/site_hooks.py
+
+theme:
+  name: material
+  font: false
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Write-up: index.md
+  - Results (generated): results.md
+  - Incident postmortem: postmortem-unit-change.md
+  - Model card: model-card.md
+  - Simulator datasheet: datasheet.md
+  - Threat model: threat-model.md
+  - Lab notebook: lab-notebook.md
+  - Glossary: glossary.md
+  - Reproduce: reproduce.md

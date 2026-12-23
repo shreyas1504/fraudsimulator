@@ -100,3 +100,36 @@ Streamlit Community Cloud (main file `app/Home.py`, installs `app/requirements.t
 Space (`app/Dockerfile`, port 7860). Creating the hosted app needs your account, so I cannot do it.
 Options: 1. Streamlit Community Cloud (simplest); 2. Hugging Face Space; 3. both. Once it loads, put the URL here and
 I will check that every page renders with the banner and no "Could not read" errors, and link it from the README.
+
+## D-C-1 Zenodo DOI for the v4.0 release  (from: cursor, status: open)
+Owner step: it needs your Zenodo account, and I did not attempt it. Tag `v4.0` is pushed by the launch4-gate task.
+Zenodo archives a GitHub *release*, not a bare tag, and only releases made after the repository is switched on.
+1. Sign in at https://zenodo.org with GitHub (Log in, then "Log in with GitHub"), and authorise the Zenodo app.
+2. Open https://zenodo.org/account/settings/github/, click "Sync now", and switch on `shreyas1504/fraudsimulator`.
+3. Publish a release from the existing tag (your terminal): `gh release create v4.0 --verify-tag --title "AgentGuard v4.0 (launch 4)" --notes-file docs/launch/launch4.md`.
+4. Wait a few minutes. The DOI appears at https://zenodo.org/account/settings/github/ next to the repository, and on the
+   new upload's page ("Versions" lists the concept DOI, which always resolves to the latest version).
+5. Put the version DOI in this entry. I will then add `doi:` to `CITATION.cff`, add the badge to `README.md` and
+   `site/index.md`, and close this entry. Zenodo reads `CITATION.cff` for the title, authors and licence. Today it
+   describes AgentPay-Bench; if you want the record to describe the whole project, say so and I will add a `.zenodo.json`.
+
+## D-C-2 Record and upload the 3-minute video  (from: cursor, status: open)
+Owner step: it needs your voice, your screen and your account, and I did not attempt it. The script is
+`docs/launch/video-script.md` (about 420 words, timed sections, screen directions; every number traced to results).
+1. `make app` and open the Agent Checkout Arena; `docker compose up` for the service shot; `python -m mkdocs serve` for
+   the site (http://127.0.0.1:8000).
+2. Record the screen with your voice over it (QuickTime: File > New Screen Recording, with the microphone on). Keep it
+   at about 3 minutes.
+3. Upload to YouTube as Unlisted or Public (title: "AgentGuard: a fraud firewall for AI-agent payments"), with the
+   repository URL in the description.
+4. Put the URL in this entry. I will link it from `README.md` and `site/index.md`.
+
+## D-C-3 Turn on GitHub Pages for the write-up  (from: cursor, status: open)
+Owner step: it changes repository settings, and I did not attempt it. `.github/workflows/pages.yml` builds `site/` on
+every push to main and checks its links, but it deploys only when the repository variable `PAGES_ENABLED` is `true`,
+so main stays green until then.
+1. Settings > Pages > Build and deployment > Source: "GitHub Actions".
+2. `gh variable set PAGES_ENABLED --body true` (or Settings > Secrets and variables > Actions > Variables).
+3. Re-run the latest "pages" workflow on main (`gh workflow run pages.yml`). The site appears at
+   https://shreyas1504.github.io/fraudsimulator/ (the `site_url` in `mkdocs.yml`; change it if the repository is
+   renamed, D-1).

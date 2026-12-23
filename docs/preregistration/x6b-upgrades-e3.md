@@ -80,3 +80,7 @@ Overall: missed. The three fixes turn X6's regression into a measured improvemen
 breaks the PRD constraint: the rule floor alone asks for 4.1058 confirmations per 1,000 benign payments with the upgrades
 on (launch 1: 2.2810), so even launch 1 is over the limit on E3. With the upgrades on, 12 X2/X3 tests also fail on
 behaviour. By the pre-registered rule the upgrades stay off by default (`enable_upgrades_by_default` is false).
+
+The overall verdict is computed from criteria 1, 2, 3a, 3b and 5 only. Criterion 4 (p99 latency) is a volatile timing
+metric: it depends on the machine's clock, so the results file keeps it apart from `preregistered_criteria` (as
+`latency_criterion`) and outside the results hash, and it does not enter the overall verdict. It was met in this run.

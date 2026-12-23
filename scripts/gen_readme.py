@@ -3,7 +3,7 @@
 
   scripts/gen_readme.py                 rewrite the block between the markers in README.md
   scripts/gen_readme.py --check         CI: block is current AND no result-like number in README.md /
-                                        docs/**/*.md is untraceable to a results file
+                                        docs/**/*.md / site/**/*.md is untraceable to a results file
   scripts/gen_readme.py --require F...  gate helper: each results file F is in docs/readme_headlines.yaml,
                                         exists, validates, and has every required metric
 
@@ -139,12 +139,13 @@ def _traceable_forms(root: Path) -> set[str]:
 
 def _scan_files(root: Path) -> list[Path]:
     files = [root / "README.md"] if (root / "README.md").exists() else []
-    docs = root / "docs"
-    if docs.exists():
-        for p in sorted(docs.rglob("*.md")):
-            rel = p.relative_to(root).as_posix()
-            if not rel.startswith(EXEMPT):
-                files.append(p)
+    for top in ("docs", "site"):
+        d = root / top
+        if d.exists():
+            for p in sorted(d.rglob("*.md")):
+                rel = p.relative_to(root).as_posix()
+                if not rel.startswith(EXEMPT):
+                    files.append(p)
     return files
 
 
