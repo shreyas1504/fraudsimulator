@@ -3,9 +3,11 @@
   "branch": "agent/cursor/launch4-gate",
   "claimed_at": 1798050453.414936,
   "claims": 1,
+  "done_at": 1798053238.730536,
   "gate_attempts": 1,
+  "gate_sha": "ced8225b539353cd8b73c22b94243834b96594b1",
   "owner": "cursor",
-  "status": "claimed",
+  "status": "done",
   "task": "launch4-gate",
-  "updated_at": 1798052505.6674292
+  "updated_at": 1798053238.730569
 }

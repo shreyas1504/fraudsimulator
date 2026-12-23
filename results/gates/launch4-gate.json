@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "task": "launch4-gate",
+  "passed": true,
+  "sha": "ced8225b539353cd8b73c22b94243834b96594b1",
+  "branch": "agent/cursor/launch4-gate",
+  "finished_at": 1798053209.817132,
+  "duration_seconds": 523.6,
+  "attempt": 2,
+  "python": "3.13.1",
+  "steps": [
+    {
+      "name": "ownership",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_ownership.py",
+        "--base",
+        "origin/main",
+        "--branch",
+        "agent/cursor/launch4-gate"
+      ],
+      "returncode": 0,
+      "seconds": 0.04,
+      "tail": []
+    },
+    {
+      "name": "min-tests",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "collected 25, need >= 3"
+      ]
+    },
+    {
+      "name": "task-tests",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root/launch4",
+        "--cov=api",
+        "--cov=scripts",
+        "--cov-config=/var/folders/6c/hfxtff694jjb_zk7j517dshr0000gn/T/gate-cov-v2xeri89/gate-coverage.rc",
+        "--cov-report=term-missing:skip-covered",
+        "--cov-fail-under=80"
+      ],
+      "returncode": 0,
+      "seconds": 24.68,
+      "tail": [
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "================================ tests coverage ================================",
+        "_______________ coverage: platform darwin, python 3.13.1-final-0 _______________",
+        "",
+        "Name                     Stmts   Miss Branch BrPart  Cover   Missing",
+        "--------------------------------------------------------------------",
+        "api/incident.py            124      4     22      5    94%   65, 80-81, 104->107, 171->177, 261",
+        "scripts/check_links.py      95      2     40      3    96%   122->129, 132, 140",
+        "scripts/gen_site.py         67      1     24      1    98%   106",
+        "--------------------------------------------------------------------",
+        "TOTAL                      317      7     92      9    96%",
+        "",
+        "1 file skipped due to complete coverage.",
+        "Required test coverage of 80% reached. Total coverage: 96.09%",
+        "25 passed, 1 warning in 24.29s"
+      ]
+    },
+    {
+      "name": "regression",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 217.83,
+      "tail": [
+        "........................................................................ [ 32%]",
+        "........................................................................ [ 42%]",
+        "........................................................................ [ 53%]",
+        "........................................................................ [ 64%]",
+        "........................................................................ [ 74%]",
+        "........................................................................ [ 85%]",
+        "........................................................................ [ 96%]",
+        ".........................                                                [100%]",
+        "=============================== warnings summary ===============================",
+        ".venv/lib/python3.13/site-packages/fastapi/testclient.py:1",
+        "  /Users/shreyas/Desktop/fraudsimulator/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "    from starlette.testclient import TestClient as TestClient  # noqa",
+        "",
+        "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+        "673 passed, 1 warning in 217.29s (0:03:37)"
+      ]
+    },
+    {
+      "name": "ruff-check",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "name": "ruff-format",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "scripts",
+        "contracts",
+        "app",
+        "api",
+        "tests/root"
+      ],
+      "returncode": 0,
+      "seconds": 0.05,
+      "tail": [
+        "72 files already formatted"
+      ]
+    },
+    {
+      "name": "results-clean-commit",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_results.py",
+        "--require-clean",
+        "results/serving/m7_incident.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": []
+    },
+    {
+      "name": "reproduce-1",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python -m api.incident --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 139.55,
+      "tail": [
+        "m7-incident: excess cost detected -21.0 USD, undetected 5351.93 USD, delay 40.8 min -> /Users/shreyas/Desktop/fraudsimulator/results/serving/m7_incident.json",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "  from starlette.testclient import TestClient as TestClient  # noqa"
+      ]
+    },
+    {
+      "name": "reproduce-2",
+      "argv": [
+        "bash",
+        "-c",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python -m api.incident --seed 42"
+      ],
+      "returncode": 0,
+      "seconds": 140.47,
+      "tail": [
+        "m7-incident: excess cost detected -21.0 USD, undetected 5351.93 USD, delay 40.8 min -> /Users/shreyas/Desktop/fraudsimulator/results/serving/m7_incident.json",
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+        "  from starlette.testclient import TestClient as TestClient  # noqa"
+      ]
+    },
+    {
+      "name": "determinism",
+      "argv": [],
+      "returncode": 0,
+      "seconds": 0,
+      "tail": [
+        "run1=['98d871ecaf23339be38a67d89828ca04ff2e750caebc770fe2d5c67c149ee793']",
+        "run2=['98d871ecaf23339be38a67d89828ca04ff2e750caebc770fe2d5c67c149ee793']"
+      ]
+    },
+    {
+      "name": "results-envelope",
+      "argv": [
+        "/Users/shreyas/Desktop/fraudsimulator/.venv/bin/python",
+        "scripts/check_results.py",
+        "results/serving/m7_incident.json"
+      ],
+      "returncode": 0,
+      "seconds": 0.07,
+      "tail": []
+    }
+  ]
+}
